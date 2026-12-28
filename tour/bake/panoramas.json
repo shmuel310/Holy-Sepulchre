@@ -1,0 +1,30 @@
+[
+ {
+  "name": "records/visions40.jpg",
+  "center": 0.07062,
+  "horizon": 143.0,
+  "focal": 622.436,
+  "slope": 0.002227
+ },
+ {
+  "name": "records/visions39.jpg",
+  "center": 1.60896,
+  "horizon": 198.405,
+  "focal": 625.056,
+  "slope": 0.011975
+ },
+ {
+  "name": "records/visions41.jpg",
+  "center": 3.20331,
+  "horizon": 173.489,
+  "focal": 615.215,
+  "slope": -0.008889
+ },
+ {
+  "name": "records/visions42.jpg",
+  "center": 4.78069,
+  "horizon": 180.624,
+  "focal": 612.294,
+  "slope": 0.002511
+ }
+]

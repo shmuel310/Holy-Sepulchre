@@ -1,0 +1,302 @@
+import {paintIcons,icon} from './icons.js'
+import {resource,bytes} from './engine.js'
+import {createController} from './controller.js'
+import {createGuide,toggle,durations} from './guide.js'
+import {createPanels} from './panels.js'
+import {paintCard} from './appbar.js'
+import {stops,tours,byTour,byId} from './stops.mjs'
+import {station,sectionLevel,cuts,cutLabel,levelFor} from './studio.js'
+import {clamp} from './navigation.mjs'
+
+const $=s=>document.querySelector(s)
+const body=document.body
+const urlFlags=new URLSearchParams(location.search)
+const settings={reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':'auto'}
+const context={tour:null,active:null,free:false,minimized:false,saved:null}
+let toastTimer=0,ctrl,panels,guide
+function notify(message,delay=2350){
+ const z=$('#toast')
+ clearTimeout(toastTimer)
+ z.textContent=message;z.hidden=false
+ toastTimer=setTimeout(()=>{z.hidden=true},delay)
+}
+function updateText(t){$('#reader').textContent=t}
+function refresh(){paintCard(ctrl,guide,context,settings)}
+function next(d=1,automatic=false){
+ const t=byTour[context.tour]
+ if(!t||!context.active){
+  if(automatic){guide.pause();return}
+  if(context.active&&byId[context.active]){
+    let i=clamp(byId[context.active].index+d,0,stops.length-1)
+    visit(stops[i].id,null,{speak:false})
+  }
+  return
+ }
+ let idx=t.stops.indexOf(context.active)+d
+ if(idx<0)return
+ if(idx>=t.stops.length){guide.pause();panels.finish();return}
+ visit(t.stops[idx],t.id,{travel:true,speak:true})
+}
+function sound(){
+ settings.muted=!settings.muted;guide.sound()
+ if(!panels?.isOpen)notify(settings.muted?'Narration muted':'Narration on')
+}
+function saveTour(){
+ if(context.tour&&context.active){
+   context.saved={tour:context.tour,id:context.active,time:guide.position,play:guide.playing||panels?.playing,ended:guide.ended}
+ }
+ context.tour=null
+}
+function leave(){
+ saveTour();guide.stop()
+ context.active=null;context.free=true;context.minimized=false
+ $('#captions').hidden=true
+}
+function setHash(id,tour=null){
+ const str=id?'#'+id+(tour?'?tour='+tour:''):''
+ if(location.hash===str)return
+ try{history.replaceState(null,'',location.pathname+location.search+str)}
+ catch{if(location.protocol==='file:')try{history.replaceState(null,'',location.href.split('#')[0]+str)}catch{}}
+}
+function visit(k,tour=null,{travel=false,speak=false,time=0,initial=false,keep=false}={}){
+ const s=station(k)
+ if(!s)return
+ if(!tour&&context.tour&&!keep)saveTour()
+ panels.close(false);guide.stop()
+ if(tour)context.saved=null
+ if(!travel)context.minimized=false
+ context.tour=byTour[tour]?.stops.includes(k)?tour:null
+ context.active=k;context.free=false
+ guide.prepare(k,time)
+ setHash(k,context.tour)
+ ctrl.showStop(k,{travel,instant:initial,onDone:()=>{
+   if(speak&&!panels.isOpen&&context.active===k&&!guide.playing&&!document.hidden)guide.play()
+   const route=byTour[context.tour]?.stops
+   if(route&&route.indexOf(k)<route.length-1)guide.preload(route[route.indexOf(k)+1])
+ }})
+}
+function resume(){
+ let info=context.saved
+ if(!info)return
+ visit(info.id,info.tour,{time:info.ended?0:info.time,speak:info.play&&!info.ended,keep:true})
+}
+function home(intro=true){
+ leave();panels.close(false);setHash(intro?'':'exterior')
+ ctrl.overview(intro,{instant:settings.reduced})
+}
+function section(k){
+ if(!Object.hasOwn(cuts,k))k='main'
+ if(body.classList.contains('static')){panels.showPlan(k);return}
+ leave();panels.close(false);setHash('cutaway-'+k)
+ ctrl.selectLevel(k,{instant:ctrl.state.mode==='section'})
+}
+function manual(){
+ ctrl.finishTravel()
+ leave();panels.close(false)
+ refresh();ctrl.reframe();ctrl.mark()
+ setHash(ctrl.state.mode==='interior'?ctrl.state.id:'exterior')
+}
+function arrived(state){
+ if(state.intro)guide.preload('courtyard')
+ if(state.id)updateText((station(state.id)?.title||'')+(context.tour?' · Stop '+(byTour[context.tour].stops.indexOf(state.id)+1):''))
+ if($('#place')&&state.mode==='interior')$('#place').textContent=ctrl.location
+}
+function choosePlace(k){
+ if(context.tour&&byTour[context.tour].stops.includes(k)){
+   const t=byTour[context.tour],i=t.stops.indexOf(context.active)
+   visit(k,t.id,{speak:true,travel:Math.abs(t.stops.indexOf(k)-i)===1})
+ }else visit(k,null,{travel:!!station(context.active)?.nearby?.includes(k)})
+}
+function start(tour){const t=byTour[tour];if(t)visit(t.stops[0],t.id,{speak:true})}
+function routeFromLink(first=false){
+ const [id,query]=location.hash.slice(1).split('?')
+ const tour=new URLSearchParams(query).get('tour')
+ if(station(id))visit(id,tour,{initial:true})
+ else if(id==='exterior')home(false)
+ else if(id.startsWith('cutaway-'))section(id.slice(8) in cuts?id.slice(8):'main')
+ else if(id==='tours')panels.routes()
+ else if(id==='photos')panels.archive()
+ else if(id==='survey')panels.survey()
+ else if(id==='vault')panels.vault()
+ else if(id==='facade'||id==='façade')panels.facade()
+ else if(id==='shrine')panels.facade(true)
+ else if(!first)home()
+}
+function labels(){
+ settings.labels=!settings.labels
+ toggle($('[data-go="labels"]'),settings.labels?'Hide landmarks':'Show landmarks',settings.labels?'focus':'hide',settings.labels)
+ ctrl.mark()
+}
+function setting(k){
+ switch(k){
+  case 'labels':labels();break
+  case 'seated':settings.height=settings.height<1.5?1.67:1.22;ctrl.changeEye();break
+  case 'context':settings.context=!settings.context;ctrl.draw(false,true);break
+  case 'reduced':settings.reduced=!settings.reduced;body.classList.toggle('reduce',settings.reduced);break
+  case 'cc':guide.caption();break
+  case 'auto':guide.auto();break
+  case 'muted':sound();break
+ }
+ panels.settingsPanel('[data-toggle="'+k+'"]')
+}
+function fullUI(){
+ let fs=document.fullscreenElement||document.webkitFullscreenElement||body.classList.contains('max-view')
+ toggle($('[data-go=fullscreen]'),fs?'Exit full screen':'Full screen',fs?'shrink':'full')
+}
+async function fullscreen(){
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen()
+  else if(document.webkitFullscreenElement)document.webkitExitFullscreen()
+  else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()
+  else if(document.documentElement.webkitRequestFullscreen)document.documentElement.webkitRequestFullscreen()
+  else throw Error('Unsupported')
+ }catch{
+  body.classList.toggle('max-view')
+  notify(body.classList.contains('max-view')?'Focus view · Press Esc to return':'Controls restored')
+ }finally{fullUI()}
+}
+async function copyLink(){
+ let s=location.protocol==='file:'?location.hash:location.href
+ let ok=false
+ try{await navigator.clipboard.writeText(s);ok=true}catch{
+  let area=document.createElement('textarea');area.style.cssText='position:fixed;opacity:0;inset:0;width:1px;height:1px'
+  $('#modal').append(area);area.value=s;area.select();ok=document.execCommand('copy');area.remove()
+ }
+ if(ok){
+  panels.close()
+  notify(location.protocol==='file:'?'Stop address copied · Append it to this file’s address':'Stop link copied')
+ }else{
+  const input=document.createElement('input');input.value=s;input.readOnly=true;input.className='manual-link'
+  $('.linkrow').after(input);input.select()
+ }
+}
+async function downloadDatabase(){
+ let blob=URL.createObjectURL(new Blob([await bytes('data/quarter.json')],{type:'application/json'}))
+ let a=document.createElement('a');a.download='jerusalem-footprints-ODbL.json';a.href=blob;a.click();setTimeout(()=>URL.revokeObjectURL(blob),45000)
+}
+function handle(key){
+ switch(key){
+  case 'home':home();break
+  case 'exterior':home(false);break
+  case 'interior':visit('stone-of-unction');break
+  case 'rooftop':visit('deir-es-sultan');break
+  case 'section':section(ctrl.state.mode==='interior'&&station(ctrl.state.id)?.roof?'terrace':['edicule','tomb','chapel-of-the-angel'].includes(context.active)?'edicule':levelFor(context.active));break
+  case 'begin':start('guide');break
+  case 'routes':panels.routes();break
+  case 'browse':panels.viewList();break
+  case 'stops':panels.viewList(context.tour||'browse');break
+  case 'plan':panels.showPlan();break
+  case 'survey':panels.survey();break
+  case 'vault':panels.vault();break
+  case 'facade':panels.facade();break
+  case 'shrine':panels.facade(true);break
+  case 'plus':ctrl.zoom(-.187);break
+  case 'minus':ctrl.zoom(.187);break
+  case 'north':ctrl.north();break
+  case 'reset':ctrl.reset();break
+  case 'labels':labels();break
+  case 'menu':panels.menu();break
+  case 'fullscreen':fullscreen();break
+  case 'sound':sound();break
+  case 'next':next();break
+  case 'back':next(-1);break
+  case 'auto':guide.auto();notify(settings.auto?'Autoplay on':'Autoplay off');break
+  case 'cc':guide.caption();if(!settings.cc)notify('Captions off');break
+  case 'play':if(context.active&&!durations[context.active])panels.script();else guide.toggle();break
+  case 'restart':guide.restart();break
+  case 'listen':panels.close(false);guide.restart();break
+  case 'script':panels.script();break
+  case 'minimize':context.minimized=!context.minimized;refresh();ctrl.reframe();ctrl.mark();break
+  case 'resume':resume();break
+  case 'explore':manual();break
+  case 'to-courtyard':visit('courtyard');break
+  case 'close':panels.close();break
+  case 'about':case 'sources':case 'credits':case 'licenses':panels.doc(key);break
+  case 'photo':panels.photo(station(context.active)?.photo);break
+  case 'gallery':panels.archive();break
+  case 'photo-next':panels.photoStep(1);break
+  case 'photo-prev':panels.photoStep(-1);break
+  case 'settings':panels.settingsPanel();break
+  case 'help':panels.help();break
+  case 'copy':copyLink();break
+  case 'database':downloadDatabase();break
+ }
+}
+function bind(){
+ document.addEventListener('click',e=>{
+  const el=e.target.closest('button')
+  if(!el||el.disabled)return
+  let {go,place,tour,start:chosen,visit:k,route,quality,toggle,layer,slice,image}=el.dataset
+  if(ctrl.locked&&!panels.isOpen&&!['sound','auto','cc','fullscreen','next','back','home','exterior','interior','rooftop'].includes(go)&&!place)ctrl.finishTravel()
+  if(go)handle(go)
+  if(place)choosePlace(place)
+  if(tour)panels.viewList(tour)
+  if(chosen)start(chosen)
+  if(k)visit(k,route,{speak:!!route})
+  if(toggle)setting(toggle)
+  if(quality){
+    settings.quality=quality
+    panels.settingsPanel('[data-quality="'+quality+'"]')
+    ctrl.draw(false,true)
+  }
+  if(layer)panels.showPlan(layer)
+  if(slice)section(slice)
+  if(image)panels.photo(image)
+ })
+ document.addEventListener('input',e=>{
+   if(e.target.id==='cut-height'){
+    let h=Number(e.target.value)
+    $('#height').textContent=cutLabel(h)
+    e.target.style.setProperty('--time',(100*(h-e.target.min)/(e.target.max-e.target.min))+'%')
+    ctrl.sectionCut(h+(cuts[ctrl.state.level]?.offset||0),false)
+    for(let b of document.querySelectorAll('#levels button'))b.setAttribute('aria-pressed',String(b.dataset.slice===ctrl.state.level))
+   }
+   if(e.target.id==='scrub'){ctrl.finishTravel();guide.seek((+e.target.value/1000)*guide.duration||0)}
+ })
+ document.addEventListener('change',e=>{if(e.target.id==='cut-height')ctrl.sectionCut(+e.target.value+(cuts[ctrl.state.level]?.offset||0))})
+ document.addEventListener('fullscreenchange',fullUI)
+ document.addEventListener('webkitfullscreenchange',fullUI)
+ addEventListener('hashchange',()=>routeFromLink())
+ addEventListener('keydown',e=>{
+   if(e.metaKey||e.altKey||e.ctrlKey||e.defaultPrevented)return
+   if(panels.isOpen){
+     if(panels.active==='photo'){
+      if(e.code==='ArrowLeft')panels.photoStep(-1)
+      if(e.code==='ArrowRight')panels.photoStep(1)
+     }
+     return
+   }
+   if(e.target.matches('input,select,textarea')&&e.code!=='Escape')return
+   if(e.code==='Escape'){
+    if(body.classList.contains('max-view')){body.classList.remove('max-view');fullUI();return}
+    if(context.tour||context.active)manual()
+    else if(!ctrl.state.intro)home()
+    return
+   }
+   if(e.code==='Space'&&e.target.matches('button,a')&&e.target.matches(':focus-visible'))return
+   if(ctrl.keyDown(e)){e.preventDefault();return}
+   if(e.repeat)return
+   const action={KeyM:'sound',KeyH:'help',KeyF:'fullscreen',KeyC:'cc',KeyP:'plan',KeyR:'reset',Equal:'plus',Minus:'minus',NumpadAdd:'plus',NumpadSubtract:'minus',KeyL:'labels',BracketLeft:'back',BracketRight:'next',Space:context.active?'play':context.saved?'resume':'begin'}[e.code]
+   if(action){e.preventDefault();handle(action)}
+ })
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){ctrl.freeze();if(guide.playing)guide.pause()}})
+}
+function main(){
+ paintIcons()
+ body.classList.toggle('reduce',settings.reduced)
+ guide=createGuide(settings,{notify,goNext(){if(context.tour&&!panels.isOpen)next(1,true)}})
+ ctrl=createController(settings,{
+   place(n){if($('#place')&&$('#place').textContent!==n)$('#place').textContent=n},
+   notify,arrived,update:refresh,
+   wall(){notify('Path ends here · Try the floor plan',1750)},
+   moved(){if(context.active&&!context.free&&ctrl.state.mode==='interior'&&matchMedia('(max-width:760px)').matches&&!context.minimized){context.minimized=true;refresh()}},
+   fallback(){notify('Fixed views · Choose a stop to continue',4200)}
+ })
+ panels=createPanels(settings,ctrl,guide,()=>context,k=>{if(k==='advance')next()})
+ bind()
+ window.atlas={ctrl,panels,guide,context,settings,visit,section,start,handle}
+ ctrl.boot()
+ performance.mark('controls-ready')
+ routeFromLink(true)
+}
+try{main()}catch(e){console.error(e.stack);body.classList.add('fail')}

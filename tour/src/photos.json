@@ -1,0 +1,5125 @@
+{
+ "roofs": {
+  "title": "Two domes above the Old City",
+  "author": "Gerd Eichmann",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_by_Gerd_Eichmann_%28cropped%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "court": {
+  "title": "The twin portals and the bell tower",
+  "author": "Berthold Werner",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Holy_Sepulchre_BW_19.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "ladder": {
+  "title": "The ladder on the upper ledge",
+  "author": "Djex93",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Echelle_inamovible.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "flanks": {
+  "title": "The Chapel of the Franks and the parvis",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Fassade_4.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "courtyardface",
+  "asset": "courtyardface"
+ },
+ "wall-east": {
+  "title": "The east wall of the courtyard",
+  "author": "Suicasmo",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%28Jerusalem%29_20180704-2.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "courteast",
+  "asset": "courteast"
+ },
+ "wall-west": {
+  "title": "The chapels at the foot of the bell tower",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Fassade_3.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "courtwest",
+  "asset": "courtwest"
+ },
+ "buttress": {
+  "title": "The quatrefoil and paired openings of the tower",
+  "author": "Britchi Mirela",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_courtyard_%288%29%3B_1-3000-211.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "courtquatre",
+  "asset": "courtquatre"
+ },
+ "stjohn": {
+  "title": "The Armenian chapel door with its grapevines",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0069_Church_of_the_Holy_Sepulchre_door_to_Chapel_of_Saint_John.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "armenian",
+  "asset": "armenian"
+ },
+ "stjohn-light": {
+  "title": "The three windows on the east wall",
+  "author": "Pazit Polak",
+  "date": "2006",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_158_%28198733641%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "vineglass",
+  "asset": "vineglass"
+ },
+ "metochion": {
+  "title": "Doorway to the Metochion of Gethsemane",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P040_Holy_Sepulchre_Gethsemane_Greek_Orthodox_monastery_door.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "gethsemane",
+  "asset": "gethsemane"
+ },
+ "colonnade": {
+  "title": "The Greek chapels below the tower",
+  "author": "Soluvo",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_2012_n055.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "sideapses",
+  "asset": "sideapses"
+ },
+ "convent": {
+  "title": "Looking toward the courtyard steps",
+  "author": "Chris Yunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Outside_the_Church_of_the_Holy_Sepulchre.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "metochwall",
+  "asset": "metochwall"
+ },
+ "courtsteps": {
+  "title": "The steps at the south end of the court",
+  "author": "Radosław Botev",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre_parvis_and_Minaret_of_the_Mosque_of_Omar_%28Jerusalem%29.jpg",
+  "license": "CC BY 3.0 PL",
+  "terms": "https://creativecommons.org/licenses/by/3.0/pl/",
+  "art": ""
+ },
+ "courtchapels": {
+  "title": "The minaret and the west side of the parvis",
+  "author": "Chris Yunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Old_Jerusalem_Holy_Sepulchre_parvis_and_Minaret_of_Mosque_of_Omar.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "monastery": {
+  "title": "The Greek Monastery of Abraham from the parvis",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre_Greek_Monastery_of_Abraham_from_parvis.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "flags": {
+  "title": "Worn paving of the parvis",
+  "author": "kbxxus",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Kbxxus%2C_Holy_Sepulchre_parvis.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "parvisstone",
+  "asset": "parvisstone"
+ },
+ "front": {
+  "title": "The south façade, from the parvis",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Fassade_6.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "southface",
+  "asset": "southface"
+ },
+ "arch": {
+  "title": "Carved mouldings above the blocked door",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0764_Holy_Sepulchre_gate.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "carvedarch",
+  "asset": "carvedarch"
+ },
+ "cornice": {
+  "title": "The carved cornice, eggs and leaf scrolls",
+  "author": "deror_avi",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre_IMG_2422.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "eggdart",
+  "asset": "eggdart"
+ },
+ "capital": {
+  "title": "Acanthus and scrolls on a portal capital",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0765_Holy_Sepulchre_gate.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "acanthus",
+  "asset": "acanthus"
+ },
+ "fissure": {
+  "title": "The split shaft at the open door",
+  "author": "Djampa",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Old_Jerusalem_Holy_Sepulchre_gate_and_columns.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "portalshaft",
+  "asset": "portalshaft"
+ },
+ "doorway": {
+  "title": "The open right leaf of the entrance door",
+  "author": "Israel Zeller · ישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83846_the_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "portaldoor",
+  "asset": "portaldoor"
+ },
+ "stone": {
+  "title": "The Stone of Unction and the mosaic",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Stone_of_Anointing_-_The_Church_of_the_Holy_Sepulchre_%2810805943173%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "calvary": {
+  "title": "The Greek Orthodox altar at Calvary",
+  "author": "Ondřej Žváček",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Golgota%2C_chr%C3%A1m_Bo%C5%BE%C3%ADho_hrobu%2C_Jeruzal%C3%A9m.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "cross"
+ },
+ "nailing": {
+  "title": "The two chapels on Calvary",
+  "author": "israeltourism",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Altar_of_the_Nails_of_the_Cross%2C_Holy_Sepulchre.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "nailing"
+ },
+ "adam": {
+  "title": "The Chapel of Adam below Calvary",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2810805156123%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "adamRoom",
+  "asset": "adamRoom"
+ },
+ "rotunda": {
+  "title": "Sunlight through the oculus of the Rotunda",
+  "author": "Radomir Vrbovsky",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Oculus_light_in_dome.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "syriac": {
+  "title": "The Syriac Chapel at the western end of the church",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Syrians_%28Holy_Sepulchre%2C_Jerusalem%29%2C_2019_%2802%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "syraltar",
+  "asset": "syraltar"
+ },
+ "syriac-vault": {
+  "title": "The vault and side doors seen from the apse",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Syrians_%28Holy_Sepulchre%2C_Jerusalem%29%2C_2019_%2803%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "syrvault",
+  "asset": "syrvault"
+ },
+ "syriac-wood": {
+  "title": "Splintered boards and carved crest of the altar",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Syrians_%28Holy_Sepulchre%2C_Jerusalem%29%2C_2019_%2801%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "syrwood",
+  "asset": "syrwood"
+ },
+ "syriac-paint": {
+  "title": "The worn paint and gilt frame of the altar panel",
+  "author": "Stalinsunnykvj",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Tomb_of_Joseph_of_Arimathea.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "syrpaint",
+  "asset": "syrpaint"
+ },
+ "tomb-panel": {
+  "title": "A painted panel above the way into the chamber",
+  "author": "Konrad Summers",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2825264111134%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "syrpanel",
+  "asset": "syrpanel"
+ },
+ "low-door": {
+  "title": "The low opening into the rock-cut chamber",
+  "author": "Britchi Mirela",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_%28interior_9%29_%28Grota_mormantului_lui_Iosif_din_Arimateea%29%3B_1-3000-211.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "syrstone",
+  "asset": "syrstone"
+ },
+ "kokhim": {
+  "title": "Two niches in the limestone",
+  "author": "Pazit Polak",
+  "date": "2006",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_172_%28198733708%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "ring-carving": {
+  "title": "Looking up at the leaves of a Rotunda capital",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110388_%285905031667%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "ring-shaft": {
+  "title": "Steps, cross and necking of a Rotunda column",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P258_Jerusalem_Holy_Sepulchre_Rotunda.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "ring-portico": {
+  "title": "The south-east columns and the gold crest",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P259_Jerusalem_Holy_Sepulchre_Rotunda.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "panachranta": {
+  "title": "Marble and gilding around the Panachranta icon",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P279_Jerusalem_Holy_Sepulchre_Panachranta.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "panachranta",
+  "asset": "panachranta"
+ },
+ "vault-south": {
+  "title": "The golden rays above the Edicule",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2802%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "vault-west": {
+  "title": "The dome from the Coptic chapel",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2810%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "vault-eye": {
+  "title": "The skylight and a closer look at the lamp grilles",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2807%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "edifice": {
+  "title": "The Edicule after conservation",
+  "author": "Montanabw",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_2018_03.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "inscribed"
+ },
+ "treasury": {
+  "title": "Marble revetment and lamps at the Edicule entrance",
+  "author": "Yousef Odeh Photos",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:%D9%83%D9%86%D9%8A%D8%B3%D8%A9_%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85%D9%87_%D8%A7%D9%84%D9%82%D8%AF%D8%B3.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "portalicon",
+  "asset": "portalicon"
+ },
+ "aedicule-north": {
+  "title": "Inscriptions along the north side of the Edicule",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2843300450201%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "northstone",
+  "asset": "northstone"
+ },
+ "aedicule-south": {
+  "title": "Arched panels and hanging lamps of the south side",
+  "author": "MDGovpics",
+  "date": "2020",
+  "href": "https://commons.wikimedia.org/wiki/File:Boyd_Rutherford_visit_to_Jerusalem%2C_2020_42.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "southstone",
+  "asset": "southstone"
+ },
+ "flags-rotunda": {
+  "title": "Patches of coloured paving beside the Edicule",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2842582140794%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "anastile",
+  "asset": "anastile"
+ },
+ "lantern": {
+  "title": "Painted metalwork of the Edicule cupola",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2843250473142%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "lantern",
+  "asset": "lantern"
+ },
+ "aedicule-return": {
+  "title": "The western corner and open lantern",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2843250506852%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "marblereturn",
+  "asset": "marblereturn"
+ },
+ "aedicule-recess": {
+  "title": "The south wall after restoration",
+  "author": "Мазур Владимир",
+  "date": "2017",
+  "href": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%93%D1%80%D0%BE%D0%B1%D0%B0_%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%BD%D1%8F_2017_09.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "apostles": {
+  "title": "Enamel medallions above the Edicule doorway",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2829430548248%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "medallions",
+  "asset": "medallions"
+ },
+ "attic": {
+  "title": "Painting of the Resurrection and the balustrade",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2841490815240%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "uppericon",
+  "asset": "uppericon"
+ },
+ "archicon": {
+  "title": "The soffit painting and fluted marble shell",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Innen_Grab_Jesu_5.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "lunette",
+  "asset": "lunette"
+ },
+ "angel": {
+  "title": "Lamps in the Chapel of the Angel",
+  "author": "Guillaume Paumier",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Angel._Church_of_the_Holy_Sepulchre%2C_Jerusalem_046_-_Aug_2011.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": ""
+ },
+ "tomb": {
+  "title": "The marble bench inside the Tomb",
+  "author": "adriatikus",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:5267-20080122-jerusalem-tomb-of-jesus.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "gate-west": {
+  "title": "The arched iron screen at the Coptic chapel",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2809%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "copgate",
+  "asset": "copgate"
+ },
+ "textile": {
+  "title": "The embroidered curtain of the Coptic chapel",
+  "author": "שלמה רודד",
+  "date": "2026",
+  "href": "https://commons.wikimedia.org/wiki/File:147815_jerusalem_-_the_holy_sepulcher_-_the_aedicula_-_th_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "copcloth",
+  "asset": "copcloth"
+ },
+ "altarcloth": {
+  "title": "The Coptic altar by candlelight",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Innen_Grab_Jesu_R%C3%BCckseite_1.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "coplight",
+  "asset": "coplight"
+ },
+ "west-painting": {
+  "title": "Painted panels behind the silver lamps",
+  "author": "Oleg Yu. Novikov",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B5%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%B8%D0%BC%2C_%D0%98%D0%B7%D1%80%D0%B0%D0%B9%D0%BB%D1%8C._-_panoramio_-_Oleg_Yu.Novikov_%2811%29.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": "copicon",
+  "asset": "copicon"
+ },
+ "coptic": {
+  "title": "The Coptic chapel behind the Edicule",
+  "author": "James Emery",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Coptic_chapel_behind_the_Edicule_at_the_Church_of_the_Holy_Sepulchre.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "coptic"
+ },
+ "choir": {
+  "title": "Chandelier and iconostasis of the Catholicon",
+  "author": "Deror avi",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Greek_Orthodox_Catholicon_in_the_Church_of_the_Holy_Sepulchre%2C_Jerusalem.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "christ": {
+  "title": "Christ Pantocrator and the four pendentives",
+  "author": "Berthold Werner",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Holy_Sepulchre_BW_15.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "christ",
+  "asset": "christ"
+ },
+ "helena": {
+  "title": "The four columns of St Helena",
+  "author": "zvonimir atletic",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem-Church_of_the_Holy_Sepulcher-The_Chapel_of_St._Helen.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "finding": {
+  "title": "Statue of St Helena in the grotto",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Grotto_of_the_Holy_Cross%2C_2019_%2801%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "helen",
+  "asset": "helen"
+ },
+ "mosaic": {
+  "title": "Mosaic behind the Stone of Unction",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Murals_on_the_wall_facing_the_Stone_of_Anointing%2C_Church_of_the_Holy_Sepulchre.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "anoint"
+ },
+ "crack": {
+  "title": "Rock behind the Chapel of Adam",
+  "author": "adriatikus",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:5307-20080123-jerusalem-adam-chapel.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "relief"
+ },
+ "relief": {
+  "title": "Relief above the burial bench",
+  "author": "hoyasmeg",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Ikons_In_Tomb_Of_Jesus.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "tombrelief"
+ },
+ "above": {
+  "title": "The Edicule seen from the gallery",
+  "author": "israeltourism",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Tomb_of_Jesus_from_above%2C_Church_of_Holy_Sepulchre.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "lamps": {
+  "title": "The entrance beneath the dome",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Aedicule%2C_2019_%2801%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "gatepainting"
+ },
+ "carving": {
+  "title": "Marble carving over the inner passage",
+  "author": "Victoria Rachitzky",
+  "date": "2006",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_angel_in_the_Church_of_the_Holy_Sepulchre.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "angelcarving"
+ },
+ "inscription": {
+  "title": "The 1810 inscription inside the Tomb",
+  "author": "James Emery / hoyasmeg",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:In_Tomb_of_Jesus.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "tombscript"
+ },
+ "bench": {
+  "title": "The burial bench and its three images",
+  "author": "gpo1961",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Tomb_of_Jesus_%285%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "burial"
+ },
+ "resurrection": {
+  "title": "Altars above the marble slabs",
+  "author": "Ronnie Macdonald",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Tomb_of_Jesus_-_Church_of_the_Holy_Sepulchre.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "risen"
+ },
+ "pedestal": {
+  "title": "The pedestal in the Chapel of the Angel",
+  "author": "adriatikus",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:5249-20080122-jerusalem-angel-stone-holy-sepulchre.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "passage": {
+  "title": "Looking back from the Chapel of the Angel",
+  "author": "שלמה רודד",
+  "date": "2026",
+  "href": "https://commons.wikimedia.org/wiki/File:147809_jerusalem_-_holy_sepulchre_-_cave_of_the_sepulchre_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "slabs": {
+  "title": "Marble slabs above the burial bench",
+  "author": "שלמה רודד",
+  "date": "2026",
+  "href": "https://commons.wikimedia.org/wiki/File:147808_jerusalem_-_holy_sepulchre_-_cave_of_the_sepulchre_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "tower-2021": {
+  "title": "From the Lutheran Church of the Redeemer",
+  "author": "Bukvoed",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem-Church-of-the-Redeemer-DZCA-1623.jpg",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0/",
+  "art": ""
+ },
+ "tower-2015": {
+  "title": "Roofs west of the church",
+  "author": "FLASHPACKER TRAVELGUIDE",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_the_Holy_Sepulchre_Grabeskirche_%2834133586505%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "patriarchate": {
+  "title": "The golden dome beside the Rotunda",
+  "author": "Djampa",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Old_Jerusalem_Greek_Orthodox_Patriarchate_golden_dome_and_flag.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "omar": {
+  "title": "Across the minaret to the church and the terraces of the parvis",
+  "author": "Bukvoed",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem-Church-of-the-Redeemer-DZCA-1638.jpg",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0/",
+  "art": ""
+ },
+ "trefoil": {
+  "title": "Trefoil and three barred windows beneath the adjacent dome",
+  "author": "Deror Avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Mosque_of_Omar_IMG_0443.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "metoch-roof": {
+  "title": "The pierced parapet and lantern above the Metochion of Gethsemane",
+  "author": "Immanuel Giel",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Views_from_the_Lutheran_Church_of_the_Redeemer_07.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "wiki-air-north": {
+  "title": "From the north, the long terrace behind the Rotunda",
+  "author": "Neukoln",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:WikiAir_IL-13-06_034_-_Old_City_%28Jerusalem%29.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "wiki-air-nw": {
+  "title": "The two drums from the northwest, with the monastery roofs beyond",
+  "author": "Neukoln",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:WikiAir_IL-13-06_028_-_Jerusalem.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "from-hospice": {
+  "title": "The crossing and Rotunda from the Austrian Hospice",
+  "author": "שלמה רודד",
+  "date": "2026",
+  "href": "https://commons.wikimedia.org/wiki/File:147333_jerusalem_old_city_-_view_from_the_austrian_hostel_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "from-hospice-old": {
+  "title": "Scaffolding on the dome seen from the east",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P014_Jerusalem_Holy_Sepulchre_Dome.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bonds-candles": {
+  "title": "Candlelight beside the earlier stone screen",
+  "author": "Ian and Wendy Sewell",
+  "date": "Undated",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre-09-Prison_of_Christ.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "bonds-chamber": {
+  "title": "The outer room from the north aisle",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P033_Holy_Sepulchre_Prison_of_Christ.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "prison-throne": {
+  "title": "The painted figure in the central recess before the grille",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P187_Jerusalem_Holy_Sepulchre_Prison_of_Christ.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bonds-turn": {
+  "title": "The change of level at the entrance",
+  "author": "israel zeller",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_66424_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "bonds-roundel": {
+  "title": "The eagle mosaic in 2011",
+  "author": "Oleg Yu.Novikov",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B5%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%B8%D0%BC%2C_%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8C_2011%2C_%D0%98%D0%B7%D1%80%D0%B0%D0%B9%D0%BB%D1%8C._-_panoramio_-_Oleg_Yu.Novikov_%286%29.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": ""
+ },
+ "north-crown": {
+  "title": "Acanthus leaves and the basket capital, April 2019",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Arches_of_the_Virgin%2C_2019_%2801%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-shafts": {
+  "title": "The two sets of arches from the north transept",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Arches_of_the_Virgin%2C_2019_%2802%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-aisle": {
+  "title": "The transept from the west",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110364_%285904910321%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "north-arcade": {
+  "title": "Vaults above the Byzantine arcade",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_03.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-remnant": {
+  "title": "Remnant of an earlier support",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0931_Church_of_the_Holy_Sepulchre_Byzantine_column_remnants.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-vault": {
+  "title": "The two arches from the low gallery",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P182_Jerusalem_Holy_Sepulchre_Arches_of_Virgin_Mary.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-basket": {
+  "title": "Small volutes above the basket",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P183_Jerusalem_Holy_Sepulchre_Arches_of_Virgin_Mary.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-acanthus": {
+  "title": "Two capitals back to back",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P184_Jerusalem_Holy_Sepulchre_Arches_of_Virgin_Mary.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-impost": {
+  "title": "Stonework between the broad and narrow bays",
+  "author": "udi Steinwell",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_20379_Archeological_sites_of_Israel.JPG",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "north-bonds": {
+  "title": "The vaulted approach to the Chapel of the Bonds",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83323_the_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "north-pier": {
+  "title": "Paired piers and the northern side aisle",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Church_of_the_Holy_Sepulchre_%2810805258785%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "north-procession": {
+  "title": "A Franciscan procession in 2022",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P280_Jerusalem_Holy_Sepulchre_Franciscan_Procession.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-icons": {
+  "title": "Three painted scenes on the north wall",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P281_Jerusalem_Holy_Sepulchre_Franciscan_Procession.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-crossing": {
+  "title": "The lower arch into the ambulatory",
+  "author": "Chris Yunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_the_Holy_Sepulchre_%282542591182%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "north-aperture": {
+  "title": "Two successive arches along the north aisle",
+  "author": "Alistair",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Jerusalem%27s_Old_City_%284160155072%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "north-doors": {
+  "title": "The two doors and the arch at the east end",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Church_of_the_Holy_Sepulchre_%2810805370066%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "bonds-head": {
+  "title": "Animals on a carved column capital",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Stocks_IMG_0560.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "bonds-leaf": {
+  "title": "Leaf decoration beside the old gate",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Stocks_IMG_0561.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "bonds-stocks": {
+  "title": "The two hollows in the enclosed stone",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Stocks%2C_IMG_0558.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "bonds-old": {
+  "title": "An earlier arrangement around the narrow doorway",
+  "author": "Ian and Wendy Sewell",
+  "date": "Undated",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre-08-Prison_of_Christ.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "bonds-before": {
+  "title": "Two low arches in the side rail",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P034_Holy_Sepulchre_Prison_of_Christ.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bonds-door": {
+  "title": "The carved doorcase below a shallow arch",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P185_Jerusalem_Holy_Sepulchre_Prison_of_Christ.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bonds-inner": {
+  "title": "Looking through the gate to the central bay",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P186_Jerusalem_Holy_Sepulchre_Prison_of_Christ.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bonds-shaft": {
+  "title": "The free-standing column and its pedestal",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P188_Jerusalem_Holy_Sepulchre_Prison_of_Christ_detail.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "prison-middle": {
+  "title": "Painted figure and carved grille in the middle bay",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%281%29_P002_Jerusalem_Holy_Sepulchre_Prison_of_Christ_Jesus_Christ_icon.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "prison-right": {
+  "title": "Icon of Mary above the right-hand grille",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%281%29_P003_Jerusalem_Holy_Sepulchre_Prison_of_Christ_Virgin_Mary_icon.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "prison-left": {
+  "title": "Three figures behind the grille",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%281%29_P004_Jerusalem_Holy_Sepulchre_Prison_of_Christ_Saints_icon.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "prison-screen": {
+  "title": "View along the three bays in 2019",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%281%29_P005_Jerusalem_Holy_Sepulchre_Prison_of_Christ.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "prison-old": {
+  "title": "Dark stone over the altar in an earlier photograph",
+  "author": "jimmyweee",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%285564353852%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "prison-arch": {
+  "title": "Entrance into the small stone vaulted room",
+  "author": "Alistair",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Jerusalem%27s_Old_City_%284159419851%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "bonds-apse": {
+  "title": "The inner wall seen from the opening",
+  "author": "israel zeller",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_66425_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "bonds-approach": {
+  "title": "The mosaic, lamp and altar in 2021",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83325_the_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "bonds-column": {
+  "title": "The full-length figure on the western pier",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83835_the_prison_chapel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "bonds-eagle": {
+  "title": "The double-headed eagle in the floor",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83836_the_prison_chapel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "prison-triple": {
+  "title": "Three gates beneath two low arches",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83837_the_prison_chapel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "prison-early": {
+  "title": "The earlier threshold and side columns",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Prison_in_the_Church_of_the_Holy_Sepulchre%2C_seen_from_the_Chapel_of_the_Stocks%2C_IMG_0559.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "bonds-pebbles": {
+  "title": "A close view of the dark and light pebbles",
+  "author": "Chadica",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:A_floor_pattern_%282667804172%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "bronze-station-1": {
+  "title": "Station I · A sentence is pronounced",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P222_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_I_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-2": {
+  "title": "Station II · Taking up the cross",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P223_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_II_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-3": {
+  "title": "Station III · The first fall",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P224_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_III_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-4": {
+  "title": "Station IV · The meeting with Mary",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P225_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_IV_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-5": {
+  "title": "Station V · Simon helps carry the cross",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P226_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_V_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-6": {
+  "title": "Station VI · Veronica holds out a cloth",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P227_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_VI_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-7": {
+  "title": "Station VII · The second fall",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P228_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_VII_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-8": {
+  "title": "Station VIII · The women of Jerusalem",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P229_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_VIII_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-9": {
+  "title": "Station IX · The third fall",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P230_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_IX_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-10": {
+  "title": "Station X · The removal of the garments",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P231_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_X_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-11": {
+  "title": "Station XI · Nailing to the cross",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P232_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_XI_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-12": {
+  "title": "Station XII · The Crucifixion",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P233_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_XII_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-13": {
+  "title": "Station XIII · Descent from the cross",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P234_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_XIII_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-14": {
+  "title": "Station XIV · The burial",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P235_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_XIV_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bronze-station-15": {
+  "title": "Station XV · The Resurrection",
+  "author": "sculptor: fra Andrea Martini ofm (1917-1996) photographer: Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P236_Jerusalem_Holy_Sepulchre_Stations_of_the_Cross_XV_station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "column-lamp": {
+  "title": "The oil lamp suspended above the column in 2019",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P054_Jerusalem_Holy_Sepulchre_Apparition_Chapel_Column_of_the_Flagellation.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "mag-bronze-side": {
+  "title": "Bronze relief seen from the side",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem%2C_05.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "mag-bronze-seven": {
+  "title": "The relief from the chapel floor",
+  "author": "jimmyweee",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%285563776545%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "mag-bronze-eight": {
+  "title": "The arrangement of the two figures",
+  "author": "someone10x",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_2009_by_cseres_DSC04566_%2811871713473%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "mag-bronze-ten": {
+  "title": "The two standing figures and frame",
+  "author": "Alistair",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%27s_Old_City_%284160158112%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "mag-bronze-thirteen": {
+  "title": "Photographic record of the altar pier",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83844_the_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "holy-doors": {
+  "title": "Crossed keys above the paired bronze doors",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem%2C_04.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "apPair",
+  "asset": "apPair"
+ },
+ "franciscan-service": {
+  "title": "Open doors during a service, looking toward the Stations of the Cross",
+  "author": "Vysotsky",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:HolySepulchreJerusalem-Service2018.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "quietCard",
+  "asset": "quietCard"
+ },
+ "apparition": {
+  "title": "Looking east toward the arched recess, with the altar on its raised floor",
+  "author": "Seetheholyland.net",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Apparition_of_Jesus_to_his_Mother%2C_Church_of_the_Holy_Sepulchre.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "appEncounter",
+  "asset": "appEncounter"
+ },
+ "mary-bronze": {
+  "title": "An earlier view of the bronze panel to the left of the sanctuary",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Apparition_IMG_0553.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "appBronze",
+  "asset": "appBronze"
+ },
+ "column-stone": {
+  "title": "The column in the niche to the right of the altar",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P181_Jerusalem_Holy_Sepulchre_Column_of_the_Flagellation.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "appColumn",
+  "asset": "appColumn"
+ },
+ "apparition-candles": {
+  "title": "Candlesticks and the blue mosaic behind the altar",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83321_the_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "appBlue",
+  "asset": "appBlue"
+ },
+ "apparition-altar": {
+  "title": "The side altar, main altar and column in 2021",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83322_the_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "appAmbry",
+  "asset": "appAmbry"
+ },
+ "magdalene": {
+  "title": "The double doors, marble roundels and altar of Mary Magdalene",
+  "author": "Utilisateur:Djampa",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Old_Jerusalem_Church_of_the_Holy_Sepulchre_Altar_of_Mary_Magdalene.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "francisDoors",
+  "asset": "francisDoors"
+ },
+ "magdalene-arcade": {
+  "title": "An oblique view across the marble floor toward the Byzantine arcade",
+  "author": "Utilisateur:Djampa",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Old_Jerusalem_Church_of_the_Holy_Sepulchre_floor_tiles_at_Altar_of_Mary_Magdalene_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "star-paving": {
+  "title": "The radially cut marble and the two Rotunda piers beyond",
+  "author": "Utilisateur:Djampa",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Old_Jerusalem_Church_of_the_Holy_Sepulchre_floor_tiles_at_Altar_of_Mary_Magdalene.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "noli": {
+  "title": "Noli me tangere, a cast relief of the encounter in the garden",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Altar_of_Mary_Magdalene_IMG_0554.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "noli",
+  "asset": "noli"
+ },
+ "paschal-arms": {
+  "title": "A candlestick and the raised surface of the bronze figures",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Altar_of_Mary_Magdalene%2C_2019_%2801%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "magSeal",
+  "asset": "magSeal"
+ },
+ "magdalene-dais": {
+  "title": "The stepped altar platform and the crossed arms below the linen",
+  "author": "Alistair",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%27s_Old_City_%284160160524%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "magCross",
+  "asset": "magCross"
+ },
+ "meeting": {
+  "title": "The relief and its wooden frame from the south",
+  "author": "Юкатан",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_12.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "mag-altar": {
+  "title": "The altar and the hollow of the wall vault",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83315_the_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "organ": {
+  "title": "Organ pipes above the door to the passage",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem%2C_06.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "pipeRack",
+  "asset": "pipeRack"
+ },
+ "organ-mouths": {
+  "title": "The angle between the two faces of the organ",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P151_Jerusalem_Holy_Sepulchre_Chapel_of_Mary_Magdalene_organ.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "cupola-open": {
+  "title": "The striped octagon with its dark openings in September 2010",
+  "author": "Berthold Werner",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Holy_Sepulchre_BW_23.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "cupola-screen": {
+  "title": "The pierced screens beneath the cupola, seen from the Redeemer tower",
+  "author": "Chris Yunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_View_From_Lutheran_Church_of_the_Redeemer_%282067947312%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "east-arcade": {
+  "title": "The arcaded apse, south transept and tower seen across the lower rooftops",
+  "author": "israeltourism",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Domes_of_the_Church_of_the_Holy_Sepulchre.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "lead-ribs": {
+  "title": "Leadwork and belfry roof with the neighbouring buildings",
+  "author": "Bukvoed",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem-Church-of-the-Redeemer-DZCA-1641.jpg",
+  "license": "CC BY 4.0",
+  "terms": "https://creativecommons.org/licenses/by/4.0/",
+  "art": ""
+ },
+ "southwest-dome": {
+  "title": "Rotunda, west face of the bell tower and stair from the southwest",
+  "author": "Ilariamolinelli",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:MG_0161_come_oggetto_avanzato-1.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "belfry-arches": {
+  "title": "Paired belfry arches, metal ties and splayed outer piers",
+  "author": "Deror Avi",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Views_from_the_Lutheran_Church_of_the_Redeemer_IMG_8011.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "twr",
+  "asset": "twr"
+ },
+ "tower-ridge": {
+  "title": "The belfry and the larger dome from the southeast",
+  "author": "Deror Avi",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Views_from_the_Lutheran_Church_of_the_Redeemer_IMG_8010.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "roof-plan": {
+  "title": "An aerial view from the south during roof work",
+  "author": "אילן ארד",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_-_Ilan_Arad.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "lead-sheets": {
+  "title": "Details of the lead cladding and drum of the Rotunda",
+  "author": "Deror avi",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter_IMG_9411.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "west-eaves": {
+  "title": "The drum below the eaves of the Anastasis",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre_IMG_0448.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "southeast": {
+  "title": "The roof terraces between the bell tower and the two main domes",
+  "author": "Kyle Taylor",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:East_Jerusalem_-_The_Old_City_-_171_%284261730886%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "lanterns": {
+  "title": "The view west from the bell tower of the Redeemer",
+  "author": "Immanuel Giel",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Views_from_the_Lutheran_Church_of_the_Redeemer_02.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "latin-overview": {
+  "title": "The paving and both altars from the south landing",
+  "author": "Berthold Werner",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Holy_Sepulchre_BW_17.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "naveSouth",
+  "asset": "naveSouth"
+ },
+ "latin-pier": {
+  "title": "The marble-clad pier and the arch leading to Our Lady of Sorrows",
+  "author": "Chris Yunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%282071271641%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "navePier",
+  "asset": "navePier"
+ },
+ "latin-inlays": {
+  "title": "Geometric inlays in the chapel floor",
+  "author": "Kyle Taylor",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_-_The_Old_City_-_127_%284260914221%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "naveInlay",
+  "asset": "naveInlay"
+ },
+ "altar-nails": {
+  "title": "The altar in front of the east mosaic",
+  "author": "Fallaner",
+  "date": "2017",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_Pilgrimage_2017_P048_Eleventh_Station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveAltar",
+  "asset": "naveAltar"
+ },
+ "latin-floor": {
+  "title": "The central carpet of inlaid marble under the eastern vault",
+  "author": "Fallaner",
+  "date": "2017",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_Pilgrimage_2017_P049_Eleventh_Station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "navePath",
+  "asset": "navePath"
+ },
+ "latin-panels": {
+  "title": "Gilded figures on the altar frontal",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Eleventh_Station%2C_Holy_Sepulchre_altar_2010.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "naveFrontal",
+  "asset": "naveFrontal"
+ },
+ "latin-mosaic": {
+  "title": "The Nailing to the Cross above the altar",
+  "author": "Soluvo",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_2012_n062.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveMosaic",
+  "asset": "naveMosaic"
+ },
+ "latin-face": {
+  "title": "Detail of Mary standing at the foot of the cross",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0604_Church_of_the_Holy_Sepulchre_Eleventh_Station_mosaic.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveMary",
+  "asset": "naveMary"
+ },
+ "latin-south": {
+  "title": "The figures on the south wall of the altar bay",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0611_Church_of_the_Holy_Sepulchre_Eleventh_Station_mosaic.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveFigures",
+  "asset": "naveFigures"
+ },
+ "latin-isaac": {
+  "title": "Abraham and Isaac on the south wall of the western bay",
+  "author": "israel zeller",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_67707_ancient_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "naveIsaac",
+  "asset": "naveIsaac"
+ },
+ "latin-vault": {
+  "title": "The transverse arch and the eastern vault",
+  "author": "Montanabw",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_2018_10.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveRib",
+  "asset": "naveRib"
+ },
+ "latin-medallion": {
+  "title": "The Ascension mosaic high in the vault",
+  "author": "Konrad Summers",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2825268079623%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "naveRound",
+  "asset": "naveRound"
+ },
+ "latin-gold": {
+  "title": "Four medallions around the lamp in the western vault",
+  "author": "Montanabw",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_2018_07.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveFour",
+  "asset": "naveFour"
+ },
+ "latin-cross": {
+  "title": "Winding vines and the transverse arch",
+  "author": "Konrad Summers",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2825870894876%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "naveLeaf",
+  "asset": "naveLeaf"
+ },
+ "latin-turn": {
+  "title": "The western vault seen from the dividing pier",
+  "author": "Britchi Mirela",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_%28interior_13%29%28chandelier%29%3B_1-3000-211.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveWest",
+  "asset": "naveWest"
+ },
+ "latin-arch": {
+  "title": "The inscribed arch leading to Our Lady of Sorrows",
+  "author": "Britchi Mirela",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_%28interior_15%29%28chandeliers%29%3B_1-3000-211.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveBand",
+  "asset": "naveBand"
+ },
+ "latin-west": {
+  "title": "The adjoining arch over the floor star",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83798_golgotha_hill_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "naveNW",
+  "asset": "naveNW"
+ },
+ "latin-window": {
+  "title": "The floor border and light from the old porch",
+  "author": "Montanabw",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_2018_06.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveWindow",
+  "asset": "naveWindow"
+ },
+ "latin-boss": {
+  "title": "Ornament along the lower transverse arch",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P205_Jerusalem_Golgotha_Eleventh_Station_Holy_Mass.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveMed",
+  "asset": "naveMed"
+ },
+ "latin-opening": {
+  "title": "A side view of the two Latin vaults",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110405_%285905114355%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "naveWide",
+  "asset": "naveWide"
+ },
+ "latin-border": {
+  "title": "Lower border and gilded tendrils of the Sacrifice",
+  "author": "Soluvo",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_2012_n061.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveRam",
+  "asset": "naveRam"
+ },
+ "latin-porch": {
+  "title": "St John and the women against the gold ground of the south wall",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83809_golgotha_hill_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "naveWomen",
+  "asset": "naveWomen"
+ },
+ "latin-crown": {
+  "title": "The crown and lower corners of the eastern lunette",
+  "author": "Kyle Taylor",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_-_The_Old_City_-_128_%284260915359%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "naveCrown",
+  "asset": "naveCrown"
+ },
+ "latin-arm": {
+  "title": "The hand and the base of the cross at the edge of the altar",
+  "author": "Юкатан",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre1.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "naveHand",
+  "asset": "naveHand"
+ },
+ "latin-lamb": {
+  "title": "The ram caught in the thicket at the edge of the western panel",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0609_Church_of_the_Holy_Sepulchre_Eleventh_Station_mosaic.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "naveSheep",
+  "asset": "naveSheep"
+ },
+ "altar-bronze": {
+  "title": "The four reliefs and iron scrollwork of the altar",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%281%29_P034_Via_Dolorosa_Eleventh_Station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "latinBronze",
+  "asset": "latinBronze"
+ },
+ "altar-medici": {
+  "title": "The Medici inscription between the upper panels",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Eleventh_Station_IMG_0522.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "latinScript",
+  "asset": "latinScript"
+ },
+ "altar-raising": {
+  "title": "Detail of the relief of the Raising of the Cross",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Eleventh_Station_IMG_0521.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "latinRaising",
+  "asset": "latinRaising"
+ },
+ "altar-trim": {
+  "title": "Openwork and the embroidered edge of the altar cloth",
+  "author": "jimmyweee",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%285564350290%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "latinCloth",
+  "asset": "latinCloth"
+ },
+ "sorrows": {
+  "title": "The gilded case and the figure of Mary holding the sword",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P158_Jerusalem_Holy_Sepulchre_Golgotha_Thirteenth_Station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "veilFace",
+  "asset": "veilFace"
+ },
+ "sorrows-altar": {
+  "title": "Marble table and the grille below the shrine",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P155_Jerusalem_Holy_Sepulchre_Golgotha_Thirteenth_Station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "veilRail",
+  "asset": "veilRail"
+ },
+ "sorrows-side": {
+  "title": "The central support exposed below a later cloth",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P262_Jerusalem_Holy_Sepulchre_Via_Dolorosa_Thirteenth_Station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "veilSide",
+  "asset": "veilSide"
+ },
+ "sorrows-conch": {
+  "title": "The silverwork and halo above the figure",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0607_Church_of_the_Holy_Sepulchre_Golgotha_Our_Lady_of_Sorrows.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "veilHalo",
+  "asset": "veilHalo"
+ },
+ "sorrows-close": {
+  "title": "The stars in the halo and the hilt of the sword",
+  "author": "creisor",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%2824694726501%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "veilDetail",
+  "asset": "veilDetail"
+ },
+ "sorrows-vault": {
+  "title": "Where the two Calvary chapels meet",
+  "author": "israeltourism",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Altar_of_the_Nails_of_the_Cross%2C_Holy_Sepulchre.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "veilVault",
+  "asset": "veilVault"
+ },
+ "greek-front": {
+  "title": "Two glazed openings on either side of the altar",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_18.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golFront",
+  "asset": "golFront"
+ },
+ "calvary-glass": {
+  "title": "The southern opening beneath the figure of John",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P264_Jerusalem_Holy_Sepulchre_Golgotha.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golCase",
+  "asset": "golCase"
+ },
+ "limestone-split": {
+  "title": "The deep cleft in the limestone viewed from the west",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Calvary_stone%2C_Holy_Sepulchre_2010_5.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golFissure",
+  "asset": "golFissure"
+ },
+ "limestone-sides": {
+  "title": "The two faces of rock seen through glass",
+  "author": "Vyacheslav Bukharov",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Top_of_Golgotha_mount.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golAngle",
+  "asset": "golAngle"
+ },
+ "limestone-vein": {
+  "title": "Veins of colour and marks on the limestone",
+  "author": "lee Thompson",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre34.JPG",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": "golFlash",
+  "asset": "golFlash"
+ },
+ "limestone-high": {
+  "title": "Stone in the southern opening from above",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Calvary_stone%2C_Holy_Sepulchre_2010_3.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golStoneA",
+  "asset": "golStoneA"
+ },
+ "limestone-below": {
+  "title": "Illumination beneath the brass frame",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Calvary_stone%2C_Holy_Sepulchre_2010_2.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golStoneB",
+  "asset": "golStoneB"
+ },
+ "limestone-cross": {
+  "title": "Cross and inscription on the marble lining",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_09.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golText",
+  "asset": "golText"
+ },
+ "limestone-lamps": {
+  "title": "Shallow angle across the southern case",
+  "author": "brionv",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Golgotha_%286036301830%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "golGrey",
+  "asset": "golGrey"
+ },
+ "limestone-face": {
+  "title": "The ledge under the altar and slope of the rock",
+  "author": "someone10x",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_553_%2811872290286%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golSlope",
+  "asset": "golSlope"
+ },
+ "limestone-north": {
+  "title": "The north opening and worked stones at its west edge",
+  "author": "Kyle Taylor",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_-_The_Old_City_-_131_%284261672150%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golAsh",
+  "asset": "golAsh"
+ },
+ "limestone-mary": {
+  "title": "The northern exposure of the rock beneath Mary",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Calvary_stone%2C_Holy_Sepulchre_2010_7.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golWest",
+  "asset": "golWest"
+ },
+ "limestone-north-stand": {
+  "title": "The edge of the northern window at floor level",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Calvary_stone%2C_Holy_Sepulchre_2010_6.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golWestHigh",
+  "asset": "golWestHigh"
+ },
+ "limestone-far": {
+  "title": "The altar from the north side",
+  "author": "Takashi kurita · Álvaro C.E.",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Fragmento_del_G%C3%B3lgota.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golFar",
+  "asset": "golFar"
+ },
+ "limestone-side": {
+  "title": "The cleft from the side of the brass frame",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Calvary_stone%2C_Holy_Sepulchre_2010_4.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golSide",
+  "asset": "golSide"
+ },
+ "limestone-dark": {
+  "title": "Shadows cast by the edges of the fissure",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Calvary_stone%2C_Holy_Sepulchre_2010.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golWall",
+  "asset": "golWall"
+ },
+ "limestone-detail": {
+  "title": "Along the inside of the frame",
+  "author": "Kyle Taylor",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_-_The_Old_City_-_134_%284261677578%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golBead",
+  "asset": "golBead"
+ },
+ "limestone-return": {
+  "title": "The glass between the altar and Our Lady of Sorrows",
+  "author": "Alistair",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%27s_Old_City_%284159473977%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "golEnd",
+  "asset": "golEnd"
+ },
+ "greek-disc": {
+  "title": "The disc on the marble ledge beneath the altar",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P202_Jerusalem_Golgotha_Disc_marking_place_of_True_Cross.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golDisc",
+  "asset": "golDisc"
+ },
+ "greek-open": {
+  "title": "The central opening and border of the disc",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%281%29_P085_Jerusalem_Via_Dolorosa_Golgotha_Altar_of_the_Crucifixion.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golOpen",
+  "asset": "golOpen"
+ },
+ "greek-icon": {
+  "title": "The icon of Christ standing behind the disc",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P203_Jerusalem_Golgotha_altair_and_disc_marking_place_of_True_Cross.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golIcon",
+  "asset": "golIcon"
+ },
+ "greek-side": {
+  "title": "A view of the depth of the step and lateral balusters",
+  "author": "Deror avi",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:HS_IMG_2738.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golSidePost",
+  "asset": "golSidePost"
+ },
+ "greek-text": {
+  "title": "The Greek inscription along the edge of the cloth",
+  "author": "Konrad Summers",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_-_Teri_%2825596250970%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "golStitch",
+  "asset": "golStitch"
+ },
+ "greek-step": {
+  "title": "Marble panels and small columns along the front of the altar",
+  "author": "Kapsuglan",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:JerusalemMay2012_16.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golStep",
+  "asset": "golStep"
+ },
+ "greek-level": {
+  "title": "An unobstructed view of the approach to the opening",
+  "author": "林高志",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:%E8%80%B6%E8%B7%AF%E6%92%92%E5%86%B7%E8%80%B6%E7%A9%8C%E8%8B%A6%E8%B7%AF%E7%AC%AC12%E7%AB%99.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golFrontLow",
+  "asset": "golFrontLow"
+ },
+ "greek-cloth": {
+  "title": "The complete inscription and the gilt lamps in front of the cross",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Innen_Kreuzigungsaltar_2.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golLetters",
+  "asset": "golLetters"
+ },
+ "greek-turn": {
+  "title": "From the right of the altar to the small shrine in the north wall",
+  "author": "Antoine Taveneaux",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Golgotha3.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golTurn",
+  "asset": "golTurn"
+ },
+ "greek-west": {
+  "title": "The altar, prothesis and rows of lamps",
+  "author": "Mohammad Shad Siddiqui",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Greek_Orthodox_chapel%2C_Golgotha%2C_Church_of_the_Holy_Sepulchre%2C_Aug._2018_%28b%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golWide",
+  "asset": "golWide"
+ },
+ "greek-middle": {
+  "title": "The central chapel and Our Lady of Sorrows",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P159_Jerusalem_Holy_Sepulchre_Golgotha_-_Greek_Orthodox_chapel.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golMiddle",
+  "asset": "golMiddle"
+ },
+ "greek-dawn": {
+  "title": "The silverwork behind the cross and the two figures",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_Traditional_Site_of_Golgotha_%2842395996785%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "golTone",
+  "asset": "golTone"
+ },
+ "greek-table": {
+  "title": "The Twelfth Station with red lamps and flowers in 2010",
+  "author": "Berthold Werner",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Holy_Sepulchre_BW_18.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golBare",
+  "asset": "golBare"
+ },
+ "greek-red": {
+  "title": "The central candelabrum and lamps of red glass",
+  "author": "Soluvo",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_2012_n065.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golArms",
+  "asset": "golArms"
+ },
+ "greek-bridegroom": {
+  "title": "The icon of Christ the Bridegroom and the marble step",
+  "author": "Leon Yaakov",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_-_%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D_%2816107364199%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golFaceIcon",
+  "asset": "golFaceIcon"
+ },
+ "screen-high": {
+  "title": "Repoussé panels behind the cross seen from the north",
+  "author": "Mohammad Shad Siddiqui",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Greek_Orthodox_chapel%2C_Golgotha%2C_Church_of_the_Holy_Sepulchre%2C_Aug._2018_%28c%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golRelief",
+  "asset": "golRelief"
+ },
+ "screen-veil": {
+  "title": "The Virgin, the openwork reliquary and the painted arch",
+  "author": "Thaler Tamas",
+  "date": "2023",
+  "href": "https://commons.wikimedia.org/wiki/File:HolySepulchreFotoThalerTamas3.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golCirclet",
+  "asset": "golCirclet"
+ },
+ "screen-foot": {
+  "title": "The Virgin facing towards the foot of the cross",
+  "author": "Thaler Tamas",
+  "date": "2023",
+  "href": "https://commons.wikimedia.org/wiki/File:HolySepulchreFotoThalerTamas8.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golBookend",
+  "asset": "golBookend"
+ },
+ "screen-order": {
+  "title": "An Orthodox service in the upper chapel",
+  "author": "רחל וייסלר",
+  "date": "2024",
+  "href": "https://commons.wikimedia.org/wiki/File:143926_church_of_the_holy_sepulchre_jerusalem_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "golChoir",
+  "asset": "golChoir"
+ },
+ "screen-behind": {
+  "title": "The icon of Christ behind the wooden cross",
+  "author": "Bgabel",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:IL-jerus-begr%C3%A4bn-k-kreuz.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golSaviour",
+  "asset": "golSaviour"
+ },
+ "cross-profile": {
+  "title": "The shallow profile of the crucifix and the depth of the arch",
+  "author": "Kyle Taylor",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_-_The_Old_City_-_132_%284261672996%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golProfile",
+  "asset": "golProfile"
+ },
+ "cross-rays": {
+  "title": "Silver rays and oil lamps at the arms of the cross",
+  "author": "Guillaume Paumier",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Altar_of_the_Crucifixion_011_-_Aug_2011.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": "golRays",
+  "asset": "golRays"
+ },
+ "cross-sign": {
+  "title": "The inscription and suspended lamps seen from the south",
+  "author": "creisor",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%2824501701369%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "golSign",
+  "asset": "golSign"
+ },
+ "cross-john": {
+  "title": "The figure of John directly above the rock",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Calvary_stone%2C_Holy_Sepulchre_2010_8.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golFootJohn",
+  "asset": "golFootJohn"
+ },
+ "cross-mother": {
+  "title": "The Virgin beside the Crucifixion",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_15.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golRobe",
+  "asset": "golRobe"
+ },
+ "screen-old": {
+  "title": "The row of lamps above the altar in 2012",
+  "author": "Soluvo",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_2012_n064.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golLine",
+  "asset": "golLine"
+ },
+ "screen-north": {
+  "title": "Two levels of reliefs beyond the hands of Mary",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P155_Jerusalem_Holy_Sepulchre_Twelfth_Station.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golBackdrop",
+  "asset": "golBackdrop"
+ },
+ "screen-registry": {
+  "title": "The northern half of the screen from below the lamps",
+  "author": "Alistair",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Jerusalem%27s_Old_City_%284160223254%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "golNorthFace",
+  "asset": "golNorthFace"
+ },
+ "screen-low": {
+  "title": "The lower frame and the foot of the cross from the south",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83804_golgotha_hill_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "golSouthern",
+  "asset": "golSouthern"
+ },
+ "screen-angle": {
+  "title": "The hands and drapery visible through the side of the arch",
+  "author": "Konrad Summers",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2825896798315%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "golNarrow",
+  "asset": "golNarrow"
+ },
+ "cross-south": {
+  "title": "Along the line of the panel frames",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Altar_of_the_Crucifixion_right_side%2C_Holy_Sepulchre_2010.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golCast",
+  "asset": "golCast"
+ },
+ "screen-eastern": {
+  "title": "The panels from the Eleventh Station",
+  "author": "רחל וייסלר",
+  "date": "2024",
+  "href": "https://commons.wikimedia.org/wiki/File:143925_church_of_the_holy_sepulchre_jerusalem_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "golService",
+  "asset": "golService"
+ },
+ "greek-christ": {
+  "title": "The face, reed and bound hands in the icon under the altar",
+  "author": "adriatikus",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Jesus_Christ_fragment.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golIconClose",
+  "asset": "golIconClose"
+ },
+ "greek-marble": {
+  "title": "The marble ledge and the wrapped edge of the table",
+  "author": "lee Thompson",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre-804.JPG",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": "golReed",
+  "asset": "golReed"
+ },
+ "greek-tiles": {
+  "title": "The inlaid floor and the arch separating the bays",
+  "author": "Simon Mannweiler",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Golgotha_%28Church_of_the_Holy_Sepulchre%29_2008-01.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golNave",
+  "asset": "golNave"
+ },
+ "greek-sun": {
+  "title": "Twelve rays in black and white marble",
+  "author": "Leah Jones",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%288529915816%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golFloor",
+  "asset": "golFloor"
+ },
+ "greek-inlay": {
+  "title": "The layout of the upper chapel and its floor",
+  "author": "someone10x",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Golgotha_%289198092379%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golInlay",
+  "asset": "golInlay"
+ },
+ "greek-chapel": {
+  "title": "The north wall between the pier and the altar",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Traditional_site_of_the_Calvary_or_Golgotha_where_Jesus_was_crucified_%2810805635084%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golNorthChap",
+  "asset": "golNorthChap"
+ },
+ "greek-tray": {
+  "title": "Candle stands between the chapels",
+  "author": "Juozas Šalna",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%2819637624570%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golTrays",
+  "asset": "golTrays"
+ },
+ "prothesis": {
+  "title": "The side altar viewed over the north window in the floor",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110417_%285905174481%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golShelter",
+  "asset": "golShelter"
+ },
+ "prothesis-east": {
+  "title": "From the side altar to the crucifix",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_26.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golShelterView",
+  "asset": "golShelterView"
+ },
+ "prothesis-south": {
+  "title": "Two inscriptions across the rock of Calvary",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83801_golgotha_hill_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "golTwoStones",
+  "asset": "golTwoStones"
+ },
+ "prothesis-panels": {
+  "title": "Columns at the corners of the canopy",
+  "author": "Deror avi",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:HS_IMG_2735.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golSouthLook",
+  "asset": "golSouthLook"
+ },
+ "prothesis-icon": {
+  "title": "The wall of the recess seen through the lamps",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Golgotha%2C_Holy_Sepulchre_2010.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golFarAltar",
+  "asset": "golFarAltar"
+ },
+ "calvary-arch": {
+  "title": "The hanging lights under the arch over the inlaid floor",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P163_Jerusalem_Holy_Sepulchre_Golgotha_-_Greek_chapel.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golArch",
+  "asset": "golArch"
+ },
+ "calvary-oil": {
+  "title": "The long lamp rail and chains above the worshippers",
+  "author": "Leah Jones",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%288529915982%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golLampsOil",
+  "asset": "golLampsOil"
+ },
+ "calvary-lights": {
+  "title": "The night sky on the painted vault",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P160_Jerusalem_Holy_Sepulchre_Golgotha_-_Greek_Orthodox_chapel.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golStar",
+  "asset": "golStar"
+ },
+ "calvary-overhead": {
+  "title": "Looking upwards into the western bay",
+  "author": "DYKT Mohigan",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Old_city_%2829777880183%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golWestVault",
+  "asset": "golWestVault"
+ },
+ "calvary-pulpit": {
+  "title": "Candles beside the north wall of the chapel",
+  "author": "Hoshvilim",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre_Church_Jerusalem_12.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golPulpit",
+  "asset": "golPulpit"
+ },
+ "calvary-chandelier": {
+  "title": "Gilded branches on the chandelier",
+  "author": "Hoshvilim",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre_Church_Jerusalem_13.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golChandelier",
+  "asset": "golChandelier"
+ },
+ "calvary-sky": {
+  "title": "Detail of the painted vault",
+  "author": "Tamar Hayardeni",
+  "date": "2017",
+  "href": "https://commons.wikimedia.org/wiki/File:Golgotha_ceiling_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golVault",
+  "asset": "golVault"
+ },
+ "calvary-gold": {
+  "title": "Gilded figures between the arches of the vault",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83808_golgotha_hill_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "golGoldVault",
+  "asset": "golGoldVault"
+ },
+ "vault-silver": {
+  "title": "The gold scallops over the row of silver lamps",
+  "author": "Britchi Mirela",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_%28interior_6%29%3B_ID_is_1-3000-211.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golGarland",
+  "asset": "golGarland"
+ },
+ "vault-crossing": {
+  "title": "The two bays of the upper chapel",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P162_Jerusalem_Holy_Sepulchre_Golgotha_-_Greek_chapel.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golGate",
+  "asset": "golGate"
+ },
+ "vault-step": {
+  "title": "The pulpit and chandelier at eye level",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110407_%285905133141%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golCrossing",
+  "asset": "golCrossing"
+ },
+ "vault-hall": {
+  "title": "The aisle from the head of the stairs",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2810804914766%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golPass",
+  "asset": "golPass"
+ },
+ "vault-arch": {
+  "title": "The western arch seen from the altar",
+  "author": "someone10x",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%28Jerusalem%29_%289200861142%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golArchW",
+  "asset": "golArchW"
+ },
+ "vault-side": {
+  "title": "The lamps through the arch from the Latin chapel",
+  "author": "Britchi Mirela",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_%28interior_14%29%28chandeliers%29%3B_1-3000-211.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golSideW",
+  "asset": "golSideW"
+ },
+ "vault-lower": {
+  "title": "The western lamps and painted figures at the springing",
+  "author": "Gerd Eichmann",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem-Grabeskirche-76-Leuchter-2010-gje.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golArchL",
+  "asset": "golArchL"
+ },
+ "pulpit": {
+  "title": "The pulpit, the eagle and a marble surround",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_07.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golEagle",
+  "asset": "golEagle"
+ },
+ "pulpit-icons": {
+  "title": "The icons between marble shafts",
+  "author": "creisor",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%2824242406713%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "golAmbo",
+  "asset": "golAmbo"
+ },
+ "pulpit-floor": {
+  "title": "The inlay on the floor and the arched opening behind the pulpit",
+  "author": "Deror avi",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:HS_IMG_2731.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "golChair",
+  "asset": "golChair"
+ },
+ "vault-floor": {
+  "title": "The two chapels seen from the foot of the pulpit",
+  "author": "Jiří Bubeníček",
+  "date": "2017",
+  "href": "https://commons.wikimedia.org/wiki/File:Izrael%2C_Jeruzal%C3%A9m%2C_imgp9980_%282017-10%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golRise",
+  "asset": "golRise"
+ },
+ "vault-north": {
+  "title": "The northern arch and the Catholicon gallery beyond",
+  "author": "https://www.flickr.com/photos/lyng883/ lyng883",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Calvary_Holy_Sepulchre.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golArchN",
+  "asset": "golArchN"
+ },
+ "vault-east": {
+  "title": "The arch into the Chapel of the Nailing",
+  "author": "Leah Jones",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Ceilings_%288529915526%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golArchS",
+  "asset": "golArchS"
+ },
+ "vault-pillar": {
+  "title": "The paintings on the southwestern pier",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83803_golgotha_hill_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "golPierW",
+  "asset": "golPierW"
+ },
+ "vault-balcony": {
+  "title": "The gilt pattern at the crown of the gallery arch",
+  "author": "Beko",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Arch_in_Golgotha_chapel%2C_Holy_Sepulchre.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golArchTip",
+  "asset": "golArchTip"
+ },
+ "vault-red": {
+  "title": "The tracery and red glass seen from below",
+  "author": "Tsiky",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:View_Inside_the_Church.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golArcGlass",
+  "asset": "golArcGlass"
+ },
+ "vault-out": {
+  "title": "The end of the arch at the head of the stairs",
+  "author": "Leah Jones",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%288529915626%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golWallN",
+  "asset": "golWallN"
+ },
+ "vault-tray": {
+  "title": "Pulpit, altar and south pier",
+  "author": "Chris Yunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_-_2542569068.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "golPierS",
+  "asset": "golPierS"
+ },
+ "vault-door": {
+  "title": "Looking towards the pulpit past the first lamps",
+  "author": "דרור פייטלסון",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_13399_Calvary.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "golNiche",
+  "asset": "golNiche"
+ },
+ "stars-book": {
+  "title": "The open book and the lamps along the southern edge",
+  "author": "Mark Nakasone",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%2813319018883%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golWriting",
+  "asset": "golWriting"
+ },
+ "stars-lamps": {
+  "title": "The upper row and gilded fittings seen from the side",
+  "author": "Hoshvilim",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre_Church_Jerusalem_14.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golDrops",
+  "asset": "golDrops"
+ },
+ "stars-chain": {
+  "title": "The metal arms of the lamps by the altar",
+  "author": "Mohammad Shad Siddiqui",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Church_of_the_Holy_Sepulchre_in_the_Christian_quarter%2C_Jerusalem%2C_Israel_is_believed_by_many_Christians_as_the_location_of_the_biblical_Calvary_or_Golgotha_where_Jesus_Christ_was_crucified.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golChains",
+  "asset": "golChains"
+ },
+ "stars-light": {
+  "title": "Hanging lights in front of the screen",
+  "author": "Kyle Taylor",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_-_The_Old_City_-_135_%284261678452%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "golRibbon",
+  "asset": "golRibbon"
+ },
+ "stars-gold": {
+  "title": "The painting inside the gilded arch",
+  "author": "Konrad Summers",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2825596245750%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "golPainting",
+  "asset": "golPainting"
+ },
+ "stars-west": {
+  "title": "The two books and rows of lamps toward the altar",
+  "author": "Rosana66",
+  "date": "2020",
+  "href": "https://commons.wikimedia.org/wiki/File:Capilla_del_G%C3%B3lgota.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "golZodiac",
+  "asset": "golZodiac"
+ },
+ "holy-women": {
+  "title": "The canopy, oil lamp and Crucifixion mosaic",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Innen_Stelle_der_drei_Marien_%28armenisch-orthodox%29.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "womenEast",
+  "asset": "womenEast"
+ },
+ "women-south": {
+  "title": "The carved door and stair to the Armenian gallery",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Church_of_the_Holy_Sepulchre_%2810805672105%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "womenSouth",
+  "asset": "womenSouth"
+ },
+ "women-lamp": {
+  "title": "The small Ionic capitals and the oil lamp",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:HS_IMG_0540.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "womenIonic",
+  "asset": "womenIonic"
+ },
+ "women-west": {
+  "title": "The two galleries seen from the Calvary stair",
+  "author": "someone10x",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_%289198074127%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "womenWest",
+  "asset": "womenWest"
+ },
+ "women-letters": {
+  "title": "The Armenian inscription over the eastern arch",
+  "author": "Мазур Владимир",
+  "date": "2017",
+  "href": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%93%D1%80%D0%BE%D0%B1%D0%B0_%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%BD%D1%8F_2017_02.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "womenText",
+  "asset": "womenText"
+ },
+ "women-mosaic": {
+  "title": "The mosaic on the west wall of the station",
+  "author": "林高志",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:%E8%80%B6%E8%B7%AF%E6%92%92%E5%86%B7%E8%80%B6%E7%A9%8C%E8%8B%A6%E8%B7%AF%E7%AC%AC11%E7%AB%99.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "womenMural",
+  "asset": "womenMural"
+ },
+ "women-mosaic-face": {
+  "title": "Detail of the Crucifixion mosaic and the hanging lamps",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Via_Dolorosa%2C_Jerusalem%2C_16.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "womenPaint",
+  "asset": "womenPaint"
+ },
+ "women-oil": {
+  "title": "A bronze figure resting on the circular stone",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_32.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "womenDisc",
+  "asset": "womenDisc"
+ },
+ "lamp-wings": {
+  "title": "The winged figure beneath the lamp cup",
+  "author": "Юкатан",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_03.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "womenAngel",
+  "asset": "womenAngel"
+ },
+ "women-arch": {
+  "title": "The arch facing the stair and the canopy roof",
+  "author": "Mohammad Shad Siddiqui",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Church_of_the_Holy_Sepulchre%2C_christian_quarter%2C_Jerusalem%2C_Israel.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "womenNorth",
+  "asset": "womenNorth"
+ },
+ "women-crown": {
+  "title": "The hanging crown and the chain of lamps",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110380_%285904991017%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "womenLight",
+  "asset": "womenLight"
+ },
+ "women-edge": {
+  "title": "The rising arcade above the canopy",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2828431151797%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "womenCeiling",
+  "asset": "womenCeiling"
+ },
+ "women-path": {
+  "title": "The archway between the entrance hall and the station",
+  "author": "ChrisYunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%82%D8%AF%D8%B3_-_%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86_14.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "womenEntry",
+  "asset": "womenEntry"
+ },
+ "west-calvary": {
+  "title": "The two shafts against the Calvary gallery",
+  "author": "Berthold Werner",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Holy_Sepulchre_BW_12.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "twinColumn",
+  "asset": "twinColumn"
+ },
+ "south-bays": {
+  "title": "The Calvary openings and carved capitals",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110355_%285904865497%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "twinCapital",
+  "asset": "twinCapital"
+ },
+ "calvary-wall": {
+  "title": "Rose-coloured marble below the two chapels",
+  "author": "Юкатан",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_21.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "roseWall",
+  "asset": "roseWall"
+ },
+ "marble-tablet": {
+  "title": "Marble tablet and gallery above the transept",
+  "author": "Chris Yunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_-_2541803523.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "roseLetter",
+  "asset": "roseLetter"
+ },
+ "curved-treads": {
+  "title": "The southern staircase, looking east",
+  "author": "a driatikus",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:5286-20080123-jerusalem-holy-sepulchre-stairway-golgotha.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "stepsArch",
+  "asset": "stepsArch"
+ },
+ "stair-light": {
+  "title": "Daylight across the worn nosings",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P199_Jerusalem_Holy_Sepulchre_Golgotha_stairs.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "stepsReturn",
+  "asset": "stepsReturn"
+ },
+ "stair-cross": {
+  "title": "The Jerusalem cross on the keystone",
+  "author": "Alistair",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%27s_Old_City_%284159361339%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "crossKey",
+  "asset": "crossKey"
+ },
+ "keystone": {
+  "title": "Detail of the carved keystone",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P038_Jerusalem_Golgotha_Jerusalem_Cross.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-stair": {
+  "title": "Looking down the northern stairway",
+  "author": "Oleg Yu.Novikov",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B5%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%B8%D0%BC%2C_%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8C_2011%2C_%D0%98%D0%B7%D1%80%D0%B0%D0%B9%D0%BB%D1%8C._-_panoramio_-_Oleg_Yu.Novikov_%285%29.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": "downStairs",
+  "asset": "downStairs"
+ },
+ "gallery-west": {
+  "title": "View toward the Stone from the north staircase",
+  "author": "Dainis Matisons",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Tomb_of_Jesus_by_Dainis_Matisons_%283308107547%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "upper-landing": {
+  "title": "The upper landing beneath the hanging lamps",
+  "author": "Leah Jones",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%288529915626%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "calLanding",
+  "asset": "calLanding"
+ },
+ "early-screen": {
+  "title": "The earlier screen with three arches",
+  "author": "Matson Collection",
+  "date": "1898–1946",
+  "href": "https://commons.wikimedia.org/wiki/File:Adam%27s_Chapel_LOC_matpc.08586_%28cropped%29.jpg",
+  "license": "Public domain",
+  "terms": "",
+  "art": ""
+ },
+ "chapel-return": {
+  "title": "The arched recess, gate and sacristy doorway",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2810804562925%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "adamReturn",
+  "asset": "adamReturn"
+ },
+ "apse-lamp": {
+  "title": "Brick courses above the lamp",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0773_Holy_Sepulchre_Adams_Chapel.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "adamPortrait",
+  "asset": "adamPortrait"
+ },
+ "apses-rise": {
+  "title": "The vault seen from below",
+  "author": "someone10x",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%28Jerusalem%29_%289200863524%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "adamFront",
+  "asset": "adamFront"
+ },
+ "gate-icon": {
+  "title": "The lamp, small icons and aperture",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0774_Holy_Sepulchre_Adams_Chapel.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "adamLamp",
+  "asset": "adamLamp"
+ },
+ "altar-wall": {
+  "title": "The gate and window onto Calvary",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0775_Holy_Sepulchre_Adams_Chapel.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "adamWall",
+  "asset": "adamWall"
+ },
+ "conch": {
+  "title": "The courses of brick in the apse",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Chapel_of_Adam_and_the_Rock_of_Calvary_%2842582054534%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "adamArch",
+  "asset": "adamArch"
+ },
+ "chalice-table": {
+  "title": "The altar cloth and the glass around the base",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110379_%285905541962%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "adamCloth",
+  "asset": "adamCloth"
+ },
+ "folded-notes": {
+  "title": "Small offerings beneath glass",
+  "author": "Guillaume Paumier",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Golgotha_prayers._Church_of_the_Holy_Sepulchre%2C_Jerusalem_062_-_Aug_2011.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": "adamNotes",
+  "asset": "adamNotes"
+ },
+ "adam-oval": {
+  "title": "Oval grille over the sacristy doorway",
+  "author": "Oleg Yu.Novikov",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:%D0%98%D0%B5%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%B8%D0%BC%2C_%D0%98%D0%B7%D1%80%D0%B0%D0%B9%D0%BB%D1%8C._-_panoramio_-_Oleg_Yu.Novikov_%284%29.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": "adamDoor",
+  "asset": "adamDoor"
+ },
+ "tomb-script": {
+  "title": "Letters set into the side wall",
+  "author": "brionv",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Speaking_stones_%286034598419%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "wallScript",
+  "asset": "wallScript"
+ },
+ "return-entry": {
+  "title": "The way back out to the transept",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110377_%285904972985%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "adamBench",
+  "asset": "adamBench"
+ },
+ "rock-north": {
+  "title": "The recess seen through the glass",
+  "author": "Sarraju Narasinga Rao",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Rock_of_Calvary_under_glass.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "fissureN",
+  "asset": "fissureN"
+ },
+ "rock-side": {
+  "title": "The crack from the north side",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0588_Adams_Chapel_Golgotha_Stone.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "fissureSide",
+  "asset": "fissureSide"
+ },
+ "rock-window": {
+  "title": "The light behind the altar",
+  "author": "Ian McKellar",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%28478957712%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "fissureLit",
+  "asset": "fissureLit"
+ },
+ "rock-south": {
+  "title": "The opening from the south side",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_46.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "fissureS",
+  "asset": "fissureS"
+ },
+ "rooftop-court": {
+  "title": "The cupola, the former cloister and the great apse",
+  "author": "Flavio~",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Ethiopian_Monastery_of_Deir_al-Sultan_%284248176327%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "overhead": {
+  "title": "The north corner from the terrace",
+  "author": "Alina Zienowicz (Ala z)",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Wikimania_2011_Jerusalem_%283%29.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "dome-edge": {
+  "title": "The barred lights and the bell-shaped dome of St Helena",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Deir_Es-Sultan_%26_Grabeskirche_1.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "hanging-leaves": {
+  "title": "Trees leaning above the eastern edge of the court",
+  "author": "Omerm",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9B%D7%A0%D7%A1%D7%99%D7%94_%D7%94%D7%90%D7%AA%D7%99%D7%95%D7%A4%D7%99%D7%AA_12.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "east-blocks": {
+  "title": "Small stones and drainage slots along the east wall",
+  "author": "Limor Noah",
+  "date": "2006",
+  "href": "https://commons.wikimedia.org/wiki/File:%D7%91%D7%93%D7%A8%D7%9A_%D7%9C%D7%9B%D7%A0%D7%A1%D7%99%D7%99%D7%AA_%D7%94%D7%A7%D7%91%D7%A8.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "yardGarden",
+  "asset": "yardGarden"
+ },
+ "garden-corner": {
+  "title": "Barred windows behind the garden",
+  "author": "Pazit Polak",
+  "date": "2006",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_146_%28198733585%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "yardCorner",
+  "asset": "yardCorner"
+ },
+ "east-wing": {
+  "title": "Looking east toward the smaller courtyard buildings",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Deir_Es-Sultan_1.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "sunny-dome": {
+  "title": "The two southeastern windows of the cupola",
+  "author": "User:Mattes",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Batch_1_%28956%29.jpg",
+  "license": "Public domain",
+  "terms": "",
+  "art": "yardDomeSE",
+  "asset": "yardDomeSE"
+ },
+ "vent-cap": {
+  "title": "The crown and a sealed window grille",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Deir_Es-Sultan_IMG_0578.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardDomeSW",
+  "asset": "yardDomeSW"
+ },
+ "red-grille": {
+  "title": "Iron grille set in a pointed arch",
+  "author": "StateofIsrael",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%288141483551%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "yardDomeN",
+  "asset": "yardDomeN"
+ },
+ "dome-post": {
+  "title": "Sunlight over the six pilasters around the cupola",
+  "author": "עמוס גל",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:0091%D7%9E%D7%AA%D7%97%D7%9D_%D7%94%D7%9B%D7%A0%D7%A1%D7%99%D7%94_%D7%94%D7%90%D7%AA%D7%99%D7%95%D7%A4%D7%99%D7%AA.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "yardDome",
+  "asset": "yardDome"
+ },
+ "stepped-wall": {
+  "title": "Looking over the former cloister toward the large apse",
+  "author": "RonAlmog",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%284431809781%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "western-return": {
+  "title": "Three surviving arches in the old west wall",
+  "author": "Kyle Taylor",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_-_The_Old_City_-_121_%284260909261%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "yardWide",
+  "asset": "yardWide"
+ },
+ "grille-south": {
+  "title": "The projecting metal guard and the two lower windows",
+  "author": "Deror avi",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter_IMG_9602.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardGuard",
+  "asset": "yardGuard"
+ },
+ "doorstone": {
+  "title": "Steps and a lintel with carved crosses",
+  "author": "User:Mattes",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Batch_1_%28954%29.jpg",
+  "license": "Public domain",
+  "terms": "",
+  "art": "yardLanding",
+  "asset": "yardLanding"
+ },
+ "old-doors": {
+  "title": "The high doorway and two low doors below the ribs",
+  "author": "Flavio~",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Ethiopian_Monastery_of_Deir_al-Sultan_%284237872518%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "yardLeft",
+  "asset": "yardLeft"
+ },
+ "old-windows": {
+  "title": "Two bays of plaster and a barred high window",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Deir_Es-Sultan_IMG_0579.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardRight",
+  "asset": "yardRight"
+ },
+ "stone-console": {
+  "title": "A pair of capitals beneath the remains of a rib",
+  "author": "Adam Jones",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Facade_in_Coptic_Christian_Patriarchate_-_Old_City_-_Jerusalem_-_%285681371002%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "yardCarve",
+  "asset": "yardCarve"
+ },
+ "gateway": {
+  "title": "Wall, blind arch and doorway into the north passage",
+  "author": "User:Mattes",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Batch_1_%28957%29.jpg",
+  "license": "Public domain",
+  "terms": "",
+  "art": "yardTurn",
+  "asset": "yardTurn"
+ },
+ "patriarchate-door": {
+  "title": "The Coptic entrance facing down the lane",
+  "author": "Chris Yunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Entrance_to_Ethiopian_Monastery_%282542691415%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "yardPatriarchate",
+  "asset": "yardPatriarchate"
+ },
+ "green-gate": {
+  "title": "The green gate and the second doorway across the passage",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Deir_Es-Sultan_IMG_0589.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardDoor",
+  "asset": "yardDoor"
+ },
+ "grilles": {
+  "title": "Barred lights above the long northern wall",
+  "author": "User:Mattes",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Batch_1_%28955%29.jpg",
+  "license": "Public domain",
+  "terms": "",
+  "art": "yardCliff",
+  "asset": "yardCliff"
+ },
+ "cell-stair": {
+  "title": "The upper door and risers of the long stair",
+  "author": "Jiří Bubeníček",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Izrael%2C_imgp6589_%282016-11%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "yardHigh",
+  "asset": "yardHigh"
+ },
+ "red-tiles": {
+  "title": "The tiled shelter, wooden cross and arched entrance",
+  "author": "israeltourism",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter_on_the_roof_of_the_Church_of_the_Holy_Sepulchre.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "yardRoof",
+  "asset": "yardRoof"
+ },
+ "worn-twins": {
+  "title": "Fluting and dentils beneath a truncated rib",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P231_Deir_Es-Sultan_Ethiopian_Monastery_Crusaders_relic.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "yardSpring",
+  "asset": "yardSpring"
+ },
+ "north-flight": {
+  "title": "The stone steps and the tiled shelter",
+  "author": "Paul Arps",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Coptic_Patriarchate_%28Jerusalem%2C_2013%29_%288682203443%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "yardWing",
+  "asset": "yardWing"
+ },
+ "north-angle": {
+  "title": "The lower door beneath the landing",
+  "author": "Deror avi",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter_IMG_9601.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardSteps",
+  "asset": "yardSteps"
+ },
+ "blocked-entry": {
+  "title": "The bricked arch beside the flight of steps",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%281%29_P173_Jerusalem_Deir_Es-Sultan_Ethiopian_Monastery_Crusaders_relic.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "yardArch",
+  "asset": "yardArch"
+ },
+ "three-arches": {
+  "title": "Repairs above the western arches",
+  "author": "Fallaner",
+  "date": "2017",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_Pilgrimage_2017_P030_Church_of_the_Holy_Sepulchre_Deir_Es-Sultan.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "yardWall",
+  "asset": "yardWall"
+ },
+ "iron-lever": {
+  "title": "Hand pump from behind, looking into the courtyard",
+  "author": "Deror avi",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter_IMG_9597.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardLever",
+  "asset": "yardLever"
+ },
+ "canopies": {
+  "title": "Lime plaster, wooden windows and metal shades",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Deir_Es-Sultan_IMG_0583.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardPlaster",
+  "asset": "yardPlaster"
+ },
+ "flush-stones": {
+  "title": "The worn slabs, joints and raised blocks along the former cloister",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Deir_Es-Sultan_IMG_0095.jpg",
+  "license": "Attribution required",
+  "terms": "https://commons.wikimedia.org/wiki/File:Deir_Es-Sultan_IMG_0095.jpg",
+  "art": "yardBlocks",
+  "asset": "yardBlocks"
+ },
+ "pavement": {
+  "title": "Stone pavement and the forecourt of the old cloister",
+  "author": "Mujaddara",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Ethiopian_monastery_-_panoramio.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardPaving",
+  "asset": "yardPaving"
+ },
+ "tank-cover": {
+  "title": "Iron cover and hand pump beside the passage",
+  "author": "Alistair",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Israel_2009_%284158244287%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "yardTank",
+  "asset": "yardTank"
+ },
+ "western-tree": {
+  "title": "Tree, low roofs and the tower of the Redeemer",
+  "author": "Pazit Polak",
+  "date": "2006",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_151_%28Custom%29_%28198733620%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "yardTower",
+  "asset": "yardTower"
+ },
+ "south-run": {
+  "title": "The passage through the monastic quarters",
+  "author": "Alistair",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Israel_2009_%284158251169%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "yardRun",
+  "asset": "yardRun"
+ },
+ "old-cells": {
+  "title": "The tree and whitewashed buildings in the courtyard",
+  "author": "Michimaya",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:%C3%84thiopischesDorfGrabeskirche.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": "yardHouse",
+  "asset": "yardHouse"
+ },
+ "limed-cells": {
+  "title": "The low whitewashed houses along the lane",
+  "author": "User:Mattes",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Batch_1_%28953%29.jpg",
+  "license": "Public domain",
+  "terms": "",
+  "art": "yardCells",
+  "asset": "yardCells"
+ },
+ "cistern": {
+  "title": "The stone enclosure in front of the private rooms",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Deir_Es-Sultan_IMG_0577.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardLow",
+  "asset": "yardLow"
+ },
+ "dark-door": {
+  "title": "The two doorways at the south of the former cloister",
+  "author": "Chris Yunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Ethiopian_Monastery_%282543527274%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "yardPortal",
+  "asset": "yardPortal"
+ },
+ "corner-vault": {
+  "title": "The remains of a vaulted bay beyond the whitewashed roofs",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Deir_Es-Sultan_IMG_0584.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardSide",
+  "asset": "yardSide"
+ },
+ "two-lights": {
+  "title": "The bell arch and the window to the right",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Deir_Es-Sultan_IMG_0585.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "yardLights",
+  "asset": "yardLights"
+ },
+ "groin": {
+  "title": "The bell recess, from the end of the lane",
+  "author": "israel zeller",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_63811_dir_a._sultan_church_of_the_holy_sepulcher.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "yardGroin",
+  "asset": "yardGroin"
+ },
+ "cell-arches": {
+  "title": "Doorways and stairs behind the corner building",
+  "author": "ZeevRo",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Ethiopian_Church_-_%D7%94%D7%9B%D7%A0%D7%A1%D7%99%D7%99%D7%94_%D7%94%D7%90%D7%AA%D7%99%D7%95%D7%A4%D7%99%D7%AA.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "yardEnd",
+  "asset": "yardEnd"
+ },
+ "old-groin": {
+  "title": "The surviving ribs and the broken springers",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P037_Jerusalem_Deir_Es-Sultan_Ethiopian_Monastery.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "yardRibs",
+  "asset": "yardRibs"
+ },
+ "four-bells": {
+  "title": "The four bells in an arched recess",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%281%29_P030_Deir_Es-Sultan_Ethiopian_Monastery_Bells.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "yardBells",
+  "asset": "yardBells"
+ },
+ "latin-altar": {
+  "title": "The altar and raised platform in the grotto",
+  "author": "Diego Delso, delso.photo",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Grotto_of_the_Holy_Cross%2C_Church_of_the_Holy_Sepulchre%2C_Jerusalem.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "curved-stone": {
+  "title": "The arch over the bronze cross",
+  "author": "Britchi Mirela",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Church_of_the_Holy_Sepulchre_%28Grotto_of_the_Saint_Cross%29%3B_ID_is_1-3000-211_%282%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "veil": {
+  "title": "The crown, veil and robe of St Helena",
+  "author": "Stebunik",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:St-Helene_Calvary.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": ""
+ },
+ "beam": {
+  "title": "The bronze figure and the masonry behind it",
+  "author": "Юкатан",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_01.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "niche": {
+  "title": "Looking down the stair into the grotto",
+  "author": "israel zeller",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_66419_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "cave-floor": {
+  "title": "The altar and the railing beneath the rock ledge",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre%2C_36.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "apse-crux": {
+  "title": "Stonework of the apse and the arch beside it",
+  "author": "Юкатан",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_20.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "rock-ceiling": {
+  "title": "Sockets in the rock high above the altar",
+  "author": "Thaler Tamas",
+  "date": "2023",
+  "href": "https://commons.wikimedia.org/wiki/File:HolySepulchreFotoThalerTamas7.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "plinth": {
+  "title": "Inscription on the base of the statue",
+  "author": "Stebunik",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Ferdinand-Maximilian_1857.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": "donation",
+  "asset": "donation"
+ },
+ "stair-bay": {
+  "title": "The stair, arch and incised crosses leading into the grotto",
+  "author": "Юкатан",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_19.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "stairDetail",
+  "asset": "stairDetail"
+ },
+ "grille": {
+  "title": "The window between the apse and the lower stair",
+  "author": "Elgaard",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:HolySepulchreTomb.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "paint-fragment": {
+  "title": "Surviving paint on the rock beside the grotto altar",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2841490691430%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "grottoPaint",
+  "asset": "grottoPaint"
+ },
+ "rock-screen": {
+  "title": "The small glass screen and the iron railing",
+  "author": "Seetheholyland.net",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Finding_of_the_Cross%2C_Church_of_the_Holy_Sepulchre.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "white-scarp": {
+  "title": "The quarried ledge and the protected rock face",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2841490698950%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "cavePanels",
+  "asset": "cavePanels"
+ },
+ "blocked-arch": {
+  "title": "The recess north of the grotto altar",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2843250399652%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": ""
+ },
+ "three-nails": {
+  "title": "The cross and three nails at floor level",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0597_Grotto_of_the_Holy_Cross_floor_mosaic.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "nailstone",
+  "asset": "nailstone"
+ },
+ "lowest-stair": {
+  "title": "Looking up towards St Helena",
+  "author": "israel zeller",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_66421_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "worn-crosses": {
+  "title": "Carved crosses on the stair wall",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:St._Helena%27s_Chapel%2C_2019_%2801%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "pilgrimcut",
+  "asset": "pilgrimcut"
+ },
+ "eight-points": {
+  "title": "Eight-point star and the view toward the sanctuaries",
+  "author": "רחל וייסלר",
+  "date": "2024",
+  "href": "https://commons.wikimedia.org/wiki/File:143936_church_of_the_holy_sepulchre_jerusalem_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "mosaic-floor": {
+  "title": "The mosaic pavement by Hava Yoffe",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_31.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "peacock": {
+  "title": "Birds and trailing vines in the mosaic border",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Floor_mosaics_of_St._Helena%27s_Chapel%2C_2019_%2801%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "gazelles": {
+  "title": "Animals on either side of the roundel at the west end",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Floor_mosaics_of_St._Helena%27s_Chapel%2C_2019_%2802%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "letters": {
+  "title": "Armenian lettering along the edge of the pavement",
+  "author": "Joe Goldberg",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Mosaic_floor_of_Saint_Helena_Chapel_%284112098611%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "gate-mosaic": {
+  "title": "A closer look at the wrought gate and mosaic",
+  "author": "רחל וייסלר",
+  "date": "2024",
+  "href": "https://commons.wikimedia.org/wiki/File:143938_church_of_the_holy_sepulchre_jerusalem_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "earlier-screen": {
+  "title": "The former iron screen across the sanctuaries",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_Saint_Helena_in_the_lower_level_of_The_Church_of_the_Holy_Sepulchre_%2810806198943%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "screen": {
+  "title": "The white screen and carved capitals before the dome was painted",
+  "author": "Nevborg",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Sepulchre%2C_Jerusalem_%282%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "basket": {
+  "title": "Carving on a basket capital",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110375_%285904964791%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "wheel": {
+  "title": "The interlaced cross, rosette and stone plinth",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83817_the_chapel_of_gregory_the_light_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "wheel",
+  "asset": "wheel"
+ },
+ "strings": {
+  "title": "The north painting and its lamps in 2008",
+  "author": "upyernoz",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Sepulchre_Lamps_%282792763688%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "twin": {
+  "title": "The two Armenian inscriptions beside the north altar",
+  "author": "Vysotsky",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Interior_Holy_Sepulchre_%28Jerusalem%29_2018.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "inscriptionH",
+  "asset": "inscriptionH"
+ },
+ "opposite-icon": {
+  "title": "A painted panel on a stone support",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_38.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "hking",
+  "asset": "hking"
+ },
+ "front-altar": {
+  "title": "Veined columns, lamps and the two flanking paintings",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0590_St._Helena%27s_Chapel_Atair.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "habside",
+  "asset": "habside"
+ },
+ "arm-altar": {
+  "title": "The Armenian inscription and the frame above the altar",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0591_St._Helena%27s_Chapel_Atair.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "hmain",
+  "asset": "hmain"
+ },
+ "north-altar": {
+  "title": "Black columns and golden vines at the north altar",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0593_St._Helena%27s_Chapel_Atair.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "hlittle",
+  "asset": "hlittle"
+ },
+ "two-altars": {
+  "title": "The two altars and the arch over the lower staircase",
+  "author": "Chris Yunker",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_-_2542583024.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "htwo",
+  "asset": "htwo"
+ },
+ "north-arch": {
+  "title": "View of the smaller canopy through the hanging lamps",
+  "author": "Kapsuglan",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:JerusalemMay2012_22.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "altar-chain": {
+  "title": "The central arch and the chain across the steps",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_Chapel_of_Saint_Helena_%2843250418062%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": ""
+ },
+ "hel-altar": {
+  "title": "The altar and its stepped base from one side",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83815_the_chapel_of_gregory_the_light_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "khachkar": {
+  "title": "Carved cross and an Armenian inscription",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_41.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "khachkar",
+  "asset": "khachkar"
+ },
+ "side-scene": {
+  "title": "A painting on the side wall of the chapel",
+  "author": "israel zeller",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_66418_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "hcorner",
+  "asset": "hcorner"
+ },
+ "broad-panel": {
+  "title": "Panels above the stone benches",
+  "author": "israel zeller",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_66422_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "hnorth",
+  "asset": "hnorth"
+ },
+ "armenia": {
+  "title": "Armenian painting under the arch",
+  "author": "Armineaghayan",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Armenians_In_Jerusalem_%282%29.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "hwall",
+  "asset": "hwall"
+ },
+ "figure": {
+  "title": "A narrow panel between arches",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_39.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "hpanel",
+  "asset": "hpanel"
+ },
+ "terrace-dome": {
+  "title": "The cupola above the chapel at Deir es-Sultan",
+  "author": "Dns1979",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:335_Jerusalem.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "drumrock",
+  "asset": "drumrock"
+ },
+ "barred": {
+  "title": "The barred windows and pilasters",
+  "author": "Paul Arps",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Coptic_Patriarchate_%28Jerusalem_2013%29_%288683269040%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "drumwall",
+  "asset": "drumwall"
+ },
+ "roof-level": {
+  "title": "The eastern court with the tower of the Redeemer beyond",
+  "author": "Pazit Polak",
+  "date": "2006",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_144_%28Custom%29_%28198733569%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "rooftop": {
+  "title": "Paving and trees in the court",
+  "author": "Omerm",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9B%D7%A0%D7%A1%D7%99%D7%94_%D7%94%D7%90%D7%AA%D7%99%D7%95%D7%A4%D7%99%D7%AA_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-wing": {
+  "title": "The north side of the painted dome",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Dome_of_St._Helena%27s_Chapel%2C_2019_%2803%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "lionh",
+  "asset": "lionh"
+ },
+ "lantern-h": {
+  "title": "Chandelier and figures between the lights of the dome",
+  "author": "Bahnfrend",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Dome_of_St._Helena%27s_Chapel%2C_2019_%2804%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "hlight",
+  "asset": "hlight"
+ },
+ "chapel-dome": {
+  "title": "The painted dome and its round-headed windows",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83816_the_chapel_of_gregory_the_light_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "hdome",
+  "asset": "hdome"
+ },
+ "pend-h": {
+  "title": "Christ in the dome and the decorated pendentives",
+  "author": "Leon petrosyan",
+  "date": "2023",
+  "href": "https://commons.wikimedia.org/wiki/File:DSC08581_St._Helena_Chapel_in_Jerusalem.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "hapse",
+  "asset": "hapse"
+ },
+ "side-sanctuary": {
+  "title": "The central altar seen past a column",
+  "author": "Leon petrosyan",
+  "date": "2023",
+  "href": "https://commons.wikimedia.org/wiki/File:DSC08577_Altar_in_the_Chapel_of_Saint_Helena.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "sidealtar",
+  "asset": "sidealtar"
+ },
+ "carried-cross": {
+  "title": "The cross and a procession on the south wall",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2828430908087%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": "hprocession",
+  "asset": "hprocession"
+ },
+ "stone-benches": {
+  "title": "The carved cross, stone bench and suspended lamps",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2843250410242%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": ""
+ },
+ "north-wall": {
+  "title": "The door and inscription beside the smaller sanctuary",
+  "author": "Leon petrosyan",
+  "date": "2023",
+  "href": "https://commons.wikimedia.org/wiki/File:DSC08582_Chapel_of_Saint_Helena_in_the_church_of_the_Holy_Sepulchre.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "hdoor",
+  "asset": "hdoor"
+ },
+ "gate-angel": {
+  "title": "The gilded figures on the two leaves of the gate",
+  "author": "MDGovpics",
+  "date": "2020",
+  "href": "https://commons.wikimedia.org/wiki/File:Boyd_Rutherford_visit_to_Jerusalem%2C_2020_44.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "wide-chapel": {
+  "title": "The two side walls as seen from the steps",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83330_the_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "south-curve": {
+  "title": "The low arch and brass stands by the Chapel of Derision",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110359_%285905448648%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "round-steps": {
+  "title": "Round steps and a tall stand along the outer wall",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_09.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "north-curve": {
+  "title": "The narrow aisle approaching the chapels",
+  "author": "Юкатан",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_06.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "derision": {
+  "title": "Chapel of the Crown of Thorns and its marble screen",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P209_Jerusalem_Holy_Sepulchre_Chapel_of_the_Derision.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "relic": {
+  "title": "The illuminated stone beneath the altar",
+  "author": "Fallaner",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P191_Jerusalem_Holy_Sepulchre_Chapel_of_the_Derision.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "relic",
+  "asset": "relic"
+ },
+ "pilate": {
+  "title": "The panel on the left of the gilded frame",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P211_Jerusalem_Holy_Sepulchre_Chapel_of_the_Derision.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "pilate",
+  "asset": "pilate"
+ },
+ "mocking": {
+  "title": "The central panel showing the mocking of Christ",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P213_Jerusalem_Holy_Sepulchre_Chapel_of_the_Derision.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "mocking",
+  "asset": "mocking"
+ },
+ "burden": {
+  "title": "Christ carrying the cross in the right panel",
+  "author": "Fallaner",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P212_Jerusalem_Holy_Sepulchre_Chapel_of_the_Derision.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "burden",
+  "asset": "burden"
+ },
+ "division-rail": {
+  "title": "An earlier metal railing across the Armenian chapel",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2810804893146%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "division": {
+  "title": "The stone screen, banners and canopy under the apse",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P272_Jerusalem_Holy_Sepulchre_Division_of_the_Raiment_chapel.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "armenia-cross": {
+  "title": "The Virgin and a processional cross behind the altar",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0599_Chapel_of_the_Division_of_the_Raiment.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "garments",
+  "asset": "garments"
+ },
+ "longinus": {
+  "title": "White altar and low carved screen in the Chapel of St Longinus",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2810805014874%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "soldier": {
+  "title": "The three paintings below the gilded crest",
+  "author": "Britchi Mirela",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:East_Jerusalem%2C_Holy_Sepulchre_%28interior_8%29%3B_1-3000-211.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "centurion",
+  "asset": "centurion"
+ },
+ "lower-flight": {
+  "title": "Looking back up the flight toward the sanctuary",
+  "author": "Morany84",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:%D7%9B%D7%A0%D7%A1%D7%99%D7%99%D7%AA_%D7%94%D7%A7%D7%91%D7%A8_-_%D7%A4%D7%A0%D7%99%D7%9D.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "carved-crosses": {
+  "title": "Crosses carved in the stone of the eastern stair",
+  "author": "Liz Sullivan",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Carved_crosses.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "crosscut",
+  "asset": "crosscut"
+ },
+ "stair-vigil": {
+  "title": "The painting on the wall by the stair",
+  "author": "Joe Goldberg",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Sup%3F_%284112100063%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "descent",
+  "asset": "descent"
+ },
+ "stair": {
+  "title": "The stair descending towards St Helena",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_07.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "triple": {
+  "title": "Looking west through the three arches to the Edicule",
+  "author": "xiquinhosilva",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:18511-Jerusalem_%2828959305926%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "choirwest",
+  "asset": "choirwest"
+ },
+ "gate-lamps": {
+  "title": "The suspended lamps and the brass balconies",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110392_%285905604818%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "choir-paving": {
+  "title": "The step up from the Rotunda",
+  "author": "Gerd Eichmann",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem-Grabeskirche-62-Grabkapelle-Warteschlange-2010-gje.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "vigil": {
+  "title": "The candle basin by the omphalos",
+  "author": "Eyal.benhaim",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_a.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "choir-room": {
+  "title": "The floor, marble wall panels and side benches",
+  "author": "Валерий Дед",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Church_of_the_Holy_Sepulchre_in_Jerusalem_-_panoramio.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": ""
+ },
+ "choir-window": {
+  "title": "High windows and arched gallery above the choir",
+  "author": "Chris06",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Catholicon%2C_Church_of_the_Holy_Sepulchre_Jerusalem_%289%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "royal": {
+  "title": "The iconostasis and the Royal Doors",
+  "author": "xiquinhosilva",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:18508-Jerusalem_%2828959301886%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "templon",
+  "asset": "templon"
+ },
+ "stand": {
+  "title": "Latticework on the seats and a carved wooden bookstand",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_02.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "standN",
+  "asset": "standN"
+ },
+ "eagle": {
+  "title": "The carved eagle supporting the book",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_04.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "eagle",
+  "asset": "eagle"
+ },
+ "north-throne": {
+  "title": "The pale canopy and painted panel on the north side",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_03.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "seatN",
+  "asset": "seatN"
+ },
+ "south-throne": {
+  "title": "Gilded shafts and crimson cloth of the southern throne",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_05.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "seatS",
+  "asset": "seatS"
+ },
+ "southern-bay": {
+  "title": "Reader’s desk, canopied seat and marble steps",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P250_Jerusalem_Holy_Sepulchre_Catholicon.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "southern",
+  "asset": "southern"
+ },
+ "northern-bay": {
+  "title": "The north door and carved stalls",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P252_Jerusalem_Holy_Sepulchre_Catholicon.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "northern",
+  "asset": "northern"
+ },
+ "exedra": {
+  "title": "Looking through the stalls from the inlaid floor",
+  "author": "israel zellerישראל זלר",
+  "date": "2021",
+  "href": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_83317_the_church_of_the_holy_sepulcher_in_jerusalem.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "epitaphios": {
+  "title": "The Lamentation embroidered in gold and red",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P251_Jerusalem_Holy_Sepulchre_Catholicon.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "choircase",
+  "asset": "choircase"
+ },
+ "drum": {
+  "title": "Ladders, window grills and roof joints of the smaller dome",
+  "author": "Kyle Taylor",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:East_Jerusalem_-_The_Old_City_-_171_%284261730886%29_%28cropped%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "roof-cross": {
+  "title": "Cross and lantern over the Catholicon",
+  "author": "Markus Bollen",
+  "date": "1996",
+  "href": "https://commons.wikimedia.org/wiki/File:Golgotha_Crucifix.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": ""
+ },
+ "both-domes": {
+  "title": "Both domes and the bell tower from the Church of the Redeemer",
+  "author": "Immanuel Giel",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Views_from_the_Lutheran_Church_of_the_Redeemer_01.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "pantocrator": {
+  "title": "Christ Pantocrator and the figures around the dome",
+  "author": "Godot13",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:ISR-2013-Jerusalem-Holy_Sepulchre-dome_%28original%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "pantocrator",
+  "asset": "pantocrator"
+ },
+ "crossing": {
+  "title": "The four great arches and the mosaics of the Evangelists",
+  "author": "Soluvo",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_2012_n075.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "pendant",
+  "asset": "pendant"
+ },
+ "above-screen": {
+  "title": "The marble gallery, drum and slender paired columns",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110426_%285905766010%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "drumicon",
+  "asset": "drumicon"
+ },
+ "arches-ring": {
+  "title": "Portrait medallions and the veined marble of the gallery",
+  "author": "creisor",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%2824573916980%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "western-field": {
+  "title": "Garlands, angel and timber tie below the western mosaic",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_17.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "westangel",
+  "asset": "westangel"
+ },
+ "west-arch": {
+  "title": "The stepped crossing piers and the western arch",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_16.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "westarch",
+  "asset": "westarch"
+ },
+ "angel-west": {
+  "title": "Angel and garland above the arch to the Rotunda",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_15.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "eastward": {
+  "title": "View from below the dome toward the high apse vault",
+  "author": "Chris06",
+  "date": "2019",
+  "href": "https://commons.wikimedia.org/wiki/File:Catholicon%2C_Church_of_the_Holy_Sepulchre_Jerusalem_%284%29.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "paintings-wall": {
+  "title": "Paintings and benches on the south side",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_21.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "panelN",
+  "asset": "panelN"
+ },
+ "cases-wall": {
+  "title": "Timber grid and icon cases on the north wall",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_22.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "panelS",
+  "asset": "panelS"
+ },
+ "corona": {
+  "title": "The chandelier from the south side of the choir",
+  "author": "Soluvo",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_2012_n077.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "navel": {
+  "title": "The divided stone within the omphalos",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P254_Jerusalem_Holy_Sepulchre_Catholicon_Omphalos.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "inlay": {
+  "title": "Three rows of roundels in the marble pavement",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Church_of_Holy_Sepulchre_01.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "bowl": {
+  "title": "Fluted rim, carved leaves and chain",
+  "author": "Sergey Serous",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%83%D0%BF_%D0%B7%D0%B5%D0%BC%D0%BB%D0%B8.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": ""
+ },
+ "sunburst": {
+  "title": "The sanctuary seen across the marble pavement",
+  "author": "Gary Bembridge",
+  "date": "2017",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_Jerusalem_-11_%2832789494953%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "curtain": {
+  "title": "Grapevines on the curtain of the Royal Doors",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0768_Holy_Sepulchre_Catholicon_iconostasis_detail.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "velvet",
+  "asset": "velvet"
+ },
+ "theotokos": {
+  "title": "The icons to the left of the Royal Doors",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0769_Holy_Sepulchre_Catholicon_iconostasis_detail.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "eikonaN",
+  "asset": "eikonaN"
+ },
+ "logos": {
+  "title": "The icons to the right of the Royal Doors",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0770_Holy_Sepulchre_Catholicon_iconostasis_detail.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "eikonaS",
+  "asset": "eikonaS"
+ },
+ "saint-gate": {
+  "title": "Bishop in the icon to the side of the western arches",
+  "author": "Edmund Gall",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:2014-06_-_Jerusalem_078_%2814753693897%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "choirbishop",
+  "asset": "choirbishop"
+ },
+ "mary-gate": {
+  "title": "The Virgin and Child in a silver covering",
+  "author": "Edmund Gall",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:2014-06_-_Jerusalem_079_%2814939866892%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "choirmary",
+  "asset": "choirmary"
+ },
+ "polished-stone": {
+  "title": "Surface fractures along the central slab",
+  "author": "mukund76",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%2823145562886%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "slabstone",
+  "asset": "slabstone"
+ },
+ "unction-text": {
+  "title": "Dedicatory lettering on the marble facing",
+  "author": "a driatikus",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:5277-20080123-jerusalem-stone-of-anointing.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "slabfront",
+  "asset": "slabfront"
+ },
+ "unction-east": {
+  "title": "Junction of the mouldings at the east end",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_03.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "slabend",
+  "asset": "slabend"
+ },
+ "unction-back": {
+  "title": "The stone seen from the mosaic side",
+  "author": "Mario Hen",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Stone_of_Anointing%2C_Church_of_Holy_Sepulchre.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "slabreturn",
+  "asset": "slabreturn"
+ },
+ "unction-high": {
+  "title": "Marble paving as seen from Calvary",
+  "author": "Юкатан",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_16.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "slabframe",
+  "asset": "slabframe"
+ },
+ "unction-rail": {
+  "title": "Standards and hanging lamps at the entrance",
+  "author": "Fallaner",
+  "date": "2017",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_Pilgrimage_2017_P045_the_Stone_of_Anointing.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "unction-chains": {
+  "title": "Pear-shaped lamps with chains and crosses",
+  "author": "xiquinhosilva",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:18555-Jerusalem_%2828887207882%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "unction-sides": {
+  "title": "The entrance hall and the stair to Calvary",
+  "author": "Gunnar Klack",
+  "date": "2003",
+  "href": "https://commons.wikimedia.org/wiki/File:2003-08-29-Jerusalem-Church-of-the-Holy-Sepulchre-01.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "unction-late": {
+  "title": "The entrance pavement during work in 2024",
+  "author": "רחל וייסלר",
+  "date": "2024",
+  "href": "https://commons.wikimedia.org/wiki/File:143940_church_of_the_holy_sepulchre_jerusalem_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "stairsign",
+  "asset": "stairsign"
+ },
+ "mosaic-west": {
+  "title": "Christ laid in the rock tomb",
+  "author": "Chris Hoare",
+  "date": "2013",
+  "href": "https://commons.wikimedia.org/wiki/File:Mosaic_in_the_Holy_Sepulchre_%282%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "westGroup",
+  "asset": "westGroup"
+ },
+ "mosaic-centre": {
+  "title": "The preparation for burial",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_05.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "centralGroup",
+  "asset": "centralGroup"
+ },
+ "mosaic-east": {
+  "title": "The descent from the cross",
+  "author": "Hoshvilim",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_45.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "eastGroup",
+  "asset": "eastGroup"
+ },
+ "mosaic-wall": {
+  "title": "Looking across all three scenes",
+  "author": "Jorge Láscar",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Detail_of_wall_behind_The_Stone_of_Anointing_-_Church_of_the_Holy_Sepulchre_%2810804800103%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": "groupWall",
+  "asset": "groupWall"
+ },
+ "mosaic-tiles": {
+  "title": "The new lighting above the mosaic in 2024",
+  "author": "רחל וייסלר",
+  "date": "2024",
+  "href": "https://commons.wikimedia.org/wiki/File:143928_church_of_the_holy_sepulchre_jerusalem_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": "groupFront",
+  "asset": "groupFront"
+ },
+ "south-arcade": {
+  "title": "The double gallery facing the entrance",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Innen_Eingangshalle_2.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "galleryFront",
+  "asset": "galleryFront"
+ },
+ "painted-shells": {
+  "title": "Blue and gold soffits above the Virgin",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Innen_Eingangshalle_3.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "shellFront",
+  "asset": "shellFront"
+ },
+ "gallery-icons": {
+  "title": "Nine icons in the upper gallery",
+  "author": "Mohammad Shad Siddiqui",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Church_of_the_Holy_Sepulchre_in_christian_quarter_of_Jerusalem%2C_Israel.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "saintsBalcony",
+  "asset": "saintsBalcony"
+ },
+ "gallery-canopy": {
+  "title": "The canopy below the dome",
+  "author": "Mohammad Shad Siddiqui",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Church_of_the_Holy_Sepulchre_in_the_Christian_quarter_of_Jerusalem_in_Israel_is_believed_by_many_Christians_as_the_location_of_the_biblical_Calvary_or_Golgotha_where_Jesus_Christ_was_crucified.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "galleryCanopy",
+  "asset": "galleryCanopy"
+ },
+ "bridge-west": {
+  "title": "The bridge leading to the Rotunda",
+  "author": "Zairon",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Innen_Eingangshalle_5.JPG",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": "bridgeWest",
+  "asset": "bridgeWest"
+ },
+ "return-west": {
+  "title": "The icon stand against a clustered pier",
+  "author": "Antoine Taveneaux",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Stone_of_Anointing3.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "returnWest",
+  "asset": "returnWest"
+ },
+ "gallery-detail": {
+  "title": "Carved panels and lamps over the mosaic",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Wall_near_Stone_of_Anointing%2C_Holy_Sepulchre.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "cutwork",
+  "asset": "cutwork"
+ },
+ "vaults-detail": {
+  "title": "The underside of the gallery",
+  "author": "Wknight94",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Wall_near_Stone_of_Anointing%2C_Holy_Sepulchre_2.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": "vaultmosaics",
+  "asset": "vaultmosaics"
+ },
+ "anoint-figures": {
+  "title": "The three scenes above the Stone of Unction",
+  "author": "creisor",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem_%2824171260884%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": "groupPanorama",
+  "asset": "groupPanorama"
+ },
+ "salvator": {
+  "title": "Christ Pantocrator, Sinai",
+  "author": "Unknown artist",
+  "date": "6th century",
+  "href": "https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay.jpg",
+  "license": "Public domain",
+  "terms": "",
+  "art": "icon"
+ },
+ "virgin": {
+  "title": "Virgin of Vladimir",
+  "author": "Unknown artist",
+  "date": "12th century",
+  "href": "https://commons.wikimedia.org/wiki/File:Virgin_of_Vladimir.jpg",
+  "license": "Public domain",
+  "terms": "",
+  "art": "icon2"
+ },
+ "michael": {
+  "title": "Archangel Michael",
+  "author": "Andrei Rublev",
+  "date": "1408",
+  "href": "https://commons.wikimedia.org/wiki/File:Rublev_Arhangel_Mikhail.jpg",
+  "license": "Public domain",
+  "terms": "",
+  "art": "icon3"
+ },
+ "tabor": {
+  "title": "Transfiguration of Christ, Sinai",
+  "author": "Unknown artist",
+  "date": "12th century",
+  "href": "https://commons.wikimedia.org/wiki/File:Transfiguration_of_Christ_Icon_Sinai_12th_century.jpg",
+  "license": "Public domain",
+  "terms": "",
+  "art": "icon4"
+ }
+}

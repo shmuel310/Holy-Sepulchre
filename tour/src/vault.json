@@ -1,0 +1,938 @@
+{
+ "matches": {
+  "onion18": {
+   "centre": [
+    4.67239413,
+    1.70620822,
+    8.63932111
+   ],
+   "R": [
+    [
+     0.8556055411,
+     0.0334494068,
+     -0.5165465082
+    ],
+    [
+     -0.3284528122,
+     -0.7361963708,
+     -0.5917209256
+    ],
+    [
+     -0.4000723786,
+     0.675940856,
+     -0.6189071424
+    ]
+   ],
+   "params": [
+    1323.90966350462,
+    640.0,
+    958.7250996015936,
+    -0.0747995056733575
+   ],
+   "width": 1280,
+   "height": 1917
+  },
+  "onion23": {
+   "centre": [
+    -10.27607503,
+    1.93046951,
+    0.23280204
+   ],
+   "R": [
+    [
+     -0.0490452606,
+     0.046707791,
+     0.9977038362
+    ],
+    [
+     0.7197428524,
+     -0.6909292609,
+     0.0677272682
+    ],
+    [
+     0.6925061652,
+     0.7214119064,
+     0.0002692069
+    ]
+   ],
+   "params": [
+    1616.4315448689508,
+    640.0,
+    958.7250996015936,
+    0.04080670074769453
+   ],
+   "width": 1280,
+   "height": 1917
+  }
+ },
+ "sources": [
+  [
+   "edc10",
+   "Boyd Rutherford visit to Jerusalem, 2020 42.jpg",
+   "MDGovpics",
+   "2020",
+   "https://commons.wikimedia.org/wiki/File:Boyd_Rutherford_visit_to_Jerusalem%2C_2020_42.jpg",
+   "CC BY 2.0",
+   "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  [
+   "fac161",
+   "كنيسة القيامه القدس.jpg",
+   "Yousef Odeh Photos",
+   "2022",
+   "https://commons.wikimedia.org/wiki/File:%D9%83%D9%86%D9%8A%D8%B3%D8%A9_%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85%D9%87_%D8%A7%D9%84%D9%82%D8%AF%D8%B3.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac31",
+   "Aedicule, 2019 (02).jpg",
+   "Bahnfrend",
+   "2019",
+   "https://commons.wikimedia.org/wiki/File:Aedicule%2C_2019_%2802%29.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac43",
+   "Church of the Holy Sepulchre The Aedicule, Which Contains the Holy Sepulchre Itself (29430548248).jpg",
+   "Gary Todd from Xinzheng, China",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2829430548248%29.jpg",
+   "CC0 1.0",
+   "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  [
+   "fac46",
+   "Church of the Holy Sepulchre, Jerusalem 2018 03.jpg",
+   "Montanabw",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_2018_03.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "onion11",
+   "Church of the Holy Sepulchre The Aedicule, Which Contains the Holy Sepulchre Itself (43250506852).jpg",
+   "Gary Todd from Xinzheng, China",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2843250506852%29.jpg",
+   "CC0 1.0",
+   "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  [
+   "onion12",
+   "Church of the Holy Sepulchre The Aedicule, Which Contains the Holy Sepulchre Itself (43300439691).jpg",
+   "Gary Todd from Xinzheng, China",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2843300439691%29.jpg",
+   "CC0 1.0",
+   "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  [
+   "onion13",
+   "Church of the Holy Sepulchre The Aedicule, Which Contains the Holy Sepulchre Itself (43300450201).jpg",
+   "Gary Todd from Xinzheng, China",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2843300450201%29.jpg",
+   "CC0 1.0",
+   "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  [
+   "onion17",
+   "Dome of the Rotunda, 2019 (01).jpg",
+   "Bahnfrend",
+   "2019",
+   "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2801%29.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "onion18",
+   "Dome of the Rotunda, 2019 (02).jpg",
+   "Bahnfrend",
+   "2019",
+   "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2802%29.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "onion19",
+   "Dome of the Rotunda, 2019 (03).jpg",
+   "Bahnfrend",
+   "2019",
+   "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2803%29.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "onion20",
+   "Dome of the Rotunda, 2019 (05).jpg",
+   "Bahnfrend",
+   "2019",
+   "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2805%29.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "onion21",
+   "Dome of the Rotunda, 2019 (07).jpg",
+   "Bahnfrend",
+   "2019",
+   "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2807%29.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "onion22",
+   "Dome of the Rotunda, 2019 (08).jpg",
+   "Bahnfrend",
+   "2019",
+   "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2808%29.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "onion23",
+   "Dome of the Rotunda, 2019 (10).jpg",
+   "Bahnfrend",
+   "2019",
+   "https://commons.wikimedia.org/wiki/File:Dome_of_the_Rotunda%2C_2019_%2810%29.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "onion27",
+   "HolySepulchreFotoThalerTamas22.jpg",
+   "Thaler Tamas",
+   "2023",
+   "https://commons.wikimedia.org/wiki/File:HolySepulchreFotoThalerTamas22.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "onion3",
+   "147811 jerusalem - holy sepulchre - cave of the sepulchre PikiWiki Israel.jpg",
+   "שלמה רודד",
+   "2026",
+   "https://commons.wikimedia.org/wiki/File:147811_jerusalem_-_holy_sepulchre_-_cave_of_the_sepulchre_PikiWiki_Israel.jpg",
+   "CC BY 2.5",
+   "https://creativecommons.org/licenses/by/2.5/"
+  ],
+  [
+   "onion32",
+   "PikiWiki Israel 67715 ancient jerusalem.jpg",
+   "israel zeller",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_67715_ancient_jerusalem.jpg",
+   "CC BY 2.5",
+   "https://creativecommons.org/licenses/by/2.5/"
+  ],
+  [
+   "onion43",
+   "Храм Гроба Господня 2017 05.jpg",
+   "Мазур Владимир",
+   "2017",
+   "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%93%D1%80%D0%BE%D0%B1%D0%B0_%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%BD%D1%8F_2017_05.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "onion8",
+   "Church of the Holy Sepulchre Jerusalem -9 (32789492113).jpg",
+   "Gary Bembridge from London, UK",
+   "2017",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_Jerusalem_-9_%2832789492113%29.jpg",
+   "CC BY 2.0",
+   "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  [
+   "onion9",
+   "Church of the Holy Sepulchre The Aedicule, Which Contains the Holy Sepulchre Itself (42582140794).jpg",
+   "Gary Todd from Xinzheng, China",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2842582140794%29.jpg",
+   "CC0 1.0",
+   "https://creativecommons.org/publicdomain/zero/1.0/"
+  ]
+ ],
+ "cameras": {
+  "edc10": {
+   "centre": [
+    4.5228717,
+    1.4571529,
+    6.8185821
+   ],
+   "R": [
+    [
+     0.8151905108,
+     0.0787919215,
+     -0.5738085606
+    ],
+    [
+     -0.2269130977,
+     -0.8680616312,
+     -0.441564775
+    ],
+    [
+     -0.5328929322,
+     0.4901640925,
+     -0.6897566855
+    ]
+   ],
+   "params": [
+    862.9286968353146,
+    640.0,
+    426.6666666666667,
+    -0.07761549143641717
+   ],
+   "width": 1280,
+   "height": 853
+  },
+  "fac161": {
+   "centre": [
+    11.2630449,
+    1.664557,
+    0.0469177
+   ],
+   "R": [
+    [
+     -0.0067168648,
+     0.0019318996,
+     -0.9999755754
+    ],
+    [
+     -0.0626004903,
+     -0.9980375271,
+     -0.0015076661
+    ],
+    [
+     -0.9980160632,
+     0.0625888346,
+     0.006824621
+    ]
+   ],
+   "params": [
+    1424.736847521441,
+    640.0,
+    853.3333333333334,
+    0.0705197833123698
+   ],
+   "width": 1280,
+   "height": 1707
+  },
+  "fac31": {
+   "centre": [
+    7.6897197,
+    1.9940309,
+    -0.3280944
+   ],
+   "R": [
+    [
+     0.0305913327,
+     -0.0131667787,
+     -0.9994452493
+    ],
+    [
+     -0.6098498081,
+     -0.7924743143,
+     -0.008226348
+    ],
+    [
+     -0.7919263741,
+     0.6097631484,
+     -0.0322726029
+    ]
+   ],
+   "params": [
+    1290.1601100357675,
+    640.0,
+    958.7250996015936,
+    -0.05991936775221321
+   ],
+   "width": 1280,
+   "height": 1917
+  },
+  "fac43": {
+   "centre": [
+    7.5693481,
+    1.7518539,
+    -0.003894
+   ],
+   "R": [
+    [
+     0.0043401171,
+     -9.15199e-05,
+     -0.9999905775
+    ],
+    [
+     -0.2906944084,
+     -0.956815229,
+     -0.0011740912
+    ],
+    [
+     -0.9568061059,
+     0.2906967651,
+     -0.0041792944
+    ]
+   ],
+   "params": [
+    1625.7207967251084,
+    640.0,
+    426.6666666666667,
+    0.21695042804706935
+   ],
+   "width": 1280,
+   "height": 853
+  },
+  "fac46": {
+   "centre": [
+    10.7663531,
+    1.5337376,
+    3.3228875
+   ],
+   "R": [
+    [
+     -0.1801192457,
+     -0.9820417922,
+     -0.0561335529
+    ],
+    [
+     -0.389127945,
+     0.0187271087,
+     0.920993343
+    ],
+    [
+     -0.903402734,
+     0.1877317603,
+     -0.3855130171
+    ]
+   ],
+   "params": [
+    1050.2095062396354,
+    640.0,
+    480.0,
+    0.009838670450499508
+   ],
+   "width": 1280,
+   "height": 960
+  },
+  "onion11": {
+   "centre": [
+    -8.4035841,
+    1.5017777,
+    3.8009057
+   ],
+   "R": [
+    [
+     0.4710711519,
+     0.0724576248,
+     0.8791142488
+    ],
+    [
+     0.456224214,
+     -0.8729823944,
+     -0.1725143637
+    ],
+    [
+     0.7549512808,
+     0.4823397472,
+     -0.444293745
+    ]
+   ],
+   "params": [
+    1591.408008308888,
+    640.0,
+    960.0,
+    -0.09281428058839206
+   ],
+   "width": 1280,
+   "height": 1920
+  },
+  "onion12": {
+   "centre": [
+    -8.4045917,
+    1.5114019,
+    3.8757231
+   ],
+   "R": [
+    [
+     0.2902024801,
+     0.0087479189,
+     0.9569252815
+    ],
+    [
+     0.4669197773,
+     -0.8741478276,
+     -0.1336094944
+    ],
+    [
+     0.835325351,
+     0.485581146,
+     -0.2577644439
+    ]
+   ],
+   "params": [
+    1587.8511759334306,
+    640.0,
+    960.0,
+    -0.06709213266189319
+   ],
+   "width": 1280,
+   "height": 1920
+  },
+  "onion13": {
+   "centre": [
+    -0.4746294,
+    1.2140491,
+    -10.1277485
+   ],
+   "R": [
+    [
+     -0.999074878,
+     0.042836854,
+     -0.0037937018
+    ],
+    [
+     -0.0397162917,
+     -0.8852544794,
+     0.4634081602
+    ],
+    [
+     0.0164925562,
+     0.4631301229,
+     0.8861368319
+    ]
+   ],
+   "params": [
+    1045.5837928885535,
+    640.0,
+    426.6666666666667,
+    -0.05811643941459381
+   ],
+   "width": 1280,
+   "height": 853
+  },
+  "onion17": {
+   "centre": [
+    5.5451667,
+    1.7895042,
+    8.9403514
+   ],
+   "R": [
+    [
+     0.8441184853,
+     -0.0138979421,
+     -0.53597652
+    ],
+    [
+     -0.417780344,
+     -0.6435981606,
+     -0.6412807434
+    ],
+    [
+     -0.3360410198,
+     0.7652373847,
+     -0.5490793915
+    ]
+   ],
+   "params": [
+    873.3128817459169,
+    640.0,
+    427.2340425531915,
+    -0.08443419020336282
+   ],
+   "width": 1280,
+   "height": 854
+  },
+  "onion18": {
+   "centre": [
+    5.5873203,
+    1.7993351,
+    8.9718053
+   ],
+   "R": [
+    [
+     0.8512642197,
+     0.0429950444,
+     -0.5229729003
+    ],
+    [
+     -0.3180412448,
+     -0.7504420707,
+     -0.5793845572
+    ],
+    [
+     -0.417371531,
+     0.6595362952,
+     -0.6251502862
+    ]
+   ],
+   "params": [
+    1308.3963640524883,
+    640.0,
+    958.7250996015936,
+    -0.07789228145162087
+   ],
+   "width": 1280,
+   "height": 1917
+  },
+  "onion19": {
+   "centre": [
+    2.0741729,
+    1.8059698,
+    9.1453829
+   ],
+   "R": [
+    [
+     0.7627200871,
+     -0.0657965139,
+     -0.6433730547
+    ],
+    [
+     -0.5632804161,
+     -0.5563739996,
+     -0.6108708091
+    ],
+    [
+     -0.31776287,
+     0.8283228786,
+     -0.4614195132
+    ]
+   ],
+   "params": [
+    869.819314466507,
+    640.0,
+    427.2340425531915,
+    -0.058034608273021475
+   ],
+   "width": 1280,
+   "height": 854
+  },
+  "onion20": {
+   "centre": [
+    -4.0381291,
+    1.8759109,
+    7.4959163
+   ],
+   "R": [
+    [
+     0.9667997393,
+     0.0536560669,
+     0.249838529
+    ],
+    [
+     0.2147154454,
+     -0.700675834,
+     -0.6804047716
+    ],
+    [
+     0.1385479757,
+     0.7114593468,
+     -0.6889339999
+    ]
+   ],
+   "params": [
+    1295.8222686200622,
+    640.0,
+    958.7250996015936,
+    -0.07605310928364427
+   ],
+   "width": 1280,
+   "height": 1917
+  },
+  "onion21": {
+   "centre": [
+    -4.4771371,
+    1.7967248,
+    7.7788499
+   ],
+   "R": [
+    [
+     0.7142540337,
+     0.2825890365,
+     0.6403004074
+    ],
+    [
+     0.6970020264,
+     -0.3701763009,
+     -0.6141316483
+    ],
+    [
+     0.0634771655,
+     0.8849366885,
+     -0.4613650472
+    ]
+   ],
+   "params": [
+    1545.9625377746775,
+    640.0,
+    427.2340425531915,
+    0.18652449871556345
+   ],
+   "width": 1280,
+   "height": 854
+  },
+  "onion22": {
+   "centre": [
+    -9.6923015,
+    1.8920721,
+    3.7511791
+   ],
+   "R": [
+    [
+     0.6549710644,
+     0.0699071059,
+     0.7524133846
+    ],
+    [
+     0.4982494308,
+     -0.7885540769,
+     -0.3604580038
+    ],
+    [
+     0.5681200661,
+     0.610979103,
+     -0.5513112788
+    ]
+   ],
+   "params": [
+    1300.8152442275596,
+    640.0,
+    958.7250996015936,
+    -0.08291765655126813
+   ],
+   "width": 1280,
+   "height": 1917
+  },
+  "onion23": {
+   "centre": [
+    -10.5480081,
+    1.9933003,
+    0.1649125
+   ],
+   "R": [
+    [
+     -0.0527401228,
+     0.0496090109,
+     0.9973752681
+    ],
+    [
+     0.7041038639,
+     -0.7063997334,
+     0.0723682636
+    ],
+    [
+     0.7081357415,
+     0.7060724911,
+     0.0023257124
+    ]
+   ],
+   "params": [
+    1590.917578131526,
+    640.0,
+    958.7250996015936,
+    0.03918251361891359
+   ],
+   "width": 1280,
+   "height": 1917
+  },
+  "onion27": {
+   "centre": [
+    -4.5931543,
+    1.5981833,
+    -7.7024988
+   ],
+   "R": [
+    [
+     -0.4284998268,
+     -0.4194685057,
+     0.8002712485
+    ],
+    [
+     0.8779991892,
+     -0.402415525,
+     0.259189446
+    ],
+    [
+     0.213319765,
+     0.8137001401,
+     0.5407279907
+    ]
+   ],
+   "params": [
+    988.8484650018011,
+    640.0,
+    480.0,
+    0.07332097296154111
+   ],
+   "width": 1280,
+   "height": 960
+  },
+  "onion3": {
+   "centre": [
+    8.6133516,
+    1.3578633,
+    11.3653378
+   ],
+   "R": [
+    [
+     0.7636067523,
+     0.0539491674,
+     -0.6434238224
+    ],
+    [
+     -0.0022487186,
+     -0.9962750177,
+     -0.0862034362
+    ],
+    [
+     -0.6456776836,
+     0.067272405,
+     -0.7606410141
+    ]
+   ],
+   "params": [
+    1217.700489531542,
+    640.0,
+    853.5,
+    0.007171044113174918
+   ],
+   "width": 1280,
+   "height": 1707
+  },
+  "onion32": {
+   "centre": [
+    0.7442266,
+    10.4228119,
+    5.1300587
+   ],
+   "R": [
+    [
+     0.9526347095,
+     -0.0474817898,
+     -0.3003873996
+    ],
+    [
+     0.0022002585,
+     -0.9866345735,
+     0.1629336588
+    ],
+    [
+     -0.3041089757,
+     -0.1558771886,
+     -0.9397978682
+    ]
+   ],
+   "params": [
+    1252.2372428596937,
+    640.0,
+    723.4180638182801,
+    -0.13922179157199827
+   ],
+   "width": 1280,
+   "height": 1447
+  },
+  "onion43": {
+   "centre": [
+    3.0681805,
+    1.4723197,
+    10.434518
+   ],
+   "R": [
+    [
+     0.9504931352,
+     0.0614594953,
+     -0.3046071739
+    ],
+    [
+     -0.1040137808,
+     -0.8607778116,
+     -0.4982395935
+    ],
+    [
+     -0.2928206505,
+     0.5052566571,
+     -0.8117707663
+    ]
+   ],
+   "params": [
+    1199.1075136424865,
+    640.0,
+    480.0,
+    -0.03817329421772969
+   ],
+   "width": 1280,
+   "height": 960
+  },
+  "onion8": {
+   "centre": [
+    -6.5376759,
+    1.7603052,
+    7.9297484
+   ],
+   "R": [
+    [
+     0.7465591526,
+     0.0260946049,
+     0.6648071174
+    ],
+    [
+     0.4515149921,
+     -0.7537732845,
+     -0.477451618
+    ],
+    [
+     0.4886549331,
+     0.6566162556,
+     -0.5745184498
+    ]
+   ],
+   "params": [
+    1486.1177548480941,
+    640.0,
+    960.0,
+    -0.07823159148862584
+   ],
+   "width": 1280,
+   "height": 1920
+  },
+  "onion9": {
+   "centre": [
+    7.2283494,
+    1.4170317,
+    10.3776437
+   ],
+   "R": [
+    [
+     0.7900502546,
+     0.0105004003,
+     -0.6129521488
+    ],
+    [
+     -0.1673248604,
+     -0.9581958728,
+     -0.2320841668
+    ],
+    [
+     -0.5897651959,
+     0.2859202878,
+     -0.7552659153
+    ]
+   ],
+   "params": [
+    1570.73721318619,
+    640.0,
+    960.0,
+    -0.07166627668226655
+   ],
+   "width": 1280,
+   "height": 1920
+  }
+ },
+ "registered": 21,
+ "sparse": 3330,
+ "observations": 11085,
+ "reprojection": 1.1385792239576435,
+ "method": "Separate sparse registration with camera positions carried from two shrine alignments and camera height priors. Coordinates estimate the view in the virtual church. Virtual comparison lenses are adjusted using the designed shell and shrine. No independent survey control."
+}

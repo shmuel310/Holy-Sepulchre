@@ -1,0 +1,447 @@
+{
+ "study": "South entrance of the Church of the Holy Sepulchre, Jerusalem",
+ "method": "Estimate from calibrated photographs. Sparse triangulation with COLMAP, bundle adjustment, scale and registration to a survey elevation, dense matching at two resolutions, removal of foreground objects and low-support points. Colour sampled from Zairon 6. No independently surveyed control or laser data in these files.",
+ "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "sources": [
+  [
+   "front160",
+   "Jerusalem Grabeskirche Fassade 1.JPG",
+   "Zairon",
+   "5 March 2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Fassade_1.JPG"
+  ],
+  [
+   "front161",
+   "Jerusalem Grabeskirche Fassade 2.JPG",
+   "Zairon",
+   "5 March 2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Fassade_2.JPG"
+  ],
+  [
+   "front162",
+   "Jerusalem Grabeskirche Fassade 3.JPG",
+   "Zairon",
+   "5 March 2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Fassade_3.JPG"
+  ],
+  [
+   "front163",
+   "Jerusalem Grabeskirche Fassade 4.JPG",
+   "Zairon",
+   "5 March 2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Fassade_4.JPG"
+  ],
+  [
+   "front164",
+   "Jerusalem Grabeskirche Fassade 5.JPG",
+   "Zairon",
+   "5 March 2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Fassade_5.JPG"
+  ],
+  [
+   "front165",
+   "Jerusalem Grabeskirche Fassade 6.JPG",
+   "Zairon",
+   "5 March 2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Fassade_6.JPG"
+  ],
+  [
+   "front186",
+   "Jerusalem, 21 December 2025 249.jpg",
+   "מקף־עברי",
+   "21 December 2025",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_21_December_2025_249.jpg"
+  ],
+  [
+   "front187",
+   "Jerusalem, 21 December 2025 253.jpg",
+   "מקף־עברי",
+   "21 December 2025",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_21_December_2025_253.jpg"
+  ],
+  [
+   "front188",
+   "Jerusalem, 21 December 2025 257.jpg",
+   "מקף־עברי",
+   "21 December 2025",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_21_December_2025_257.jpg"
+  ],
+  [
+   "front189",
+   "Jerusalem, Holy Sepulchre courtyard (18); 1-3000-211.jpg",
+   "Britchi Mirela",
+   "22 October 2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_courtyard_%2818%29%3B_1-3000-211.jpg"
+  ],
+  [
+   "front190",
+   "Jerusalem, Holy Sepulchre courtyard (3); 1-3000-211.jpg",
+   "Britchi Mirela",
+   "22 October 2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_courtyard_%283%29%3B_1-3000-211.jpg"
+  ],
+  [
+   "front191",
+   "Jerusalem, Holy Sepulchre courtyard (7); 1-3000-211.jpg",
+   "Britchi Mirela",
+   "22 October 2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_courtyard_%287%29%3B_1-3000-211.jpg"
+  ],
+  [
+   "front192",
+   "Jerusalem, Holy Sepulchre courtyard (8); 1-3000-211.jpg",
+   "Britchi Mirela",
+   "22 October 2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_courtyard_%288%29%3B_1-3000-211.jpg"
+  ],
+  [
+   "front197",
+   "Jerusalem-Grabeskirche-10-Vorhof-2010-gje.jpg",
+   "Gerd Eichmann",
+   "2 March 2010",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem-Grabeskirche-10-Vorhof-2010-gje.jpg"
+  ],
+  [
+   "front46",
+   "Church of the Holy Sepulchre (Jerusalem) 20180704-2.jpg",
+   "Suicasmo",
+   "4 July 2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%28Jerusalem%29_20180704-2.jpg"
+  ],
+  [
+   "front47",
+   "Church of the Holy Sepulchre (Jerusalem) 20180704.jpg",
+   "Suicasmo",
+   "4 July 2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%28Jerusalem%29_20180704.jpg"
+  ],
+  [
+   "front58",
+   "Church of the Holy Sepulchre, Jerusalem, 43.jpg",
+   "Hoshvilim",
+   "11 February 2015",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem%2C_43.jpg"
+  ],
+  [
+   "front59",
+   "Church of the Holy Sepulchre, Jerusalem, 49.jpg",
+   "Hoshvilim",
+   "11 February 2015",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem%2C_49.jpg"
+  ],
+  [
+   "gate14",
+   "Church of the Holy Sepulchre, Jerusalem, 44 Gate.jpg",
+   "Hoshvilim",
+   "11 February 2015",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem%2C_44_Gate.jpg"
+  ],
+  [
+   "gate15",
+   "Church of the Holy Sepulchre, Jerusalem, 45 Gate.jpg",
+   "Hoshvilim",
+   "11 February 2015",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem%2C_45_Gate.jpg"
+  ],
+  [
+   "gate27",
+   "Holy Land 2016 P0764 Holy Sepulchre gate.jpg",
+   "Fallaner",
+   "25 March 2016",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0764_Holy_Sepulchre_gate.jpg"
+  ],
+  [
+   "gate29",
+   "Holy Land 2018 (2) P021 Holy Sepulchre gate.jpg",
+   "Fallaner",
+   "23 November 2018",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P021_Holy_Sepulchre_gate.jpg"
+  ],
+  [
+   "gate30",
+   "Holy Land 2018 (2) P022 Holy Sepulchre gate.jpg",
+   "Fallaner",
+   "23 November 2018",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P022_Holy_Sepulchre_gate.jpg"
+  ],
+  [
+   "gate31",
+   "Holy Land 2018 (2) P023 Holy Sepulchre parvis.jpg",
+   "Fallaner",
+   "23 November 2018",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P023_Holy_Sepulchre_parvis.jpg"
+  ],
+  [
+   "gate32",
+   "Holy Land 2018 (2) P024 Holy Sepulchre parvis.jpg",
+   "Fallaner",
+   "23 November 2018",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P024_Holy_Sepulchre_parvis.jpg"
+  ],
+  [
+   "par34",
+   "Holy Land 2018 (2) P038 Holy Sepulchre bell tower.jpg",
+   "Fallaner",
+   "24 November 2018",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P038_Holy_Sepulchre_bell_tower.jpg"
+  ],
+  [
+   "par35",
+   "Holy Land 2018 (2) P039 Holy Sepulchre parvis.jpg",
+   "Fallaner",
+   "24 November 2018",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2018_%282%29_P039_Holy_Sepulchre_parvis.jpg"
+  ],
+  [
+   "par38",
+   "Holy Land 2019 (1) P096 Jerusalem Holy Sepulchre parvis Franciscan procession.jpg",
+   "Fallaner",
+   "17 March 2019",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%281%29_P096_Jerusalem_Holy_Sepulchre_parvis_Franciscan_procession.jpg"
+  ],
+  [
+   "par39",
+   "Holy Land 2019 (1) P097 Jerusalem Holy Sepulchre parvis Franciscan procession.jpg",
+   "Fallaner",
+   "17 March 2019",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%281%29_P097_Jerusalem_Holy_Sepulchre_parvis_Franciscan_procession.jpg"
+  ],
+  [
+   "par41",
+   "Holy Land 2019 (2) P215 Jerusalem Holy Sepulchre parvis.jpg",
+   "Fallaner",
+   "29 October 2019",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P215_Jerusalem_Holy_Sepulchre_parvis.jpg"
+  ],
+  [
+   "par42",
+   "Holy Land 2019 (2) P216 Jerusalem Holy Sepulchre parvis.jpg",
+   "Fallaner",
+   "29 October 2019",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P216_Jerusalem_Holy_Sepulchre_parvis.jpg"
+  ],
+  [
+   "par43",
+   "Holy Land 2019 (2) P217 Jerusalem Holy Sepulchre parvis.jpg",
+   "Fallaner",
+   "29 October 2019",
+   "https://commons.wikimedia.org/wiki/File:Holy_Land_2019_%282%29_P217_Jerusalem_Holy_Sepulchre_parvis.jpg"
+  ]
+ ],
+ "photoKey": "front165",
+ "frameOriginInChurch": [
+  20,
+  0,
+  24.165
+ ],
+ "orientation": "X right along facade, Y up, Z into courtyard, metres",
+ "registered": 32,
+ "sparse": 13489,
+ "selectedSparse": 4306,
+ "observations": 65124,
+ "reprojection": 0.749788,
+ "scaleError": 0.0967,
+ "largestError": 0.16078,
+ "sweepViews": 21,
+ "chosen": 243477,
+ "total": 931088,
+ "areas": [
+  [
+   "central shaft",
+   1176,
+   -0.2371,
+   -0.1439,
+   -0.1296,
+   612,
+   1264,
+   630,
+   1490
+  ],
+  [
+   "blocked",
+   27697,
+   -1.2596,
+   -1.2461,
+   -1.2359,
+   716,
+   1251,
+   907,
+   1485
+  ],
+  [
+   "portal lintel",
+   3538,
+   -0.8115,
+   -0.8065,
+   -0.8018,
+   327,
+   1167,
+   519,
+   1196
+  ],
+  [
+   "left lunette",
+   8353,
+   -0.9134,
+   -0.908,
+   -0.9021,
+   345,
+   1062,
+   506,
+   1142
+  ],
+  [
+   "tabernacle",
+   10538,
+   -0.9335,
+   -0.93,
+   -0.9228,
+   741,
+   1032,
+   890,
+   1154
+  ],
+  [
+   "glaze L",
+   12428,
+   -1.2302,
+   -1.2201,
+   -1.2051,
+   398,
+   450,
+   492,
+   616
+  ],
+  [
+   "glaze R",
+   12174,
+   -1.2001,
+   -1.1928,
+   -1.1833,
+   750,
+   448,
+   833,
+   614
+  ],
+  [
+   "front of ledge",
+   10556,
+   0.3095,
+   0.341,
+   0.3774,
+   284,
+   761,
+   951,
+   778
+  ],
+  [
+   "crown",
+   19214,
+   0.2343,
+   0.3005,
+   0.3451,
+   215,
+   142,
+   1060,
+   164
+  ],
+  [
+   "gadroons",
+   1833,
+   -0.0533,
+   -0.0466,
+   -0.0405,
+   609,
+   1102,
+   634,
+   1185
+  ],
+  [
+   "belt wall",
+   32335,
+   0.0198,
+   0.0325,
+   0.0377,
+   305,
+   807,
+   932,
+   867
+  ],
+  [
+   "right wing",
+   17877,
+   -0.0088,
+   0.0003,
+   0.007,
+   1019,
+   480,
+   1088,
+   795
+  ],
+  [
+   "upper left",
+   14779,
+   -0.0253,
+   -0.0199,
+   -0.0156,
+   145,
+   479,
+   218,
+   796
+  ],
+  [
+   "left belt",
+   9620,
+   -0.7122,
+   -0.7034,
+   -0.6943,
+   338,
+   674,
+   557,
+   730
+  ],
+  [
+   "lower ashlar",
+   1254,
+   -0.0705,
+   -0.065,
+   -0.0569,
+   1063,
+   1234,
+   1142,
+   1337
+  ]
+ ],
+ "ref": {
+  "width": 3360,
+  "height": 4158,
+  "params": [
+   5533.488380838366,
+   1703.0878794329328,
+   2210.9151705657214,
+   -0.03217859943356693
+  ],
+  "centre": [
+   -0.336886434,
+   2.564714973,
+   26.977425184
+  ],
+  "R": [
+   [
+    0.9996812439,
+    -0.0072204317,
+    0.0241924758
+   ],
+   [
+    -0.0013823731,
+    -0.9724487996,
+    -0.2331124646
+   ],
+   [
+    0.0252091167,
+    0.2330047156,
+    -0.972148807
+   ]
+  ]
+ }
+}

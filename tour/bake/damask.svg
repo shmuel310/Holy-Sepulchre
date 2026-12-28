@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="832" height="832" viewBox="0 0 400 400">
+<!-- Red woven cloth on Calvary. Repeating quatrefoils in a curling ogive.
+     The pattern is redrawn and continued across the covered table. -->
+<defs>
+ <linearGradient id="thread" x1="0" y1="0" x2="1" y2=".73">
+  <stop stop-color="#d39764"/><stop offset=".5" stop-color="#be6246"/><stop offset=".81" stop-color="#dea876"/><stop offset="1" stop-color="#bb6046"/>
+ </linearGradient>
+ <pattern id="warp" width="2" height="2" patternUnits="userSpaceOnUse">
+   <path d="M0 .4H2M1 1h1" fill="none" stroke="#ffcda2" stroke-width=".46" opacity=".32"/>
+   <path d="M0 1h1" stroke="#35010c" stroke-width=".55" opacity=".55"/>
+ </pattern>
+ <g id="petal">
+  <path fill="url(#thread)" d="M-1 -2 C-9 -3 -12 -9 -9 -11 C-8 -14 -5 -12 -4 -9 C-7 -15 -4 -21 0 -24 C4 -21 7 -15 4 -9 C6 -13 10 -14 10 -9 Q10 -5 2 -2 C4 -5 5 -7 3 -7 L0 -3 Q-4 -10 -4 -6Z"/>
+  <path d="M0 -4Q-4 -14 0 -20 Q4 -14 0 -4" fill="#9f2433"/>
+  <path d="M0 -9V-16" stroke="#e29768" stroke-width="1.5"/>
+ </g>
+ <g id="lily">
+   <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(90)"/><use xlink:href="#petal" transform="rotate(180)"/><use xlink:href="#petal" transform="rotate(270)"/>
+   <circle r="4.7" fill="#ce8658"/><circle r="2.2" fill="#921934"/>
+ </g>
+ <g id="crown">
+  <path fill="none" stroke="#d48762" stroke-width="1.65" d="M0,-47 C-5 -39 -17 -40 -27 -33 S-42 -11 -37 0 S-30 15 -23 16 Q-16 15 -20 12 C-31 9 -30 25 -19 28"/>
+  <path fill="none" stroke="#c16e50" stroke-width="1.6" d="M0 -43 C-6 -35 -19 -39 -30 -26 Q-42 -12 -33 -1 C-26 5 -20 -4 -26 -6 C-31 -8 -33 -2 -28 -2"/>
+  <path fill="url(#thread)" d="M-1 -44 Q-8 -24 -21 -27 Q-34 -30 -25 -21 C-21 -17 -12 -20 -12 -25 Q-18 -21 -20 -24 C-7 -23 -4 -36 -1 -27Z"/>
+  <path fill="url(#thread)" d="M-39 -12 Q-44 -14 -45 -24 Q-44 -27 -41 -25 Q-39 -24 -42 -22 L-38 -18 Q-40 -24 -35 -29 Z"/>
+ </g>
+ <g id="body">
+  <use xlink:href="#crown"/><use xlink:href="#crown" transform="scale(-1 1)"/><use xlink:href="#crown" transform="scale(-1 -1)"/><use xlink:href="#crown" transform="scale(1 -1)"/>
+  <use xlink:href="#lily"/>
+  <use xlink:href="#lily" transform="translate(50 0) rotate(45) scale(.32)"/>
+ </g>
+ <pattern id="damask" width="100" height="100" patternUnits="userSpaceOnUse">
+   <use xlink:href="#body" x="50" y="50"/>
+   <use xlink:href="#lily" transform="translate(0 50) rotate(45) scale(.32)"/>
+   <use xlink:href="#lily" transform="translate(50 0) rotate(45) scale(.267)"/>
+   <use xlink:href="#lily" transform="translate(50 100) rotate(45) scale(.267)"/>
+   <use xlink:href="#lily" transform="translate(0 0) scale(.88)"/>
+   <use xlink:href="#lily" transform="translate(100 0) scale(.88)"/>
+   <use xlink:href="#lily" transform="translate(100 100) scale(.88)"/>
+   <use xlink:href="#lily" transform="translate(0 100) scale(.88)"/>
+ </pattern>
+</defs>
+<path fill="#90102a" d="M0 0H800V800H0Z"/>
+<path fill="url(#damask)" d="M0 0H800V800H0Z" opacity=".8"/>
+<path fill="url(#warp)" d="M0 0H800V800H0Z" opacity=".623"/>
+</svg>

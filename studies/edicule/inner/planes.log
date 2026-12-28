@@ -1,0 +1,105 @@
+950 x 890 x 180 planes, 5 cameras, radius 6
+plane 0  1.3329s
+plane 10  1.68935s
+plane 20  2.06549s
+plane 30  2.45872s
+plane 40  2.79678s
+plane 50  3.21087s
+plane 60  3.56126s
+plane 70  3.9578s
+plane 80  4.33604s
+plane 90  4.7528s
+plane 100  5.13724s
+plane 110  5.52768s
+plane 120  5.86044s
+plane 130  6.29724s
+plane 140  6.70331s
+plane 150  7.07556s
+plane 160  7.48941s
+plane 170  7.84306s
+total 8.34489s
+angel23 403203 candidate points, 313876 observed by 3 or more cameras
+950 x 890 x 180 planes, 5 cameras, radius 6
+plane 0  0.643699s
+plane 10  1.06642s
+plane 20  1.43252s
+plane 30  1.85184s
+plane 40  2.4502s
+plane 50  3.02697s
+plane 60  3.5239s
+plane 70  4.01685s
+plane 80  4.52924s
+plane 90  4.94315s
+plane 100  5.36059s
+plane 110  5.83339s
+plane 120  6.33426s
+plane 130  6.81038s
+plane 140  7.2876s
+plane 150  7.75086s
+plane 160  8.19376s
+plane 170  8.58591s
+total 9.01293s
+angel25 341462 candidate points, 289904 observed by 3 or more cameras
+950 x 890 x 180 planes, 5 cameras, radius 6
+plane 0  0.637601s
+plane 10  1.06576s
+plane 20  1.62793s
+plane 30  2.02359s
+plane 40  2.46644s
+plane 50  2.79624s
+plane 60  3.24475s
+plane 70  3.66874s
+plane 80  4.06292s
+plane 90  4.57561s
+plane 100  5.00401s
+plane 110  5.38162s
+plane 120  5.81376s
+plane 130  6.28054s
+plane 140  6.77234s
+plane 150  7.28856s
+plane 160  7.78041s
+plane 170  8.28766s
+total 8.8482s
+angel14 363941 candidate points, 266522 observed by 3 or more cameras
+950 x 890 x 180 planes, 5 cameras, radius 6
+plane 0  0.728674s
+plane 10  1.05992s
+plane 20  1.5246s
+plane 30  1.97403s
+plane 40  2.42974s
+plane 50  2.78485s
+plane 60  3.21662s
+plane 70  3.56877s
+plane 80  4.0067s
+plane 90  4.44331s
+plane 100  4.83108s
+plane 110  5.21434s
+plane 120  5.57654s
+plane 130  6.00465s
+plane 140  6.31381s
+plane 150  6.7225s
+plane 160  7.0644s
+plane 170  7.44675s
+total 7.90772s
+angel17 185243 candidate points, 127765 observed by 3 or more cameras
+950 x 786 x 180 planes, 5 cameras, radius 6
+plane 0  0.55581s
+plane 10  0.860708s
+plane 20  1.19398s
+plane 30  1.6184s
+plane 40  2.03212s
+plane 50  2.36209s
+plane 60  2.80467s
+plane 70  3.21629s
+plane 80  3.55619s
+plane 90  4.00617s
+plane 100  4.42671s
+plane 110  4.74687s
+plane 120  5.19207s
+plane 130  5.60631s
+plane 140  5.96793s
+plane 150  6.42809s
+plane 160  6.84554s
+plane 170  7.22751s
+total 7.58918s
+angel21 255625 candidate points, 167951 observed by 3 or more cameras

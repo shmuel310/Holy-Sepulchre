@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.woff2 binary
+*.wasm binary
+*.ply binary
+*.bin binary
+*.npz binary
+*.rgb binary
+*.field binary
+# Preserve the bytes recorded by the supplied scientific checksums.
+studies/** -text
+tour/dist/** linguist-generated=true
+docs/progress.html linguist-generated=true

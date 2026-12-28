@@ -1,0 +1,457 @@
+{
+ "study": "The Edicule, east elevation, Church of the Holy Sepulchre, Jerusalem",
+ "method": "Two sparse reconstructions with COLMAP, camera alignment to marble sections in the 2022 plan with estimated elevations and orientation priors. Plane sweeping and depth agreement tests. Colours from Yousef Odeh Photos, 2022. Selective reconstruction of architectural surfaces. The high and low passes share photographs. No independent control or laser data.",
+ "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "sources": [
+  [
+   "edc2",
+   "2014-02-25 - panoramio.jpg",
+   "Валерий Дед",
+   "2014",
+   "https://commons.wikimedia.org/wiki/File:2014-02-25_-_panoramio.jpg",
+   "CC BY 3.0",
+   "https://creativecommons.org/licenses/by/3.0/"
+  ],
+  [
+   "fac106",
+   "Jerusalem Grabeskirche Innen Grab Jesu 3.JPG",
+   "Zairon",
+   "2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Innen_Grab_Jesu_3.JPG",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac108",
+   "Jerusalem Grabeskirche Innen Grab Jesu 5.JPG",
+   "Zairon",
+   "2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Innen_Grab_Jesu_5.JPG",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac109",
+   "Jerusalem Grabeskirche Innen Grab Jesu 6.JPG",
+   "Zairon",
+   "2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem_Grabeskirche_Innen_Grab_Jesu_6.JPG",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac118",
+   "Jerusalem, Holy Sepulchre (interior 10) (The Tomb of JESUS); 1-3000-211.jpg",
+   "Britchi Mirela",
+   "2014",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_%28interior_10%29_%28The_Tomb_of_JESUS%29%3B_1-3000-211.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac132",
+   "PikiWiki Israel 42330 edicule.JPG",
+   "Dror Feitelson",
+   "2015",
+   "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_42330_edicule.JPG",
+   "CC BY 2.5",
+   "https://creativecommons.org/licenses/by/2.5/"
+  ],
+  [
+   "fac159",
+   "Храм Гроба Господня 2017 06.jpg",
+   "Мазур Владимир",
+   "2017",
+   "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B0%D0%BC_%D0%93%D1%80%D0%BE%D0%B1%D0%B0_%D0%93%D0%BE%D1%81%D0%BF%D0%BE%D0%B4%D0%BD%D1%8F_2017_06.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac161",
+   "كنيسة القيامه القدس.jpg",
+   "Yousef Odeh Photos",
+   "2022",
+   "https://commons.wikimedia.org/wiki/File:%D9%83%D9%86%D9%8A%D8%B3%D8%A9_%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85%D9%87_%D8%A7%D9%84%D9%82%D8%AF%D8%B3.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac162",
+   "耶路撒冷耶穌苦路第14站.jpg",
+   "林高志",
+   "2008",
+   "https://commons.wikimedia.org/wiki/File:%E8%80%B6%E8%B7%AF%E6%92%92%E5%86%B7%E8%80%B6%E7%A9%8C%E8%8B%A6%E8%B7%AF%E7%AC%AC14%E7%AB%99.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac163",
+   "耶路撒冷耶穌苦路第14站A.jpg",
+   "林高志",
+   "2008",
+   "https://commons.wikimedia.org/wiki/File:%E8%80%B6%E8%B7%AF%E6%92%92%E5%86%B7%E8%80%B6%E7%A9%8C%E8%8B%A6%E8%B7%AF%E7%AC%AC14%E7%AB%99A.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac27",
+   "Aedicule Church Holy Sephulchre.jpg",
+   "Actuarialninja",
+   "2013",
+   "https://commons.wikimedia.org/wiki/File:Aedicule_Church_Holy_Sephulchre.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac28",
+   "Aedicule detail.jpg",
+   "xiquinhosilva from Cacau",
+   "2014",
+   "https://commons.wikimedia.org/wiki/File:Aedicule_detail.jpg",
+   "CC BY 2.0",
+   "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  [
+   "fac30",
+   "Aedicule, 2019 (01).jpg",
+   "Bahnfrend",
+   "2019",
+   "https://commons.wikimedia.org/wiki/File:Aedicule%2C_2019_%2801%29.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac31",
+   "Aedicule, 2019 (02).jpg",
+   "Bahnfrend",
+   "2019",
+   "https://commons.wikimedia.org/wiki/File:Aedicule%2C_2019_%2802%29.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac43",
+   "Church of the Holy Sepulchre The Aedicule, Which Contains the Holy Sepulchre Itself (29430548248).jpg",
+   "Gary Todd from Xinzheng, China",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2829430548248%29.jpg",
+   "CC0 1.0",
+   "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  [
+   "fac44",
+   "Church of the Holy Sepulchre The Aedicule, Which Contains the Holy Sepulchre Itself (41490815240).jpg",
+   "Gary Todd from Xinzheng, China",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2841490815240%29.jpg",
+   "CC0 1.0",
+   "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  [
+   "fac45",
+   "Church of the Holy Sepulchre The Aedicule, Which Contains the Holy Sepulchre Itself (42395923245).jpg",
+   "Gary Todd from Xinzheng, China",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2842395923245%29.jpg",
+   "CC0 1.0",
+   "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  [
+   "fac46",
+   "Church of the Holy Sepulchre, Jerusalem 2018 03.jpg",
+   "Montanabw",
+   "2018",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_2018_03.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac49",
+   "Church of the Holy Sepulchre, Old City Jerusalem 17.jpg",
+   "Hoshvilim",
+   "2015",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_17.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac50",
+   "Church of the Holy Sepulchre, Old City Jerusalem 18.jpg",
+   "Hoshvilim",
+   "2015",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_18.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac51",
+   "Church of the Holy Sepulchre, Old City Jerusalem 19.jpg",
+   "Hoshvilim",
+   "2015",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_19.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac52",
+   "Church of the Holy Sepulchre, Old City Jerusalem 20.jpg",
+   "Hoshvilim",
+   "2015",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Old_City_Jerusalem_20.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac55",
+   "Entry of the Aedicule. Church of the Holy Sepulchre, Jerusalem 044 - Aug 2011.jpg",
+   "Guillaume Paumier",
+   "2011",
+   "https://commons.wikimedia.org/wiki/File:Entry_of_the_Aedicule._Church_of_the_Holy_Sepulchre%2C_Jerusalem_044_-_Aug_2011.jpg",
+   "CC BY 3.0",
+   "https://creativecommons.org/licenses/by/3.0/"
+  ],
+  [
+   "fac57",
+   "Front view christ tomb.jpeg",
+   "Md iet",
+   "uploaded 2019",
+   "https://commons.wikimedia.org/wiki/File:Front_view_christ_tomb.jpeg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac73",
+   "Inside the Church of the Holy Sepulchre - 07.jpg",
+   "Юкатан",
+   "2015",
+   "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_07.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac74",
+   "Inside the Church of the Holy Sepulchre - 17.jpg",
+   "Юкатан",
+   "2015",
+   "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_17.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ],
+  [
+   "fac75",
+   "Inside the Church of the Holy Sepulchre - 24.jpg",
+   "Юкатан",
+   "2015",
+   "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_24.jpg",
+   "CC BY-SA 4.0",
+   "https://creativecommons.org/licenses/by-sa/4.0/"
+  ]
+ ],
+ "frameOriginInChurch": [
+  3.258,
+  0,
+  0
+ ],
+ "studyToChurch": [
+  [
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   -1,
+   0,
+   0
+  ]
+ ],
+ "registered": 20,
+ "sparse": 1629,
+ "sweepViews": 20,
+ "total": 64712,
+ "chosen": 64712,
+ "otherRegistered": 26,
+ "otherSweep": 19,
+ "agreementMedian": 0.023998820722791667,
+ "areas": [
+  [
+   "panel left",
+   2960,
+   -0.08106,
+   -0.07829,
+   -0.07628,
+   234,
+   432,
+   376,
+   503
+  ],
+  [
+   "panel right",
+   2962,
+   -0.00109,
+   0.00357,
+   0.00849,
+   924,
+   432,
+   1035,
+   503
+  ],
+  [
+   "left inner shaft",
+   2101,
+   0.0407,
+   0.0619,
+   0.1048,
+   396,
+   566,
+   435,
+   1030
+  ],
+  [
+   "right inner shaft",
+   1680,
+   0.11643,
+   0.13461,
+   0.15247,
+   866,
+   571,
+   891,
+   1035
+  ],
+  [
+   "canopy",
+   1663,
+   0.05693,
+   0.0993,
+   0.15831,
+   493,
+   389,
+   819,
+   531
+  ],
+  [
+   "relief",
+   1210,
+   0.09228,
+   0.10783,
+   0.11705,
+   498,
+   550,
+   803,
+   704
+  ],
+  [
+   "medallions",
+   923,
+   0.10685,
+   0.13543,
+   0.16718,
+   478,
+   706,
+   818,
+   795
+  ],
+  [
+   "opening",
+   4005,
+   -0.29397,
+   -0.202,
+   -0.07495,
+   504,
+   816,
+   807,
+   1174
+  ],
+  [
+   "shell right",
+   2199,
+   -0.28284,
+   -0.21766,
+   -0.11002,
+   729,
+   859,
+   802,
+   1072
+  ],
+  [
+   "cornice left",
+   6727,
+   0.10564,
+   0.20987,
+   0.31377,
+   242,
+   272,
+   471,
+   374
+  ],
+  [
+   "cornice right",
+   5423,
+   0.18779,
+   0.29361,
+   0.37801,
+   816,
+   271,
+   1036,
+   374
+  ],
+  [
+   "balustrade",
+   9848,
+   0.19326,
+   0.66769,
+   0.70516,
+   246,
+   83,
+   1029,
+   247
+  ],
+  [
+   "painting",
+   7308,
+   0.68221,
+   0.70648,
+   0.7395,
+   500,
+   42,
+   781,
+   354
+  ]
+ ],
+ "ref": {
+  "centre": [
+   -0.099206389,
+   1.64226894,
+   7.973649203
+  ],
+  "width": 3024,
+  "height": 4032,
+  "params": [
+   3343.994655386889,
+   1512.0,
+   2016.0,
+   0.05252900056233553
+  ],
+  "R": [
+   [
+    0.9999873992,
+    0.0018988882,
+    0.0046471197
+   ],
+   [
+    0.0021929103,
+    -0.9979407331,
+    -0.0641052597
+   ],
+   [
+    0.0045158213,
+    0.0641146426,
+    -0.9979323223
+   ]
+  ]
+ }
+}
