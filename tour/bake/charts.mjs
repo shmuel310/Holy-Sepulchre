@@ -5,7 +5,7 @@ import path from 'node:path'
 const {min,max,ceil,floor,sqrt,round}=Math
 const src=id=>'assets/'+id+'.webp'
 const pad=12
-function dim(head){
+export function dim(head){
  if(head.toString('ascii',0,4)!=='RIFF')throw new Error('expecting WebP')
  let word=head.toString('ascii',12,16)
  if(word==='VP8 ')return [head.readUInt16LE(26)&16383,head.readUInt16LE(28)&16383]

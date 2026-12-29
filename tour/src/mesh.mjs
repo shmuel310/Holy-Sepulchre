@@ -20,6 +20,27 @@ export function firstLevel(entry,source){
  let index=indices(initial,lc,source.subarray(split,end))
  return {packed,index}
 }
+// Optional motion buffer follows the ordinary high-resolution mesh.
+// It shares its vertex addresses. Decode offsets without an alignment
+// assumption, since compressed meshoptimizer streams are byte-packed.
+export function roomIndex(entry,source){
+ const {count,stop,stroll,ic}=entry
+ if(!stroll)return
+ if(stroll>source.byteLength||stroll<=stop+8)throw Error('Short room packet')
+ const data=new DataView(source.buffer,source.byteOffset+stop,stroll-stop)
+ const n=data.getUint32(0,true),size=data.getUint32(4,true)
+ if(n>ic||!n||n%3||!size||size%2||8+4*size>=data.byteLength)throw Error('Invalid room index length')
+ let total=0
+ const vis=new Uint32Array(size)
+ for(let i=0;i<size;i++){
+  const x=data.getUint32(8+4*i,true)
+  vis[i]=x
+  if(i&1){if(x%3)throw Error('Invalid region length');total+=x}
+  else if(x>=65536)throw Error('Unknown room mask')
+ }
+ if(total!==n)throw Error('Broken room index')
+ return {vis,index:indices(count,n,source.subarray(stop+8+4*size,stroll))}
+}
 export function fineLevel(entry,source,base){
  const {initial,count,ic,offset,faces,stop}=entry
  const nv=count-initial

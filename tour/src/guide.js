@@ -1,5 +1,11 @@
 import {cues} from './cues.mjs'
-import durations from './durations.json'
+import spokenTimes from './durations.json'
+import {readingTimes as chamberTimes} from './insideGuide.mjs'
+import {arcadeTimes} from './ringGuide.mjs'
+import {descentTimes} from './descentGuide.mjs'
+import {doorNote} from './timber.mjs'
+const readingTimes={[doorNote.id]:doorNote.length,...chamberTimes,...arcadeTimes,...descentTimes}
+const durations={...spokenTimes,...readingTimes}
 import {resource,bytes} from './engine.js'
 import {clamp} from './navigation.mjs'
 import {icon} from './icons.js'
@@ -20,7 +26,7 @@ export function toggle(btn,label,svg,on){
  if(svg&&!btn.querySelector('.i-'+svg))btn.innerHTML=icon(svg)
  if(on!==undefined)btn.setAttribute('aria-pressed',String(!!on))
 }
-export function createGuide(settings,{notify,goNext}){
+export function createGuide(settings,{notify,goNext,highlight=()=>{}}){
  const audio=new Audio()
  audio.preload='auto'
  let key=null,planned=0,ending=0,virtual=false
@@ -28,7 +34,7 @@ export function createGuide(settings,{notify,goNext}){
  let sourceKey=null,resumeAt=0,ready=null,generation=0
  const cache=new Map()
  function preload(id){
-   if(!durations[id]||cache.has(id))return cache.get(id)
+   if(!spokenTimes[id]||cache.has(id))return cache.get(id)
    let path='data/voice/'+id+'.mp3'
    let url=window.book?'':resource(path)
    // Keep these short clips seekable, even when served without range support.
@@ -43,11 +49,18 @@ export function createGuide(settings,{notify,goNext}){
   done=false;key=id
   if(!key||!durations[key])return
   totalTime=durations[id];cursor=+time||0
+  if(readingTimes[id]){
+   virtual=true
+   ready=null
+   resumeAt=0
+   update()
+   return
+  }
   resumeAt=cursor
   const current=id,stamp=++generation
   ready=preload(current).then(src=>{
     if(key!==current||stamp!==generation)return
-    if(audio.getAttribute('src')!==src){
+    if(audio.getAttribute('src')!==src||audio.error){
       sourceKey=current;audio.src=src;audio.load()
       if(resumeAt>0)audio.currentTime=resumeAt
       return
@@ -75,24 +88,31 @@ export function createGuide(settings,{notify,goNext}){
  function stop(){
   generation++;halt();key=null;cursor=0;totalTime=0;done=false;virtual=false
   $('#captions').hidden=true
+  highlight(null,-1)
+ }
+ // A device can disappear after play() resolves. Continue from the last
+ // displayed position. Some media engines jump currentTime to the end
+ // when reporting a failed output, even if several captions remain.
+ function continueReading(){
+  if(!key||virtual||done||!playing)return
+  virtual=true;planned++;audio.pause();resumeAt=0
+  start=performance.now()
+  notify('Audio unavailable · Showing captions')
+  tick()
  }
  function play(){
   if(!key||!durations[key])return
-  if(done||cursor>totalTime-.065){cursor=0;done=false;audio.currentTime=0}
+  if(done||cursor>totalTime-.065){cursor=0;done=false;if(!virtual)audio.currentTime=0}
   playing=true
   start=performance.now()
   if(virtual){tick();return}
   const n=++planned
-  Promise.resolve(ready).then(()=>{if(n===planned&&playing)return audio.play()}).catch(e=>{
+  Promise.resolve(ready).then(()=>{if(n===planned&&playing&&!virtual)return audio.play()}).catch(e=>{
     if(n!==planned||e.name==='AbortError')return
     if(e.name==='NotAllowedError'){
      playing=false;update()
      notify('Press play to hear the guide')
-    }else{
-     virtual=true;settings.cc=true;start=performance.now()
-     notify('Audio unavailable · Showing captions')
-     tick()
-    }
+    }else continueReading()
   })
   tick()
  }
@@ -102,7 +122,7 @@ export function createGuide(settings,{notify,goNext}){
   if(virtual){
     let t=performance.now();cursor+=(t-start)/1000;start=t
     if(cursor>=totalTime){ended();return}
-  }else if(audio.readyState>0&&sourceKey===key&&!resumeAt)cursor=audio.currentTime
+  }else if(!audio.error&&audio.readyState>0&&sourceKey===key&&!resumeAt)cursor=audio.currentTime
   update()
   raf=requestAnimationFrame(tick)
  }
@@ -130,40 +150,47 @@ export function createGuide(settings,{notify,goNext}){
     const label=$('#counter')
     const line=clock(t)+' / '+clock(totalTime)
     if(label.textContent!==line)label.textContent=line
-    toggle($('#narrate'),playing?'Pause narration':done?'Replay narration':'Play narration',playing?'pause':done?'reset':'play')
-    toggle($('#toggleCC'),settings.cc?'Hide captions':'Show captions','cc',settings.cc)
+    const labelText=virtual?'reading':'narration'
+    toggle($('#narrate'),(playing?'Pause ':done?'Replay ':'Play ')+labelText,playing?'pause':done?'reset':'play')
+    const cc=$('#toggleCC')
+    if(cc)cc.disabled=virtual
+    toggle(cc,virtual?'Showing timed text':settings.cc?'Hide captions':'Show captions','cc',settings.cc||virtual)
     toggle($('#toggleAuto'),settings.auto?'Turn off autoplay':'Turn on autoplay','auto',settings.auto)
   }
   const now=cues[key]?.filter(p=>p.time<=t).at(-1)
-  cap.hidden=!(settings.cc&&now&&scrub&&(!done||settings.auto))
+  const reading=virtual
+  cap.hidden=!((settings.cc||reading)&&now&&scrub&&(!done||settings.auto||reading))
   if(!cap.hidden&&cap.textContent!==now.line)cap.textContent=now.line
+  highlight(!done&&scrub&&now&&(playing||t>0)?key:null,now?cues[key].indexOf(now):-1)
  }
  function sound(){
   audio.muted=!!settings.muted
   toggle($('[data-go="sound"]'),settings.muted?'Unmute narration':'Mute narration',settings.muted?'mute':'volume',!settings.muted)
  }
- audio.addEventListener('ended',ended)
+ audio.addEventListener('error',()=>{if(key===sourceKey&&audio.error)continueReading()})
+ audio.addEventListener('ended',()=>{if(!virtual&&key===sourceKey&&audio.ended&&!audio.error)ended()})
  audio.addEventListener('loadedmetadata',()=>{
-  if(key&&sourceKey===key&&Number.isFinite(audio.duration)){
+  if(key&&!virtual&&sourceKey===key&&Number.isFinite(audio.duration)){
     totalTime=audio.duration
     audio.currentTime=resumeAt
     cursor=resumeAt;resumeAt=0;update()
   }
  })
  sound()
- return {get key(){return key},get duration(){return totalTime},get time(){return cursor},get position(){return position()},preload,get playing(){return playing},get ended(){return done},get pending(){return !!ending},get element(){return audio},prepare,pause,stop,play,seek,update,sound,
+ return {get key(){return key},get reading(){return virtual},get duration(){return totalTime},get time(){return cursor},get position(){return position()},preload,get playing(){return playing},get ended(){return done},get pending(){return !!ending},get element(){return audio},prepare,pause,stop,play,seek,update,sound,
  toggle(){if(playing)pause();else play()},
  restart(){seek(0);play()},
  auto(){clearTimeout(ending);ending=0;settings.auto=!settings.auto;update()},
  caption(){settings.cc=!settings.cc;update()},
  markup(id){
    if(!durations[id])return ''
-   return `<section class="audio" aria-label="Audio guide">
-     ${button('play','Play narration','play','round gold','id="narrate"')}
-     <div class="times"><input id="scrub" aria-label="Narration position" type="range" min="0" max="1000" step="1" value="0">
+   const read=!!readingTimes[id]
+   return `<section class="audio" aria-label="${read?'Timed reading':'Audio guide'}">
+     ${button('play',read?'Play reading':'Play narration','play','round gold','id="narrate"')}
+     <div class="times"><input id="scrub" aria-label="${read?'Reading position':'Narration position'}" type="range" min="0" max="1000" step="1" value="0">
       <span id="counter">0:00 / ${clock(durations[id])}</span></div>
      <div class="guide-function">
-     ${button('restart','Replay from start','reset')}${button('cc','Show captions','cc','','id="toggleCC"')}${button('auto','Turn on autoplay','auto','','id="toggleAuto"')}
+     ${button('detail','Inspect a detail','zoom','','id="inspect" aria-keyshortcuts="I" aria-haspopup="dialog"')}${button('restart','Replay from start','reset')}${read?'<span class="reading-tag">Text</span>':button('cc','Show captions','cc','','id="toggleCC"')}${button('auto','Turn on autoplay','auto','','id="toggleAuto"')}
      </div></section>`
   }
  }

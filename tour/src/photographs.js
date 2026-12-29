@@ -15,8 +15,11 @@ const collections=[
  }],
  ['The Rotunda',{
    'holy-women':'holy-women women-west women-south women-lamp women-letters women-mosaic women-mosaic-face women-oil lamp-wings women-arch women-crown women-edge women-path',
-   rotunda:'rotunda vault-south vault-west vault-eye ring-carving ring-shaft above',
-   panachranta:'panachranta ring-portico','syriac-chapel':'syriac syriac-vault syriac-wood syriac-paint',
+   rotunda:'rotunda vault-south vault-west vault-eye',
+   'arch-bays':'ring-portico ring-doors','pier-cross':'ring-shaft ring-lit ring-pier',
+   'leaf-capital':'ring-carving ring-arch ring-stone','twin-shafts':'ring-halves',
+   'above-edicule':'above ring-west',
+   panachranta:'panachranta','syriac-chapel':'syriac syriac-vault syriac-wood syriac-paint',
    'rock-tomb':'tomb-panel low-door kokhim'
  }],
  ['Franciscan chapels',{
@@ -31,9 +34,19 @@ const collections=[
    edicule:'edifice treasury aedicule-north aedicule-south flags-rotunda lantern aedicule-return aedicule-recess apostles attic archicon lamps',
    'coptic-chapel':'gate-west textile altarcloth west-painting coptic'
  }],
- ['Inside the Tomb',{
-   'chapel-of-the-angel':'angel pedestal carving passage',
-   tomb:'bench tomb relief inscription resurrection slabs'
+ ['Chapel of the Angel',{
+   'chapel-of-the-angel':'chapel-east passage',
+   'holy-light':'light-opening',
+   'stone-case':'pedestal under-glass case-side stone-approach',
+   'chapel-lamps':'angel angel-lamp lamp-oculus',
+   'myrrh-bearers':'door-register carving door-flank angel-palms'
+ }],
+ ['Burial chamber',{
+   tomb:'inside-arch bench tomb bench-return',
+   'tomb-marble':'slabs bench-wide table-centre bench-blue cloth-gold cloth-blue cloth-cream altar-corner red-cloth',
+   'three-images':'resurrection relief tomb-silver raised-figures bench-flowers above-tomb angel-crown',
+   'tomb-lamps':'lamp-rows lamp-order lamp-flute lamp-lower lamp-ribbon lamp-gold',
+   'year-1810':'inscription tomb-fisheye'
  }],
  ['The Catholicon',{catholicon:'choir choir-room triple gate-lamps choir-paving saint-gate choir-window',icons:'mary-gate cases-wall epitaphios paintings-wall',omphalos:'navel bowl inlay vigil',iconostasis:'royal curtain theotokos logos sunburst corona exedra stand eagle north-throne northern-bay south-throne southern-bay','catholicon-dome':'christ crossing pantocrator above-screen arches-ring western-field west-arch angel-west eastward'}],
  ['The north transept',{'arches-of-the-virgin':'north-shafts north-crown north-vault north-pier north-remnant','basket-capital':'north-basket north-acanthus north-impost','north-portico':'north-arcade north-bonds north-procession north-icons','north-aisle':'north-doors north-crossing north-aperture north-aisle'}],
@@ -78,6 +91,9 @@ for(const [location,group] of Object.entries({
  'north-gate':'north-flight north-angle cell-stair red-tiles blocked-entry three-arches gateway green-gate patriarchate-door grilles',
  cistern:'pavement south-run iron-lever canopies tank-cover old-cells limed-cells cistern dark-door',
  'monastery-bells':'cell-arches two-lights corner-vault old-groin groin four-bells',
+ 'incised-crosses':'carved-crosses worn-crosses lower-flight',
+ 'north-altar':'north-altar north-arch two-altars earlier-screen',
+ 'grotto-stair':'stair-bay grille niche lowest-stair',
  'three-nails':'three-nails rock-screen paint-fragment',
  'floor-mosaic':'mosaic-floor gate-mosaic peacock gazelles letters eight-points',
  'helena-dome':'lantern-h north-wing chapel-dome pend-h',

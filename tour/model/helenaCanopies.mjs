@@ -6,9 +6,9 @@ import {york,medal} from './helenaRail.mjs'
 import {projectArt,patera,leafScroll,vigil} from './ornament.mjs'
 const pale='ivory',chalk='dressed',core='crema',ecru='sugar',shallow='cloudstone'
 const metal='polished',brass='brass',light='chasedbrass',old='crownGold'
-const main={front:6.363,axis:.031,R:.869,r:.707,H:2.332,low:.239,side:1.198,depth:2.339,
+const main={front:6.363,axis:.031,R:.869,r:.707,H:2.332,low:.272,side:1.198,depth:2.339,
  top:3.784,shoulder:3.009,apex:3.814,drum:4.441,spire:5.432,orn:5.762}
-const little={front:6.611,axis:-5.189,R:.731,r:.563,H:2.132,low:.238,side:.904,depth:1.819,
+const little={front:6.611,axis:-5.189,R:.731,r:.563,H:2.132,low:.273,side:.904,depth:1.819,
  top:3.312,shoulder:2.819,apex:3.407,drum:4.308,spire:5.088,orn:5.391,small:true}
 // The gabled canopy and the low, flat canopy are distinct structures.
 // Coordinates relative to the vertical outer face, looking into the apse.

@@ -1,3 +1,4 @@
+import {saveSizes} from './mapSizes.mjs'
 import {layoutCharts} from './charts.mjs'
 import fs from 'node:fs'
 import zlib from 'node:zlib'
@@ -41,6 +42,51 @@ function book(area,part){
  return zoneFiles.get(id)
 }
 const masks=new Uint32Array(get('vis').buffer),patch=new Uint32Array(get('ids').buffer)
+// Optional room-specific motion index. Reuse vertices already in the
+// room packet and include it only where the view benefits. The first
+// download still uses the smaller universal index.
+const extraBase=process.env.ENRICHED||(process.env.MOVEMENT&&process.env.MOVEMENT+'-rich')
+const enhanced=extraBase&&fs.existsSync(extraBase+'.json')&&fs.statSync(extraBase+'.json').mtimeMs>=fs.statSync((process.env.MOVEMENT||'bake/scene')+'.json').mtimeMs?{
+ groups:JSON.parse(fs.readFileSync(extraBase+'.json')).groups,
+ ids:new Uint32Array(fs.readFileSync(extraBase+'.ids').buffer),
+ vis:new Uint32Array(fs.readFileSync(extraBase+'.vis').buffer),
+ lod:new Uint32Array(fs.readFileSync(extraBase+'.lod').buffer),
+ total:0,bytes:0
+}:null
+if(process.env.ENRICHED&&!enhanced)throw Error('Rebuild enhanced motion indices')
+function extra(zone,order,g,index){
+ if(!enhanced)return
+ const {groups,ids,vis,lod}=enhanced
+ const ref=groups[index]
+ if(!ref||ref.m!==g.m||g.i!==ref.i||ref.ic!==g.ic||g.v!==ref.v||ref.ri!==g.ri||ref.rc!==g.rc||ref.area!==g.area||ref.lc>ref.ic)
+  throw Error('Stale room geometry '+g.area+' '+g.m)
+ if(ref.lc===g.lc)return
+ if(g.part==='context'||ref.lc<g.lc)throw Error('Invalid supplementary room geometry')
+ const lists=new Map()
+ for(let j=ref.ri;j<ref.ri+ref.rc;j++){
+   const start=ids[j*2+1]*3,end=j+1<vis.length?ids[j*2+3]*3:lod.length
+   if(start===end)continue
+   let id=vis[j]
+   if(g.area==='chamber'&&/^(marguerite|orangeRose|goldBud|flowerStem|bouquetLeaf|chamberRose|votiveWax|flame|sprayPink|sprayIvory)$/.test(g.m))id|=1<<6
+   if(g.area==='cloister'&&(id&8192))id|=1
+   if(g.m==='roll'&&g.part==='roof')id&=~1
+   let a=lists.get(id)
+   if(!a){a=[];lists.set(id,a)}
+   for(let k=start;k<end;k++)a.push(order[lod[k]])
+ }
+ let offsets=[],indexData=new Uint32Array(ref.lc),i=0
+ for(let [flag,list] of lists){
+  offsets.push(flag,list.length)
+  indexData.set(list,i);i+=list.length
+ }
+ if(i!==ref.lc)throw Error('Incorrect motion stream '+g.m)
+ const body=E.encodeIndexBuffer(new Uint8Array(indexData.buffer),i,4)
+ const header=new Uint32Array([i,offsets.length,...offsets])
+ zone.put(new Uint8Array(header.buffer));zone.put(body)
+ enhanced.total+=i/3
+ enhanced.bytes+=header.byteLength+body.byteLength
+ return zone.size
+}
 const stats=new Float64Array(16)
 if(!process.env.NO_CHARTS)layoutCharts(geo,vertices,indices,patch,build)
 if(masks.length*2!==patch.length)throw new Error('Run visibility pass before packing')
@@ -77,6 +123,9 @@ for(const g of groups){
   let first=patch[z*2+1]*3,last=z+1===masks.length?lod.length:patch[z*2+3]*3
   if(first>=last)continue
   let flag=masks[z]
+  // Small leaves and wax wicks can fall between the visibility probes.
+  // The whole burial chamber fits in the visitor's near field.
+  if(area==='chamber'&&/^(marguerite|orangeRose|goldBud|flowerStem|bouquetLeaf|chamberRose|votiveWax|flame|sprayPink|sprayIvory)$/.test(m))flag|=1<<6
   if(part==='context'){
     flag|=1
     if(area==='gardens'){
@@ -135,16 +184,20 @@ for(const g of groups){
  const mark=zone.put(flags)
  if(initial<count)zone.put(E.encodeVertexBuffer(fine,count-initial,16))
  const faces=zone.put(E.encodeIndexBuffer(new Uint8Array(idx.buffer),ic,4))
- details.push({area,part,m,center,scale,us,count,ic,start,split,end,lc:g.lc,initial,vis,packet:zone.id,offset:mark,faces,stop:zone.size,
+ const stop=zone.size
+ const stroll=extra(zone,order,g,details.length)
+ details.push({area,part,m,center,scale,us,count,ic,start,split,end,lc:g.lc,initial,vis,packet:zone.id,offset:mark,faces,stop,stroll,
   lo,hi})
 }
 console.log('Movement triangles',Array.from(stats))
+if(enhanced)console.log('In-room motion index',enhanced.total,'faces',enhanced.bytes,'bytes before gzip')
 const names=[...new Set(details.flatMap(({m})=>{
  const t=textures[m],k=t.chart||(t.texture==='plain'?'grain':t.texture)
  return [k,(t.art||t.plant?'grain':k)+'N']
 }))]
 const columns=Math.ceil(Math.sqrt(names.length)),tile=128
 const files=names.map(name=>(name.startsWith('surface/')?build+'/data/':'assets/')+name+'.webp')
+saveSizes(names,files)
 const rows=[names.length,tile,columns].join(' ')+'\n'+files.join('\n')
 const hash=createHash('sha256').update(rows.replaceAll(build+'/data/','dist/data/'))
 for(const file of files)hash.update(fs.readFileSync(file))

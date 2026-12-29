@@ -6,7 +6,8 @@ import {cutRing} from './geom.mjs'
 // Section through the inner lining of the modern vault. The independent
 // network of photographs gives a family of possible profiles. This one
 // follows the section and the visible line of the rim at about 34 m.
-export const lining={Y:20.638,R:10.622,H:13.063,O:2.168,base:21.836}
+import {lining} from './observations.mjs'
+export {lining}
 const {Y,R,H,O,base}=lining, archCrown=25.308
 const phi=y=>Math.asin((y-Y)/H)
 const f=(a,b,d=0)=>[(R-d)*sin(a)*cos(b),Y+(H-d)*sin(b),(R-d)*cos(a)*cos(b)]

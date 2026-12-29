@@ -1,7 +1,9 @@
-import {PI,tau,rad,sin,cos,sqrt,atan2,hypot,abs,max,min,ceil,floor,pow,mix,clamp,rand,pick,plus,minus,mul,interp,unit,crossP,UP,group,ring,link,tint,tag,zone,uv,grain,grid,quad,tri,box,block,plane,panel,tube,cyl,profile,rod,sphere,disk,ellipsoid,coil,poly,halo,lamp} from './geom.mjs'
+import {skin,cutRing,PI,tau,rad,sin,cos,sqrt,atan2,hypot,abs,max,min,ceil,floor,pow,mix,clamp,rand,pick,plus,minus,mul,interp,unit,crossP,UP,group,ring,link,tint,tag,zone,uv,grain,grid,quad,tri,box,block,plane,panel,tube,cyl,profile,rod,sphere,disk,ellipsoid,coil,poly,halo,lamp} from './geom.mjs'
 import {arc,archPt,archRise,archBand,archWall,tympanum,mould,scallop,frame,windowArch,column,baluster,railing,cruciform,lintel,barrel,groin,cornice} from './arch.mjs'
 import {candelabrum,candleTray,iconFrame,votive,marbleFloor} from './fixtures.mjs'
-import {shrineWest,ports,boundary as edge} from './measures.mjs'
+import {lanternBand,lanternRoof,upperCollar,baseCollar,upperRadius,upperSpring,upperRise} from './onion.mjs'
+import {ventRoof} from './chapelVault.mjs'
+import {shrineWest,ports,boundary as edge,lantern,footProfile} from './measures.mjs'
 import {chambers,aperture} from './chambers.mjs'
 import {projectArt,leafScroll,patera,seasonedFrame,vigil,altarCandle,posy} from './ornament.mjs'
 // Georgopoulos et al. (2017, p.488), envelope approx. 8.30 × 5.50 × 6.70 m,
@@ -198,10 +200,10 @@ function chapelSkin(){
  }
  // Paving is inside the balustrade. The eastern parapet has no solid
  // facing behind the shafts (the observer sees the Rotunda between them).
- poly('column',edge,5.421,5.601)
- poly('wash',edge,5.267,5.424)
- // Rear core held back from the inner revetments and the two passages.
- poly('inner',[[-3.953,-.601],[-3.187,-2.153],[-1.862,-2.42],[-.677,-2.422],[-.627,-1.762],[-3.308,-1.421],[-3.623,-.574],[-3.473,.951],[-2.964,1.714],[-.61,1.522],[-.631,2.437],[-1.82,2.409],[-3.186,1.991],[-3.923,.744]],.023,5.512)
+ ventRoof()
+ // The octagonal upper chamber overhangs the rear casing by a half metre.
+ poly('inner',[[-3.953,-.601],[-3.187,-2.153],[-1.862,-2.42],[-.677,-2.422],[-.627,-1.762],[-3.308,-1.421],[-3.623,-.574],[-3.473,.951],[-2.964,1.714],[-.61,1.522],[-.631,2.437],[-1.82,2.409],[-3.186,1.991],[-3.923,.744]],.023,2.86)
+ poly('inner',[[-3.935,-.579],[-3.137,-2.091],[-1.849,-2.382],[-.552,-2.327],[-.588,-1.819],[-2.832,-1.849],[-3.644,-.648],[-3.56,.592],[-2.923,1.583],[-.621,1.549],[-.622,2.365],[-1.845,2.333],[-3.149,1.929],[-3.909,.744]],2.853,5.512)
 }
 
 import {belt,outerEntry} from './shrine.mjs'
@@ -211,12 +213,25 @@ function cupola(){
  // 6, 8, 8.8 and 12 m identified in Georgopoulos et al. (2017, fig. 8).
  // Fig. 6 gives the open arches. Both are perspectives, so the lower boom
  // and the parapet have been adjusted against a photograph (lantern.py).
- group(-1.881,0,.012,0,()=>{
-  cyl('peach',0,5.601,0,1.838,.242,60,'B')
-  profile('column',0,0,0,[[5.823,1.851],[5.891,1.806],[5.966,1.741],[5.989,1.701],[6.022,1.692],[6.096,1.693],[6.121,1.621],[6.148,1.599]],60)
-  disk('floor',0,6.148,0,1.598,60)
-  disk('lead',0,6.156,0,.918,48)
-  for(let r of [1.366,1.603])tube('rosa',0,6.134,0,r,r-.051,.092,60)
+ group(lantern[0],0,lantern[1],0,()=>{
+  // A circular opening within a square kerb is clear in the 2010 roof view.
+  // Its connection to the narrow eye in the laser model is conjectural.
+  profile('column',0,0,0,footProfile.slice(0,9),60)
+  disk('floor',0,6.148,0,1.599,60,true,.682)
+  disk('lead',0,6.156,0,.918,72,true,.201)
+  for(let j=0;j<4;j++)group(0,0,0,j*PI/2,()=>{
+    box('rail',0,6.181,.259,.571,.052,.053)
+    box('bronzeplate',0,6.207,.265,.578,.006,.047)
+  })
+  disk('rail',0,6.208,0,.262,72,true,.2)
+  tube('rail',0,6.154,0,.227,.233,.054,64,'',0,tau,true)
+  lamp(0,5.883,0,.195,.151,[.887,.911,1])
+  for(let r of [1.366,1.603]){
+    skin(()=>tube('rosa',0,6.134,0,r,r-.051,.092,60))
+    tube('rosa',0,6.149,0,r-.092,r-.122,.077,60,'',0,tau,true)
+    disk('rosa',0,6.226,0,r-.051,60,true,r-.122)
+    cutRing(0,6.149,0,.077,r-.108,r-.026,60)
+  }
   const R=1.456,step=PI/6,A=step*.5
   ring(0,0,0,R,12,(i)=>{
    // Angular arrises, tall bevels below the impost and a square footing.
@@ -251,13 +266,22 @@ function cupola(){
    }
   })
   disk('column',0,7.974,0,1.574,60,false)
-  profile('peach',0,0,0,[[7.932,1.578],[7.954,1.647],[8.015,1.66],[8.056,1.675,'honey'],[8.062,1.691],[8.127,1.691],[8.173,1.642],[8.198,1.642]],72)
+  profile('peach',0,0,0,baseCollar,72)
   for(let z of [8.198,8.561])disk('peach',0,z,0,1.633,72,z<8.3)
   cyl('iron',0,8.039,0,1.076,.682,36)
-  profile('honey',0,0,0,[[8.551,1.592],[8.56,1.661],[8.602,1.655],[8.621,1.622],[8.648,1.628],[8.664,1.668],[8.707,1.686],[8.751,1.635],[8.796,1.617]],72)
+  profile('honey',0,0,0,upperCollar,72)
+  // A separate vaulted soffit appears inside the upper drum in the
+  // transverse section. Lining and thickness remain estimates. The
+  // roof cone above is closed and outside the public visitor route.
+  disk('iron',0,upperSpring,0,upperRadius,72)
+  grid('pewter',96,18,(s,t)=>{
+    const a=s*tau,b=t*PI/2,p=upperRadius*cos(b),h=upperSpring+upperRise*sin(b)
+    return [[p*sin(a),h,p*cos(a)],unit([-sin(a)*cos(b)/upperRadius,-sin(b)/upperRise,-cos(a)*cos(b)/upperRadius]),s*tau*upperRadius,t*2.3]
+  },true)
+  disk('iron',0,10.336,0,1.648,72)
   // The metalwork UVs are referenced to the central bay of Gary Todd's
   // 2018 photograph. The deformation is sampled at each profile station.
-  const bands=[[8.747,1.607,640],[8.82,1.637,624],[8.927,1.596,607],[9.013,1.551,592],[9.156,1.391,578],[9.222,1.368,571],[9.286,1.391,559],[9.329,1.452,551],[9.412,1.41,529],[9.461,1.507,515],[9.539,1.553,496],[9.671,1.597,463],[9.81,1.626,431],[9.963,1.632,399],[10.109,1.61,370],[10.226,1.578,345],[10.321,1.546,331]]
+  const bands=lanternBand
   function point(index,s,t,eps=0){
      let [y,R,Y]=bands[index],[y1,r1,Y1]=bands[index+1]
      let a=(s-.5)*step,r=mix(R,r1,t)+eps,c=cos(a),b=sin(a)
@@ -294,8 +318,9 @@ function cupola(){
   })
   ring(0,10.244,0,1.59,92,()=>box('forged',0,0,0,.052,.061,.065))
   // Stepped copper rolls and convex fold edges on a tapered roof.
-  const cone=[[10.27,1.523],[10.329,1.676],[10.399,1.681],[10.471,1.506],[10.583,1.375],[10.737,1.152],[10.908,.922],[11.066,.74],[11.267,.557],[11.402,.42],[11.545,.313],[11.674,.24],[11.797,.179],[11.881,.14],[11.937,.143]]
-  profile('pewter',0,0,0,cone,72)
+  const cone=lanternRoof
+  skin(()=>profile('pewter',0,0,0,cone,72))
+  profile('iron',0,0,0,cone.map(([h,r])=>[h,r-.047]),72,0,tau,true)
   ring(0,0,0,0,18,()=>{
     coil('roll',cone.slice(1).map(([h,r])=>[0,h,r+.004]),.013,6)
     coil('roofedge',cone.slice(2,11).map(([h,r])=>[.019,h,r+.002]),.006,4)
@@ -310,9 +335,6 @@ function cupola(){
   }
   for(let a of [0,PI/2,PI,1.5*PI])lamp(2.799*sin(a),9.185,2.798*cos(a),1.674,1.461,[1,.883,.745])
  })
- disk('iron',.574,5.619,.731,.214,16)
- disk('iron',.574,5.619,.156,.214,16)
- for(let f of [-1,1])box('ivory',2.265,5.65,f*1.249,.539,.09,.789)
 }
 import {coptic} from './coptic.mjs'
 export function edicule(){group(-shrineWest,0,0,0,()=>{

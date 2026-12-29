@@ -1,34 +1,44 @@
-# Church of the Holy Sepulchre | Handoff
-28 December 2026 · Edition 3 · Jerusalem
+# Church of the Holy Sepulchre · Jerusalem
 
-See the [README](README.md) for local viewing, offline HTML export and build instructions. Open the [illustrated report](docs/progress.html) from your checkout with the local server running on its default port. The [measurement report](studies/entrances/measurement-report.html) also works offline.
+**Fourth edition · 29 December 2026**
 
-## What visitors can use
+[Open the tour](https://shmuel310.github.io/Holy-Sepulchre/) · [Inside the Edicule](https://shmuel310.github.io/Holy-Sepulchre/#edicule?tour=inside) · [Below the church](https://shmuel310.github.io/Holy-Sepulchre/#eastern-stair?tour=below) · [The two chambers in section](https://shmuel310.github.io/Holy-Sepulchre/#cutaway-lengthwise)
 
-The model includes the exterior, city context, entrance court, principal chapels, Edicule chambers, lower levels, rooftop courtyard and cutaways. There are 67 viewpoints, including 61 with walking access. Five itineraries draw on 30 stops with synthesised English narration, about eight minutes of speech and 99 timed captions. The gallery contains 525 unique photographic sources.
+Run `node tour/serve.mjs` locally with Node.js 24. See [README.md](README.md) for setup and [the illustrated report](docs/progress.html) for comparisons.
 
-The full-detail browser model contains 9,660,066 triangles. Movement starts with 1,564,461 triangles. The remaining detail loads by area. Both editions use the same geometry. Mouse, keyboard, touch controls, floor-plan links, a ruler, seated viewing height and fixed views are available. Press P for the plan, H for help or C for captions. The source README explains startup and rebuilding.
+## What changed
 
-## Evidence and limits
+The Edicule has a revised Chapel of the Angel, central case, low passage, vaulted burial chamber, bench, window onto the rock and lamp assemblies. Fifteen lamps hang in the chapel and 43 in the chamber. An adjustable longitudinal cut runs through both rooms. Toggle furnishings to see the underlying surfaces. The gallery above the Rotunda, the south entrance, the route to St Helena and the lower stair have also been revised. The gallery and some stair links are virtual. The seated viewpoint changes eye height and makes no claim about physical access.
 
-The reconstruction uses William Harvey's structural survey, Charles Coüasnon's architectural study, the published 1.20 m horizontal section by Lampropoulos and colleagues, NTUA documentation and licensed photographs. The gallery and survey panels identify the sources and assumptions. The model represents multiple dates, including photographs taken before and after restoration. It does not establish today's arrangement of every furnishing or a fully surveyed record.
+The site has 86 viewpoints, including 80 for walking and six exterior views, seven floor plans, seven guided routes, 33 synthesised English recordings, 20 timed readings and 170 caption cues. The complete visit links all voiced stops. The other itineraries include readings such as the stone case. There are 564 photographic references. The full-detail browser mesh has 13,393,046 triangles. A lighter mesh is used for movement, and 11 detail packets load by area.
 
-The two local photogrammetric checks compared 931,088 points at the south façade and 64,458 at the Edicule entrance with the full-detail mesh. Median differences in depth were 2.1 cm and 2.5 cm respectively. About 5% differed by more than 14 cm. The underlying photographs also informed reconstruction. These figures cannot establish accuracy elsewhere or replace independent survey controls. The in-app ruler reports model distances. No comprehensive registered laser scan of the entire church was available.
+Press **P** for the plan, **V** for a panorama, **I** to inspect a detail, **T** to measure, **C** for captions and **H** for controls. On a small main-floor plan, zoom to reveal additional labels or use the complete stop list. Press **[** and **]** for the previous and next stops. Open the menu to change the eye height or use fixed views.
 
-## Checks completed on the saved build
+## How much confidence to place in the measurements
 
-- The standing and seated camera checks stayed on the walking surface at 164,328 positions on 82 links in both directions.
-- A 1,978-view geometry comparison guided repairs to the movement mesh. The camera could previously see through some ceiling blocks near the Prison of Christ. The repaired doorway was then inspected in the browser.
-- The complete and northern itineraries were exercised with audio and caption checks. Audio seeking, automatic advancement and resuming after leaving a stop were verified.
-- The floor plan was checked at 11 viewport sizes, including horizontal and vertical model measurements. The photo browser was checked for duplicate entries and forward and backward navigation.
-- Each single-file edition was served as one document in Chromium and then disconnected. Walking, plan jumps, rooftop access, a northern route change, reference photos and both depth overlays worked with no outside file requests or reported application errors. The environment disallowed direct file navigation. Physical phone performance and other browsers remain unverified.
+The model draws on William Harvey’s structural survey, Charles Coüasnon’s architectural study, published horizontal sections, NTUA documentation, Moshe Caine’s 3D records and photographs from several dates. The source register and studies in the tour distinguish published measurements, dimensions taken from the model and inferred parts. Lighting, some furnishings, decoration, occluded surfaces, the city context and connections between levels remain interpretive. Dates span restoration work.
 
-## Resume from here
+The following results measure agreement with data used to build and align the model. Each row is local. Depth differences along photographic rays and distances to the nearest triangle answer different questions. The latter include the furnishings. All distances in the table are millimetres.
 
-The next task is to finish the inside of the Edicule. The current release already has a walkable Chapel of the Angel and burial chamber. The independent study of the doorway is ahead of the integrated model.
+| Area and source | Measure | Matched samples | Median | 95th percentile |
+| --- | --- | ---: | ---: | ---: |
+| South façade | Absolute depth difference | 931,088 | 21.4 | 140.0 |
+| Edicule exterior, east face | Absolute depth difference | 64,458 | 25.0 | 139.1 |
+| Low passage surround | Absolute depth difference | 193,232 | 3.7 | 45.5 |
+| St Helena, photographic point cloud | Distance to surface | 2,711,072 | 23.4 | 223.9 |
+| St Helena, iPad LiDAR | Distance to surface | 3,000,000 | 86.7 | 318.9 |
 
-1. Start from edition 3. Leave the existing live site and offline copies intact while working in a separate build directory. See the project README.
-2. Read the [doorway study notes](studies/edicule/README.md). Five partially overlapping photographs yielded 497 sparse points on the carved surround. The paired depth samples contain redundant observations and outliers. Inspect their support, mask occlusions and reconstruct only the reliably observed sculpture. Preserve the actual narrow opening and its changing headroom.
-3. Revise the central pedestal, carved lintel, openings, lamps, silver relief and marble bench in `tour/model/chambers.mjs`. Model the glazed rock opening on the south wall opposite the bench, using the restoration photograph cited in the [photograph credits](studies/edicule/CREDITS.md) for visual reference only. Keep inferred portions labelled.
-4. Recheck the 1.20 m plan, door clearances and both eye heights. Rebuild illumination, the movement and detail geometry, and the affected stills. Re-validate the photograph register, measurement studies and guided routes before replacing any release.
-5. For a survey-grade request, obtain a documented, licensed scan or field-control network with known datum, dates and tolerances. Register the model, then check independent points held out of the fit and report residuals by part of the building.
+At the outer Edicule entrance 254 samples had no matching intersection. At the low door the median was 2.9 mm for the 159,594 samples used to model the relief and 23.8 mm for the 33,638 excluded observations. Both groups share the same image alignment. At St Helena, the median for the lower stair section was 8.1 mm in the photographic record and 245.1 mm in the mobile scan. The mobile scan’s northern column section became less consistent after revision, with a median of 116.4 mm against 109.6 mm before.
+
+**No independent control survey establishes a tolerance for the church as a whole.** The ruler measures the reconstruction. Do not use these results for construction, conservation work, surveying or physical access decisions.
+
+## Verification and follow-up
+
+- The standing and seated route tests sampled 212,424 positions on 106 links in both directions. All seven itineraries were exercised at desktop and phone sizes, including captions and changes of stop.
+- Comparing full-detail browser vertices with their floating-point source gave a 0.682 mm root mean square displacement and a 0.301 mm 95th percentile over 11,008,015 vertices. The maximum of 9.410 mm was in the surrounding city. These figures measure encoding changes only. All 13,393,046 triangles retained their winding and connectivity.
+- The GLB passed the Khronos validator without errors or warnings. The export excludes 25 duplicate triangles on the carved door and contains 13,393,021 triangles. The Blender 4.3.2 import was checked with the scripted camera movement in both directions.
+- Layout tests covered 11 plan sizes. Further checks covered horizontal and vertical measurements, both one-metre bars, keyboard navigation, focus restoration and automated accessibility checks. Real screen readers and sustained performance on a physical phone remain unverified.
+- In a clean Chromium profile with 20 Mbps download and 55 ms simulated latency, the opening image took 0.84 s at 390 × 844 and 1.96 s at 1440 × 900. The first guided stop appeared in 2.06 and 3.02 s respectively. Full 3D controls became available after 12.6 and 13.8 s. Direct links to the burial chamber and Edicule displayed their initial views in 1.66 and 1.45 s. These are single runs on a four-core cloud machine using software rendering. They cannot predict a particular visitor’s device.
+- Chromium 156, WebKit 26.5 and Firefox 153 each played and sought through all 33 tracks using a virtual audio output. Firefox and WebKit also completed desktop and phone-size walkthroughs from the south courtyard through the entrance, into the burial chamber and on to the cutaway. The 3D and 360° guides switched to timed text after a simulated output failure. The first panorama was checked on screen before and after turning the view.
+- The offline tests verified the embedded files, served one document to Chromium and then disconnected it. Direct file navigation was unavailable in the managed browser. Some mobile file previews disable scripts. In that case use the hosted tour or a local server.
+

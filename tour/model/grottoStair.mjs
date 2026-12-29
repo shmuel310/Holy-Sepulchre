@@ -6,11 +6,11 @@ import {withSeed} from './geom.mjs'
 import {bed} from './helenaWalls.mjs'
 import {leafScroll,patera} from './ornament.mjs'
 import {vessel} from './helenaChandelier.mjs'
-import {stepX,stairInner as zi,stairOuter as zo,stairEnd as stop} from './grottoFrame.mjs'
+import {stepX,stepLevel,stairInner as zi,stairOuter as zo,stairEnd as stop} from './grottoFrame.mjs'
 import {chapelY,caveY} from './belowFrame.mjs'
 const stone='coquina',face='dressed',trim='tufa',soft='shellstone',old='rubblebed',joint='bedjoint'
 const dark='blackiron',glint='chasedbrass',brass='bronze',handle='polished',glass='spot'
-const count=stepX.length,low=caveY-chapelY,H=-low/count,half=PI*.5
+const count=stepX.length,low=caveY-chapelY,half=PI*.5
 const x0=1.245,fh=1.227,xi=6.574
 // The first step starts before the parapet, with the right side
 // returning outward at the wider landing. The seam around a slab of
@@ -19,7 +19,7 @@ function stairs(){
  for(let i=0;i<count;i++){
     const x=stepX[i],X=stepX[i+1]??stop+.273
     const a=i<3?3.558:3.566,b=i<3?5.476:5.858
-    let y=-i*H
+    const y=stepLevel[i],H=y-stepLevel[i+1]
     const edge=.008,dip=.0079
     const m=pick(['honeyflag','sienna','crema','honeyflag','tufa'])
     const wear=(t,s)=>-dip*(sin(PI*t)**2+.146*sin(PI*5*t))*((1-s)**1.113)
@@ -35,7 +35,7 @@ function stairs(){
     }))
     if(i===count-1)break
     const start=x-.0046,end=X-.0114,w=end-start
-    const joints=i===2?[a,4.48,b]:i===13?[a,4.339,5.112,b]:[a,b]
+    const joints=i===2?[a,4.48,b]:i===11?[a,4.339,5.112,b]:[a,b]
     for(let j=1;j<joints.length;j++){
       let l=joints[j-1]+.0006,r=joints[j]-.0006
       uv(rand(),rand(),()=>tint(rand(.913,1.074),()=>grid(m,joints.length===2?19:9,5,(s,t)=>{
@@ -117,6 +117,7 @@ function cheeks(){
     [5.211,-.968,5.661],[5.438,-1.012,5.647],[5.999,-1.012,5.638],
     [6.268,-1.113,5.61],[6.438,-1.163,5.601],[6.458,-1.212,5.272],
     [6.629,-1.214,5.252],[8.115,-2.083,5.281],[8.351,-2.109,5.321],[8.371,-2.109,5.817]]
+    for(const p of path)p[1]+=.39*clamp((p[0]-.91)/7.634)
     for(let i=1;i<path.length;i++){
        let p=path[i-1],q=path[i]
        rod(handle,p,q,.0164,10,.0164,true)

@@ -10,7 +10,7 @@ import {projectArt,seasonedFrame,altarCandle} from './ornament.mjs'
 // two open niches are given as approximately five feet deep. Positions,
 // headroom, irregular edges and buried parts are necessarily estimates.
 // The later floor and only the visible part of the chamber are shown.
-const deep=5*.3048
+import {nicheDepth as deep} from './observations.mjs'
 function strata(x,y,z){
   return .0198*cos(x*7.33+z*3.6+y*3.884)+.0141*cos(y*12.689-z*8.396+6*x)+
     .0081*sin(y*38.986+z*25.706+x*14.29)+.0039*sin(75.46*x+50*y-34*z)

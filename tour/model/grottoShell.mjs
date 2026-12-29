@@ -3,7 +3,7 @@ import {arc,archPt,archRise,archBand,archWall,tympanum,mould,scallop,frame,windo
 
 import {withSeed,cutRecord} from './geom.mjs'
 import {bed} from './helenaWalls.mjs'
-import {u0,v0,angle,apseToNorth,northToApse,globalXZ,glassPath,inGrotto} from './grottoFrame.mjs'
+import {u0,v0,angle,apseU,apseV,apseSkew} from './grottoFrame.mjs'
 const plaster='coquina',rock='ochrerock',mortar='rubblebed',ore='underledge',cut='pedestalBase'
 const PI2=PI*.5
 // Coordinate-coherent distortion across adjacent faces. The wide planes,
@@ -37,8 +37,8 @@ function tiles(){
   const x=.407*i+.01
   for(let j=-8;j<14;j++){
     const z=.398*j-.139
-    if(x>-.927&&z>-1.68&&z<1.244)continue
-    if(x>0&&z<-1.944||x>.991&&z>1.611)continue
+    if(x>-.591&&z>-1.991&&z<1.118)continue
+    if(x>0&&z<-2.012||x>.991&&z>1.611)continue
     const w=.4057,d=.3967,h=rand(-.00065,.00065)
     const m=pick(palette)
     uv(rand(),rand(),()=>tint(rand(.861,1.046),()=>grid(m,4,4,(s,t)=>{
@@ -53,8 +53,8 @@ function tiles(){
 function north(){
  const r=.913,s=1.864,q=.097
  const joint='oldgrout'
- archWall(joint,0,-.088,-.273,3.008,3.303,.542,r,s+.088,q,32,'B')
- block(rock,-1.269,1.23,-.066,3.213,-.65,-.519,'B')
+ archWall(joint,0,-.088,-.365,3.008,3.303,.73,r,s+.088,q,32,'B')
+ block(rock,-1.269,1.23,-.066,3.213,-.864,-.762,'B')
  for(let f of [-1,1]){
     let x=f*(r+.104),y=0
     while(y<s-.024){
@@ -97,7 +97,7 @@ function north(){
  for(let f of [-1,1])courses(f<0?-3.062:1.15,f<0?-1.15:2.117,-.026,3.124)
  courses(-3.093,2.181,3.113,face)
  // The blocked arch shows rough masonry through a surviving lower coat.
- group(0,0,-.499,0,()=>{
+ group(0,0,-.69,0,()=>{
     courses(-.978,.977,.059,2.976)
     block(joint,-1.009,.994,-.02,2.965,-.024,.024,'BT')
     surface('burn',(s,t)=>[mix(-.946,.948,s),mix(-.04,1.116+.119*cos(7*s)+.253*sin(PI*(s+.067))+.126*sin(16*s),t),.091+.022*sin(PI*t)*cos(7*s)],1.994,1.444,false,.651)
@@ -178,10 +178,14 @@ function vault(){
 function upperShell(){
  // A second body behind the visible surfaces connects the coarse
  // and full detail meshes continuously around the crown of the apse.
+ group(apseU,0,apseV,apseSkew,()=>{
  block(mortar,-.279,.421,5.736,8.183,-2.319,2.048,'B')
  surface('burn',(s,t)=>[-.373+.018*sin(17*s+.42),mix(5.798-.844*abs(s-.464)*2,8.119,t),mix(1.833,-2.149,s)],3.994,2.452,true,.433,.093)
  block('coquina',-.077,.452,3.571,6.106,1.294,2.035,'TB')
  block('coquina',-.103,.626,-.131,5.932,-2.317,-1.54,'TB')
+ })
+ // Close the changing line at the south shoulder up to the cut rock.
+ block(mortar,-.566,.431,1.717,6.312,1.242,2.011,'B')
  // The western end of the ceiling passes over the narrow throat of the stair.
  group(u0,0,v0,angle,()=>{
     north()
@@ -194,9 +198,9 @@ function upperShell(){
 // is [x, z, height at the arris, x and z at the back, soffit height].
 // The ledge turns in sharply at the stair and ends in a broad pier.
 const bank=[
-  [.133,1.783,1.851,.793,1.717,1.526],
-  [-.546,1.878,1.973,.774,2.942,1.674],
-  [-.934,1.927,2.117,.786,4.828,1.562],
+  [-.194,1.561,1.91,.793,1.717,1.526],
+  [-.676,1.657,1.957,.774,2.942,1.674],
+  [-1.073,1.892,2.174,.786,4.828,1.562],
   [-1.793,2.432,2.312,-1.354,4.934,1.569],
   [-2.598,2.796,2.511,-2.495,5.106,1.681],
   [-2.871,2.531,2.744,-3.445,5.167,1.945],
@@ -226,7 +230,7 @@ function scarp(){
      const r=clamp((y-3.421)/2.47)
      let e=clamp(1-(j+s)*.21)
      // Over the apse the rock approaches the crown of the arch.
-     return [x+shift*.517,y,max(j<=1?1.634-.284*r:-4.38,z+shift-.41*r*e+.064*cos(2*x+y)*r)]
+     return [x+shift*.517,y,max(j<=1?1.457-.243*r:-4.38,z+shift-.41*r*e+.064*cos(2*x+y)*r)]
    }
    surface(rock,slab,w+abs(b[2]-a[2])*.53,6.916-at(.5,2),false,.818,.061)
    surface(ore,corner,max(w,W),D,true,.927,.054)

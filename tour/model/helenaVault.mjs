@@ -243,7 +243,7 @@ export function crossVaults(){
        let Z=j===2?7.146:zCrown[+(j>0)]+.411
        const tops=[j===4?X+.036:X,i===4?Z+.017:Z,j===0?X+.074:X,i===0?Z+.064:Z]
        const e=.021
-       web(x[i]-e,x[i+1]+e,z[j]-e,z[j+1]+e,tops,through?7.384:7.217)
+       web(x[i]-e,x[i+1]+e,z[j]-e,z[j+1]+e,tops,through?7.227:7.056)
     }
     // Each square at the spring is formed from several courses.
     for(let i of [1,3])for(let j of [1,3]){

@@ -3,10 +3,16 @@ import {arc,archPt,archRise,archBand,archWall,tympanum,mould,scallop,frame,windo
 
 import {cutRing,cutDome,withSeed} from './geom.mjs'
 import {drumX as X,drumZ as Z,drumR as R,drumSpring as b} from './helenaFrame.mjs'
+import {chapelY} from './belowFrame.mjs'
+import {yardLevel} from './roofFrame.mjs'
 import {chapelUV} from './helenaPhotos.mjs'
 // Central figure facing the entry. Disk radius is proportional to meridian
 // angle, so the polar region of the texture keeps its full resolution.
 const painted='redOchre',red='deepOchre',sand='sugar',ebony='charcoal'
+// Keep the court datum fixed as the chapel pavement is refined.
+// The reveal joins the two height systems at the inner grille.
+export const yard=8.523
+const lift=yardLevel-yard-chapelY
 const rOut=3.186,innerSill=8.024,innerArch=9.587,outSill=8.962,outArch=9.432
 const innerW=.566,outerW=.498,innerP=0,outerP=.082
 const d6=PI/6,N=108
@@ -71,6 +77,7 @@ function bands(){
 }
 const yawOutside=-.05945
 function reveal(){
+ const {outSill,outArch}=opening()
  // In the exterior registration the openings lead the painted ribs by
  // 3.4 degrees. Each reveal splays to the measured outer station at
  // the iron bar. The thickness at the foot follows the rise of the court.
@@ -82,7 +89,7 @@ function reveal(){
  const points=(t,stage)=>{
    let w=[innerW,.516,outerW][stage]
    let [x,y]=arc(w,[innerP,.081,outerP][stage],t)
-   return pt(x,[innerArch,9.481,outArch][stage]+y,stage)
+   return pt(x,[innerArch,9.481+lift,outArch][stage]+y,stage)
  }
  for(let i=0;i<20;i++){
    let a=i/20,b=a+.05
@@ -90,7 +97,7 @@ function reveal(){
  }
  for(let s of [-1,1]){
    let a=pt(s*innerW,innerSill,0),p=pt(s*innerW,innerArch,0)
-   let v=pt(.516*s,innerSill,1),f=pt(.516*s,9.481,1),w=pt(.516*s,outSill,1)
+   let v=pt(.516*s,innerSill,1),f=pt(.516*s,9.481+lift,1),w=pt(.516*s,outSill,1)
    let g=pt(s*outerW,outSill,2),q=pt(s*outerW,outArch,2)
    if(s<0){
      quad(sand,p,f,v,a,.15);quad('dressing',f,q,g,w,.15)
@@ -101,11 +108,13 @@ function reveal(){
  quad('chalk',pt(-innerW,innerSill,0),pt(-.516,innerSill,1),pt(.516,innerSill,1),pt(innerW,innerSill,0),.16)
  group(0,0,0,yawOutside,glass)
 }
+function opening(){return {outSill:outSill+lift,outArch:outArch+lift}}
 function glass(){
+ const {outSill}=opening()
  block('chalk',-.529,.529,8.014,outSill,2.833,2.957,'B',.19)
  block('grout',-.514,.514,outSill-.206,outSill,2.938,3.162,'B',.228)
  block('ash',-.527,.527,8.051,outSill-.203,2.925,3.157,'BT',.284)
- const h=9.449
+ const h=9.449+lift
  // Plain lower lights and a semicircle within the pointed outer arch.
  let w=.513
  group(0,0,2.919,PI,()=>{
@@ -144,7 +153,6 @@ export function innerCupola(){
 // engaged shafts and the masonry cylinder use a separate reconstruction.
 // Six registrations, from five images. The original exposures and
 // the UV unfolding are described in bake/drum.cpp and bake/yard.cameras.
-export const yard=8.523
 const base=yard-.259,band=10.345,outerAngle=Math.asin(outerW/rOut)
 function masonryBay(i){
  const m='drumSkin'
@@ -337,14 +345,14 @@ export function outerCupola(photograph){
    ring(0,0,0,0,6,(i,a)=>pilaster(i,a,photograph),yawOutside)
    group(0,-.107,0,0,coping)
    rind()
-   cutRing(0,7.549,0,8.074-7.549,2.241,rOut,N)
+   cutRing(0,7.549-lift,0,8.074-7.549,2.241,rOut,N)
    for(let j=0;j<6;j++){
      let a=j*2*d6+yawOutside*.58
-     cutRing(0,8.074,0,10.186-8.074,R-.01,rOut,21,a-d6+outerAngle,2*(d6-outerAngle))
-     cutRing(0,8.074,0,outSill-8.074,2.844,rOut,13,a+d6-outerAngle,2*outerAngle)
+     cutRing(0,8.074-lift,0,10.186+lift-8.074,R-.01,rOut,21,a-d6+outerAngle,2*(d6-outerAngle))
+     cutRing(0,8.074-lift,0,outSill+lift-8.074,2.844,rOut,13,a+d6-outerAngle,2*outerAngle)
    }
    cutRing(0,10.186,0,.46,R,rOut,N)
-   cutDome(0,10.538,0,2.919,2.913,R,b-10.538,2.41,N)
+   cutDome(0,10.538,0,2.919,2.913,R,b-10.538-lift,2.41,N)
  }))
 }
 

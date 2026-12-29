@@ -1,13 +1,17 @@
 // Interpretive copy and camera positions are editable independently of the mesh.
 // pos, look and route vertices use the same local metre frame as model/geom.mjs.
 import {inShrine} from '../model/measures.mjs'
+import {descentRoute,lowerStops,setDescentGuide} from './descentGuide.mjs'
+import {arcadeReadings} from './ringGuide.mjs'
+import {inside,insideRoute} from './insideGuide.mjs'
+import {doorNote} from './timber.mjs'
 import {northGuide} from './northGuide.mjs'
 const originalGuide=[
  {id:'roofscape',nearby:['lead-roofs','north-roofs','cupola','bell','deir-es-sultan'],title:'The two domes',side:'Above the Old City',type:'orbit',pos:[55,53,76],look:[12,18.32,4],fov:37,focus:[1,31,5],photo:'roofs',ref:'harvey',
  text:'Look for two domes on the skyline. The larger one stands above the Tomb. The smaller one belongs to the Greek Orthodox choir. Between them lies a story of building and rebuilding that stretches back to the fourth century.'},
  {id:'courtyard',title:'The south courtyard',side:'Entrance · Parvis',pos:[20.218,1.682,43.714],look:[19.994,8.962,23.1],fov:64,focus:[19.933,6.343,24.37],photo:'front',ref:'guide',
  text:'Welcome to the Church of the Holy Sepulchre. Here in Jerusalem, Christians remember the crucifixion, burial and resurrection of Jesus. Take a moment to look at the two arches ahead. Only one doorway still opens into the church.'},
- {id:'portals',title:'The twin portals',side:'South façade',pos:[19.272,1.682,33.424],look:[19.514,4.534,23.4],fov:62,focus:[22.564,3.017,22.921],photo:'arch',ref:'harvey',
+ {id:'portals',nearby:['west-leaf','courtyard','ladder'],title:'The twin portals',side:'South façade',pos:[19.272,1.682,33.424],look:[19.514,4.534,23.4],fov:62,focus:[22.564,3.017,22.921],photo:'arch',ref:'harvey',
  text:'Follow the zigzag carving around the two arches. The door on the right was sealed in the late twelfth century. Pilgrims now enter through the opening on the left. As we cross the threshold, watch the bright paving give way to the dim light of the entrance hall.'},
  {id:'ladder',title:'The Immovable Ladder',side:'South façade · Upper windows',type:'orbit',pos:[19.677,12.536,31.698],look:[22.384,11.913,23.285],fov:41,focus:[22.58,11.622,24.458],photo:'ladder',ref:'guide',
  text:'There is a wooden ladder on the ledge beneath the right window. A ladder appears here in an engraving from 1728. It has become a symbol of the Status Quo, the arrangements that govern how the Christian communities share this church.'},
@@ -19,11 +23,11 @@ const originalGuide=[
  text:'The two chapels on Calvary stand side by side. Here in the Latin chapel, the mosaic recalls the nailing of Jesus to the cross. For pilgrims following the Way of the Cross through Jerusalem, this is the eleventh station.'},
  {id:'chapel-of-adam',title:'Chapel of Adam',side:'Below Calvary',pos:[29.377,1.678,14.571],look:[34.698,1.921,14.984],fov:52,focus:[34.417,1.641,14.991],photo:'adam',ref:'chapels',nearby:['rock-window','calvary','stone-of-unction'],
  text:'We are back at entrance level, directly beneath Calvary. Behind the altar, a window reveals a fissure in the rock. An early Christian tradition placed the burying of Adam here, linking the story of creation with the crucifixion.'},
- {id:'rotunda',nearby:['panachranta','syriac-chapel','holy-women','magdalene'],title:'The Rotunda',side:'Anastasis · West end',pos:[3.805,1.702,6.583],look:[-.37,22.83,-.218],fov:72,focus:[-3.16,27.587,-2.99],photo:'rotunda',ref:'couasnon',
+ {id:'rotunda',nearby:['arch-bays','above-edicule','panachranta','syriac-chapel','holy-women','magdalene'],title:'The Rotunda',side:'Anastasis · West end',pos:[3.805,1.702,6.583],look:[-.37,22.83,-.218],fov:72,focus:[-3.16,27.587,-2.99],photo:'rotunda',ref:'couasnon',
  text:'Look up between the great supports to the circle of daylight at the crown of the dome. Twelve groups of golden rays spread out across the vault. The Greek name for this space is Anastasis, meaning resurrection.'},
  {id:'edicule',title:'The Edicule',side:'Rotunda · East entrance',pos:[10.94,1.909,.04],look:[3.29,3.663,.021],fov:68,focus:[4.665,4.128,0],photo:'edifice',ref:'ntua',
  text:'The word Edicule means little house. This marble shrine shelters the remains of a rock-cut tomb. After the fire of 1808, the shrine was rebuilt. In 2017 a conservation team from Athens completed a major restoration, freeing it from a frame of iron supports.'},
- {id:'chapel-of-the-angel',title:'Chapel of the Angel',side:'Edicule · Outer chamber',pos:[3.349,1.678,.013],look:[.31,1.302,0],fov:76,focus:[1.435,1.064,0],photo:'carving',ref:'shrine',
+ {id:'chapel-of-the-angel',title:'Chapel of the Angel',side:'Edicule · Outer chamber',pos:[3.349,1.676,.013],look:[.31,1.302,0],fov:76,focus:[1.435,1.064,0],photo:'carving',ref:'shrine',
  text:'The first chamber takes its name from the angel in the Gospel account of the empty tomb. The pedestal holds what tradition identifies as a fragment of the stone that closed the entrance. Beyond it, the passage becomes so low that visitors have to stoop.'},
  {id:'tomb',title:'The burial chamber',side:'Edicule · Inner chamber',pos:[-1.794,1.602,.55],look:[-2.062,1.19,-.94],fov:83,focus:[-1.992,.809,-.617],photo:'bench',ref:'shrine',
  text:'On the right as you enter, marble covers a bench cut into the rock. Christians venerate this as the place where Jesus was laid. During conservation in 2016, the team briefly lifted the covering and documented the limestone beneath. We will pause here.'},
@@ -37,9 +41,9 @@ const originalGuide=[
  text:'This Franciscan chapel recalls a tradition that the risen Christ appeared to his mother. The episode is absent from the four Gospels. Its place here shows how centuries of devotion have shaped the rooms of the church.'},
  {id:'eastern-stair',nearby:['derision','division','longinus'],title:'The eastern stair',side:'Ambulatory',pos:[45.301,1.678,3.504],look:[51.694,-.286,5.593],fov:65,focus:[48.591,.471,5.076],ref:'chapels',more:['gibson','crosses'],photo:'stair',
  text:'The path curves behind the sanctuary to a stair cut down into the eastern part of the complex. Look at the small crosses on the walls beside the steps. These marks preserve traces of earlier visitors to the church.'},
- {id:'saint-helena',nearby:['floor-mosaic','helena-dome','khachkar','finding-of-the-cross','deir-es-sultan'],title:'Chapel of St Helena',side:'Lower level · Armenian chapel',pos:[62.132,-2.917,5.761],look:[70.677,-.884,5.591],fov:72,focus:[68.354,-1.713,5.691],more:['gibson','harvey','helenastudy','photostudy'],photo:'helena',ref:'chapels',
+ {id:'saint-helena',nearby:['floor-mosaic','helena-dome','khachkar','finding-of-the-cross','deir-es-sultan'],title:'Chapel of St Helena',side:'Lower level · Armenian chapel',pos:[62.132,-3.33,5.761],look:[70.677,-1.297,5.591],fov:72,focus:[68.354,-2.126,5.691],more:['gibson','harvey','helenastudy','photostudy'],photo:'helena',ref:'chapels',
  text:'Four columns rise from the floor of this Armenian chapel. Although we are well below the entrance, a small dome brings daylight down from the roof. This chapel is also dedicated to Saint Gregory the Illuminator. A second stair leads still deeper.'},
- {id:'finding-of-the-cross',nearby:['three-nails','saint-helena'],title:'Finding of the Cross',side:'Lowest level · Grotto',pos:[78.798,-6.548,11.173],look:[83.177,-5.617,8.119],fov:64,focus:[82.197,-6.502,8.851],more:['gibson','harvey'],photo:'finding',ref:'chapels',
+ {id:'finding-of-the-cross',nearby:['three-nails','saint-helena'],title:'Finding of the Cross',side:'Lowest level · Grotto',pos:[78.798,-6.548,11.173],look:[82.412,-5.617,8.085],fov:70,focus:[81.48,-6.502,8.88],more:['gibson','harvey','photostudy'],photo:'finding',ref:'chapels',
  text:'Here the masonry gives way to exposed rock. Tradition associates this place with Helena, the mother of Emperor Constantine, and the discovery of the cross. Think back to the two domes above. The church joins their open, light-filled spaces to this small underground chapel.'}
 ]
 // Independently visitable places with illustrated notes. A visitor can
@@ -75,13 +79,13 @@ export const fieldNotes=[
  {id:'longinus',title:'Chapel of St Longinus',side:'North-east apse · Greek Orthodox',pos:[43.502,1.678,-5.779],look:[47.114,2.691,-10.281],fov:67,focus:[46.392,2.638,-9.782],photo:'longinus',ref:'chapels',nearby:['division','derision','eastern-stair'],more:['harvey'],
  summary:'The central painting shows the Crucifixion behind a row of hanging lamps.',
  text:'Christian tradition gives the name Longinus to the soldier who pierced Christ’s side with a spear. The painting wraps around the curved end of the northern chapel in three parts. Look through the little white pillars beneath the altar table. The open space distinguishes it from the Chapel of the Derision.'},
- {id:'floor-mosaic',title:'The mosaic pavement',side:'St Helena · West aisle',pos:[64.398,-2.917,5.213],look:[67.061,-4.442,5.492],fov:55,focus:[67.132,-4.581,5.572],photo:'mosaic-floor',ref:'gibson',nearby:['helena-dome','khachkar','saint-helena'],more:['photostudy'],
+ {id:'floor-mosaic',title:'The mosaic pavement',side:'St Helena · West aisle',pos:[64.398,-3.33,5.213],look:[67.061,-4.855,5.492],fov:55,focus:[67.132,-4.994,5.572],photo:'mosaic-floor',ref:'gibson',nearby:['helena-dome','khachkar','saint-helena'],more:['photostudy'],
  summary:'Follow a winding vine around a field of tiny buildings.',
  text:'In the border, a bird stretches its neck between scrolling tendrils. Find a round frame between the peacock and the gazelle. A church fills the space. How many different roof shapes can you see? The artist Hava Yoffe used small pieces of stone to make this modern pavement. The mosaic is one of the most recent layers above the old quarry.'},
- {id:'helena-dome',title:'The little dome',side:'St Helena · North aisle',pos:[67.899,-2.917,2.036],look:[68.369,2.953,5.587],fov:68,focus:[68.298,6.787,5.599],photo:'chapel-dome',ref:'harvey',nearby:['roof-light','khachkar','floor-mosaic','saint-helena'],more:['helenastudy'],
+ {id:'helena-dome',title:'The little dome',side:'St Helena · North aisle',pos:[67.899,-3.33,2.036],look:[68.369,2.54,5.587],fov:68,focus:[68.298,6.374,5.599],photo:'chapel-dome',ref:'harvey',nearby:['roof-light','khachkar','floor-mosaic','saint-helena'],more:['helenastudy'],
  summary:'Six windows light the chapel from a courtyard overhead.',
  text:'Trace an arch from one column to the next. Above it, painted triangles fill the corners of the square and curve inward to carry a circular wall. Architects call these surfaces pendentives. The arched windows in the wall above them open onto the roof of the church. The chandelier hangs from the centre of the dome.'},
- {id:'khachkar',title:'The Armenian cross stone',side:'St Helena · North wall',pos:[68.154,-2.917,1.468],look:[68.282,-3.121,-.729],fov:65,focus:[68.282,-3.121,-.729],photo:'khachkar',ref:'khachkar',nearby:['helena-dome','floor-mosaic','saint-helena'],more:['photostudy'],
+ {id:'khachkar',title:'The Armenian cross stone',side:'St Helena · North wall',pos:[68.154,-3.33,1.468],look:[68.282,-3.534,-.729],fov:65,focus:[68.282,-3.534,-.729],photo:'khachkar',ref:'khachkar',nearby:['helena-dome','floor-mosaic','saint-helena'],more:['photostudy'],
  summary:'A carved cross rises from a wheel of interwoven strands.',
  text:'This upright stone is a khachkar. The Armenian word joins khach, cross, with kar, stone. Follow the two curling stems up from the roundel to the arms of the cross. Now follow the inscription as it turns the corners of the stone. The photograph lets you see the fine work of the carver in the shallow relief.'},
  {id:'three-nails',title:'The cross and three nails',side:'Grotto · Beside the altar',pos:[82.5179,-6.548,12.6994],look:[84.2618,-8.094,11.7544],fov:47,focus:[84.262,-8.093,11.754],photo:'three-nails',ref:'gibson',nearby:['finding-of-the-cross','saint-helena'],more:['harvey'],
@@ -192,21 +196,37 @@ export const fieldNotes=[
 ]
 // Preserve the permanent order used by the plan, hash links and camera tools.
 // Narration is independent of whether a stop also has extended field notes.
-export const stops=[...originalGuide,...fieldNotes]
+export const stops=[...originalGuide,...fieldNotes,...inside,...arcadeReadings,...lowerStops,doorNote]
+setDescentGuide(stops)
+export const descentReadings=stops.filter(s=>s.reading&&s.descent)
+for(let s of inside){
+ s.speech=s.lines.join(' ')
+ s.shrine=true
+}
+for(let k of insideRoute){
+ const i=insideRoute.indexOf(k),s=stops.find(x=>x.id===k)
+ const near=insideRoute.slice(Math.max(0,i-1),i+2).filter(id=>id!==k)
+ if(k==='edicule')near.unshift('rotunda')
+ if(k==='year-1810')near.push('tomb','chapel-of-the-angel')
+ if(k==='tomb')near.push('chapel-of-the-angel')
+ s.nearby=near
+}
 for(const s of fieldNotes)if(northGuide[s.id])s.speech=northGuide[s.id].lines.join(' ')
-export const narrated=[...originalGuide,...fieldNotes.filter(s=>s.speech)]
-for(const stop of stops)if(['edicule','chapel-of-the-angel','tomb','coptic-chapel'].includes(stop.id)){
+export const narrated=[...originalGuide,...fieldNotes.filter(s=>s.speech&&!s.reading),...inside.filter(s=>!s.reading)]
+for(const stop of stops)if(stop.shrine||['edicule','chapel-of-the-angel','tomb','coptic-chapel'].includes(stop.id)){
  for(let key of ['pos','look','focus'])stop[key]=inShrine(stop[key])
 }
 export const previewLayout={columns:8,rows:Math.ceil(stops.length/8),width:252,height:168}
 export const byId=Object.fromEntries(stops.map((s,index)=>[s.id,{...s,index}]))
 const north=['magdalene','noli-me-tangere','pipe-organ','apparition','bronze-stations','arches-of-the-virgin','basket-capital','north-portico','chapel-of-the-bonds','carved-doorway','prison-of-christ','prison-grille']
-const complete=originalGuide.flatMap(s=>s.id==='apparition'?north:[s.id])
+const complete=originalGuide.flatMap(s=>s.id==='apparition'?north:s.id==='chapel-of-the-angel'?[s.id,'holy-light','chapel-lamps','myrrh-bearers']:[s.id])
 export const tours=[
  {id:'guide',title:'The essential tour',detail:'From the courtyard to the Tomb and the chapels below',cover:'courtyard',photo:'court',stops:[1,2,4,5,7,8,9,10,11,13,16,17,18]},
- {id:'architecture',title:'Reading the architecture',detail:'Domes, portals and the layers of the church',cover:'roofscape',photo:'roofs',stops:[0,3,1,2,8,9,13,14,17]},
+ {id:'architecture',title:'Reading the architecture',detail:'From the south portals to the arches and gallery of the Rotunda',cover:'roofscape',photo:'roofs',stops:[0,3,1,2,'west-leaf',8,...arcadeReadings.map(s=>s.id),9,13,14,17],readings:true},
  {id:'chapels',title:'Chapels and communities',detail:'Eight places of prayer across the complex',cover:'saint-helena',photo:'helena',stops:[5,6,7,12,15,13,17,18]},
  {id:'north',title:'The northern chapels',detail:'From the Franciscan organ to the Chapel of the Bonds',cover:'magdalene',stops:north},
+ {id:'inside',title:'Inside the Edicule',detail:'From the Holy Light opening to the date above the Tomb',cover:'myrrh-bearers',stops:insideRoute,readings:true},
+ {id:'below',title:'Below the church',detail:'Two staircases, the Armenian chapel and the rock of the grotto',cover:'helena-dome',photo:'chapel-dome',stops:descentRoute,readings:true},
  {id:'complete',title:'The complete visit',detail:'Every narrated stop, from roofscape to grotto',cover:'rotunda',photo:'rotunda',stops:complete}
 ].map(it=>({...it,stops:it.stops.map(i=>typeof i==='number'?stops[i].id:i)}))
 export const byTour=Object.fromEntries(tours.map(t=>[t.id,t]))

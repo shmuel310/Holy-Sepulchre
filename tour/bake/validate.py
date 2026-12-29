@@ -4,12 +4,13 @@ import numpy as np,json,csv,sys,subprocess,os
 from pathlib import Path
 out=Path(os.environ.get('REPORT','bake/quality'))
 out.mkdir(exist_ok=True,parents=True)
-def sample(east):
- k='eastface' if east else 'portico'
+def sample(k):
+ east=k!='portico'
+ low=k=='lowdoor'
  target=out/k
  s=json.loads(Path('src',k+'.json').read_text())
  ref=s['ref']
- cloud=Path(os.getenv('DATA_DIR','../research'))/('study/release/edicule.ply' if east else 'portico/release/south-entrance.ply')
+ cloud=Path(os.getenv('DATA_DIR','../research'))/('inner/release/low-door.ply' if low else 'study/release/edicule.ply' if east else 'portico/release/south-entrance.ply')
  eye=ref['centre']
  dst=str(target)+'.hits'
  if '--reuse' not in sys.argv:
@@ -37,7 +38,7 @@ def sample(east):
     q=len(a)
     err=np.abs(a)
     p=np.percentile(err,[50,90,95])
-    return dict(region=name,total=n,pairs=q,miss=n-q,bias=np.median(a),median=p[0],rms=np.sqrt(np.mean(a*a)),p90=p[1],p95=p[2],max=err.max(),within10cm=np.mean(err<=.10))
+    return dict(region=name,total=n,pairs=q,miss=n-q,bias=np.median(a),median=p[0],rms=np.sqrt(np.mean(a*a)),p90=p[1],p95=p[2],max=err.max(),within10cm=np.mean(err<=.10),within10mm=np.mean(err<=.010))
  data=[stats('all',np.ones_like(hit))]
  boxes=[]
  W=1280
@@ -48,6 +49,11 @@ def sample(east):
  rect=[['lower jambs',.21,4.36],['lintels',4.36,4.99],['lower arches',4.99,8.64],['ledge and masonry',8.64,10.21],['ladder',10.21,12.37],['windows',12.37,14.88],['upper arches',14.88,18.51],['cornice',18.51,20.08]]
  if not east:
     for name,a,b in rect:data.append(stats(name,(y>=a)&(y<b)))
+ if low:
+    used=np.fromfile(cloud.with_name('retained.u8'),'u1')
+    assert len(used)==s['total'] and used.sum()==s['retained'] and used.max()==1
+    data.append(stats('used for shaping',used>0))
+    data.append(stats('excluded from shaping',used==0))
  def report(row):return {key:round(float(val),7) if type(val)!=str and type(val)!=int else val for key,val in row.items()}
  data=[report(row)for row in data]
  print(k,data[0],flush=True)
@@ -59,7 +65,6 @@ def sample(east):
  # for the colour plot. Store aggregated tiles so no frame has to be
  # reconstructed from the full cloud on demand.
  from scipy.stats import binned_statistic_2d
- from scipy.ndimage import maximum_filter
  width=510;height=round(width*ref['height']/ref['width'])
  def agg(keep,what,attr):
     return binned_statistic_2d(v[keep],u[keep],what[keep],attr,bins=(height,width),range=((0,1),(0,1))).statistic
@@ -76,12 +81,13 @@ def sample(east):
     Path(file).write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('!IIBBBBB',width,height,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(d.tobytes(),9))+chunk(b'IEND',b''))
  palette=['1C756C','7FB698','F1CA7A','D68343','A23B2F','6F60B4']
  rgba=np.zeros((height,width,4),np.uint8)
- bins=np.digitize(median,[.02,.05,.1,.2])
+ thresholds=[.002,.005,.01,.05] if low else [.02,.05,.1,.2]
+ bins=np.digitize(median,thresholds)
  bins[(missing>0)&(count==0)]=5
  for j,c in enumerate(palette):
     mask=((count>0)|(missing>0))&(bins==j)
     rgba[mask,:]=[*bytes.fromhex(c),255]
  png(str(target)+'.png',rgba)
- return dict(total=int(len(src)),boxes=boxes,rows=data,colors=palette,grid=[width,height])
-profiles={k:sample(k=='eastface')for k in ['portico','eastface']}
+ return dict(total=int(len(src)),boxes=boxes,rows=data,colors=palette,grid=[width,height],thresholds=thresholds)
+profiles={k:sample(k) for k in (['lowdoor'] if '--door' in sys.argv else ['portico','eastface','lowdoor'])}
 with open(out/'compare.json','w')as f:json.dump(profiles,f,indent=1)

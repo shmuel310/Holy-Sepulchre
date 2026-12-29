@@ -4,6 +4,8 @@ import {armenia} from './armenia.mjs'
 import {rotundaTop} from './dome.mjs'
 import {westEnd} from './syria.mjs'
 import {stores,paving} from './newstores.mjs'
+import {galleryWalk} from './rotundaGallery.mjs'
+import {lofts} from './rotundaLofts.mjs'
 import {arcade} from './arcade.mjs'
 function outer(){
  paving()
@@ -87,6 +89,6 @@ function outer(){
  })
 }
 export function rotunda(){
- zone('rotunda',()=>{arcade();outer();stores()})
+ zone('rotunda',()=>{arcade();outer();stores();lofts();galleryWalk()})
  rotundaTop()
 }

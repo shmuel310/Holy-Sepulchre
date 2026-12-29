@@ -1,7 +1,8 @@
 import {zone,withSeed,group,tag,lamp} from './geom.mjs'
 import {descent} from './easternStair.mjs'
 import {crossingArches,crossVaults} from './helenaVault.mjs'
-import {innerCupola} from './helenaCupola.mjs'
+import {yardLevel} from './roofFrame.mjs'
+import {innerCupola,yard} from './helenaCupola.mjs'
 import {helenaSupports} from './helenaShaft.mjs'
 import {helenaFloor} from './helenaFloor.mjs'
 import {chapelWalls} from './helenaWalls.mjs'
@@ -15,7 +16,7 @@ import {caveRail} from './grottoRail.mjs'
 import {caveAltar} from './grottoAltar.mjs'
 import {helenaX,helenaZ} from './ambulatoryFrame.mjs'
 import {chapelY,caveY} from './belowFrame.mjs'
-import {grottoX,grottoZ,skew} from './grottoFrame.mjs'
+import {grottoX,grottoZ,skew,apseU,apseV,apseSkew} from './grottoFrame.mjs'
 import {terrace} from './cloister.mjs'
 function chapel(){
    helenaFloor()
@@ -35,7 +36,7 @@ function chapel(){
    lamp(6.641,3.7,0,5.7,2.31,[1,.795,.497])
 }
 function grotto(){
-   caveAltar()
+   group(apseU,0,apseV,apseSkew,caveAltar)
    tag('furnish',caveRail)
    caveShell()
    lamp(-2.042,2.216,1.459,.621,1.38,[1,.931,.809])
@@ -43,7 +44,7 @@ function grotto(){
 }
 export function lower(){
  withSeed(2476,()=>{
-   zone('cloister',()=>group(helenaX,chapelY,helenaZ,0,()=>tag('cover',terrace)))
+   zone('cloister',()=>group(helenaX,yardLevel-yard,helenaZ,0,()=>tag('cover',terrace)))
    zone('helena',()=>{
       descent()
       group(helenaX,chapelY,helenaZ,0,chapel)

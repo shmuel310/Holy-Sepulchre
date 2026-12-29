@@ -1,5 +1,9 @@
 // Start times in seconds, set against the edited narration.
+import {doorNote} from './timber.mjs'
 import {narrated} from './stops.mjs'
+import {descentReadings} from './stops.mjs'
+import {arcadeReadings} from './ringGuide.mjs'
+import {inside,insideGuide} from './insideGuide.mjs'
 import {northGuide} from './northGuide.mjs'
 const times=[
  [0,2.72,5.94,10.08],
@@ -22,9 +26,9 @@ const times=[
  [0,4.32,10.13,14.26],
  [0,3.74,10.98,13.34]
 ]
-export const cues=Object.fromEntries(narrated.map((s,i)=>{
- const starts=northGuide[s.id]?.times||times[i]
- const lines=(s.speech||s.text).split(/(?<=\.) /)
+export const cues=Object.fromEntries([...narrated,...inside.filter(s=>s.reading),...arcadeReadings,...descentReadings,doorNote].map((s,i)=>{
+ const starts=s.times||insideGuide[s.id]?.times||northGuide[s.id]?.times||times[i]
+ const lines=s.lines||insideGuide[s.id]?.lines||(s.speech||s.text).split(/(?<=\.) /)
  if(lines.length!==starts?.length)throw Error('Check the captions for '+s.id)
  return [s.id,starts.map((time,j)=>({time,line:lines[j]}))]
 }))

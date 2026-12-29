@@ -786,11 +786,11 @@ function approach(){
 }
 export function outerEntry(){
  group(datum,0,0,PI/2,()=>{
-  approach();mouth()
+  tag('apron',approach);mouth()
   for(let f of [-1,1])tablet(f)
   for(let i=0;i<4;i++)twist(i)
   parapetEast();soffitIcon();silverPanel();medallions();lightCrown();pelmet()
-  for(let f of [-1,1]){greatCandle(f);otherCandles(f)}
+  tag('apron',()=>{for(let f of [-1,1]){greatCandle(f);otherCandles(f)}})
   lamp(0,3.587,1.813,2.11,1.187,[1,.796,.627])
   lamp(-1.89,4.37,2.292,1.063,1.064,[1,.811,.732])
   lamp(1.872,4.447,2.074,1.177,1.091,[1,.829,.754])

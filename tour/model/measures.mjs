@@ -19,7 +19,15 @@ export const slab=trace([[337,584],[785,507],[826,750],[353,819]])
 export const pedestal=asMetres([1365,795])
 export const colonnettes=trace([[1050,609],[1105,434],[1282,407],[1498,410],[1687,428],[1720,615],[1716,969],[1684,1154],[1500,1184],[1286,1186],[1112,1150],[1052,973]])
 export const innerWall=trace([[1036,701],[1036,658],[1081,479],[1163,399],[1649,401],[1737,478],[1737,670],[1740,913],[1736,1113],[1643,1195],[1165,1197],[1076,1116],[1034,922],[1033,882]])
-export const tombWall=trace([[829,751],[785,507],[329,583],[355,815],[375,985],[397,1016],[858,944],[861,885]])
+// The skins in chamberLining.mjs are mounted between consecutive
+// arrises in this polygon. The little returns are visible even in plan.
+// First and last vertices are the two edges of the low doorway.
+export const tombWall=trace([
+ [829,751],[817,696],[828,693],[800,547],[792,549],[785,507],
+ [329,583],[334,615],[325,618],[348,761],[356,759],[365,814],
+ [353,816],[375,985],[388,983],[395,1014],
+ [430,1009],[433,1025],[600,997],[599,984],[657,976],[661,990],[824,965],[822,949],
+ [857,944],[855,915],[870,912],[864,885]])
 export const passage=trace([[829,751],[1036,705],[1033,882],[864,885]])
 // The three separate amber areas shown at 1.20 m. The visitor can compare
 // these with the printed plate. Do not interpret as a volumetric rock survey.
@@ -72,27 +80,195 @@ export const gateColumns=trace([[1982,1402],[1985,1095],[2000,497],[1998,161]])
 // Two slanting channels from fig. 2 and the exposed N1 wall in fig. 6.
 // In plan the openings differ in width at either face. The centre heights,
 // taper and shallow second external recesses are photographic estimates.
+// The north inner oval is anchored by the two reverse views, with its
+// horizontal diameter constrained by the printed section. See eastWall.
 // Stations are [x,y,z,horizontal radius,vertical radius] in world metres.
 export const ports=[
- {side:-1,inside:[2.386,1.382,-1.651,.132,.169],outside:[2.643,1.444,-2.559,.187,.221],recess:3.291},
- {side:1,inside:[2.405,1.396,1.752,.129,.174],outside:[2.568,1.436,2.537,.181,.214],recess:3.301}
+ {side:-1,inside:[2.376,1.328,-1.651,.116,.153],outside:[2.643,1.444,-2.559,.187,.221],recess:3.291},
+ {side:1,inside:[2.393,1.339,1.752,.114,.156],outside:[2.568,1.436,2.537,.181,.214],recess:3.301}
 ]
 export function portCuts(y){
- let cuts=[]
+ const cuts=[]
  for(let {side,inside:a,outside:b} of ports){
-   const ends=[]
-   for(let [x,h,z,w,r] of [a,b]){
-     if(Math.abs(y-h)>=r)continue
-     let dx=w*Math.sqrt(1-((y-h)/r)**2)
-     ends.push([[x-dx,z],[x+dx,z]])
+   // A horizontal section may intersect only part of the sloping bore.
+   let lo=0,hi=1
+   for(let f of [1,-1]){
+     let c=f*(y-a[1])-a[4],d=f*(y-b[1])-b[4]
+     if(c>=0&&d>=0){hi=-1;break}
+     if(c>0)lo=Math.max(lo,c/(c-d))
+     if(d>0)hi=Math.min(hi,c/(c-d))
    }
-   if(ends.length===2){
-     const [i,j]=ends
-     // Small setback avoids tangencies at the outside and the angled facets.
-     let z0=side<0?-1.756:1.879,z1=side<0?-2.55:2.529
-     cuts.push([[i[0][0],z0],[i[1][0],z0],[j[1][0],z1],[j[0][0],z1]])
+   if(hi-lo<.001)continue
+   const north=[],south=[]
+   for(let i=0;i<=10;i++){
+     let t=lo+(hi-lo)*(.5-.5*Math.cos(i*Math.PI/10))
+     const coord=k=>a[k]+(b[k]-a[k])*t
+     const dx=coord(3)*Math.sqrt(Math.max(0,1-((y-coord(1))/coord(4))**2))
+     const z=coord(2)+side*(.016-.025*t)
+     north.push([coord(0)-dx,z])
+     if(dx>.00001)south.push([coord(0)+dx,z])
    }
+   cuts.push([...north,...south.reverse()])
  }
  return cuts
 }
 
+// The vault springs at different levels at the east (0) and west (1)
+// ends. Interpolate the crown and the two jamb lines in the same frame
+// as the barrel surface in doorway.mjs.
+const spring=t=>1.121-.052*t, rise=t=>.285+.025*t
+export function passageHeight(s,t){
+ return spring(t)+rise(t)*Math.sqrt(Math.max(0,1-(s*2-1)**2))
+}
+const blend=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+export function passageCut(y){
+ const [a,b,c,d]=passage
+ const front=passageHeight(.5,0),back=passageHeight(.5,1)
+ const open=y<back
+ if(y>=front)return {open:false,rim:[]}
+ // At the exact closing level the cusp would touch the far wall.
+ // Keep the two rings topologically disjoint for triangulation.
+ const k=open?1:Math.min(1-1e-7,(front-y)/(front-back))
+ const sides=[[],[]]
+ for(let j=0;j<=12;j++){
+   let t=k*(.5-.5*Math.cos(j*Math.PI/12))
+   const h=Math.max(0,(y-spring(t))/rise(t))
+   const width=.5*Math.sqrt(Math.max(0,1-h*h))
+   let n=blend(b,a,t),s=blend(c,d,t)
+   sides[0].push(blend(n,s,.5-width))
+   if(open||j!==12)sides[1].push(blend(n,s,.5+width))
+ }
+ return {open,rim:[...sides[0],...(open?(y<=spring(1)?tombWall.slice(1,-1):tombWall):[]),...sides[1].reverse()]}
+}
+// The marble inner rim is higher than the narrow west end of the
+// scalloped entrance facing. Its arch is visible from inside after the
+// outer arch closes. This recess does not reopen the through passage.
+export const innerArch=x=>1.991+.219*Math.pow(Math.max(0,1-(x/.296)**2),.717)
+const reverseOpening=h=>{
+ const end=.023,width=.438
+ const q=Math.max(0,(h-1.991)/.219)
+ const a=h<=1.991?width:.296*Math.sqrt(Math.max(0,1-Math.pow(q,1/.717)))
+ if(a<=.00001)return []
+ const back=h<=2.017?3.213:3.213-(3.213-2.976)*(h-2.017)/.193
+ return [[2.976,end+a],[back,end+a],[back,end-a],[2.976,end-a]]
+}
+// From the octagonal cornice to the circular crown. A vertical scale
+// of 27.58 px/m in Skamantzari et al. 2026 fig. 1 (640px original)
+// places the wall head near 3.50 m, spring near 3.90 m, crown near
+// 5.25 m and roof near 5.62 m above the floor of this chapel.
+// The vent centre is slightly north of the centreline on that drawing.
+// Offset through the roof and the housing are photograph estimates.
+export const cupolaCorners=[
+ [.244,-1.22],[.485,-1.511],[2.457,-1.511],[2.837,-1.235],
+ [2.837,1.345],[2.421,1.622],[.553,1.622],[.228,1.301],
+ [-.005,.485],[-.005,-.437]
+]
+const tau=2*Math.PI
+export const chapelRim=3.885,chapelSpring=4.026,chapelTop=5.361
+export const vent=[1.386,-.016],ventRadius=.231,terraceY=5.736
+export const ventExit=[1.382,-.139]
+export const ventSection=t=>[...blend(vent,ventExit,t),ventRadius+.011*t]
+export const ceilingRise=y=>Math.sqrt(Math.max(0,1-((y-chapelSpring)/(chapelTop-chapelSpring))**2))
+export function rimAt(a,k){
+ const c=Math.cos(a),s=Math.sin(a),[x,z]=vent
+ let d=100
+ for(let j=0;j<cupolaCorners.length;j++){
+   let [u,v]=cupolaCorners[j],[i,h]=cupolaCorners[(j+1)%cupolaCorners.length]
+   let L=(h-v)*c-(i-u)*s
+   if(L>1e-7)d=Math.min(d,((u-x)*(h-v)-(v-z)*(i-u))/L)
+ }
+ const r=1.633+(d-1.533)*k**3
+ const l=Math.sqrt(ventRadius**2+(r*r-ventRadius**2)*k*k)
+ return [x+c*l,z+s*l]
+}
+export function ceilingCut(y){
+ if(y>=chapelTop){
+   const [x,z,r]=ventSection((y-chapelTop)/(terraceY-chapelTop))
+   return Array.from({length:64},(_,i)=>[x+r*Math.cos(i*tau/64),z+r*Math.sin(i*tau/64)])
+ }
+ const k=y<chapelSpring?1:ceilingRise(y)
+ const q=y<chapelSpring?1-.071*(chapelSpring-y)/(chapelSpring-chapelRim):1
+ return Array.from({length:104},(_,i)=>blend(vent,rimAt(i*tau/104,k),q))
+}
+// The drum extends well outside the lower room. The transverse outline
+// reads about 3 m wide in Georgopoulos et al. (2017, fig. 10), using
+// the scale inferred from the 5.5 m outer shell and higher levels.
+// Read alongside the oblique clearance view in Papadopoulou et al.
+// (2022, fig. 5) and fig. 7 of the adjoining NTUA documentation.
+// The two sections and mesh share this estimated inner envelope.
+export const sepulchreRim=2.786,sepulchreSpring=4.767,sepulchreHead=5.664,sepulchreTop=6.208
+export const drum=1.418,upperR=1.277
+export const atticProfile=[
+ [sepulchreRim,.903],[2.799,.896],[2.816,.893],[2.834,.903],
+ [2.843,.928],[2.872,.932],[2.893,.951],[2.899,1.371],[2.912,drum],
+ [4.103,drum],[4.241,drum],[4.366,1.348],[4.436,1.266],[4.492,1.238],
+ [4.578,1.204],[4.627,1.213],[4.641,1.24],[4.665,1.243],[4.688,1.211],
+ [4.722,1.203],[4.738,1.246],[sepulchreSpring,upperR]
+]
+export const sepulchreCap=[
+ [5.619,.444],[5.617,.422],[5.616,.391],[5.631,.38],[5.639,.362],
+ [5.642,.334],[5.65,.301],[5.651,.278],[5.652,.268],[5.647,.26],
+ [5.64,.252],[5.639,.238],[5.646,.228],[5.658,.223],[sepulchreHead,.219]
+]
+// Tube over the western chamber. Both a short neck in the published
+// interior scan and the dark circular opening in the roof photograph
+// are visible. Continuity and the offset between them are inferred.
+export const lantern=[-1.881,.012]
+export const throat=(h)=>{
+ const t=Math.max(0,Math.min(1,(h-sepulchreHead)/(sepulchreTop-sepulchreHead)))
+ return [...blend([tombFrame.x,tombFrame.z],lantern,t),.219-.018*t]
+}
+export const footProfile=[[5.601,1.838],[5.823,1.851],[5.891,1.806],[5.966,1.741],[5.989,1.701],[6.022,1.692],[6.096,1.693],[6.121,1.621],[6.148,1.599],[6.156,.918],[6.157,.292],[6.208,.266]]
+const sFrame=tombFrame,octant=tau/8
+export function atticRadius(q,h,r){
+ const a=q-octant*Math.round(q/octant)
+ const k=Math.max(0,Math.min(1,(h-4.241)/(sepulchreSpring-4.241)))
+ return r*(k+(1-k)/Math.cos(a))
+}
+export const vaultRadius=k=>Math.sqrt(.219**2+(upperR**2-.219**2)*k*k)
+function radiusFrom(list,y){
+ let a=list[0]
+ for(let i=1;i<list.length;i++){
+   let b=list[i]
+   if(y>b[0]){a=b;continue}
+   return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0])
+ }
+ return a[1]
+}
+export function burialCut(y){
+ if(y<sepulchreRim)return tombWall
+ if(y>=sepulchreHead){
+   const [x,z,r]=throat(y)
+   return Array.from({length:64},(_,i)=>[x+r*Math.cos(i*tau/64),z+r*Math.sin(i*tau/64)])
+ }
+ const isBase=y<sepulchreSpring
+ const r=isBase?radiusFrom(atticProfile,y):
+   y>=5.619?radiusFrom(sepulchreCap,y):
+   vaultRadius(Math.sqrt(Math.max(0,1-((y-sepulchreSpring)/(sepulchreHead-sepulchreSpring))**2)))
+ return Array.from({length:96},(_,i)=>{
+   const a=tau*i/96,d=isBase?atticRadius(a,y,r):r
+   return [sFrame.x+d*Math.cos(a-sFrame.yaw),sFrame.z+d*Math.sin(a-sFrame.yaw)]
+ })
+}
+// Shared by the live clipping plane and the two registered survey plates.
+// A section above the mouth must leave two separate chambers in plan.
+export function shrineCut(u){
+ if(u<.022||u>=sepulchreTop)return null
+ if(u<chapelDatum)return [boundary,[]]
+ if(u>terraceY){
+   const r=radiusFrom(footProfile,u)
+   const outer=Array.from({length:60},(_,i)=>[lantern[0]+r*Math.sin(tau*i/60),lantern[1]+r*Math.cos(tau*i/60)])
+   return [outer,[burialCut(u)]]
+ }
+ const holes=[]
+ const section=passageCut(u)
+ const room=[...innerWall.slice(0,7).reverse(),...section.rim,...innerWall.slice(7).reverse()]
+ if(!section.open&&u<sepulchreTop)holes.push(burialCut(u))
+ holes.push(...portCuts(u))
+ const north=entranceSection(u,0),south=entranceSection(u,1)
+ if(u<entrance[0][2]+entrance[0][3])return [[...boundary.slice(0,6),...north.reverse(),...room,...south,...boundary.slice(6)],holes]
+ if(u<chapelRim)holes.push([...room,...reverseOpening(u)])
+ else holes.push(ceilingCut(u))
+ const i=entrance.findIndex(([a,b,y,r])=>y+r>u)
+ return [i===-1?boundary:[...boundary.slice(0,6),...north.slice(i).reverse(),...south.slice(i),...boundary.slice(6)],holes]
+}

@@ -11,9 +11,9 @@ import {clamp} from './navigation.mjs'
 const $=s=>document.querySelector(s)
 const body=document.body
 const urlFlags=new URLSearchParams(location.search)
-const settings={reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':'auto'}
+const settings={reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
 const context={tour:null,active:null,free:false,minimized:false,saved:null}
-let toastTimer=0,ctrl,panels,guide
+let toastTimer=0,ctrl,panels,guide,returnToGuide=false
 function notify(message,delay=2350){
  const z=$('#toast')
  clearTimeout(toastTimer)
@@ -84,11 +84,11 @@ function home(intro=true){
  leave();panels.close(false);setHash(intro?'':'exterior')
  ctrl.overview(intro,{instant:settings.reduced})
 }
-function section(k){
+function section(k,lengthwise=false,cleared=false,cut){
  if(!Object.hasOwn(cuts,k))k='main'
  if(body.classList.contains('static')){panels.showPlan(k);return}
- leave();panels.close(false);setHash('cutaway-'+k)
- ctrl.selectLevel(k,{instant:ctrl.state.mode==='section'})
+ leave();panels.close(false);setHash(lengthwise?'cutaway-lengthwise':'cutaway-'+k)
+ ctrl.selectLevel(k,{instant:ctrl.state.mode==='section',lengthwise,cleared,cut,saved:!!context.saved})
 }
 function manual(){
  ctrl.finishTravel()
@@ -109,17 +109,26 @@ function choosePlace(k){
 }
 function start(tour){const t=byTour[tour];if(t)visit(t.stops[0],t.id,{speak:true})}
 function routeFromLink(first=false){
+ ctrl.ruler.stop(false)
  const [id,query]=location.hash.slice(1).split('?')
  const tour=new URLSearchParams(query).get('tour')
  if(station(id))visit(id,tour,{initial:true})
  else if(id==='exterior')home(false)
+ else if(id==='cutaway-lengthwise')section('edicule',true)
  else if(id.startsWith('cutaway-'))section(id.slice(8) in cuts?id.slice(8):'main')
  else if(id==='tours')panels.routes()
+ else if(id==='panoramas'||id.startsWith('panorama-'))panels.panoramas(id.slice(9))
  else if(id==='photos')panels.archive()
+ else if(id==='studies')panels.studyIndex()
+ else if(id==='dimensions')panels.dimensions()
  else if(id==='survey')panels.survey()
  else if(id==='vault')panels.vault()
+ else if(id==='carvings'||id==='timber-door'||id==='stone-crosses'||id==='marble-relief')panels.carvings(({'timber-door':'door','stone-crosses':'crosses','marble-relief':'relief'})[id])
+ else if(id==='helena')panels.helena()
+ else if(id==='arcade')panels.arcade()
  else if(id==='facade'||id==='façade')panels.facade()
  else if(id==='shrine')panels.facade(true)
+ else if(id==='lowdoor')panels.facade('lowdoor')
  else if(!first)home()
 }
 function labels(){
@@ -130,6 +139,7 @@ function labels(){
 function setting(k){
  switch(k){
   case 'labels':labels();break
+  case 'details':settings.details=!settings.details;ctrl.mark();break
   case 'seated':settings.height=settings.height<1.5?1.67:1.22;ctrl.changeEye();break
   case 'context':settings.context=!settings.context;ctrl.draw(false,true);break
   case 'reduced':settings.reduced=!settings.reduced;body.classList.toggle('reduce',settings.reduced);break
@@ -180,16 +190,49 @@ function handle(key){
   case 'exterior':home(false);break
   case 'interior':visit('stone-of-unction');break
   case 'rooftop':visit('deir-es-sultan');break
-  case 'section':section(ctrl.state.mode==='interior'&&station(ctrl.state.id)?.roof?'terrace':['edicule','tomb','chapel-of-the-angel'].includes(context.active)?'edicule':levelFor(context.active));break
+  case 'section':section(ctrl.state.mode==='interior'&&ctrl.view.eye.y>8&&ctrl.view.eye.x<18?'balcony':ctrl.state.mode==='interior'&&station(ctrl.state.id)?.roof?'terrace':['edicule','tomb','chapel-of-the-angel'].includes(context.active)?'edicule':levelFor(context.active));break
+  case 'lengthwise':case 'horizontal':{
+    const matching=ctrl.state.level==='edicule'&&!!ctrl.state.lengthwise===(key==='lengthwise')
+    if(!matching)section('edicule',key==='lengthwise',!!ctrl.state.cleared)
+    document.querySelector('#cut [data-go="'+key+'"]')?.focus({preventScroll:true})
+    break
+  }
+  case 'fittings':{
+    ctrl.furnishings()
+    const clear=ctrl.state.cleared
+    $('#cut [data-go="fittings"]').setAttribute('aria-pressed',!clear)
+    notify(clear?'Movable objects hidden · Lighting stays the same':'Movable objects visible')
+    break
+  }
   case 'begin':start('guide');break
   case 'routes':panels.routes();break
   case 'browse':panels.viewList();break
   case 'stops':panels.viewList(context.tour||'browse');break
+  case 'ruler':{
+    if(ctrl.ruler.active){ctrl.ruler.stop();break}
+    if(!ctrl.world){
+     if(body.classList.contains('static')){panels.showPlan();break}
+     panels.close();notify('The ruler will be available when 3D finishes loading.');break
+    }
+    returnToGuide=!!(guide.playing||guide.pending||panels.playing)
+    panels.close(false);ctrl.finishTravel();guide.pause()
+    $('#toast').hidden=true
+    ctrl.ruler.start()
+    break
+  }
   case 'plan':panels.showPlan();break
+  case 'studies':panels.studyIndex();break
+  case 'dimensions':panels.dimensions();break
   case 'survey':panels.survey();break
   case 'vault':panels.vault();break
+  case 'carvings':panels.carvings();break
+  case 'timber-door':panels.carvings('door');break
+  case 'stone-crosses':panels.carvings('crosses');break
+  case 'helena':panels.helena();break
+  case 'arcade':panels.arcade();break
   case 'facade':panels.facade();break
   case 'shrine':panels.facade(true);break
+  case 'lowdoor':panels.facade('lowdoor');break
   case 'plus':ctrl.zoom(-.187);break
   case 'minus':ctrl.zoom(.187);break
   case 'north':ctrl.north();break
@@ -201,11 +244,12 @@ function handle(key){
   case 'next':next();break
   case 'back':next(-1);break
   case 'auto':guide.auto();notify(settings.auto?'Autoplay on':'Autoplay off');break
-  case 'cc':guide.caption();if(!settings.cc)notify('Captions off');break
+  case 'cc':if(guide.reading)notify('This stop has timed text');else{guide.caption();if(!settings.cc)notify('Captions off')}break
   case 'play':if(context.active&&!durations[context.active])panels.script();else guide.toggle();break
   case 'restart':guide.restart();break
   case 'listen':panels.close(false);guide.restart();break
   case 'script':panels.script();break
+  case 'detail':if(!panels.detail())notify('Details are available at guided stops');break
   case 'minimize':context.minimized=!context.minimized;refresh();ctrl.reframe();ctrl.mark();break
   case 'resume':resume();break
   case 'explore':manual();break
@@ -213,6 +257,7 @@ function handle(key){
   case 'close':panels.close();break
   case 'about':case 'sources':case 'credits':case 'licenses':panels.doc(key);break
   case 'photo':panels.photo(station(context.active)?.photo);break
+  case 'panoramas':panels.panoramas();break
   case 'gallery':panels.archive();break
   case 'photo-next':panels.photoStep(1);break
   case 'photo-prev':panels.photoStep(-1);break
@@ -240,30 +285,41 @@ function bind(){
     ctrl.draw(false,true)
   }
   if(layer)panels.showPlan(layer)
-  if(slice)section(slice)
+  if(slice)section(slice,el.dataset.axis==='length',el.hasAttribute('data-clear'),+el.dataset.height||undefined)
   if(image)panels.photo(image)
+  if(el.dataset.detail!==undefined)panels.detail(+el.dataset.detail)
+  if(el.dataset.fromline!==undefined){panels.close(false);guide.seek(+el.dataset.fromline);guide.play()}
  })
  document.addEventListener('input',e=>{
    if(e.target.id==='cut-height'){
     let h=Number(e.target.value)
-    $('#height').textContent=cutLabel(h)
+    $('#height').textContent=cutLabel(h,ctrl.state.lengthwise)
+    e.target.setAttribute('aria-valuetext',$('#height').textContent)
     e.target.style.setProperty('--time',(100*(h-e.target.min)/(e.target.max-e.target.min))+'%')
-    ctrl.sectionCut(h+(cuts[ctrl.state.level]?.offset||0),false)
+    ctrl.sectionCut(h+(ctrl.state.lengthwise?0:cuts[ctrl.state.level]?.offset||0),false)
     for(let b of document.querySelectorAll('#levels button'))b.setAttribute('aria-pressed',String(b.dataset.slice===ctrl.state.level))
    }
    if(e.target.id==='scrub'){ctrl.finishTravel();guide.seek((+e.target.value/1000)*guide.duration||0)}
  })
- document.addEventListener('change',e=>{if(e.target.id==='cut-height')ctrl.sectionCut(+e.target.value+(cuts[ctrl.state.level]?.offset||0))})
+ document.addEventListener('change',e=>{if(e.target.id==='cut-height')ctrl.sectionCut(+e.target.value+(ctrl.state.lengthwise?0:cuts[ctrl.state.level]?.offset||0))})
  document.addEventListener('fullscreenchange',fullUI)
  document.addEventListener('webkitfullscreenchange',fullUI)
  addEventListener('hashchange',()=>routeFromLink())
  addEventListener('keydown',e=>{
    if(e.metaKey||e.altKey||e.ctrlKey||e.defaultPrevented)return
    if(panels.isOpen){
+     if(panels.active==='detail'&&(e.code==='ArrowRight'||e.code==='ArrowLeft')){
+       e.preventDefault()
+       panels.detailStep(e.code==='ArrowLeft'?-1:1)
+     }
      if(panels.active==='photo'){
       if(e.code==='ArrowLeft')panels.photoStep(-1)
       if(e.code==='ArrowRight')panels.photoStep(1)
      }
+     return
+   }
+   if(ctrl.ruler.active){
+     if(ctrl.ruler.key(e)||ctrl.keyDown(e))e.preventDefault()
      return
    }
    if(e.target.matches('input,select,textarea')&&e.code!=='Escape')return
@@ -276,7 +332,7 @@ function bind(){
    if(e.code==='Space'&&e.target.matches('button,a')&&e.target.matches(':focus-visible'))return
    if(ctrl.keyDown(e)){e.preventDefault();return}
    if(e.repeat)return
-   const action={KeyM:'sound',KeyH:'help',KeyF:'fullscreen',KeyC:'cc',KeyP:'plan',KeyR:'reset',Equal:'plus',Minus:'minus',NumpadAdd:'plus',NumpadSubtract:'minus',KeyL:'labels',BracketLeft:'back',BracketRight:'next',Space:context.active?'play':context.saved?'resume':'begin'}[e.code]
+   const action={KeyV:'panoramas',KeyI:'detail',KeyT:'ruler',KeyM:'sound',KeyH:'help',KeyF:'fullscreen',KeyC:'cc',KeyP:'plan',KeyR:'reset',Equal:'plus',Minus:'minus',NumpadAdd:'plus',NumpadSubtract:'minus',KeyL:'labels',BracketLeft:'back',BracketRight:'next',Space:context.active?'play':context.saved?'resume':'begin'}[e.code]
    if(action){e.preventDefault();handle(action)}
  })
  document.addEventListener('visibilitychange',()=>{if(document.hidden){ctrl.freeze();if(guide.playing)guide.pause()}})
@@ -284,10 +340,14 @@ function bind(){
 function main(){
  paintIcons()
  body.classList.toggle('reduce',settings.reduced)
- guide=createGuide(settings,{notify,goNext(){if(context.tour&&!panels.isOpen)next(1,true)}})
+ guide=createGuide(settings,{notify,highlight:(id,line)=>ctrl?.annotate(id,line),goNext(){if(context.tour&&!panels.isOpen)next(1,true)}})
  ctrl=createController(settings,{
    place(n){if($('#place')&&$('#place').textContent!==n)$('#place').textContent=n},
    notify,arrived,update:refresh,
+   measured(restore){
+     if(restore&&returnToGuide&&!document.hidden&&!guide.ended)guide.play()
+     returnToGuide=false
+   },
    wall(){notify('Path ends here · Try the floor plan',1750)},
    moved(){if(context.active&&!context.free&&ctrl.state.mode==='interior'&&matchMedia('(max-width:760px)').matches&&!context.minimized){context.minimized=true;refresh()}},
    fallback(){notify('Fixed views · Choose a stop to continue',4200)}
@@ -298,5 +358,13 @@ function main(){
  ctrl.boot()
  performance.mark('controls-ready')
  routeFromLink(true)
+ // Warm only the first stop when the landing page is visible. A direct
+ // link or a low-data session should not download an unrelated image.
+ if(!location.hash&&!window.book&&settings.quality!=='eco'&&!navigator.connection?.saveData){
+   const first=new Image()
+   first.fetchPriority='high'
+   first.src=resource('data/views/courtyard.webp')
+   first.decode().catch(()=>{})
+ }
 }
 try{main()}catch(e){console.error(e.stack);body.classList.add('fail')}

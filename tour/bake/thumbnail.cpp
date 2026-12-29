@@ -14,7 +14,7 @@ extern "C" unsigned char* WebPDecodeRGBA(const unsigned char*,size_t,int*,int*);
 extern "C" size_t WebPEncodeRGBA(const unsigned char*,int,int,int,float,unsigned char**);
 extern "C" void WebPFree(void*);
 int main(int argc,char** argv){
- if(argc!=2)throw runtime_error("missing thumbnail description");
+ if(argc<2||argc>3)throw runtime_error("expected a thumbnail description and an optional output path");
  ifstream input(argv[1]);
  int n,s,columns;
  if(!(input>>n>>s>>columns))throw runtime_error("No material list");

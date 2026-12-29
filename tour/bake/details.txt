@@ -1,0 +1,207 @@
+roofscape
+2 185 99 2.2 lead-sheets | The Rotunda | Follow the seams of the lead sheets to the circular opening at the crown. The Tomb is under this dome.
+3 277 105 2.9 roof-cross | The choir dome | The smaller dome stands on a windowed drum. Its cross rises above the long roof of the Catholicon.
+courtyard
+3 235 171 2.35 court | Paired arches | Compare the two pointed arches. The shafts between them meet in a single narrow group.
+4 198 198 3.1 doorway | The open door | Look for the bright paving just inside the left opening. The other bay is filled with stone.
+portals
+1 244 95 3.6 arch | The zigzag | A band of chevrons runs up from the capitals, turns over the arch and returns down the other side.
+2 300 196 2.4 arch | Blocked portal | Horizontal joints continue across the place where a second door once stood.
+3 148 205 3.1 doorway | Timber door | Look along the jamb for the open wooden leaf. The dark hall starts a short step beyond it.
+4 170 259 2.6 front | The threshold | A strip of stone crosses the entrance between the two banks of column bases.
+ladder
+1 233 187 2.9 ladder | The ladder | Trace the two rails down from the window to the narrow ledge.
+2 191 252 2.4 ladder | The ledge | The ladder stands behind a thin metal railing. Below the ledge a carved cornice casts a broken shadow.
+stone-of-unction
+1 252 154 3.1 unction-chains | Hanging lamps | Fine chains suspend eight vessels above the slab. Look for the smaller ornaments between them.
+3 222 215 2.7 polished-stone | The stone | The reddish centre lies within a moulded border. The standing candlesticks mark its ends.
+4 269 119 2.1 mosaic-wall | Three scenes | Start at the right with the descent from the cross. Follow the body through the central scene and into the tomb at the left.
+calvary
+1 310 261 2.9 calvary-glass | The rock | Pale rock is visible through the glass on either side of the altar. The chapel below is on the entrance level.
+2 225 184 2.1 calvary | The altar | Look between the supports of the altar table. Pilgrims kneel at this opening.
+3 225 234 4.3 greek-open | The silver disc | The circular plate on the low ledge surrounds the traditional point of contact with the rock.
+nailing
+1 113 158 2.3 nailing | The two chapels | Through the arch on the left you can see the edge of the Greek Orthodox chapel. The Latin altar stands ahead.
+2 232 130 2.7 latin-mosaic | The Nailing | Look for the body laid horizontally across the mosaic. The standing figure above it is Mary.
+3 226 219 2.8 altar-bronze | The Latin altar | The scene above the altar marks the eleventh station. A row of small reliefs runs across the front of the altar.
+chapel-of-adam
+1 193 78 1.85 adam | Beneath Calvary | Follow the curve of the narrow vault down to the rear wall. The chapel lies directly below the site visited upstairs.
+2 235 164 4.1 rock-side | Window in the rock | A small glazed opening behind the altar frames the split in the limestone.
+rotunda
+1 226 125 2.9 vault-eye | The oculus | Look through the concentric rings at the crown of the dome. The glazed lantern admits light from overhead.
+2 252 85 2.55 vault-south | Golden rays | Each of the twelve groups has a folded centre and two wings. Look for three short rows of stars beyond the tips.
+3 178 246 2.35 above | The Edicule below | At the base of the view you can just see the little cupola over the Tomb, inside the larger dome.
+edicule
+1 217 138 1.8 edifice | A building within a building | The small east front has its own doorway, columns and upper gallery. The much larger arches behind it belong to the Rotunda.
+2 225 226 2.85 treasury | Entering the shrine | Look between the two banks of candlesticks. The doorway opens into the Chapel of the Angel before the burial chamber.
+3 231 73 3.1 attic | The upper storey | The shrine rebuilt after the fire has a high central panel over rows of hanging lamps.
+4 184 181 2.7 edifice | The exposed marble | The paired supports beside the door are visible without the heavy bracing of the twentieth century.
+chapel-of-the-angel
+1 221 128 2.65 carving | The inner door | Carved marble surrounds the small opening at the back of the first chamber. Look for the radiating fan over the figures.
+2 218 195 3.5 under-glass | The pedestal | A case above the central pedestal holds a piece of stone associated by tradition with the sealing of the Tomb.
+3 227 164 3.1 door-register | The low passage | The doorway to the burial chamber sits behind the case. Compare the top of this opening with the line of red marble along the wall.
+tomb
+1 249 253 2.25 bench-wide | The marble bench | Look along the joint between the two slabs. The rock-cut bench is on the right as you enter the chamber.
+2 224 193 2.15 bench | On the bench | A textile hangs down in front of the centre panel. A narrow ledge with lamps and candles runs behind it.
+3 141 225 2.6 bench-return | At the edge of the marble | The facing conceals most of the ancient rock. The extent of the rock beneath it is uncertain in this reconstruction.
+coptic-chapel
+1 226 140 2.3 gate-west | The iron screen | Ironwork frames the entrance to the narrow chapel. Look for the cross above the central panel.
+2 224 194 3.1 altarcloth | The altar | The altar stands just behind the grille, against the back of the Edicule. This is the opposite end from the marble entrance.
+3 319 200 2.15 coptic | The passage | A clear strip of pavement runs between the chapel and the arcade. It continues around the shrine.
+catholicon
+1 244 171 2.8 royal | The screen of icons | Look along the row of gold-framed images and the small arches immediately above them.
+2 219 169 3.45 curtain | The central doors | The central opening in the iconostasis is on the long axis of the choir. Notice the red curtain.
+4 253 253 3.7 bowl | The omphalos | A carved bowl stands on a short pedestal among the circles of the pavement. Its name comes from the Greek word for navel.
+catholicon-dome
+1 339 151 1.92 crossing | Four arches | The arches frame a square around the circular foot of the dome. They spring from the four corners of the crossing.
+2 145 69 2.7 angel-west | A pendentive | Follow this concave triangle from the narrow corner up to the circular rim. Each of the four corners has one.
+3 225 146 3.15 pantocrator | Christ Pantocrator | At the centre, Christ raises one hand in blessing and holds a book in the other. A wider ring of figures surrounds this image.
+apparition
+1 224 139 2.15 apparition | The blue recess | A tall arched field of small blue tiles draws the eye to the main altar. Look for the bright tabernacle on its axis.
+3 191 224 2.4 apparition-candles | The sanctuary | Candlesticks frame a simple white altar table. The high-backed seat behind it stands out against the blue mosaic.
+eastern-stair
+1 282 155 2.9 stair | The eastern descent | The upper landing is tucked behind the curve of the sanctuary. The stair descends beyond the turn.
+2 300 136 4.3 carved-crosses | Crosses beside the steps | Look low on the pale wall at the turn. The photograph shows a closer view of the incisions along the stair.
+saint-helena
+1 156 154 2.35 screen | Carved capitals | Look for the two columns behind the nearer pair. Their carved tops broaden to meet the square bases of the arches.
+2 228 48 2.6 chapel-dome | Daylight underground | Windows admit daylight through the drum of the dome. The roof of this chapel rises in the courtyard above.
+3 255 222 2.6 hel-altar | The sanctuary | A low carved screen separates the pavement from the altar. Notice the metal gate in the middle.
+finding-of-the-cross
+1 315 94 2.35 curved-stone | An arch against the rock | The outline of the dressed stone arch is easy to follow against the darker, uneven ceiling of the grotto.
+2 231 126 3.1 finding | Helena and the cross | A bronze figure stands high over the altar beneath the cross. The association of this cavern with the discovery is a tradition.
+4 220 233 2.25 cave-floor | The lower chapel | The altar table stands in front of a small curved apse. Look to its right for the railing at floor level.
+floor-mosaic
+1 140 213 3.35 peacock | The vine border | Follow the stem across the front of the pavement. A winding line joins one small scene to the next.
+2 232 226 3.1 gazelles | A building in a circle | Look inside the large round frame at the front of the mosaic. Other buildings lie in the panels behind it.
+3 260 265 3.3 letters | The inscription | The band of lettering sits beyond the vine border. Look closely at the changes of colour that define each stroke.
+helena-dome
+1 171 223 3 pend-h | Between two arches | The painted figure occupies a curved triangle. Trace its two lower edges along the crowns of the arches.
+2 278 148 2.26 chapel-dome | The drum | Above the four pendentives, the round wall of the drum carries a ring of windows.
+3 216 177 3.05 chapel-dome | The windows | Look at the bars across the round-headed windows. The dome rises above the roof of this underground chapel.
+khachkar
+1 225 119 2.54 khachkar | The cross stone | The cross fills the upper part of the tall stone. A narrow border separates it from the surrounding wall.
+2 224 241 3.81 wheel | The wheel | Follow the interwoven lines around the circular rosette near the base.
+3 193 172 3.21 khachkar | The carved border | The Armenian letters follow the long edges. Compare their straight lines with the curling stems beside the cross.
+three-nails
+1 147 124 2.17 cave-floor | An iron enclosure | A row of low iron arches protects a small section of floor alongside the altar.
+2 224 154 3.21 three-nails | Cross and nails | The signs are worked into a panel near floor level. Look for the three long, narrow shapes beside the cross.
+incised-crosses
+1 185 123 2.07 worn-crosses | Along the stair | Straight joints in the wall divide the surface into large blocks. The densely cut area runs diagonally down the steps.
+2 202 219 3.61 carved-crosses | Marks of visitors | Short horizontal and vertical cuts meet at different angles. Some of the incisions overlap.
+3 137 173 3.29 @stone-crosses | Across the joints | Compare the carved face of this block with its neighbour. Individual marks continue along the next course.
+north-altar
+1 218 176 2.28 north-arch | The side altar | A second, smaller arch frames the altar beyond the entrance to the north aisle.
+2 213 122 2.98 north-altar | A lamp and a canopy | A gilded lamp hangs between the two dark supports. Trace the pale carved arch just above it.
+3 221 161 3.48 two-altars | The apse | Look through the opening at the back of the canopy. The wall curves around the sanctuary.
+grotto-stair
+1 212 255 2.17 stair-bay | The next descent | The broad flight descends between stone parapets just beside the sanctuary.
+2 218 222 2.79 niche | Longer treads | Follow the pale edges of the steps. A deeper tread interrupts their even spacing.
+3 236 111 3.21 lowest-stair | The low arch | The opening at the end of the flight leads into the grotto. The photograph looks back up the steps.
+west-leaf
+1 219 74 1.89 @timber-door | Recessed panels | Two rows of panels frame the wider horizontal board. Notice the worn corners along the bottom of the door.
+2 222 161 3.14 @timber-door | The two rings | Follow the grain across the board from the larger iron ring to the smaller one. The split runs between them.
+3 259 145 4.33 @timber-door | Incisions | Fine lines mark the face of the board near the smaller ring. Turn the detailed scan to see how they cut into the timber.
+magdalene
+1 193 251 2.23 magdalene-arcade | Black and white marble | Dark lines turn through right angles around the roundels. Follow them from the organ to the altar platform.
+2 134 242 3.58 star-paving | The star in the floor | Find the pale points within the inner ring. Their tips meet in the dark centre of the roundel.
+3 348 114 2.7 noli | The bronze panel | The two figures stand out in relief above the line of candles. Compare the light on their faces with the dark field around them.
+noli-me-tangere
+1 251 118 2.7 meeting | Mary Magdalene | Look for the tilt of the head and the gesture of the arm as the figure on the right turns towards Christ.
+2 196 85 2.83 mag-bronze-eight | Christ and Mary | In the Gospel of John the encounter turns on one word, Mary’s name. Notice how the figures face each other across the empty centre.
+3 220 103 2.92 mag-bronze-side | A reaching hand | Trace the arm across the gap. Seen from the side, the hand projects from the surface of the bronze.
+pipe-organ
+1 151 120 3.12 organ-mouths | The mouths of the pipes | The gold-coloured openings make a continuous line even though the pipes differ in length.
+2 186 69 2.44 organ | Around the corner | The organ turns with the wall. The shortest pipes stand near the inside of the angle.
+3 311 169 2.7 holy-doors | Bronze doors | The open doors lead into the Chapel of the Apparition. Look for a brighter wall just beyond the threshold.
+bronze-stations
+1 173 173 2.03 bronze-station-12 | A single ledge | A narrow reddish ledge runs under the small bronze figures. The distance between groups separates the different scenes.
+2 210 136 2.9 bronze-station-12 | The Crucifixion | The tall upright of the cross sets this group apart. The burial scene lies to the right.
+3 351 186 3.35 bronze-station-15 | The fifteenth station | Look for the raised arm at the end of the shelf. This last group represents the Resurrection.
+arches-of-the-virgin
+1 254 119 2.49 north-shafts | The smaller arch | Trace the inner curve behind the taller arch. The two sets of supports stand very close together here.
+2 185 119 2.17 north-vault | An earlier opening | Look beyond the leafy capital to the lower row of stonework. This arcade once faced an open space.
+3 205 83 2.85 north-crown | Two building periods | Where the arches meet the upper ledge, compare the widths and heights of the two adjacent capitals.
+basket-capital
+1 211 124 3.09 north-basket | Interlaced bands | Diagonal ribbons of pale stone cross one another, leaving small dark openings between them.
+2 206 133 3.45 north-acanthus | The basket | Follow the outward flare above the shaft. Compare the open weave with the foliage on the neighbouring support.
+3 219 98 3.34 north-impost | The scrolls | Small outward curls occupy the space between the basket and the square block above it.
+north-portico
+1 225 128 2.68 north-arcade | The line of lamps | The suspended lamps diminish in size towards the far end of the aisle. Compare their alignment with the wall on the right.
+2 212 68 2.12 north-aperture | A vaulted bay | The curved ridges over the passage meet along diagonal lines. A transverse arch marks the end of each bay.
+3 134 140 1.94 north-aisle | The transept | Look between the shafts on the left. The short vaults along this passage sit below the adjoining space.
+chapel-of-the-bonds
+1 179 162 2.21 bonds-door | The outer doorway | Two light shafts form a frame for the narrow doorway beyond. The low stone shelves on the sides are enclosed.
+2 219 120 2.47 bonds-old | The earlier surround | Compare the arch here with the triangular top visible in the historical photograph.
+3 199 168 3.9 bonds-inner | The inner opening | Look past the outer supports for the second, smaller pair of columns. The inner room is visible on the same axis.
+carved-doorway
+1 226 119 2.84 bonds-head | Bird and animal | Start just below the square block at the top. The small carved figures occupy the face of the capital.
+3 123 224 2.97 bonds-shaft | Twisted shafts | Follow the spiral ridges down the slender stone shafts beside the dark iron screen.
+prison-of-christ
+1 226 143 2.1 prison-triple | Three altars | A thick pier separates each of the low altars from the next. The central table projects into the room.
+2 227 110 3.74 prison-throne | The middle recess | Look above the ironwork for the painted figure in the central recess. The name of this chapel rests on a devotional tradition.
+3 220 180 3.45 prison-middle | Beneath the table | The floor under the middle altar is uneven. Compare it with the flatter stone surfaces on either side.
+prison-grille
+1 125 157 2.77 prison-middle | The left bird | Follow the long tail through the curling leaves. Below it a row of small hearts runs across the grille.
+2 312 156 2.67 prison-middle | Paired birds | The central join divides two leaves of the gate. The pattern is reversed on the other side.
+3 220 133 2.74 prison-throne | The book | A round panel of openwork partially covers the figure. The photograph gives a clearer view of the book behind it.
+holy-light
+1 200 150 2.74 light-opening | The marble rim | A dark ring marks the mouth of a short passage through the wall. The columns to each side help locate it.
+2 237 156 2.93 light-opening | An angled passage | Compare the near edge with the darker surface inside. The outer mouth of the passage lies farther east.
+3 226 160 2.07 light-opening | The Holy Light | This is one of two wall openings associated with the ceremony on Holy Saturday. A similar passage lies in the opposite wall.
+stone-case
+1 215 215 2.19 pedestal | The stone case | Four small corner posts frame a square of glass. Below it, a narrower pedestal rises from the floor.
+2 220 126 2.88 under-glass | Under glass | Two candles mark the outer corners of the case. The rough piece of stone can be seen beneath the glass.
+3 252 201 3.71 case-side | The inscription | A narrow band of lettering runs along the side. Where photographs were unclear the reconstruction leaves gaps in the text.
+chapel-lamps
+1 199 124 2.12 angel-lamp | The chains | Trace one chain past the body of the lamp to its suspension point. The lamps hang at several heights.
+2 206 221 2.55 angel | Fifteen lamps | Five belong to the Orthodox, five to the Latin community, four to the Armenians and one to the Copts. The exact positions vary.
+3 238 63 2.95 lamp-oculus | Vent in the dome | The centre of the dome opens into a narrow shaft. Look past the rings of moulding to its inner wall.
+myrrh-bearers
+1 134 217 3.28 door-flank | The women | The three women share the narrow panel on the left side of the opening. Look for their three heads in a row.
+2 134 233 3.62 carving | The myrrh bearers | Tradition identifies the women as Mary of James, Salome and Mary Magdalene. They carry spices to the Tomb.
+3 211 164 2.95 carving | The folded scroll | The folds carry a question about seeking the living among the dead. Follow the band around the small central cross.
+4 301 178 3.27 angel-palms | The angel | Gabriel stands on the opposite jamb from the women. Some of the carving on this side is obscured in the photographic record.
+tomb-marble
+1 223 164 2.18 slabs | Joint between the slabs | Follow the fine dark line to the front of the bench. It continues through the rounded moulding at the edge.
+2 156 146 2.19 bench-wide | The marble covering | The research team examined the surface marble and stone beneath it. The marks shown here do not identify the sample locations.
+3 295 187 2.41 slabs | Marble from Proconnesos | The six samples studied from the two chambers point to the same island in the Sea of Marmara.
+three-images
+1 225 147 2.33 relief | The central relief | The marble panel in the centre belongs to the Orthodox community. Notice how the neighbouring frames overlap its edges.
+2 230 39 2.87 angel-crown | Angels and crown | Look between the lamps above the carved ribbon. Two angels hold a crown over the central panel.
+3 126 174 2.94 tomb-silver | The silver image | The Latin relief on the left is worked in silver. Compare the raised surface with the painted Armenian image on the right.
+tomb-lamps
+1 234 85 2.22 lamp-flute | Fine chains | Trace the lines of suspension upwards into the darker dome. The heights of the fittings are estimates.
+2 267 146 2.19 lamp-order | Forty-three lamps | Thirteen lamps belong to each of three communities, Orthodox, Latin and Armenian. Four belong to the Copts.
+3 234 254 2.51 lamp-ribbon | The carved ribbon | A hymn runs along the band of stone beneath the dome. Lamps and chains obscure parts of the text from this angle.
+surviving-rock
+1 180 155 2.2 @survey | The rock window | A narrow glazed opening interrupts the marble facing of the south wall, opposite the bench.
+2 216 138 2.77 @survey | Behind the glass | The rough face you see behind the glazing is an interpretation based on a photograph after restoration. Its exact surface is unknown.
+3 228 183 2.27 @survey | What survives | The published floor plan locates surviving rock on both sides of the chamber. Use the plan overlay to examine its extent.
+year-1810
+1 201 155 2.32 inscription | An oval inscription | A carved wreath encloses the Greek letters directly above the low passage back into the first chamber.
+2 238 197 3.41 inscription | The date | The four digits at the foot of the oval record the rebuilding after the fire of 1808.
+3 234 152 2.62 inscription | The architect | The inscription commemorates Komnenos of Mytilene. Look for the name in the lower lines above the date.
+arch-bays
+1 147 184 2.81 ring-portico | A tall icon | A gold surround with a fan at its crown frames the image behind the two round shafts.
+2 380 182 2.07 ring-pier | The pier | The support at the far right has a broad flat face. Compare it with the curved shafts of the two columns in front.
+3 220 62 2.17 ring-stone | The upper arcade | A second level of arches rises behind the capitals. Look for the smaller supports along the gallery edge.
+pier-cross
+1 253 193 2.61 ring-shaft | A pale cross | A small cross stands out against the darker stone of the projecting base, just below the shaft.
+2 281 198 3.79 ring-pier | Four flared arms | The arms narrow towards the centre and widen abruptly at their tips.
+3 221 230 1.81 ring-doors | Along the arcade | The stepped base here is wider than the shaft it carries. The photograph shows other bases along this part of the arcade.
+leaf-capital
+1 222 142 2.83 ring-carving | The neck | A narrow ring separates the pink shaft from the pale leaves. Trace it towards the side to see how the capital opens out.
+2 229 88 2.69 ring-arch | Two rows of leaves | The shorter leaves curl away from the stone at the front. Taller leaves rise in the spaces between them.
+3 303 126 2.85 ring-stone | The corner | Look beneath the square block at the corner. A small scroll projects beyond the tips of the leaves.
+twin-shafts
+1 171 149 1.79 ring-halves | Two reused shafts | Charles Coüasnon recorded lengths of 3.545 m for the shaft on the left and 3.600 m for its neighbour. The difference is 55 mm.
+2 285 196 2.25 ring-halves | Different ends | Compare the curved lower mouldings. Saw marks were reported during restoration. They are too fine to identify in this view.
+3 268 136 1.7 ring-halves | A proposed reconstruction | The mouldings and lengths led Coüasnon to suggest these pieces once formed a single longer shaft. Their shared origin remains a hypothesis.
+above-edicule
+2 281 187 2.63 above | Roof of the first chamber | Look for the small square housing over the chapel in front of the Tomb. The roof here is almost flat.
+3 209 152 3.31 above | The open lantern | A ring of slender supports stands over the burial chamber. You can see the wall beyond through the little arches.
+4 144 63 3.09 ring-west | Western organ pipes | Behind the lantern, vertical pipes occupy several arches on the far wall of the Rotunda.
+gallery-vault
+1 205 263 2.52 vault-west | Blind arches | A band of recessed arches runs above the gallery. Look for the stone backing each recess.
+2 208 223 2.31 vault-south | The windows | The next ring has actual openings. Thin dark bars stand out against the light.
+3 201 143 2.16 vault-eye | A circle of light | Follow one folded ray towards the centre of the dome. Its narrow end points to the glazed opening.

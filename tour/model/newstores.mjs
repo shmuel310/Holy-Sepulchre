@@ -3,114 +3,207 @@ import {arc,archPt,archRise,archBand,archWall,tympanum,mould,scallop,frame,windo
 
 import {ringStations as core} from './ring.mjs'
 import {cutRecord,cutRing} from './geom.mjs'
-// The stone and timber partitions that close the bays of the western
-// quadrants. The fronts are recessed behind the shafts. Each front meets
-// its neighbour on a different radial line carried up from the plan.
+import {doorwayLining} from './ashlar.mjs'
+import {skin,withSeed} from './geom.mjs'
+// The two leaves share a round-headed opening. P258 has plain, splayed
+// edges, four broad panels, a dark key plate and the handle on the left.
 function gate(h,r,lit){
- const m=lit?'vintage':'walnut'
- let s=h-r
- box('night',0,s*.5,0,2*r,s,.106)
- tympanum('night',0,s,.054,r,0,16)
- // Two door leaves, with shallow recessed panels, weathered kick strips
- // and arched heads. The half-round upper part is framed in fine fillets.
- box(m,0,s*.5,.061,2*r-.046,s-.038,.035)
- tympanum(m,0,s,.078,r-.021,0,21)
+ const s=h-r, width=2*r
+ const gap=lit?'swan':'storeGap'
+ box(gap,0,s*.5,.008,width,s,.026,'B')
+ tympanum(gap,0,s,.022,r,0,28)
+ const t=r-.021
+ box('storeHeart',0,s*.5+.013,.043,2*t,s-.031,.043,'B')
+ tympanum('storeHeart',0,s,.064,t,0,26)
  for(let f of [-1,1]){
-  const w=r-.044,x=f*(r*.5-.008)
-  for(let [a,b] of [[.224,.954],[1.143,1.643],[1.787,s+.025]]){
-    if(a>=b)continue
-    let y=(a+b)/2,z=.105
-    tint(.836,()=>box(m,x,y,z-.014,w-.136,b-a,.024,'K'))
-    for(let i of [-1,1]){
-      box('doorframe',x,y+i*(b-a)/2,z,w-.093,.027,.023,'K')
-      box('doorframe',x+i*(w-.133)/2,y,z,.023,b-a-.003,.027,'K')
-      box(m,x,y+i*((b-a)/2+.027),z,w-.073,.046,.029,'K')
-      box(m,x+i*(w-.083)/2,y,z,.038,b-a+.043,.032,'K')
+  const a=f*t*.5
+  // Recessed fields. Mitred edges in the surface catch light almost
+  // horizontally across the door. One unbroken centre stile.
+  for(let [low,high] of [[.182,.846],[.984,1.626]]){
+    const w=t-.143,x=f*(t*.484),y=.5*(low+high),D=high-low
+    const ring=[[0,.097],[.011,.103],[.027,.084],[.032,.074],[.047,.069]]
+    for(let j=1;j<ring.length;j++){
+      const [A,z]=ring[j-1],[B,d]=ring[j]
+      const m=j===1?'storeReed':j===2?'storeStile':j===3?'storeEdge':'storeHeart'
+      const face=(g,h,s,z)=>[x+g*(w/2-s),y+h*(D/2-s),z]
+      for(let i of [-1,1]){
+       quad(m,face(-i,i,A,z),face(-i,i,B,d),face(i,i,B,d),face(i,i,A,z))
+       quad(m,face(i,i,A,z),face(i,i,B,d),face(i,-i,B,d),face(i,-i,A,z))
+      }
     }
+    tint(.855,()=>box('storeHeart',x,y,.066,w-.093,D-.093,.006,'K'))
   }
-  box(m,f*(r-.044),s*.5,.087,.066,s-.034,.056,'K')
-  box(m,f*.026,s*.5,.107,.046,s,.046,'K')
-  box('bronze',x,.044,.115,w+.029,.057,.012)
-  for(let j=0;j<4;j++){
-   sphere('bronze',x+(j-1.5)*.107,.039,.126,.011,6,4)
-   let y=.194+j*.568
-   cyl('iron',f*(r-.037),y,.122,.012,.126,7)
+  box('storeStile',f*(t-.042),s*.5+.012,.075,.084,s-.032,.036,'K')
+  for(let [a,b] of [[.029,.182],[.846,.984],[1.626,s]]){
+    box('storeStile',f*t*.5,(a+b)*.5,.073,t-.019,b-a,.04,'K')
+  }
+  box('storeStile',f*.034,s*.5+.018,.077,.067,s-.04,.037,'K')
+  for(let j=0;j<3;j++){
+   let y=.19+j*.823
+   cyl('iron',f*(t+.002),y,.086,.009,.101,9)
+   cyl('bronze',f*(t+.002),y+.044,.086,.011,.008,9)
   }
  }
- mould(m,0,s,.095,r-.108,0,.016,22)
- mould(m,0,s,.094,r-.139,0,.009,22)
- box('doorframe',0,s+.184,.109,.059,.485,.027,'K')
- box('lead',-.38,1.025,.134,.075,.156,.029)
- rod('bronze',[-.391,1.065,.138],[-.391,1.065,.192],.022,8)
- rod('iron',[-.392,1.06,.192],[-.281,1.06,.192],.014,8,.017,true)
- cyl('bronze',-.374,.952,.156,.014,.045,7)
- if(lit){
-    box('opal',0,.015,.063,2*r-.063,.006,.022)
-    for(let f of [-1,1])box('opal',f*(r-.017),s*.5,.079,.003,s*.931,.01)
-    lamp(-.45,s+.11,.665,1.183,.409,[.639,.741,1])
+ tympanum('storeStile',0,s,.092,t,0,27)
+ box('storeGap',0,(h-.03)*.5,.097,.003,h-.038,.002,'K')
+ mould('storeEdge',0,s,.084,t-.016,0,.011,26)
+ // Fixed steel plate, bolt, handle and round keyhole.
+ let x=-t+.058
+ box('iron',x,.936,.103,.048,.177,.018,'K')
+ box('antiqueSilver',x,.953,.117,.045,.134,.012)
+ for(let y of [.906,1.012])sphere('pitch',x,y,.125,.0055,7,5)
+ rod('silver',[x,.975,.119],[x,.975,.172],.013,8)
+ rod('antiqueSilver',[x,.975,.172],[x+.089,.983,.17],.012,8,.009,true)
+ rod('lead',[x,.933,.095],[x,.933,.133],.011,8,.013,true)
+ rod('pitch',[x,.933,.133],[x,.933,.135],.007,6,.007,true)
+ for(let i of [0,1])cyl('polished',x+i*.008,.861,.131,.004,.056,6)
+ // Light leaking under a closed leaf, visible in P260.
+ if(lit)lamp(-t+.022,.037,.163,.022,.294,[.62,.799,1])
+}
+function oldGate(h,r){
+ const spring=h-r
+ box('storeGap',0,spring/2,0,2*r,spring,.065)
+ tympanum('storeGap',0,spring,.031,r,0,23)
+ for(let j=-5;j<5;j++){
+   let x=r*(j+.5)/5
+   let w=.2*r-.0023,top=spring+sqrt(r*r-x*x)-.065
+   tint(rand(.876,1.13),()=>box('lacquerGate',x,top*.5,.044,w,top,.034,'K'))
+   for(let f of [0,1])sphere('bronze',x,f?spring-.03:.411,.074,.011,7,5)
+ }
+ for(let f of [-1,1]){
+   let x=f*(r-.052)
+   box('stairMullion',x,spring*.5,.076,.054,spring,.026)
+   for(let j=0;j<3;j++){
+     let y=.181+.772*j
+     box('iron',x-f*.171,y,.088,.314,.036,.022)
+     for(let i=0;i<3;i++)sphere('bronze',x-f*.081*i,y,.106,.009,6,4)
+   }
+   box('storeStile',f*.024,(h-.055)*.5,.075,.042,h-.054,.038)
+ }
+ mould('storeStile',0,spring,.057,r-.063,0,.038,23)
+ box('bronze',0,.405,.111,2*r,.047,.036)
+ box('iron',0,.369,.134,2*r,.029,.019)
+ for(let y of [.24,.961,1.446])box('iron',0,y,.098,.25,.048,.037)
+}
+// Power runs visible in the 2022 photographs. Cable falls are inferred
+// between the jamb and slit. Short portions disappear behind the shafts.
+function wire(m,p,q,bow,r,n=20){
+ const at=t=>plus(interp(p,q,t),mul(bow,4*t*(1-t)))
+ for(let j=0;j<n;j++)rod(m,at(j/n),at((j+1)/n),r,6)
+}
+function fittings(i,h,sill){
+ if(i===5||i===11){
+   const y=sill+.014
+   for(let t=0;t<3;t++){
+    const a=[-1.677,i===11?4.016:3.056,.216+.034*t],p=[-1.274,i===11?3.151:2.723,.261],q=[.087,.01+y+.011*t,.069+t*.014]
+    const m=t===1?'lampFlex':t===2?'storeEdge':'lead'
+    wire(m,a,p,[-.017,-.042,.031],.0098)
+    wire(m,p,q,[-.13,i===11?-.286:-.195,.051+t*.013],.0092)
+   }
+   if(i===11){
+    for(let j of [-1,1])wire('lead',[-.686+j*.109,5.629,.104],[-.012+j*.006,y+.011,.147],[.03,-.041,.064],.0042)
+    wire('lead',[.047,y,.161],[.026,y-.07,.159],[.022,-.017,0],.009,6)
+    box('fossil',.012,y-.138,.131,.183,.19,.049)
+    box('leadCap',.012,y-.13,.158,.162,.151,.013,'K')
+    box('pool',.015,y-.107,.169,.036,.023,.009)
+   }
+ }
+ if(i===6){
+   let y=h+.38
+   // Shallow gilt trim around the transom. No emblem is asserted.
+   box('polished',0,y-.035,.091,.565,.178,.038)
+   mould('polished',0,y+.148,.13,.157,0,.021,17)
+   box('gold',0,y+.108,.144,.287,.282,.022)
+   tympanum('gold',0,y+.148,.156,.145,0,15)
+   for(let f of [-1,1])box('bronze',f*.249,y+.024,.128,.093,.055,.027)
+   const p=[.453,h+.061,.396]
+   box('bronze',.718,3.689,.045,.073,.103,.087)
+   rod('lead',[.718,3.689,.054],[.718,3.651,.124],.013,8)
+   wire('lead',[.718,3.651,.124],p,[-.028,-.033,.039],.009)
+   rod('bronze',[.452,h+.174,.37],p,.038,12,.029)
+   sphere('amber',...p,.054,12,8)
+   lamp(.45,h+.03,.51,2.171,.534,[1,.691,.316])
+   halo(.45,h+.06,.459,.513,[1,.704,.352],.77)
  }
 }
 function storage(i){
  let a=core[i].a,b=core[i+1].a,c=(a+b)*.5,w=(b-a)*.5
- const lit=i===4||i===10
- let R=11.884+.047*cos(i*3.412),S=R+.597
- const width=2*Math.tan(w)*R+.064
- let r=i===11?.617:.539,step=i<8?.096:.111,h=2.818
- group(0,0,0,c,()=>group(0,0,R,PI,()=>{
-   let top=5.721,axis=2.513
-   let z=-(S-R)*.5
-   const mid=3.259,sill=mid+.032,sr=.159,slit=.613
-   archWall('basilica',0,step,z,width,mid-step,S-R,r,h-r,0,21,'TB')
-   box('smoke',0,.087,-.069,r*2+.174,.093,.374)
-   archWall('basilica',0,mid,z,width,top-mid,S-R,sr,slit,0,11,'B')
-   frame('ligature',0,step,-.017,r,h-r,.093,.055,0,20)
-   group(0,step,-.233,0,()=>gate(h,r,lit))
-   block('pitch',-.187,.184,sill-.028,sill+slit,-.529,-.501,'')
-   windowArch(0,sill,-.494,sr*2,slit+sr-.016,{nx:0,q:0,m:'lead',trim:.018,glass:lit?'opal':'night'})
+ const lit=i===5,old=i===6
+ let R=11.926+.035*cos(i*3.412)+(old?.102:0),S=R+.578
+ const width=2*Math.tan(w)*R+.051
+ let r=old?.674:i===11?.486:.467,step=i<8?.104:.102,h=old?2.737:2.449+.019*cos(i*3.179)
+ group(0,0,0,c,()=>group(0,step,R,PI,()=>{
+   let top=5.521,axis=2.051,z=-(S-R)*.5
+   const mid=old?3.049:2.853,sr=old?.124:.144,slit=old?.279:.437
+   archWall('beamJoint',0,-step,z,width,mid+step,S-R,r,h-r+step,0,24,'TB')
+   box('ligature',0,-.014,-.069,r*2+.087,.063,.374)
+   archWall('beamJoint',0,mid,z,width,top-mid,S-R,sr,slit,0,13,'B')
+   // Low-relief rings are bonded into the wall. The intrados remains dark.
+   const radius=min(width*.452,1.643)
+   archBand('dressed',0,axis,.012,radius,.273,.08,0,34)
+   archBand('dressed',0,h-r,.002,r,.151,.046,0,26)
+   for(let f of [-1,1])box('basilica',f*(radius+.113),axis*.5,.024,.222,axis,.087,'K')
+   doorwayLining(i,width,0,top,mid,slit,sr,h,r,axis,radius)
+   group(0,.009,-.213,0,()=>old?oldGate(h,r):gate(h,r,lit))
+   block('pitch',-sr-.031,sr+.035,mid-.031,mid+slit+.168,-.498,-.47,'')
+   windowArch(0,mid,-.421,sr*2,slit+sr,{nx:0,q:0,m:'lead',trim:.012,glass:lit?'swan':'night'})
    if(lit){
-     lamp(0,sill+.294,.041,.911,.246,[.719,.799,1])
-     halo(0,sill+.293,.009,.221,[.724,.809,.982],.144)
+     lamp(0,mid+.229,-.161,.167,.328,[.719,.857,1])
+     halo(0,mid+.252,.033,.22,[.77,.878,.982],.156)
    }
-   // Witness arch a few centimetres proud of the infill.
-   let radius=width*.463
-   for(let j=0;j<19;j++)tint(rand(.949,1.062),()=>uv(rand(),rand(),()=>{
-     archBand('basilica',0,axis,-.016,radius,.243,.085,0,2,j/19,(j+1)/19,'K')
-   }))
-   for(let j=.209;j<axis;j+=.443){
-    if(j+.388>axis)break
-    for(let f of [-1,1])box('basilica',f*(radius+.125),j+.211,.014,.242,.442,.024)
-   }
-   box('basilica',0,5.321,.022,width,.032,.049)
-   box('basilica',0,top-.224,.014,width+.021,.049,.042)
-   box('ivory',0,(step-.017)/2,.171,width,(step-.017),.922)
-   plane('ligature',0,step,.176,width,.909,.361)
-   // Fillets close against the radial joints between the chordal walls.
+   fittings(i,h,mid)
+   // Narrow stone bands crossing the top four cladding courses.
+   for(let [y,H,z] of [[4.412,.069,.045],[4.475,.128,.076],[top-.061,.134,.054]])box('dressed',0,y,z*.6,width+.032,H,z,'K')
+   // Return walls and narrow shadow slots below and behind the vault.
    for(let f of [-1,1]){
-    let x=f*(width/2)
-    box('basilica',x,2.846,z,.187,5.759,S-R+.005)
+    let x=f*width/2
+    box('basilica',x,top*.5,z-.051,.187,top+.024,S-R+.009)
    }
-   // Narrow shadows under the barrel behind the gallery.
-   let H=8.23
-   box('night',0,top+.052,-.604,width,.427,.512)
-   box('basilica',0,(H+top+.26)*.5,-.475,width,H-top-.26,.489)
-   for(let f of [-1,1])box('dressed',f*.739,top+.118,-.184,.235,.341,.465)
-   box('basilica',0,top-.001,0,width+.053,.09,.125)
-   archBand('fossil',0,6.173,-.117,width*.461,.221,.346,0,18)
+   const H=8.23-step,post=i===3||i===9?.268:.318
+   // Dark pairs in P258 and P260–261. Recess the opening in a
+   // second, whitewashed wall behind the limestone parapet.
+   const fl=5.658,cap=i===11||i===10?6.019:6.163,depth=-.573
+   box('ligature',0,top+.014,.018,width+.059,.059,.151)
+   box('lime',0,(fl+top)/2-.025,depth-.161,width+.039,fl-top+.05,.322)
+   box('chalkReturn',0,(cap+H)*.5,depth-.17,width+.116,H-cap,.34)
+   box('chalkReturn',.013,(cap+fl)/2,depth-.151,post,cap-fl,.302)
+   for(let f of [-1,1]){
+     let u=width*.38-.061
+     box('chalkReturn',f*(width*.5+u)*.5,(cap+fl)*.5,depth-.151,width*.5-u+.042,cap-fl,.302)
+     const left=post*.5+f*.013
+     box('night',f*(u+left)*.5,(cap+fl)*.5,depth-.238,u-left+.033,cap-fl+.029,.034,'K')
+     box('ligature',f*(u+left)*.5,fl+.015,depth,u-left+.018,.041,.071)
+     box('lead',f*(u+left)*.5,cap-.033,depth-.042,u-left+.01,.059,.057)
+     for(let j=0;j<3;j++)box('storeGap',f*(u+left)*.5,fl+.08+.071*j,depth-.209,u-left,.009,.044)
+   }
+   box('basilica',0,top-.033,-.471,width+.044,.067,.609)
+   lamp(old?.911:.18,6.372,.11,old?1.824:.346,.744,[.816,.878,1])
+   if(i===5||i===6)wire('lead',[-width*.507,6.336,.138],[width*.507,6.381,.117],[0,-.054,0],.0057)
  }))
- // Pale paving is raised only in the short vestibule behind the shaft.
- const Y=step-.02
- cutRing(0,0,0,Y,10.171,12.428,7,a,b-a)
- disk('ligature',0,Y,0,12.441,7,true,10.171,a,b-a,.417)
- tube('caramel',0,0,0,10.17,10.17,Y,7,'',a,b-a,true)
- disk('ivory',0,Y+.002,0,10.527,7,true,10.168,a,b-a)
+ // Pale paving is raised behind the shafts. The division into short
+ // flags is especially legible on both sides of the plinth of shaft 9.
+ let R0=i<8?10.223:10.171
+ cutRing(0,0,0,step,R0,12.439,9,a,b-a)
+ disk('baseSalt',0,step-.0038,0,12.442,14,true,R0,a,b-a,.417)
+ tube('caramel',0,0,0,R0,R0,step-.006,14,'',a,b-a,true)
+ skin(()=>{
+   for(let j=0;j<9;j++){
+    let A=mix(a,b,j/9),B=mix(a,b,(j+1)/9)
+    for(let k=0;k<5;k++){
+     let u=[R0,R0+.274,R0+.681,R0+1.133,R0+1.524,12.307]
+     let Y=step+rand(-.0008,.0014)
+     tint(k===0?rand(.982,1.068):rand(.918,1.045),()=>disk(k?'ligature':'ivory',0,Y,0,u[k+1]-.0015,2,true,u[k]+.0015,A+.00011,B-A-.00022))
+    }
+   }
+ })
  for(let f of [a,b])if(abs(f-PI*1.5)>.224)group(0,0,0,f,()=>{
   box('dressed',0,4.031,14.132,.383,8.426,4.646,'TB')
  })
 }
 export function stores(){
- for(let i of [3,4,5,6,8,9,10,11])storage(i)
+ for(let i of [3,4,5,6,8,9,10,11])withSeed(12228+i*782,()=>storage(i))
 }
-
+ 
 // Severe wear breaks the patchwork up into islands. A surviving group on
 // the south side is projected directly from a registered interior photo.
 // The offsets of further islands are interpretive. Paths across pale flags

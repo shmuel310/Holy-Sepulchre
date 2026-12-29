@@ -21,11 +21,19 @@ export const lights=[],glows=[],names=[],textures={},sections=[]
 // therefore still closes the wall when omitted back or bottom faces were
 // culled for the mobile mesh. Distances and elevations in world metres.
 // record = [family,level,type,x,base,z,top,cos,sin,...parameters]
+// Where a radial skin surrounds a hole, store the annular (or separate
+// profile) section instead of adding a second, solid core for each tube.
+let automaticCuts=true
+export function skin(fn){
+ const before=automaticCuts
+ automaticCuts=false
+ try{return fn()}finally{automaticCuts=before}
+}
 export function cutRecord(type,x,y,z,h,...params){
- if(part==='context'||h<.009)return
+ if(!automaticCuts||part==='context'||h<.009)return
  const [u,v,w]=map(x,y,z)
- let family=area==='chamber'||area==='edicule'||area==='coptic'?2:area==='helena'||area==='east'?1:0
- sections.push([family,area==='cloister'?1:0,type,u,v,w,v+h,cosA,sinA,...params].map(f=>typeof f==='number'?Math.round(f*1e5)/1e5:f))
+ let family=area==='coptic'||part==='apron'?3:area==='chamber'||area==='edicule'?2:area==='helena'||area==='east'?1:0
+ sections.push([family,area==='cloister'?1:part==='portable'?2:0,type,u,v,w,v+h,cosA,sinA,...params].map(f=>typeof f==='number'?Math.round(f*1e5)/1e5:f))
 }
 export function cutRing(x,y,z,h,r0,r1,n=36,start=0,sweep=tau){
  cutRecord(3,x,y,z,h,r0,r1,n,start,sweep)
@@ -50,6 +58,7 @@ export function lamp(x,y,z,intensity,radius=0.25,c=[1,.55,.21],size=0){
 }
 export function halo(x,y,z,size,c=[1,.55,.19],power=.4){glows.push([area,...map(x,y,z),size,...c,power])}
 export function mat(name,hex,texture='plain',size=1,params={}){
+ if(Object.hasOwn(textures,name))throw Error('duplicate material '+name)
  let rgb=[hex>>16,(hex>>8)&255,hex&255].map(k=>k/255)
  textures[name]={rgb,texture,size,...params}
 }
@@ -87,6 +96,14 @@ export function tri(m,a,b,c,u,v,w){
  if(hypot(...crossP(minus(b,a),minus(c,a)))>.027)buf.coarse.push(k,k+1,k+2)
 }
 // Parametric grid. A callback supplies position, normal, and texture coordinates.
+// Some close-up patches share a rim with a neighbour. Their simplified
+// versions need to keep those vertices, even on very small objects.
+// Arguments are minimum subdivisions, limited by the original grid.
+let motion=null
+export function keepGrid(u,v,fn){
+ const previous=motion;motion=[u,v]
+ try{fn()}finally{motion=previous}
+}
 export function grid(m,cols,rows,cb,flip=false,flat=false){
  const b=buffer(m)
  let i=b.p.length/12
@@ -112,13 +129,14 @@ export function grid(m,cols,rows,cb,flip=false,flat=false){
  let small=area=='chamber'||area=='stone'||area=='edicule'
  let keep=b.material.art||b.material.glow||['glass','night','iron','gold','brass','bronze'].includes(m)
  let factor=(small?.34:1)*(keep?.45:1)
- if(w*h<.042*factor||min(w,h)<.039*factor)return
+ if(!motion&&(w*h<.042*factor||min(w,h)<.039*factor))return
  let u=flat?min(cols,ceil(w/3.1)):min(cols,max(ceil(w/1.37),ceil(cols/4)))
  let v=flat?min(rows,ceil(h/3.1)):min(rows,max(ceil(h/1.49),ceil(rows/4)))
  if(m==='roll'&&cols===4)u=2
  if(m==='pewter'||m==='leadSheet')v=max(v,ceil(rows/2))
  if(!flat&&cols>=5)u=max(u,4)
  if(!flat&&rows>=5)v=max(v,3)
+ if(motion){u=min(cols,max(motion[0],u));v=min(rows,max(motion[1],v))}
  if(u==cols&&v==rows){
   for(let k=b.i.length-u*v*6;k<b.i.length;k++)b.coarse.push(b.i[k])
  }else for(let r=0;r<v;r++)for(let c=0;c<u;c++){
@@ -233,9 +251,9 @@ export function poly(m,pts,y1,y2,omit=''){
   let j=(i+1)%pts.length,u=c?i:j,v=c?j:i;quad(m,p(u,y1),p(v,y1),p(v,y2),p(u,y2))
  }
 }
-export function writeRaw(prefix){
+export function writeRaw(prefix,writer=fs){
  let fields=[]
- let groups=[],v=0,i=0,li=0,total=0,tags=fs.openSync(prefix+'.ids','w'),lod=fs.openSync(prefix+'.lod','w'),fd=fs.openSync(prefix+'.vert','w'),id=fs.openSync(prefix+'.tri','w')
+ let groups=[],v=0,i=0,li=0,total=0,tags=writer.openSync(prefix+'.ids','w'),lod=writer.openSync(prefix+'.lod','w'),fd=writer.openSync(prefix+'.vert','w'),id=writer.openSync(prefix+'.tri','w')
  for(let b of buffers.values()){
   if(!b.p.length)continue
   if(!b.p.every(Number.isFinite))throw Error('bad vertex '+[b.area,b.m,b.part])
@@ -243,15 +261,15 @@ export function writeRaw(prefix){
   if(b.material.art)fields.push([v,v+vc,b.material.texture].join(' '))
   groups.push({area:b.area,part:b.part,m:b.m,v,i,vc,ic:b.i.length,li,lc:b.coarse.length,ri:total,rc:b.ranges.length/2})
   total+=b.ranges.length/2
-  fs.writeSync(tags,Buffer.from(Uint32Array.from(b.ranges,(a,n)=>a+(n%2?li:i)/3).buffer))
-  fs.writeSync(lod,Buffer.from(Uint32Array.from(b.coarse).buffer));li+=b.coarse.length
-  fs.writeSync(fd,Buffer.from(Float32Array.from(b.p).buffer))
-  fs.writeSync(id,Buffer.from(Uint32Array.from(b.i,n=>n+v).buffer))
+  writer.writeSync(tags,Buffer.from(Uint32Array.from(b.ranges,(a,n)=>a+(n%2?li:i)/3).buffer))
+  writer.writeSync(lod,Buffer.from(Uint32Array.from(b.coarse).buffer));li+=b.coarse.length
+  writer.writeSync(fd,Buffer.from(Float32Array.from(b.p).buffer))
+  writer.writeSync(id,Buffer.from(Uint32Array.from(b.i,n=>n+v).buffer))
   v+=vc;i+=b.i.length;b.p=null;b.i=null
  }
- fs.closeSync(fd);fs.closeSync(id);fs.closeSync(lod);fs.closeSync(tags)
- fs.writeFileSync(prefix+'.json',JSON.stringify({textures,groups,glows,sections}))
- fs.writeFileSync(prefix+'.paints',fields.join('\n')+'\n')
- fs.writeFileSync(prefix+'.light',Buffer.from(Float32Array.from(lights.flat()).buffer))
+ writer.closeSync(fd);writer.closeSync(id);writer.closeSync(lod);writer.closeSync(tags)
+ writer.writeFileSync(prefix+'.json',JSON.stringify({textures,groups,glows,sections}))
+ writer.writeFileSync(prefix+'.paints',fields.join('\n')+'\n')
+ writer.writeFileSync(prefix+'.light',Buffer.from(Float32Array.from(lights.flat()).buffer))
  console.log(groups.length,'batches,',v,'verts,',i/3,'triangles,',li/3,'coarse,',lights.length,'lights')
 }

@@ -1,11 +1,14 @@
 import entrance from './portico.json'
 import edicule from './eastface.json'
+import door from './lowdoor.json'
 import {photos,link,references} from './library.js'
 import {icon} from './icons.js'
 import {resource} from './engine.js'
 import {dataset,inspector} from './cloud.js'
 import {chart,readout,setupFit} from './agreement.js'
-const areas=east=>east?[
+const areas=east=>east==='lowdoor'?[
+ ['All',1,.5,.5,'all'],['Women',3.75,.087,.674,'jamb'],['Palms',1.812,.572,.07,'palms'],['Scroll',3.168,.318,.609,'scroll']
+]:east?[
  ['All',1,.5,.5,'all'],['Doorway',2.43,.513,.679,'opening'],['Relief',3.13,.507,.373,'band'],['Icon',2.74,.508,.058,'upper']
 ]:[
  ['All',1,.5,.5,'all'],['Portals',1.98,.48,1,'portal'],['Carving',3.03,.512,.608,'carving'],['Windows',1.9,.52,.139,'windows']
@@ -15,10 +18,10 @@ const comparison=east=>`
    <figure class="study-window paired">
     <div class="study-clip">
      <div class="render-pair">
-      <img alt="${east?'Model of the Edicule from the 2022 camera position.':'Model of the south façade from the position of Zairon’s camera.'}" src="${resource(east?'data/plans/shrine.webp':'data/plans/facade.webp')}">
-      <div class="paired-over"><img alt="${east?'2022 photograph of the Edicule entrance.':'2014 photograph of the same entrance, two arches and upper windows.'}" src="${resource(east?'data/portalicon.webp':'data/southface.webp')}"></div>
+      <img alt="${east==='lowdoor'?'Model of the low doorway from inside the Chapel of the Angel.':east?'Model of the Edicule from the 2022 camera position.':'Model of the south façade from the position of Zairon’s camera.'}" src="${resource(east==='lowdoor'?'data/plans/lowdoor.webp':east?'data/plans/shrine.webp':'data/plans/facade.webp')}">
+      <div class="paired-over"><img alt="${east==='lowdoor'?'Pilgrims entering the burial chamber in 2009.':east?'2022 photograph of the Edicule entrance.':'2014 photograph of the same entrance, two arches and upper windows.'}" src="${resource(east==='lowdoor'?'data/plans/door-photo.webp':east?'data/portalicon.webp':'data/southface.webp')}"></div>
      </div>
-     <div class="study-badges" aria-hidden="true"><span>Model</span><span>${east?'2022':'2014'}</span></div>
+     <div class="study-badges" aria-hidden="true"><span>Model</span><span>${east==='lowdoor'?'2009':east?'2022':'2014'}</span></div>
     </div>
     <div class="seam">${icon('split')}</div>
     <input type="range" id="facade-divider" min="0" max="100" value="50" step="1" aria-label="Fraction of the 3D rendering visible">
@@ -31,12 +34,15 @@ const cloud=east=>`
   <div id="cloud-state" role="status">Loading points…</div>
   <div class="cloud-controls">${control('in','plus','Zoom in')}${control('out','minus','Zoom out')}${control('home','reset','Reset view')}</div>
   <button id="depth" aria-pressed="false">${icon('layers')}Depth</button>
-  <div class="palette" hidden><div></div><span>${east?'−0.42':'−1.4'} m</span><span>${east?'+0.75':'+0.5'} m</span></div>
+  <div class="palette" hidden><div></div><span>${east==='lowdoor'?'−0.03':east?'−0.42':'−1.4'} m</span><span>${east==='lowdoor'?'+0.31':east?'+0.75':'+0.5'} m</span></div>
  </figure>
 `
 const modes=['Compare','3D points','Depth check']
 export const facadePage=(east=false)=>{
- const study=east?edicule:entrance,focus=areas(east)
+ const low=east==='lowdoor'
+ const study=low?door:east?edicule:entrance,focus=areas(east)
+ const credit=low?link('Stebunik · 2009 '+icon('leave'),study.sources[0][4]):link((east?'Yousef Odeh Photos · 2022 ':'Zairon · 5 March 2014 ')+icon('leave'),east?photos.treasury.href:photos.front.href)
+ const licence=low?link(study.sources[0][5],study.sources[0][6]):link('CC BY-SA 4.0',study.license)
  return `<div class="modal-scroll facade-body${east?' shrine-body':''}">
  <div class="facade-layout">
   <div class="paired-pane">
@@ -47,29 +53,32 @@ export const facadePage=(east=false)=>{
   <div class="facade-side study-side">
    ${readout(east)}
    <div id="paired-info">
-    <div class="subtext">${east?'Edicule · East face':'South façade · Jerusalem'}</div>
+    <div class="subtext">${low?'Edicule · Chapel of the Angel':east?'Edicule · East face':'South façade · Jerusalem'}</div>
     <h3>From the same viewpoint</h3>
     <p>Drag the divider across the entrance. The model on the left uses the camera position and lens estimated for the photograph on the right.</p>
-    <p>${east?'Watch the gilded band of thirteen medallions and the two stone shafts. The lamps, ropes and barriers change between photographs.':'Follow the arch over the blocked door. The carved bands project from the wall, while the infill sits about 1.25 m behind it.'}</p>
+    <p>${low?'Trace the folded scroll past the red cross. To the left, three women carry spices to the tomb. Look for a bird perched on the spray of leaves above them.':east?'Watch the gilded band of thirteen medallions and the two stone shafts. The lamps, ropes and barriers change between photographs.':'Follow the arch over the blocked door. The carved bands project from the wall, while the infill sits about 1.25 m behind it.'}</p>
     <div class="study-tool" aria-label="Divider position">${['Model','Compare','Photo'].map((v,i)=>`<button data-amount="${100-i*50}">${v}</button>`).join('')}</div>
-    <p class="facade-byline">${link((east?'Yousef Odeh Photos · 2022 ':'Zairon · 5 March 2014 ')+icon('leave'),east?photos.treasury.href:photos.front.href)} &nbsp;·&nbsp; ${link('CC BY-SA 4.0',study.license)}</p>
+    <p class="facade-byline">${credit} &nbsp;·&nbsp; ${licence}</p>
    </div>
    <div id="sample-info" hidden>
     <div class="subtext">Photogrammetry · ${num(study.chosen)} points</div>
-    <h3>${east?'In front of the shrine':'The depth of the stone'}</h3>
-    <p>Drag to turn the façade. Pinch or scroll to zoom. Use two fingers or Shift and drag to move across it. Choose Depth to see how far each point lies in front of or behind the wall.</p>
-    <p>${east?'Most matches are above the door. The dark opening and reflective metal yield few points. The measured plan sets the width of the passage.':'This sample shows where several photographs agree. Gaps appear behind obstructions and on surfaces with too little detail to match.'}</p>
+    <h3>${low?'The carved marble':east?'In front of the shrine':'The depth of the stone'}</h3>
+    <p>Drag to turn the ${low?'carving':'façade'}. Pinch or scroll to zoom. Use two fingers or Shift and drag to move across it. Choose Depth to see how far each point lies in front of or behind the wall.</p>
+    <p>${low?'The scroll and the women are well covered. Visitors obscured much of the right side in the source views. The angel below the right vase is an interpretation.':east?'Most matches are above the door. The dark opening and reflective metal yield few points. The measured plan sets the width of the passage.':'This sample shows where several photographs agree. Gaps appear behind obstructions and on surfaces with too little detail to match.'}</p>
     <button id="save-points" disabled>${icon('save')}Download sample · PLY</button>
     <p class="facade-byline">3D data &nbsp;·&nbsp; ${link('CC BY-SA 4.0',study.license)}</p>
    </div>
    <div class="study-links">
-    ${east?`<button data-place="edicule">${icon('walk')}Visit the Edicule${icon('next')}</button>
+    ${low?`<button data-place="chapel-of-the-angel">${icon('walk')}Chapel of the Angel${icon('next')}</button>
+    <button data-go="survey">${icon('compare')}Survey plans${icon('next')}</button>`:east?`<button data-place="edicule">${icon('walk')}Visit the Edicule${icon('next')}</button>
     <button data-go="survey">${icon('compare')}Survey plans${icon('next')}</button>`:`<button data-place="portals">${icon('walk')}Visit the portals${icon('next')}</button>
     <button data-place="ladder">${icon('zoom')}See the ladder${icon('next')}</button>`}
    </div>
    <details id="study-method">
     <summary>How the points were made</summary>
-    ${east?`<p>Two overlapping sets of photographs cover the east side of the shrine. COLMAP registered ${study.registered} and ${study.otherRegistered} views. Separate depth estimates came from ${study.sweepViews} and ${study.otherSweep} views. We kept points where the two results agree within 6.5 cm.</p>
+    ${low?`<p>We aligned five photographs from 2006 to 2016 using ${num(study.sparse)} matched features. A sixth view helped place the pedestal. The jambs, pedestal and supports link the views to a ${link('published plan',references.shrine[3])}.</p>
+    <p>We masked out visitors and compared patches at different depths. Two or more views had to agree within 11.5 mm. We kept one sample per 2 mm square. That spacing and tolerance describe how the samples were selected.</p>
+    <p>${num(study.retained)} of ${num(study.total)} samples helped shape the relief. The rest remain visible here. The outline of the southern shaft, the return of the scroll and several projecting leaves required interpretation.</p>`:east?`<p>Two overlapping sets of photographs cover the east side of the shrine. COLMAP registered ${study.registered} and ${study.otherRegistered} views. Separate depth estimates came from ${study.sweepViews} and ${study.otherSweep} views. We kept points where the two results agree within 6.5 cm.</p>
     <p>The scale comes from the column positions, the ${link('published plan',references.shrine[3])} and estimated heights. Both passes share source images. Agreement between them cannot establish accuracy at the site.</p>`:`<p>COLMAP aligned ${study.registered} photographs using ${num(study.sparse)} triangulated points. A second pass compared patches in ${study.sweepViews} views at two resolutions, retaining ${num(study.total)} points. Colour comes from Zairon’s photograph.</p>
     <p>We scaled the result to ${link('Harvey’s 1935 south elevation',references.harvey[3])}. Sixteen selected landmarks differed by ${Math.round(study.scaleError*100)} cm on average in that fit. The alignment and model share reference material. Neither has independent site control.</p>`}
     <p>For the depth check, we followed the camera rays through the full set of photo points. We compared the nearest model surface between 1.1 m in front of the reference plane and 2.4 m behind it. The figures measure distance along the axis perpendicular to this plane. A ray can strike a different feature at an edge or in a doorway. We exclude rays with no hit from the statistics.</p>

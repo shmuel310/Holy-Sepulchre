@@ -13,7 +13,9 @@ inline U component(U c,int k){return (c>>k)&255u;}
 inline U byte(float x){return U(min(255.f,max(.0f,x)));}
 inline int ceilInt(float f){return int(__builtin_ceilf(f));}
 inline float ifast(float x){return 1.f/max(x,0.000001f);}
-struct V{float x,y,z,u,v;U rgba;int n;};
+struct V{float x,y,z,u,v;};
+static U *colors;
+static int *normals;
 struct C{float x,y,w,yw,u,v,r,g,b;};
 struct P{
  float x,y,t,u,v,r,g,b;
@@ -21,7 +23,7 @@ struct P{
  P operator-(P q)const{return {x-q.x,y-q.y,t-q.t,u-q.u,v-q.v,r-q.r,g-q.g,b-q.b};}
  P operator*(float k)const{return {x*k,y*k,t*k,u*k,v*k,r*k,g*k,b*k};}
 };
-struct Clip{C vert;U stamp;};
+struct Clip{P vert;U tag;U stamp;};
 struct Uniform{
  float red,green,blue,metal,glow,tr,tg,tb,edge,kind;
  int base;
@@ -32,7 +34,7 @@ static Uniform *m;
 static Clip *cache;
 static int W,H;
 static float near,cut,ev,walk,ambient,*axis;
-static bool fine;
+static bool fine,longitudinal;
 static U stamp=1;
 struct Box {float x0,y0,z0,x1,y1,z1;};
 struct Plane {float x,y,z,t;};
@@ -41,8 +43,38 @@ static Plane viewPlanes[6];
 static int tilesW,tilesH;
 static float *tiles;
 static bool useZ;
+static U epoch;
+static U *versions;
+// Update the depth hierarchy on demand. A tile already occluding the
+// next cluster remains valid, as opaque depth increases monotonically
+// throughout a frame. Never reuse a bound between frames.
+static inline float scanTile(int x,int y){
+ const int x0=x*8,y0=y*8;
+ int w=min(W-x0,8),h=min(H-y0,8);
+ auto q=depth+W*y0+x0;
+ float k=q[0];
+ if(w==8){
+   for(int j=0;j<h;j++,q+=W){
+     if(k==0)break;
+     float a=min(min(q[0],q[1]),min(q[2],q[3]));
+     float b=min(min(q[4],q[5]),min(q[6],q[7]));
+     k=min(k,min(a,b));
+   }
+ }else{
+   for(int j=0;j<h;j++,q+=W)for(int i=0;i<w;i++)k=min(k,q[i]);
+ }
+ return k;
+}
+static inline bool openTile(int x,int y,float limit){
+ int i=x+y*tilesW;
+ if(tiles[i]>=limit)return false;
+ if(versions[i]==epoch)return true;
+ versions[i]=epoch;
+ tiles[i]=scanTile(x,y);
+ return tiles[i]<limit;
+}
 static bool visible(const Box& b){
- if(b.y0>cut)return false;
+ if((longitudinal?b.z0:b.y0)>cut)return false;
  for(auto p:viewPlanes){
   float f=p.t+p.x*(p.x<0?b.x0:b.x1)+p.y*(p.y<0?b.y0:b.y1)+p.z*(p.z<0?b.z0:b.z1);
   if(f<-.004f)return false;
@@ -63,7 +95,7 @@ static bool visible(const Box& b){
  int left=int(max(0,(x0+1)*W*.0625f-.0625f)),right=int(min(tilesW-1,(x1+1)*W*.0625f+.0625f));
  int top=int(max(0,(1-y1)*H*.0625f-.0625f)),bottom=int(min(tilesH-1,(1-y0)*H*.0625f+.0625f));
  float limit=1.f/(w0-.01f);
- for(int j=top;j<=bottom;j++)for(int i=left;i<=right;i++)if(tiles[i+j*tilesW]<limit)return true;
+ for(int j=top;j<=bottom;j++)for(int i=left;i<=right;i++)if(openTile(i,j,limit))return true;
  return false;
 }
 inline float film(float x){
@@ -71,19 +103,18 @@ inline float film(float x){
  float y=root(x*(1.715f*x+.062f)/(x*(1.54f*x+.78f)+.155f));
  return min(1.f,y*(1.16f-.16f*y)+.011f);
 }
-inline C transform(const V& v){
- auto f=[&v](int i){
-  return v.x*matrix[i]+v.y*matrix[i+4]+v.z*matrix[i+8]+matrix[i+12];
- };
- float x=f(0),y=f(1),w=f(3);
- const float s=(v.rgba>>24)*(m->kind>=3.f&&m->kind<3.5f?.0093f:.005f);
- int nx=(signed char)v.n,ny=(signed char)(v.n>>8),nz=(signed char)(v.n>>16);
+#include "atmosphere.h"
+#include "env.h"
+inline SkyRGB shade(const V& v,U id){
+ const U rgba=colors[id];const int normal=normals[id];
+ const float s=(rgba>>24)*(m->kind>=3.f&&m->kind<3.5f?.0093f:.005f);
+ int nx=(signed char)normal,ny=(signed char)(normal>>8),nz=(signed char)(normal>>16);
  float nl=max(0.f,(-nx*.54f+ny*.855f+nz*.63f)*.00661f);
- float sun=v.n>0xffffff?nl:0.f;
+ float sun=normal>0xffffff?nl:0.f;
  if(cut<100.f)sun=.62f*sun+.38f*max(.0f,ny*.0073f+nz*.00178f);
  bool lead=m->kind>2.59f&&m->kind<2.69f;
  if(lead)sun=.91f*nl+.09f*sun;
- float A=ambient+.17f*m->metal;
+ float A=ambient+.119f*m->metal;
  bool surround=m->edge>.5f;
  if(surround&&m->kind<3.f)sun=sun*.65f+nl*.35f;
  if(!fine&&walk<.1f&&v.y>19.76f&&!surround&&!lead){
@@ -92,6 +123,8 @@ inline C transform(const V& v){
  }
  float Sun=1.99f*sun,add=m->glow+.019f*m->metal+(surround?.061f:0.f);
  float light=ev;
+ const bool shrine=walk>.05f&&v.x+shrineWest<3.51f&&v.x+shrineWest> -3.63f&&__builtin_fabsf(v.z)<2.39f&&v.y<5.7f;
+ if(shrine)light*=fine?.921f:.971f;
  if(walk>0&&cut>100.f){
    if(axis[2]>20.9f)light*=1.f-.907f*walk*smooth((axis[2]-20.9f)/4.1f)*(1-smooth((v.z-13.f)/9.6f))*(1-smooth((v.y-4.4f)/2.4f));
    float z=__builtin_fabsf(v.z);
@@ -102,9 +135,9 @@ inline C transform(const V& v){
      light*=1-walk*portal*walls*(.958f-.560f*smooth((localX-2.295f)/1.395f));
    }
  }
- float r=film(sq(s*m->red)*(A*sq(float(component(v.rgba,0))*.00847f)+Sun+add)*light);
- float g=film(sq(s*m->green)*(A*sq(float(component(v.rgba,8))*.00847f)+Sun*.778f+add)*light);
- float b=film(sq(s*m->blue)*(A*sq(float(component(v.rgba,16))*.00847f)+Sun*.565f+add)*light);
+ float r=film(sq(s*m->red)*(A*sq(float(component(rgba,0))*.00847f)+Sun+add)*light);
+ float g=film(sq(s*m->green)*(A*sq(float(component(rgba,8))*.00847f)+Sun*.778f+add)*light);
+ float b=film(sq(s*m->blue)*(A*sq(float(component(rgba,16))*.00847f)+Sun*.565f+add)*light);
  if(lead){
    float factor=.007874f;
    float X=nx*factor,Y=ny*factor,Z=nz*factor;
@@ -116,13 +149,72 @@ inline C transform(const V& v){
    float bright=.104f*p+.026f*sq(sq(p));
    r=.814f*r+.129f+bright;g=.814f*g+.153f+bright;b=.814f*b+.191f+bright;
  }
+ // Glazing, coloured lamps and metal all sample the local room map.
+ // Keep the per-vertex sampling for the tessellated vessels. A wider
+ // lobe on the movement layer helps avoid shimmering on fine filigree.
+ bool glass=m->kind<-.9f,lamp=m->kind<0||m->kind>2.92f&&m->kind<2.96f;
+ if(!surround&&!lead&&(lamp||m->metal>(fine?.33f:.51f))){
+   const Dir p={v.x,v.y,v.z},n={nx/127.f,ny/127.f,nz/127.f};
+   const Dir eye=Dir{axis[0]-p.x,axis[1]-p.y,axis[2]-p.z}.unit();
+   const float cost=n.dot(eye),face=sat(__builtin_fabsf(cost)),rim=sq(sq(1.f-face));
+   const Dir reflected=n*(2.f*cost)-eye;
+   int k=siteOf(p);
+   const float metal=m->metal;
+   const SkyRGB q=sampleLight(p,reflected,k,fine&&(glass||metal>.63f));
+   if(glass){
+     const float mix=.677f+.304f*rim;
+     const auto glassColor=SkyRGB{.681f,.764f,.831f}.mix({film(q.r*ev),film(q.g*ev),film(q.b*ev)},mix);
+     return glassColor;
+   }
+   if(lamp){
+     bool opal=m->kind<0;
+     float t=v.v-(opal?.101f-.073f*(m->glow-.43f):k==0?.648f:.718f);
+     float wick=glow(sq(t)*(opal?99.f:k==0?50.f:21.f));
+     const float lightness=m->glow*(opal?2.25f:1.f);
+     float core=lightness*wick*sq(sq(sq(face)));
+     float edge=q.r*(.064f+.341f*rim);
+     float flash=spike(reflected.dot({.66f,-.563f,.451f}))*.606f;
+     float glass=(.239f+lightness*((opal?.181f:.39f)+2.25f*wick))*(.453f+.711f*face);
+     r=film((glass*sq(s*m->red)+core+edge+flash)*light);
+     g=film((glass*sq(s*m->green)+.482f*core+edge+.863f*flash)*light);
+     b=film((glass*sq(s*m->blue)+.114f*core+edge+.542f*flash)*light);
+   }else{
+     const bool close=k<2||k==6||k==7;
+     const float polish=smooth((metal-.402f)*2.087f);
+     const float factor=sat((metal-.284f)*1.896f);
+     const float mask=sat((component(rgba,0)+component(rgba,8))*.00424f);
+     const float sheen=.099f+.637f*rim;
+     float daylight=sun>.02f?spike(reflected.dot({-.451f,.718f,.529f})):0;
+     auto spec=close?glints(k,p,reflected):SkyRGB{};
+     spec=spec+SkyRGB{1.f,.793f,.572f}*daylight;
+     auto polished=[&](float base,float matte,float env,float lamp){
+       float dye=sq(base*s);
+       float diffuse=matte*(1.f-factor*(close?.918f:.664f));
+       float reflected=env*(.476f+.747f*metal*metal);
+       if(close){
+          float c=env*min(2.1f,.151f+1.486f*env);
+          reflected=reflected*(1.f-polish)+(.002f+c*(.263f+.96f*mask))*polish;
+       }
+       reflected+=lamp*(.147f+.936f*mask);
+       float a=(dye+(1.f-dye)*sheen)*(.377f+1.117f*metal)*reflected;
+       return min(1.036f,diffuse+factor*film(a*light));
+     };
+     r=polished(m->red,r,q.r,spec.r);
+     g=polished(m->green,g,q.g,spec.g);
+     b=polished(m->blue,b,q.b,spec.b);
+   }
+ }
+ if(shrine){
+   const float local=fine?.967f:.995f;
+   r*=local*.997f;g*=local*.989f;b=b*local*1.026f+.009f;
+ }
  if(m->kind>3.5f){
   float leaf=.54f+.00153f*ny;
   r=s*(leaf+.71f*nl);g=s*(leaf+.62f*nl);b=s*(leaf+.533f*nl);
  }
- return {x,y,w,v.y,v.u,v.v,r*m->tr,g*m->tg,b*m->tb};
+ return {r*m->tr,g*m->tg,b*m->tb};
 }
-inline P project(const C& c){
+__attribute__((always_inline)) inline P project(const C& c){
  const float t=ifast(c.w);
  return {(c.x*t+1)*(.5f*W)-.5f,(1-c.y*t)*(.5f*H)-.5f,t,c.u*t,c.v*t,c.r,c.g,c.b};
 }
@@ -136,35 +228,52 @@ inline U interpolateColor(U a,U b,U q){
  U y=((a&g)*(256-q)+(b&g)*q)>>8;
  return (x&rb)|(y&g);
 }
-inline U bilinear(U *map,int k,float s,float t){
- U mask=(1u<<k)-1;
+inline U bilinear(U *map,int k,int h,float s,float t){
+ U mask=(1u<<k)-1,maskY=(1u<<h)-1;
  s+=65535.5f;t+=65535.5f;
  U u=U(int(s)),v=U(int(t)),dx=U(int((s-int(s))*256))&255,dy=U(int((t-int(t))*256))&255;
- U x=u&mask,y=(v&mask)<<k,X=(u+1)&mask,Y=((v+1)&mask)<<k;
+ U x=u&mask,y=(v&maskY)<<k,X=(u+1)&mask,Y=((v+1)&maskY)<<k;
  return interpolateColor(interpolateColor(map[y+x],map[y+X],dx),interpolateColor(map[Y+x],map[Y+X],dx),dy);
 }
-inline void span(int y,const P& a,const P& d,float x0,float x1,int k,U *map){
- int x=ceilInt(max(.0f,x0)),end=ceilInt(min(float(W),x1));
- if(x>=end)return;
+// Split the scan loops by material. On opaque architectural surfaces the
+// cost of leaves, glass and the bilinear still filter stays out of the
+// motion loop. Preserve the accumulation order at each sample.
+template<int kind> __attribute__((always_inline)) inline void fillSpan(const P& a,const P& d,int x,int end,int i,int k,int h,U *map,U alpha){
  const float s=x-a.x;
  float t=a.t+d.t*s,u=a.u+d.u*s,v=a.v+d.v*s,r=a.r+d.r*s,g=a.g+d.g*s,b=a.b+d.b*s;
- int i=y*W+x;
- const U n=(1u<<k),mask=n-1;
- const bool leaf=m->kind>3.5f,soften=fine&&!leaf;
- const U alpha=m->edge>1.5f?0xc0000000u:m->edge>.5f?0x80000000u:0xff000000u;
+ const U n=(1u<<k),mask=n-1,maskY=(1u<<h)-1;
  for(;x<end;x++,i++){
   if(t>depth[i]){
-   float scale=float(n)/t;
-   U ux=U(int(u*scale+16384.f))&mask,vy=U(int(v*scale+16384.f))&mask;
-   U sample=soften?bilinear(map,k,u*scale,v*scale):map[ux+(vy<<k)];
-   if(!leaf||(sample>>24)>=77u){
-    depth[i]=t;
-    U R=byte(component(sample,0)*r),G=byte(component(sample,8)*g),B=byte(component(sample,16)*b);
-    screen[i]=R+(G<<8)+(B<<16)+alpha;
+   if constexpr(kind==0){
+    U old=screen[i];
+    if(old)screen[i]=interpolateColor(old,byte(r*255.f)|(byte(g*255.f)<<8)|(byte(b*255.f)<<16),39)|(old&0xff000000u);
+   }else{
+    float scale=float(n)/t;
+    U sample;
+    if constexpr(kind==3)sample=bilinear(map,k,h,u*scale,v*scale);
+    else {
+     U ux=U(int(u*scale+16384.f))&mask,vy=U(int(v*scale+16384.f))&maskY;
+     sample=map[ux+(vy<<k)];
+    }
+    if(kind!=1||(sample>>24)>=77u){
+     depth[i]=t;
+     U R=byte(component(sample,0)*r),G=byte(component(sample,8)*g),B=byte(component(sample,16)*b);
+     screen[i]=R+(G<<8)+(B<<16)+alpha;
+    }
    }
   }
   t+=d.t;u+=d.u;v+=d.v;r+=d.r;g+=d.g;b+=d.b;
  }
+}
+__attribute__((always_inline)) inline void span(int y,const P& a,const P& d,float x0,float x1,int k,int h,U *map){
+ int x=ceilInt(max(.0f,x0)),end=ceilInt(min(float(W),x1));
+ if(x>=end)return;
+ int i=y*W+x;
+ const U alpha=m->edge>1.5f?0xc0000000u:m->edge>.5f?0x80000000u:0xff000000u;
+ if(m->kind<-.9f)fillSpan<0>(a,d,x,end,i,k,h,map,alpha);
+ else if(m->kind>3.5f)fillSpan<1>(a,d,x,end,i,k,h,map,alpha);
+ else if(fine)fillSpan<3>(a,d,x,end,i,k,h,map,alpha);
+ else fillSpan<2>(a,d,x,end,i,k,h,map,alpha);
 }
 static void paint(P a,P b,P c){
  if((a.x<0&&b.x<0&&c.x<0)||(a.x>=W&&b.x>=W&&c.x>=W))return;
@@ -181,16 +290,20 @@ static void paint(P a,P b,P c){
  const float cu=a.u/a.t,cv=a.v/a.t;
  float du=b.u/b.t-cu,dv=b.v/b.t-cv,eu=c.u/c.t-cu,ev=c.v/c.t-cv;
  float lod=__builtin_fabsf((du*ev-eu*dv)/det);
- int k=m->base;
- float sqpx=float(1u<<(k+k))*lod;
+ // Rectangular colour maps. Pre-scale t-space by the aspect ratio
+ // once per triangle. The inner loop can reuse the same reciprocal for UV.
+ int k=m->base&255,h=m->base>>8;
+ float sqpx=float(1u<<(k+h))*lod;
  U* map=texture;
- while(k>2&&sqpx>2.82f){map+=1u<<(k+k);--k;sqpx*=.25f;}
+ while(k>2&&h>2&&sqpx>2.82f){map+=1u<<(k+h);--k;--h;sqpx*=.25f;}
+ float ratio=float(1u<<h)/float(1u<<k);
+ a.v*=ratio;longEdge.v*=ratio;dx.v*=ratio;
  int split=ceilInt(min(float(H),max(.0f,b.y)));
  float qx=q.x*ifast(q.y),rx=(c.x-b.x)*ifast(c.y-b.y);
  for(int y=start;y<end;y++){
   P l=a+longEdge*(y-a.y);
   float x=y<split?a.x+qx*(y-a.y):b.x+rx*(y-b.y);
-  span(y,l,dx,min(l.x,x),max(l.x,x),k,map);
+  span(y,l,dx,min(l.x,x),max(l.x,x),k,h,map);
  }
 }
 static int clip(const C* in,int n,C* out,bool above){
@@ -215,9 +328,55 @@ static void draw(const C& a,const C& b,const C& c){
  n=clip(out,n,in,true);
  for(int i=2;i<n;i++)paint(project(in[0]),project(in[i-1]),project(in[i]));
 }
-#include "atmosphere.h"
+// Postpone material evaluation until the primitive intersects a pixel.
+static inline C homogeneous(const V& v){
+ auto f=[&v](int i){return v.x*matrix[i]+v.y*matrix[i+4]+v.z*matrix[i+8]+matrix[i+12];};
+ return {f(0),f(1),f(3),longitudinal?v.z:v.y,v.u,v.v,0,0,0};
+}
+static inline C transformed(const V& v,U i){
+ auto c=homogeneous(v);auto q=shade(v,i);
+ c.r=q.r;c.g=q.g;c.b=q.b;
+ return c;
+}
+static inline Clip& prepare(V* vertices,U i){
+ Clip& d=cache[i];
+ if(d.stamp!=stamp){
+   d.stamp=stamp;
+   auto v=homogeneous(vertices[i]);
+   d.tag=(v.w<near)+2u*(v.yw>cut);
+   if(!d.tag){
+     d.vert=project(v);
+     d.vert.r=-1;
+   }
+ }
+ return d;
+}
+static inline void light(P& p,const V& vertex,U i){
+ if(p.r<0){
+   auto c=shade(vertex,i);p.r=c.r;p.g=c.g;p.b=c.b;
+ }
+}
+static void primitive(V* v,U i,U j,U k){
+ auto &f=prepare(v,i),&g=prepare(v,j),&h=prepare(v,k);
+ if(f.tag|g.tag|h.tag){
+   if(!(f.tag&g.tag&h.tag))draw(transformed(v[i],i),transformed(v[j],j),transformed(v[k],k));
+   return;
+ }
+ P &a=f.vert,&b=g.vert,&c=h.vert;
+ auto overlap=[](float x,float y,float z,int limit){
+  const float lo=max(.0f,min(x,min(y,z))),hi=min(float(limit),max(x,max(y,z)));
+  return lo<=hi&&__builtin_ceilf(lo)<hi;
+ };
+ if(!overlap(a.y,b.y,c.y,H)||!overlap(a.x,b.x,c.x,W))return;
+ if(__builtin_fabsf((b.x-a.x)*(c.y-a.y)-(c.x-a.x)*(b.y-a.y))<.033f)return;
+ light(a,v[i],i);light(b,v[j],j);light(c,v[k],k);
+ paint(a,b,c);
+}
 extern "C" {
-void setup(U *dest,float *depthmap,int width,int height,float *vp,float clipping,float section,float exposure,float interior,Clip *temp,float* direction,int quality){
+void setup(U *dest,float *depthmap,int width,int height,float *vp,float clipping,float section,float exposure,float interior,Clip *temp,float* direction,int quality,float crossCut,U *sharp,U *soft){
+ clearLight=sharp;softLight=soft;
+ longitudinal=crossCut<100.f;
+ if(longitudinal)section=crossCut;
  axis=direction;fine=quality!=0;useZ=false;
  screen=dest;depth=depthmap;W=width;H=height;matrix=vp;near=clipping;cut=section;ev=exposure;walk=interior;
  ambient=.757f-.255f*walk;cache=temp;
@@ -237,11 +396,11 @@ void prepareTexture(U *tex,U size,float r,float g,float b,float kind){
  }
 }
 void sectionFaces(float* data,int n,U *pixels){
- Uniform mat{};mat.base=5;
+ Uniform mat{};mat.base=5+(5<<8);
  m=&mat;texture=pixels;
  auto point=[](float* p)->C{
    auto f=[&p](int i){return p[0]*matrix[i]+p[1]*matrix[i+4]+p[2]*matrix[i+8]+matrix[i+12];};
-   return {f(0),f(1),f(3),cut,p[0]*4.f,p[2]*3.16f,1.f,1.f,1.f};
+   return {f(0),f(1),f(3),cut,p[0]*4.f,p[longitudinal?1:2]*3.16f,1.f,1.f,1.f};
  };
  for(int i=0;i<n;i+=9)draw(point(data+i),point(data+i+3),point(data+i+6));
 }
@@ -258,31 +417,23 @@ void bounds(V* vertices,U *id,U count,Box *out){
  }
 }
 void hierarchy(float* target){
- tiles=target;tilesW=(W+7)>>3;tilesH=(H+7)>>3;useZ=true;
- for(int y=0;y<tilesH;y++)for(int x=0;x<tilesW;x++){
-  float k=1.e6f;
-  int y0=y*8,x0=x*8,w=min(W,x0+8),h=min(H,y0+8);
-  for(int j=y0;j<h;j++){
-   auto q=depth+j*W;
-   for(int i=x0;i<w;i++)if(q[i]<k)k=q[i];
-   if(!k)break;
-  }
-  tiles[y*tilesW+x]=k;
+ if(!useZ){
+   tiles=target;tilesW=(W+7)>>3;tilesH=(H+7)>>3;useZ=true;
+   U count=tilesW*tilesH;
+   versions=(U*)(tiles+count);epoch=0;
+   __builtin_memset(tiles,0,count*8);
  }
+ epoch++;
 }
-U batch(V* vertices,U *id,U count,Uniform *params,U *pixels,Box *boxes){
+U batch(V* vertices,U *id,U count,Uniform *params,U *pixels,Box *boxes,U n){
+ colors=(U*)(vertices+n);normals=(int*)(colors+n);
  m=params;texture=pixels;stamp++;
- auto read=[&](U i)->const C& {
-  Clip& d=cache[i];
-  if(d.stamp!=stamp){d.stamp=stamp;d.vert=transform(vertices[i]);}
-  return d.vert;
- };
  U seen=0;
  for(U start=0;start<count;start+=step){
   if(boxes&&!visible(*boxes++))continue;
   U end=start+step<count?start+step:count;
   seen+=end-start;
-  for(U i=start;i<end;i+=3)draw(read(id[i]),read(id[i+1]),read(id[i+2]));
+  for(U i=start;i<end;i+=3)primitive(vertices,id[i],id[i+1],id[i+2]);
  }
  return seen;
 }

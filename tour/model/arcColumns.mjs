@@ -36,7 +36,7 @@ function monolith(m,y,top,R,r,A){
 export const northPiers={
  west:[15.725,-13.782],westSpur:[16.918,-13.986],
  westBack:[17.052,-14.714],square:[19.386,-14.877],
- acanthus:[21.582,-14.108],basket:[22.084,-15.159],
+ acanthus:[21.582,-14.108],basket:[carved.x,carved.z],
  east:[24.745,-15.423],eastBack:[26.834,-15.592],
  eastSpur:[26.465,-14.349],large:[27.786,-14.477],
  short:[30.497,-15.745]
@@ -177,10 +177,11 @@ function weave(x,z,y,secondary=false){
    })
  })
 }
+import {basket as carved} from './observations.mjs'
 function shaft(kind,x,z){
- let h=kind===0?4.514:kind===2?4.376:4.421
- let y=kind===0?.65:kind===2?.595:.602
- let R=kind===2?.278:.286,r=kind===0?.272:.277
+ let h=kind===0?carved.top:kind===2?4.376:4.421
+ let y=kind===0?carved.base:kind===2?.595:.602
+ let R=kind===2?.278:carved.r,r=kind===0?.272:.277
  let M=kind===2?'ntDark':'ntMottled'
  group(x,0,z,.092,()=>{
    plinth(y,R,M)

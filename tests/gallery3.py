@@ -29,7 +29,7 @@ with sync_playwright() as pw:
    p.locator('[data-go="photo-'+direction+'"]').click()
    photo(j)
   p.locator('.photo-bar [data-go=gallery]').click()
-  for k in ['southwest-dome','greek-west','screen-foot','prison-grille']:
+  for k in ['southwest-dome','greek-west','screen-foot','prison-grille','light-opening','door-register','above-tomb','lamp-rows']:
    if k not in keys:continue
    i=keys.index(k)
    tiles.nth(i).click();photo(i)

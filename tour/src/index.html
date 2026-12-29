@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171b1b">
-<meta name="description" content="Walk through an interactive reconstruction of the Church of the Holy Sepulchre in Jerusalem. Visit both domes, the Tomb and the chapels below on five narrated tours.">
+<meta name="description" content="Walk through an interactive reconstruction of the Church of the Holy Sepulchre in Jerusalem. Visit both domes, the Tomb and the chapels below on seven guided tours with narration and timed text.">
 <link rel="preload" as="image" media="(min-aspect-ratio: 10001/10000)" fetchpriority="high" href="data/jerusalem.webp">
 <link rel="preload" as="image" media="(max-aspect-ratio: 1/1)" fetchpriority="high" href="data/vertical.webp">
 <title>Church of the Holy Sepulchre · Sacred Atlas</title>
@@ -20,6 +20,7 @@
 <div id="veil"></div>
 <div id="shade"></div>
 <div id="marks" aria-label="Points of interest"></div>
+<button id="guide-point" hidden aria-haspopup="dialog"><i aria-hidden="true" data-icon="zoom"></i><span></span></button>
 </main>
 <div id="interface">
   <header>
@@ -73,7 +74,8 @@
   </div>
   <div id="stick" hidden><div></div></div>
   <div id="lower">
-   <button class="pill glass" data-go="plan"><i data-icon="map"></i><span>Floor plan</span></button>
+   <button id="open-sphere" class="pill glass" data-go="panoramas" aria-haspopup="dialog" aria-label="Look around in 360°" aria-keyshortcuts="V"><i data-icon="panorama"></i><b>360°</b></button>
+   <button class="pill glass" data-go="plan" aria-label="Floor plan"><i data-icon="map"></i><span>Floor plan</span></button>
   </div>
   <footer>
    <div id="meta"><button data-go="about"><i data-icon="info"></i>About the model</button></div>

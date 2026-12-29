@@ -8,7 +8,7 @@ export const between=(a,b,t)=>ease(clamp((t-a)/(b-a)))
 import {stairBase,northHeight,calHeight,S} from '../model/calvaryFrame.mjs'
 import {shrineWest,tombFrame,pedestal} from '../model/measures.mjs'
 import {navelZ,offerZ,royalX,centreX} from '../model/choirFrame.mjs'
-import {ringStations} from '../model/ring.mjs'
+import {ringStations,galleryBays,galleryFloor} from '../model/ring.mjs'
 const arcades=ringStations.map(({x,z,a,index,r})=>{
  let s=sin(a),c=cos(a)
  let d=index?0:(.5*(10.301+11.981)-r)
@@ -34,6 +34,7 @@ function shrine(x,z){
  if(x>.445&&x<2.89&&u<1.108){
   if(abs(x-pedestal[0])<.48&&abs(z-pedestal[1])<.484)return null
   if(x>2.605&&u>.466)return null
+  if(x+u>(z<0?3.115:3.329))return null
   return .129
  }
  if(x>=-1.312&&x<=.579&&abs(z-.082)<.139)return .112
@@ -68,7 +69,7 @@ function apse(x,z){
 }
 import {chapelY,caveY} from '../model/belowFrame.mjs'
 import {helenaX,helenaZ} from '../model/ambulatoryFrame.mjs'
-import {stepX,stairEnd,bottomAt,inGrotto,apseToNorth,glassPath} from '../model/grottoFrame.mjs'
+import {stepX,stairEnd,bottomAt,inGrotto,apseToNorth,toAltar,glassPath} from '../model/grottoFrame.mjs'
 const posts=[[-3.59,-1.361],[-3.586,-.056],[-3.578,1.249],[-1.221,-2.864],[.068,-2.88],[1.599,-2.888],[-.14,3.516],[-1.227,3.319]]
 const shafts=[[-2.921,-2.825],[-2.947,2.833],[2.991,-2.877],[2.965,2.834]]
 function rockFloor(x,z){
@@ -78,7 +79,8 @@ function rockFloor(x,z){
   // The niche to the north, case of surviving painting, and the guard at
   // the coloured floor slab. Stay on the west side of the marble step.
   if(v<.617&&abs(u)<1.267)return null
-  if(x> -1.566&&z<2.161)return null
+  const [a,b]=toAltar(x,z)
+  if(a> -1.556&&b<2.225)return null
   if(x> -1.19&&z>2.507||x>-.876&&z>1.363)return null
   if(z>3.487&&x> -2.599)return null
   if(z>3.73&&x> -3.214)return null
@@ -106,7 +108,7 @@ function lowerFloor(X,Z){
  for(let [a,b] of posts)if(hypot(x-a,z-b)<.322)return null
  // The modern ropes protect the tessellated field. Follow the two aisles.
  if(z> -3.118&&z<2.95+clamp((x+3.18)/4.08)*.934&&x> -3.893)return null
- if(z< -5.839&&x< -.171||z>5.694&&x< -1.13||z< -5.908&&abs(x)<.754)return null
+ if(z< -5.759&&x< -.171||z>5.628&&x< -1.13||z< -5.908&&abs(x)<.754)return null
  return chapelY+.006
 }
 import {originX,originZ,yardLevel,courtLevel} from '../model/roofFrame.mjs'
@@ -229,7 +231,20 @@ function chapelOfBonds(x,z){
  // Reach the two side bays from the wider space at the entrance.
  return -.328
 }
+// Virtual access only. A separate collision layer keeps the passage
+// around the ring independent of the door and the stairs below it.
+const gallerySupports=galleryBays.map(a=>[sin(a),cos(a)])
+function galleryAt(x,z){
+ const d=hypot(x,z)
+ if(x<2.796||x>(z<9.352?9.827:9.212)||z<5.238||d<11.256||d>15.068||atan2(x,z)>.995)return null
+ for(let [i,[s,c]] of gallerySupports.entries()){
+   const u=abs(x*c-z*s),v=x*s+z*c
+   if(u<(i===0?1.317:.958)&&v<12.367||u<.579&&v>14.829)return null
+ }
+ return galleryFloor
+}
 export function floorAt(x,z,hint=1.67){
+ if(hint>8&&x<18)return galleryAt(x,z)
  if(x>54&&hint>3.5)return roofFloor(x-originX,z-originZ)
  const rect=(a,b,c,d)=>x>=a&&x<=b&&z>=c&&z<=d
  const circle=(a,b,r)=>(x-a)**2+(z-b)**2<r*r
@@ -244,8 +259,9 @@ export function floorAt(x,z,hint=1.67){
     return franciscan(x,z)
  }
  if(z< -11.496&&x<=1.076&&x>=-1.295){
-   if(z< -16.022||pier(x,z))return null
-   return .028
+   // Beneath the organ bridge, leave the wall returns and door handles clear.
+   if(z< -15.712||x>.812||x< -1.063||pier(x,z))return null
+   return .028+.014*between(11.881,12.092,-z)
  }
  if(x>=33.115&&x<44.572&&z< -15.144)return chapelOfBonds(x,z)
  if(x>=10.24&&x<35.461&&z< -7.144)return byzantine(x,z)
@@ -458,6 +474,7 @@ export function moveFeet(pos,dx,dz,eye=1.67){
  return moved
 }
 export function levelName(x,y,z){
+ if(y>8&&x<18)return 'Rotunda gallery'
  if(x>54&&y>3.5)return z>15?'Monastery lane':'Deir es-Sultan'
  if(z>23.47)return 'Courtyard'
  if(y< -5.749)return 'Lower grotto'

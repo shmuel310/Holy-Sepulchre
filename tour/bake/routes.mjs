@@ -17,6 +17,8 @@ let add=(x,z,hint)=>{
 add(20.176,43.65,1.682)
 // The roof has its own entry from the monastic quarter.
 add(62.294,5.61,5.60)
+// Separate upper level with a virtual entrance.
+add(6.326,11.72,10.71)
 for(let j=0;j<locations.length;j++){
  const [x,y,z]=locations[j]
  add(x+step,z,y);add(x-step,z,y)

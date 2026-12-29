@@ -38,9 +38,9 @@ function medallion(){
 }
 function flags(){
  // The terrace over the cave ends at a flight cut into its south edge.
- block('sienna',westX,7.371,-.426,-.0036,northZ-.13,3.632,'B')
+ block('sienna',westX,7.371,-.426,-.0036,northZ-.164,3.632,'B')
  block('sienna',7.248,9.681,-.423,-.0039,northZ-.14,3.204,'B')
- block('sienna',westX,.905,-.417,-.0036,3.621,southZ+.183,'B')
+ block('sienna',westX,.905,-.417,-.0036,3.621,southZ+.286,'B')
  block('sienna',.804,8.559,-.422,-.0036,5.932,southZ+.204,'B')
  function field(a,b,p,q,m,dx,dz){
    if(b<a||q<p)return
@@ -53,7 +53,7 @@ function flags(){
    }
  }
  field(westX,2.377,northZ-.18,3.437,'honeyflag',.651,.636)
- field(westX,.893,3.429,southZ+.093,'honeyflag',.651,.637)
+ field(westX,.893,3.429,southZ+.234,'honeyflag',.651,.637)
  field(.89,8.426,5.947,southZ+.046,'honeyflag',.632,.516)
  field(2.375,7.331,northZ-.07,3.466,'honeyflag',.677,.614)
  block('sienna',.711,7.266,-.024,.006,3.434,3.678,'B')
@@ -111,6 +111,34 @@ function cord(a,b){
    sphere('gilt',P[0],P[1],P[2],.024,8,5)
  }
 }
+// Behind the screen a second step runs along both apses. The stone
+// pavement at the gate rises 14–16 cm above the central mosaic in
+// the Caine photogrammetric cloud (Zenodo 10308131, CC BY 4.0).
+function sanctuaryFlags(){
+ const H=.147
+ block('sienna',2.482,6.963,-.064,H-.022,-6.86,3.359,'B')
+ for(let i=0;i<7;i++){
+   const a=2.531+i*.634,b=a+.633
+   for(let j=0;j<15;j++){
+      const l=-6.825+j*.681,m=l+.679
+      const t=H+rand(-.0019,.0018)
+      uv(rand(0,1),rand(0,1),()=>tint(rand(.857,1.025),()=>block(pick(['honeyflag','caveTile','honeyflag','sienna']),a,b,H-.028,t,l,m,'B')))
+   }
+ }
+ // The step curls around the north return where it meets the side gate.
+ block('white',2.323,2.597,-.011,.146,-6.792,-5.458,'B')
+ block('sugar',2.295,2.366,.109,.143,-6.751,-5.439,'B')
+ block('white',2.772,6.584,.04,.149,3.287,3.417,'B')
+ // Gary Todd, 2018, CC0. Only the exposed part of the small panel is
+ // reprojected. A new marble edge covers the corners behind the posts.
+ block('white',2.731,5.248,H-.021,.156,-.834,.851,'B')
+ for(let d of [-1,1])for(let k of [0,1]){
+    let z=.017+d*(.72+k*.029)
+    block(k?'sienna':'ocre',2.792,5.209,.155,.158,z-.007,z+.007,'B')
+ }
+ for(let x of [2.795,5.205])block('sienna',x-.009,x+.009,.155,.158,-.737,.764,'B')
+ tint(1.079,()=>grid('gateField',16,26,(s,t)=>[[mix(2.808,5.192,t),.159,mix(-.692,.725,s)],UP,s,t]))
+}
 function velvet(){
  // Centre poles are on the chequered border. Two cords above each
  // flank return to the east, where access is restricted by the screen.
@@ -123,6 +151,7 @@ function velvet(){
  stanchion(-1.227,3.319)
 }
 export function helenaFloor(){
+ withSeed(8094,sanctuaryFlags)
  withSeed(785792,()=>{
    flags()
    tag('furnish',velvet)

@@ -3,12 +3,13 @@
 import {bytes} from './engine.js'
 import entrance from './portico.json'
 import edicule from './eastface.json'
+import door from './lowdoor.json'
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const shared=new Map()
 export async function dataset(east=false){
- const study=east?edicule:entrance
+ const low=east==='lowdoor',study=low?door:east?edicule:entrance
  if(shared.has(study))return shared.get(study)
- let payload=await bytes(east?'data/plans/eastface.bin':'data/plans/portal.bin')
+ let payload=await bytes(low?'data/plans/lowdoor.bin':east?'data/plans/eastface.bin':'data/plans/portal.bin')
  if(payload[0]===31&&payload[1]===139){
   const stream=new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'))
   payload=new Uint8Array(await new Response(stream).arrayBuffer())
@@ -26,22 +27,23 @@ export async function dataset(east=false){
  for(let i=0;i<count;i++){
    const p=c[i]
    colour[i]=(255<<24)|(((p&31)*255/31+.5)<<16)|((((p>>5)&63)*255/63+.5)<<8)|(((p>>11)&31)*255/31+.5)
-   let t=clamp(east?(z[i]+420)*(4.999/1170):(z[i]+1400)*(4.999/1900),0,4.999)
+   let t=clamp(low?(z[i]+30)*(4.999/340):east?(z[i]+420)*(4.999/1170):(z[i]+1400)*(4.999/1900),0,4.999)
    let j=t|0,u=t-j
    let lo=palette[j],hi=palette[j+1]
    distance[i]=0xff000000|((lo[2]+(hi[2]-lo[2])*u)<<16)|((lo[1]+(hi[1]-lo[1])*u)<<8)|(lo[0]+(hi[0]-lo[0])*u)
  }
- const result={count,x,y,z,colour,distance,east,study}
+ const result={count,x,y,z,colour,distance,east,study,low}
  shared.set(study,result)
  return result
 }
 export function saveCloud(data){
- const {count,x,y,z,colour,study,east}=data
+ const {count,x,y,z,colour,study,east,low}=data
  const comments=study.sources.map(([,title,who,,url,rights,terms])=>'comment '+encodeURI(who)+' '+url+(rights?' '+rights+' '+terms:'')).join('\n')
- const header=['ply','format binary_little_endian 1.0',east?'comment Holy Sepulchre - Edicule doorway, display sample':'comment Holy Sepulchre - south entrance, display sample',
+ const header=['ply','format binary_little_endian 1.0',low?'comment Holy Sepulchre - burial chamber door, all passing samples':east?'comment Holy Sepulchre - Edicule doorway, display sample':'comment Holy Sepulchre - south entrance, display sample',
  'comment CC BY-SA 4.0 '+study.license,
+ low?'comment Colour estimated from five masked photographs on Wikimedia Commons.':
  'comment Calibrated from photographs on Wikimedia Commons, colours after '+(east?'Yousef Odeh Photos 2022.':'Zairon 2014.'),
- 'comment Downsampled, XYZ to mm, colour to RGB565. Estimate, no independent survey control.',
+ 'comment '+(low?'':'Downsampled, ')+'XYZ to mm, colour to RGB565. Estimate, no independent survey control.',
  east?'comment Local X north, Y up, Z east. Metres. Map XYZ to (Z,Y,-X) then add the origin.':'comment X right, Y up, Z into courtyard. Metres. Add the origin for the church model.',
  'comment Origin in church XYZ (m) '+study.frameOriginInChurch.join(' '),
  'comment Image authors and files (percent-encoding)',comments,
@@ -54,14 +56,16 @@ export function saveCloud(data){
   b.setUint8(at+12,colour[j]);b.setUint8(at+13,colour[j]>>8);b.setUint8(at+14,colour[j]>>16)
  }
  const url=URL.createObjectURL(new Blob([header,b.buffer],{type:'application/octet-stream'}))
- const a=document.createElement('a');a.download='holy-sepulchre-'+(east?'edicule':'entrance')+'-CC-BY-SA-4.0.ply';a.href=url;a.click()
+ const a=document.createElement('a');a.download='holy-sepulchre-'+(low?'low-door':east?'edicule':'entrance')+'-CC-BY-SA-4.0.ply';a.href=url;a.click()
  setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 // Orthographic inspection of a single face of masonry. The display never
 // stitches across occlusions. Empty areas indicate missing observations.
 export function inspector(canvas,data){
- const {x,y,z,colour,distance,count,east}=data
- const start=east?[-60,3530,70]:[0,9800,-248]
+ const {x,y,z,colour,distance,count,east,low}=data
+ const fieldW=low?1410:east?5320:16600
+ const fieldH=low?1510:east?6740:21400
+ const start=low?[-89,1645,141]:east?[-60,3530,70]:[0,9800,-248]
  const ctx=canvas.getContext('2d',{alpha:false})
  let azimuth=-.357,tilt=-.123,zoom=1,origin=start.slice(),depthMode=false
  let W=0,H=0,pixels,zbuf,img,frame,drag,disposed=false
@@ -80,10 +84,10 @@ export function inspector(canvas,data){
   }
   const bg=0xff25211d,face=depthMode?distance:colour
   const sa=Math.sin(azimuth),ca=Math.cos(azimuth),sb=Math.sin(tilt),cb=Math.cos(tilt)
-  const scale=Math.min(w/(east?5320:16600),h/(east?6740:21400))*zoom
+  const scale=Math.min(w/fieldW,h/fieldH)*zoom
   const [ox,oy,oz]=origin
   // Fixed physical point footprint, capped at high magnification.
-  let span=Math.round(clamp(scale*(east?6.3:20.2),1,4.8))
+  let span=Math.round(clamp(scale*(low?1.42:east?6.3:20.2),1,4.8))
   zbuf.fill(-1e6);pixels.fill(bg)
   for(let i=0;i<count;i++){
     const X=x[i]-ox,Y=y[i]-oy,Z=z[i]-oz
@@ -109,7 +113,7 @@ export function inspector(canvas,data){
    azimuth=clamp(azimuth+x,-1.564,1.564);tilt=clamp(tilt+y,-1.041,1.041);update()
  }
  function pan(x,y){
-  let f=(east?6740:21400)/(canvas.clientHeight*zoom)
+  let f=Math.max(fieldH/canvas.clientHeight,fieldW/canvas.clientWidth)/zoom
   origin[0]=clamp(origin[0]-x*f*Math.cos(azimuth),-7400,7400)
   origin[1]=clamp(origin[1]+y*f,0,19600)
   origin[2]=clamp(origin[2]-x*f*Math.sin(azimuth),-2000,870)
@@ -123,6 +127,9 @@ export function inspector(canvas,data){
  }
  function select(key){
    if(key==='all')reset()
+   else if(key==='jamb'){zoom=3.24;origin=[-495,1193,117];tilt=.079;azimuth=-.42}
+   else if(key==='palms'){zoom=2.415;origin=[-55,1901,205];tilt=-.254;azimuth=.364}
+   else if(key==='scroll'){zoom=3.38;origin=[-200,1357,154];tilt=-.133;azimuth=-.312}
    else if(key==='band'){zoom=3.71;origin=[-40,3070,131];tilt=-.183;azimuth=.466}
    else if(key==='opening'){zoom=2.74;origin=[-148,2010,-130];tilt=.08;azimuth=-.516}
    else if(key==='upper'){zoom=2.19;origin=[-50,5280,300];tilt=-.309;azimuth=-.422}

@@ -625,7 +625,7 @@
  },
  "relief": {
   "title": "Relief above the burial bench",
-  "author": "hoyasmeg",
+  "author": "James Emery / hoyasmeg",
   "date": "2007",
   "href": "https://commons.wikimedia.org/wiki/File:Ikons_In_Tomb_Of_Jesus.jpg",
   "license": "CC BY 2.0",
@@ -697,7 +697,7 @@
  },
  "passage": {
   "title": "Looking back from the Chapel of the Angel",
-  "author": "שלמה רודד",
+  "author": "Roded Shlomo · PikiWiki Israel",
   "date": "2026",
   "href": "https://commons.wikimedia.org/wiki/File:147809_jerusalem_-_holy_sepulchre_-_cave_of_the_sepulchre_PikiWiki_Israel.jpg",
   "license": "CC BY 2.5",
@@ -706,7 +706,7 @@
  },
  "slabs": {
   "title": "Marble slabs above the burial bench",
-  "author": "שלמה רודד",
+  "author": "Roded Shlomo · PikiWiki Israel",
   "date": "2026",
   "href": "https://commons.wikimedia.org/wiki/File:147808_jerusalem_-_holy_sepulchre_-_cave_of_the_sepulchre_PikiWiki_Israel.jpg",
   "license": "CC BY 2.5",
@@ -765,6 +765,357 @@
   "href": "https://commons.wikimedia.org/wiki/File:Views_from_the_Lutheran_Church_of_the_Redeemer_07.jpg",
   "license": "CC BY-SA 4.0",
   "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "ring-lit": {
+  "title": "The north-west arcade and the light above a door",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P260_Jerusalem_Holy_Sepulchre_Rotunda.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "ring-pier": {
+  "title": "The north pier and the cross on the neighbouring base",
+  "author": "Fallaner",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2022_%281%29_P261_Jerusalem_Holy_Sepulchre_Rotunda.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "ring-stone": {
+  "title": "Three capitals and the parapet beyond",
+  "author": "Юкатан",
+  "date": "2015",
+  "href": "https://commons.wikimedia.org/wiki/File:Inside_the_Church_of_the_Holy_Sepulchre_-_10.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "ring-halves": {
+  "title": "Two north-east shafts beside the Chapel of Mary Magdalene",
+  "author": "Britchi Mirela",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%2C_Holy_Sepulchre_%28interior_5%29%3B_1-3000-211.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "ring-arch": {
+  "title": "Stone courses, leaves and scrolls under the arches",
+  "author": "Gerd Eichmann",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem-Grabeskirche-52-Grabrotunde-2010-gje.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "ring-doors": {
+  "title": "The Rotunda wall south of the Syriac chapel",
+  "author": "Ricardo Tulio Gandelman",
+  "date": "2011",
+  "href": "https://commons.wikimedia.org/wiki/File:Christian_Quarter%2C_Jerusalem_P1110381_%285905553324%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "ring-west": {
+  "title": "Organ pipes above the west arch, beyond the Edicule",
+  "author": "Gary Todd",
+  "date": "2018",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_The_Aedicule%2C_Which_Contains_the_Holy_Sepulchre_Itself_%2828431087277%29.jpg",
+  "license": "CC0 1.0",
+  "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "art": ""
+ },
+ "light-opening": {
+  "title": "The dark rim and angled bore in the marble",
+  "author": "Deror avi",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Chapel_of_the_Angel_IMG_0543.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "angel-palms": {
+  "title": "The palm leaves and the sides of the scroll",
+  "author": "Konrad Summers",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2825264124304%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "under-glass": {
+  "title": "The stone beneath glass and the drapery around the case",
+  "author": "Seetheholyland.net",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_-_4286443515.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "angel-lamp": {
+  "title": "Silver lamp with a fluted finial beneath the bowl",
+  "author": "someone10x",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_561_%2811872283856%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "stone-approach": {
+  "title": "The raised stone on the approach to the low door",
+  "author": "amanderson2",
+  "date": "2008",
+  "href": "https://commons.wikimedia.org/wiki/File:Entrance_to_Jesus%27_Tomb.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "case-side": {
+  "title": "Greek lettering above the stepped pedestal",
+  "author": "Fallaner",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Land_2016_P0930_Church_of_the_Holy_Sepulchre_Aedicule_interior.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "door-register": {
+  "title": "The low doorway and carved surround in 2009",
+  "author": "Stebunik",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy-sepulchre_entry.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": ""
+ },
+ "door-flank": {
+  "title": "Carving, column and panel to the left of the arch",
+  "author": "Alistair from Montreal, Canada",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Jerusalem%27s_Old_City_%284159493117%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "chapel-east": {
+  "title": "Looking east across the table to the door of the chapel",
+  "author": "gpo1961",
+  "date": "2022",
+  "href": "https://commons.wikimedia.org/wiki/File:The_Angel%27s_room.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "bench-blue": {
+  "title": "The silver vase and blue cloth in 2004",
+  "author": "Talmoryair",
+  "date": "2004",
+  "href": "https://commons.wikimedia.org/wiki/File:101_0124.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "inside-arch": {
+  "title": "The far wall of the tomb seen through the arch",
+  "author": "Roded Shlomo · PikiWiki Israel",
+  "date": "2025",
+  "href": "https://commons.wikimedia.org/wiki/File:132795_jerusalem_-_the_old_city_-_the_holy_sepulchre_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "bench-return": {
+  "title": "A view past the wall and over the marble cover",
+  "author": "Roded Shlomo · PikiWiki Israel",
+  "date": "2026",
+  "href": "https://commons.wikimedia.org/wiki/File:147725_jerusalem_-_holy_sepulchre_-_cave_of_the_sepulchre_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "bench-wide": {
+  "title": "The slabs and the row of candles in 2026",
+  "author": "Roded Shlomo · PikiWiki Israel",
+  "date": "2026",
+  "href": "https://commons.wikimedia.org/wiki/File:147807_jerusalem_-_holy_sepulchre_-_cave_of_the_sepulchre_PikiWiki_Israel.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "tomb-silver": {
+  "title": "Light on the silver relief and engraved metalwork",
+  "author": "Chris Smith",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Altar_in_the_tomb_of_Jesus.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "tomb-fisheye": {
+  "title": "A wide view towards the door from the west end",
+  "author": "Bundesministerium für Europa, Integration und Äusseres",
+  "date": "2014",
+  "href": "https://commons.wikimedia.org/wiki/File:Arbeitsbesuch_Jerusalem_%2813964230501%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "raised-figures": {
+  "title": "The central Resurrection relief in marble",
+  "author": "Konrad Summers",
+  "date": "2016",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2825264139014%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "bench-flowers": {
+  "title": "Flowers and metalwork in front of the central panel",
+  "author": "krebsmaus07",
+  "date": "2012",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_-_Jerusalem.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "above-tomb": {
+  "title": "The crown, carved ribbon and lamps above the altar",
+  "author": "Shlomo Rodad (שלמה רודד)",
+  "date": "2026",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_Jerusalem_Avney_Moreshet_3cf27664.jpg",
+  "license": "CC BY 2.5",
+  "terms": "https://creativecommons.org/licenses/by/2.5/",
+  "art": ""
+ },
+ "angel-crown": {
+  "title": "Two angels holding a crown over the central relief",
+  "author": "someone10x",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre%2C_Jerusalem_563_%2811871716113%29.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "cloth-gold": {
+  "title": "Embroidery on the hanging cloth in 2009",
+  "author": "Stebunik",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Hristos-aneste.jpg",
+  "license": "CC BY 3.0",
+  "terms": "https://creativecommons.org/licenses/by/3.0/",
+  "art": ""
+ },
+ "cloth-blue": {
+  "title": "An earlier arrangement with a tall metal vase",
+  "author": "_Nigel",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:Inside_the_tomb_of_Jesus.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "table-centre": {
+  "title": "The joint in the white marble below a yellow hanging",
+  "author": "Susie Cagle",
+  "date": "Undated",
+  "href": "https://commons.wikimedia.org/wiki/File:The_marble_tomb_itself%21.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "cloth-cream": {
+  "title": "A white embroidered hanging at the centre of the altar",
+  "author": "Alan & Flora Botting",
+  "date": "2006",
+  "href": "https://commons.wikimedia.org/wiki/File:Tomb_of_Jesus_%282%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "altar-corner": {
+  "title": "The rails and lower part of the flanking reliefs",
+  "author": "Alan & Flora Botting",
+  "date": "2006",
+  "href": "https://commons.wikimedia.org/wiki/File:Tomb_of_Jesus_%284%29.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "red-cloth": {
+  "title": "Embroidered cloth against the marble surface",
+  "author": "Seetheholyland.net",
+  "date": "Undated",
+  "href": "https://commons.wikimedia.org/wiki/File:Tomb_of_Jesus_in_the_Holy_Sepulchre.jpg",
+  "license": "CC BY-SA 2.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "art": ""
+ },
+ "lamp-ribbon": {
+  "title": "A glimpse of the carved ribbon behind the silver lamps",
+  "author": "Talmoryair",
+  "date": "2004",
+  "href": "https://commons.wikimedia.org/wiki/File:101_0123.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "lamp-lower": {
+  "title": "Ornament on the underside of a lamp",
+  "author": "deror_avi",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre_IMG_3375.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "lamp-flute": {
+  "title": "The wirework, chains and glass above the bench",
+  "author": "deror_avi",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Holy_Sepulchre_IMG_3376.JPG",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "art": ""
+ },
+ "lamp-rows": {
+  "title": "Rows of lamps over the tomb seen from directly below",
+  "author": "James Emery / hoyasmeg",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Lamps_In_the_Tomb_of_Jesus.jpg",
+  "license": "CC BY 2.0",
+  "terms": "https://creativecommons.org/licenses/by/2.0/",
+  "art": ""
+ },
+ "lamp-order": {
+  "title": "The close spacing of the lamps in 2009",
+  "author": "Ori~",
+  "date": "2009",
+  "href": "https://commons.wikimedia.org/wiki/File:San_sepolcro_987014.jpg",
+  "license": "Attribution required",
+  "terms": "https://commons.wikimedia.org/wiki/File:San_sepolcro_987014.jpg",
+  "art": ""
+ },
+ "lamp-gold": {
+  "title": "Reflections of candlelight in the hanging lamps",
+  "author": "Alwynloh (assumed)",
+  "date": "2007",
+  "href": "https://commons.wikimedia.org/wiki/File:Tomb_of_Jesus.jpg",
+  "license": "CC BY-SA 4.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "art": ""
+ },
+ "lamp-oculus": {
+  "title": "The opening overhead and the ribs of the dome",
+  "author": "Antoine Taveneaux",
+  "date": "2010",
+  "href": "https://commons.wikimedia.org/wiki/File:Tomb_of_Jesus4.jpg",
+  "license": "CC BY-SA 3.0",
+  "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
   "art": ""
  },
  "wiki-air-north": {

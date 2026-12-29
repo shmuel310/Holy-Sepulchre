@@ -17,10 +17,12 @@ int main(){
  v a,b;float rx,ry,dx,dy;
  while(cin>>name>>a.x>>a.y>>a.z>>rx>>ry>>b.x>>b.y>>b.z>>dx>>dy){
    int clear=0,n=0,leak=0,inc=wrong;
+   bool up=name.rfind("up-",0)==0;
+   auto radial=[&](float u,float w){return up?v{u,0.f,w}:v{u,w,0.f};};
    for(int j=0;j<302;j++){
      bool open=j<274;
      float angle=j*2.3999632f,r=open?.847f*sqrtf(j/274.f):1.169f,u=r*cosf(angle),w=r*sinf(angle);
-     v p=a+v{u*rx,w*ry,0.f},q=b+v{u*dx,w*dy,0.f};
+     v p=a+radial(u*rx,w*ry),q=b+radial(u*dx,w*dy);
      v step=q-p;
      RTCRayHit raycast;raycast.ray=ray(p-step*.057f,step,1.138f);raycast.hit.geomID=RTC_INVALID_GEOMETRY_ID;
      rtcIntersect1(world,&raycast);

@@ -8,8 +8,10 @@ groups=json.load(open('bake/scene.json'))['groups']
 v=np.fromfile('bake/scene.vert','<f').reshape(-1,12)[:,:3]
 indices=np.fromfile('bake/scene.tri','<u4').reshape(-1,3)
 keys={'main':[-22,-33,55,51,1.478,21],'calvary':[19,8,39,25,6.161,62],'terrace':[51,-10,83,35,38/7,39],
-      'helena':[46,-4,78,15,-3.062,49],'grotto':[67,3,89,19,-6.911,71]}
-out=Path('assets/plans');out.mkdir(exist_ok=True)
+      'helena':[46,-4,78,15,-3.475,49],'grotto':[67,3,89,19,-6.911,71],
+      'balcony':[-17,-16,17,18,10.565,58],
+      'edicule':[-6.01,-3.6,5.31,3.6,1.312,176]}
+out=Path(os.getenv('PLAN_DIR','assets/plans'));out.mkdir(exist_ok=True,parents=True)
 # Project the sloping stairs above and below section height in fine ink.
 # Use the same datum and individually traced lines as the 3D model.
 steps=json.loads(subprocess.check_output(['node','--input-type=module','-e',"""
@@ -28,6 +30,7 @@ def cuts(k):
  A=ImageDraw.Draw(ink);B=ImageDraw.Draw(hatch);C=ImageDraw.Draw(fine)
  for g in groups:
   a,m,p=g['area'],g['m'],g['part']
+  if k=='edicule' and a not in ('chamber','shrine','edicule','rotunda'):continue
   if p=='context' or (k in ['grotto','helena'] and a!='helena') or (k=='main' and a in ['cloister','helena']):continue
   if k=='terrace' and a!='cloister':continue
   tri=indices[g['i']//3:(g['i']+g['ic'])//3]
@@ -52,7 +55,7 @@ def cuts(k):
      pts.append(pixel(u+(w-u)*((y-u[1])/(w[1]-u[1]))))
    if len(pts)==2:A.line(pts,fill=255,width=3 if s<30 else 4)
   # Lighter overhead linework at the height of altar tables, benches, rails.
-  h=y-(1.27 if k!='grotto' else 1.128)
+  h=.58 if k=='edicule' else y-(1.27 if k!='grotto' else 1.128)
   surfaces=q[(np.min(q[:,:,1],1)<=h)&(np.max(q[:,:,1],1)>=h)]
   for f in surfaces:
    pts=[]
@@ -83,8 +86,9 @@ def cuts(k):
  strokes=np.asarray(ink)
  thin=np.asarray(fine)
  walk=np.fromfile('bake/route.p','<f').reshape(-1,3)
- if k=='main':
+ if k in ('main','edicule'):
   r=walk[(walk[:,1]>=0.)&(walk[:,1]<3.69)]
+ elif k=='balcony':r=walk[walk[:,1]>=8.72]
  elif k=='terrace':r=walk[(walk[:,0]>54)&(walk[:,1]>3.5)]
  elif k=='calvary':r=walk[walk[:,1]>=2.518]
  elif k=='helena':r=walk[(walk[:,1]<1.71)&(walk[:,0]>=48.4)&(walk[:,0]<76.913)&((walk[:,0]>=50.098)|(abs(walk[:,2]-5.4)<1.68))]
@@ -93,7 +97,7 @@ def cuts(k):
  good=(x>=0)&(x<W)&(z>=0)&(z<H)
  raster=np.zeros((H,W),np.uint8)
  raster[z[good],x[good]]=255
- area=maximum_filter(raster,(round(s*.194),)*2).astype('f')/255
+ area=maximum_filter(raster,(round(s*(.102 if k=='edicule' else .194)),)*2).astype('f')/255
  shade=gaussian_filter(area,1.3)
  yy,xx=np.mgrid[:H,:W]
  paper=np.array([236,228,210],dtype='f')
@@ -111,7 +115,9 @@ def cuts(k):
  back-=blur*46
  back[strokes>0,:]=[66,59,51]
  img=Image.fromarray(np.clip(back,0,255).astype('uint8'),'RGB')
- img.save(out/(k+'.webp'),quality=95,method=5)
+ tmp=out/(k+'.pending.webp')
+ img.save(tmp,quality=95,method=5)
+ tmp.replace(out/(k+'.webp'))
  print(k,img.size,flush=True)
 for k in sys.argv[1:] or keys:cuts(k)
 Path('src/layout.json').write_text(json.dumps({k:v[:4] for k,v in keys.items()},indent=1)+'\n')

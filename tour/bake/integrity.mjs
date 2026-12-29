@@ -3,17 +3,27 @@ import fs from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import {MeshoptDecoder as D} from 'meshoptimizer'
 import assert from 'node:assert/strict'
-import {openMesh,ready,firstLevel,fineLevel} from '../src/mesh.mjs'
+import {openMesh,ready,firstLevel,fineLevel,roomIndex} from '../src/mesh.mjs'
 await ready
 const read=file=>gunzipSync(fs.readFileSync(file))
 const old=process.argv[2]&&read(process.argv[2]),size=old&&old.readUInt32LE(0)
 const orig=old&&JSON.parse(old.subarray(4,size+4))
 const base=old&&old.subarray(size+4)
 const {details,body,textures}=openMesh(read('dist/data/stone.bin'))
-let zones={},vertices=0,faceCount=0,low=0,changed=0
+let zones={},vertices=0,faceCount=0,low=0,changed=0,enhanced=0,streams=0
+const ends={}
 for(let [j,d] of details.entries()){
   const src=zones[d.packet]??=read('dist/data/zones/'+d.packet+'.bin')
   const small=firstLevel(d,body),full=fineLevel(d,src,small.packed)
+  const move=roomIndex(d,src)
+  assert.equal(d.offset,ends[d.packet]||0)
+  ends[d.packet]=d.stroll||d.stop
+  if(move){
+    streams++
+    for(let n of move.index)if(n>=d.count)throw Error(d.m+' bad intermediate index')
+    if(move.index.length<small.index.length)throw Error('fewer than motion faces')
+  }
+  enhanced+=(move?.index||small.index).length/3
   let map=new Uint32Array(d.initial),i=0
   for(let k=0;k<d.count;k++)if(src[d.offset+(k>>3)]&(1<<(k&7)))map[i++]=k
   assert.equal(d.initial,i)
@@ -42,5 +52,7 @@ for(let [j,d] of details.entries()){
   }
   vertices+=d.count;faceCount+=d.ic/3;low+=d.lc/3
 }
+for(const [k,end] of Object.entries(ends))assert.equal(end,zones[k].length)
+console.log('Checked',streams,'room indices with',enhanced,'motion faces after loading')
 console.log('Checked',Object.keys(zones).length,'zones,',details.length,'draw groups,',vertices,'vertices,',faceCount,'faces and',low,'motion faces.')
 if(old)console.log('High buffers byte-identical. Motion winding preserved.',changed,'cyclic permutations.')

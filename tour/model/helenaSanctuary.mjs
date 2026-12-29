@@ -6,11 +6,11 @@ import {painting,bed} from './helenaWalls.mjs'
 import {altarAxis,littleAxis} from './helenaFrame.mjs'
 import {projectArt,patera} from './ornament.mjs'
 const chalk='carving',seam='bedjoint',ash='chisel',old='shellstone',rock='rubblebed'
-const level=.245,front=6.632
+const level=.279,front=6.632
 const layout=[
  // axis, straight return, clear radius, springing, rise of inside conch
- [altarAxis,1.853,2.042,3.827,2.397],
- [littleAxis,1.632,1.432,3.805,1.786]
+ [altarAxis,1.853,2.042,3.852,2.618],
+ [littleAxis,1.632,1.432,3.854,2.123]
 ]
 // Alternate lengths of the ashlar courses in the conch and the half drum.
 function innerWall(r,H,Y,depth,small){

@@ -1,0 +1,2265 @@
+{
+ "roofscape": [
+  {
+   "line": 1,
+   "x": 185,
+   "y": 99,
+   "scale": 2.2,
+   "source": "lead-sheets",
+   "name": "The Rotunda",
+   "text": "Follow the seams of the lead sheets to the circular opening at the crown. The Tomb is under this dome.",
+   "p": [
+    5.52972,
+    29.0718,
+    8.19726
+   ]
+  },
+  {
+   "line": 2,
+   "x": 277,
+   "y": 105,
+   "scale": 2.9,
+   "source": "roof-cross",
+   "name": "The choir dome",
+   "text": "The smaller dome stands on a windowed drum. Its cross rises above the long roof of the Catholicon.",
+   "p": [
+    23.4314,
+    29.8081,
+    5.01091
+   ]
+  }
+ ],
+ "courtyard": [
+  {
+   "line": 2,
+   "x": 235,
+   "y": 171,
+   "scale": 2.35,
+   "source": "court",
+   "name": "Paired arches",
+   "text": "Compare the two pointed arches. The shafts between them meet in a single narrow group.",
+   "p": [
+    20.8435,
+    6.72119,
+    24.1512
+   ]
+  },
+  {
+   "line": 3,
+   "x": 198,
+   "y": 198,
+   "scale": 3.1,
+   "source": "doorway",
+   "name": "The open door",
+   "text": "Look for the bright paving just inside the left opening. The other bay is filled with stone.",
+   "p": [
+    17.7257,
+    4.5983,
+    23.357
+   ]
+  }
+ ],
+ "portals": [
+  {
+   "line": 0,
+   "x": 242.5,
+   "y": 95,
+   "scale": 3.6,
+   "source": "arch",
+   "name": "The zigzag",
+   "text": "A band of chevrons runs up from the capitals, turns over the arch and returns down the other side.",
+   "p": [
+    20.2067,
+    6.62316,
+    24.268
+   ]
+  },
+  {
+   "line": 1,
+   "x": 300,
+   "y": 196,
+   "scale": 2.4,
+   "source": "arch",
+   "name": "Blocked portal",
+   "text": "Horizontal joints continue across the place where a second door once stood.",
+   "p": [
+    22.6646,
+    2.68847,
+    22.9286
+   ]
+  },
+  {
+   "line": 2,
+   "x": 148,
+   "y": 205,
+   "scale": 3.1,
+   "source": "doorway",
+   "name": "Timber door",
+   "text": "Look along the jamb for the open wooden leaf. The dark hall starts a short step beyond it.",
+   "p": [
+    16.2254,
+    2.34434,
+    22.3701
+   ]
+  },
+  {
+   "line": 3,
+   "x": 170,
+   "y": 259,
+   "scale": 2.6,
+   "source": "front",
+   "name": "The threshold",
+   "text": "A strip of stone crosses the entrance between the two banks of column bases.",
+   "p": [
+    17.0365,
+    -0.00350004,
+    20.9161
+   ]
+  }
+ ],
+ "ladder": [
+  {
+   "line": 0,
+   "x": 233,
+   "y": 185.5,
+   "scale": 2.9,
+   "source": "ladder",
+   "name": "The ladder",
+   "text": "Trace the two rails down from the window to the narrow ledge.",
+   "p": [
+    22.3614,
+    11.2165,
+    23.8971
+   ]
+  },
+  {
+   "line": 1,
+   "x": 191,
+   "y": 252,
+   "scale": 2.4,
+   "source": "ladder",
+   "name": "The ledge",
+   "text": "The ladder stands behind a thin metal railing. Below the ledge a carved cornice casts a broken shadow.",
+   "p": [
+    21.2883,
+    10.1568,
+    24.658
+   ]
+  }
+ ],
+ "stone-of-unction": [
+  {
+   "line": 0,
+   "x": 252,
+   "y": 154,
+   "scale": 3.1,
+   "source": "unction-chains",
+   "name": "Hanging lamps",
+   "text": "Fine chains suspend eight vessels above the slab. Look for the smaller ornaments between them.",
+   "p": [
+    18.9824,
+    1.44987,
+    11.9623
+   ]
+  },
+  {
+   "line": 2,
+   "x": 222,
+   "y": 215,
+   "scale": 2.7,
+   "source": "polished-stone",
+   "name": "The stone",
+   "text": "The reddish centre lies within a moulded border. The standing candlesticks mark its ends.",
+   "p": [
+    18.4246,
+    0.289481,
+    11.8829
+   ]
+  },
+  {
+   "line": 3,
+   "x": 269,
+   "y": 119,
+   "scale": 2.1,
+   "source": "mosaic-wall",
+   "name": "Three scenes",
+   "text": "Start at the right with the descent from the cross. Follow the body through the central scene and into the tomb at the left.",
+   "p": [
+    20.2867,
+    2.5274,
+    7.195
+   ]
+  }
+ ],
+ "calvary": [
+  {
+   "line": 0,
+   "x": 310,
+   "y": 261,
+   "scale": 2.9,
+   "source": "calvary-glass",
+   "name": "The rock",
+   "text": "Pale rock is visible through the glass on either side of the altar. The chapel below is on the entrance level.",
+   "p": [
+    35.5501,
+    5.02865,
+    15.2094
+   ]
+  },
+  {
+   "line": 1,
+   "x": 225,
+   "y": 184,
+   "scale": 2.1,
+   "source": "calvary",
+   "name": "The altar",
+   "text": "Look between the supports of the altar table. Pilgrims kneel at this opening.",
+   "p": [
+    35.9924,
+    5.854,
+    14.2236
+   ]
+  },
+  {
+   "line": 2,
+   "x": 225,
+   "y": 234,
+   "scale": 4.3,
+   "source": "greek-open",
+   "name": "The silver disc",
+   "text": "The circular plate on the low ledge surrounds the traditional point of contact with the rock.",
+   "p": [
+    36.1733,
+    5.1152,
+    14.2226
+   ]
+  }
+ ],
+ "nailing": [
+  {
+   "line": 0,
+   "x": 113,
+   "y": 158,
+   "scale": 2.3,
+   "source": "nailing",
+   "name": "The two chapels",
+   "text": "Through the arch on the left you can see the edge of the Greek Orthodox chapel. The Latin altar stands ahead.",
+   "p": [
+    36.282,
+    6.29849,
+    16.9957
+   ]
+  },
+  {
+   "line": 1,
+   "x": 232,
+   "y": 130,
+   "scale": 2.7,
+   "source": "latin-mosaic",
+   "name": "The Nailing",
+   "text": "Look for the body laid horizontally across the mosaic. The standing figure above it is Mary.",
+   "p": [
+    37.405,
+    6.95513,
+    19.3522
+   ]
+  },
+  {
+   "line": 2,
+   "x": 226,
+   "y": 219,
+   "scale": 2.8,
+   "source": "altar-bronze",
+   "name": "The Latin altar",
+   "text": "The scene above the altar marks the eleventh station. A row of small reliefs runs across the front of the altar.",
+   "p": [
+    36.1294,
+    5.13993,
+    19.3422
+   ]
+  }
+ ],
+ "chapel-of-adam": [
+  {
+   "line": 0,
+   "x": 193,
+   "y": 78,
+   "scale": 1.85,
+   "source": "adam",
+   "name": "Beneath Calvary",
+   "text": "Follow the curve of the narrow vault down to the rear wall. The chapel lies directly below the site visited upstairs.",
+   "p": [
+    35.5601,
+    3.41673,
+    14.4013
+   ]
+  },
+  {
+   "line": 1,
+   "x": 235,
+   "y": 164,
+   "scale": 4.1,
+   "source": "rock-side",
+   "name": "Window in the rock",
+   "text": "A small glazed opening behind the altar frames the split in the limestone.",
+   "p": [
+    36.0275,
+    1.67806,
+    15.3051
+   ]
+  }
+ ],
+ "rotunda": [
+  {
+   "line": 0,
+   "x": 226,
+   "y": 125,
+   "scale": 2.9,
+   "source": "vault-eye",
+   "name": "The oculus",
+   "text": "Look through the concentric rings at the crown of the dome. The glazed lantern admits light from overhead.",
+   "p": [
+    -0.432939,
+    35.834,
+    -0.643545
+   ]
+  },
+  {
+   "line": 1,
+   "x": 252,
+   "y": 85,
+   "scale": 2.55,
+   "source": "vault-south",
+   "name": "Golden rays",
+   "text": "Each of the twelve groups has a folded centre and two wings. Look for three short rows of stars beyond the tips.",
+   "p": [
+    6.0116,
+    30.33,
+    3.34081
+   ]
+  },
+  {
+   "line": 2,
+   "x": 178,
+   "y": 246,
+   "scale": 2.35,
+   "source": "above",
+   "name": "The Edicule below",
+   "text": "At the base of the view you can just see the little cupola over the Tomb, inside the larger dome.",
+   "p": [
+    -1.88855,
+    8.9423,
+    1.39358
+   ]
+  }
+ ],
+ "edicule": [
+  {
+   "line": 0,
+   "x": 217,
+   "y": 138,
+   "scale": 1.8,
+   "source": "edifice",
+   "name": "A building within a building",
+   "text": "The small east front has its own doorway, columns and upper gallery. The much larger arches behind it belong to the Rotunda.",
+   "p": [
+    3.66922,
+    3.76745,
+    0.266067
+   ]
+  },
+  {
+   "line": 1,
+   "x": 225,
+   "y": 226,
+   "scale": 2.85,
+   "source": "treasury",
+   "name": "Entering the shrine",
+   "text": "Look between the two banks of candlesticks. The doorway opens into the Chapel of the Angel before the burial chamber.",
+   "p": [
+    0.758043,
+    0.929433,
+    0.0166736
+   ]
+  },
+  {
+   "line": 2,
+   "x": 231,
+   "y": 73,
+   "scale": 3.1,
+   "source": "attic",
+   "name": "The upper storey",
+   "text": "The shrine rebuilt after the fire has a high central panel over rows of hanging lamps.",
+   "p": [
+    3.93657,
+    5.79368,
+    -0.162269
+   ]
+  },
+  {
+   "line": 3,
+   "x": 184,
+   "y": 181,
+   "scale": 2.7,
+   "source": "edifice",
+   "name": "The exposed marble",
+   "text": "The paired supports beside the door are visible without the heavy bracing of the twentieth century.",
+   "p": [
+    3.3246,
+    2.50321,
+    1.27352
+   ]
+  }
+ ],
+ "chapel-of-the-angel": [
+  {
+   "line": 0,
+   "x": 221,
+   "y": 128,
+   "scale": 2.65,
+   "source": "carving",
+   "name": "The inner door",
+   "text": "Carved marble surrounds the small opening at the back of the first chamber. Look for the radiating fan over the figures.",
+   "p": [
+    -0.59431,
+    1.64964,
+    0.0647785
+   ]
+  },
+  {
+   "line": 1,
+   "x": 218,
+   "y": 195,
+   "scale": 3.5,
+   "source": "under-glass",
+   "name": "The pedestal",
+   "text": "A case above the central pedestal holds a piece of stone associated by tradition with the sealing of the Tomb.",
+   "p": [
+    0.616129,
+    0.961,
+    0.0781697
+   ]
+  },
+  {
+   "line": 2,
+   "x": 227,
+   "y": 164,
+   "scale": 3.1,
+   "source": "door-register",
+   "name": "The low passage",
+   "text": "The doorway to the burial chamber sits behind the case. Compare the top of this opening with the line of red marble along the wall.",
+   "p": [
+    -2.57566,
+    0.660512,
+    -0.0633482
+   ]
+  }
+ ],
+ "tomb": [
+  {
+   "line": 0,
+   "x": 249,
+   "y": 253,
+   "scale": 2.25,
+   "source": "bench-wide",
+   "name": "The marble bench",
+   "text": "Look along the joint between the two slabs. The rock-cut bench is on the right as you enter the chamber.",
+   "p": [
+    -2.58759,
+    0.664779,
+    -0.352918
+   ]
+  },
+  {
+   "line": 1,
+   "x": 224,
+   "y": 193,
+   "scale": 2.15,
+   "source": "bench",
+   "name": "On the bench",
+   "text": "A textile hangs down in front of the centre panel. A narrow ledge with lamps and candles runs behind it.",
+   "p": [
+    -2.81224,
+    0.899524,
+    -0.672793
+   ]
+  },
+  {
+   "line": 2,
+   "x": 141,
+   "y": 225,
+   "scale": 2.6,
+   "source": "bench-return",
+   "name": "At the edge of the marble",
+   "text": "The facing conceals most of the ancient rock. The extent of the rock beneath it is uncertain in this reconstruction.",
+   "p": [
+    -3.44736,
+    0.66885,
+    -0.461928
+   ]
+  }
+ ],
+ "coptic-chapel": [
+  {
+   "line": 0,
+   "x": 226,
+   "y": 140,
+   "scale": 2.3,
+   "source": "gate-west",
+   "name": "The iron screen",
+   "text": "Ironwork frames the entrance to the narrow chapel. Look for the cross above the central panel.",
+   "p": [
+    -7.788,
+    2.19665,
+    0.0585336
+   ]
+  },
+  {
+   "line": 1,
+   "x": 224,
+   "y": 194,
+   "scale": 3.1,
+   "source": "altarcloth",
+   "name": "The altar",
+   "text": "The altar stands just behind the grille, against the back of the Edicule. This is the opposite end from the marble entrance.",
+   "p": [
+    -5.8185,
+    1.1322,
+    -0.0107661
+   ]
+  },
+  {
+   "line": 2,
+   "x": 319,
+   "y": 200,
+   "scale": 2.15,
+   "source": "coptic",
+   "name": "The passage",
+   "text": "A clear strip of pavement runs between the chapel and the arcade. It continues around the shrine.",
+   "p": [
+    0.574008,
+    0.0101237,
+    5.23284
+   ]
+  }
+ ],
+ "catholicon": [
+  {
+   "line": 0,
+   "x": 242.5,
+   "y": 171,
+   "scale": 2.8,
+   "source": "royal",
+   "name": "The screen of icons",
+   "text": "Look along the row of gold-framed images and the small arches immediately above them.",
+   "p": [
+    33.9137,
+    2.90149,
+    2.04408
+   ]
+  },
+  {
+   "line": 1,
+   "x": 219,
+   "y": 169,
+   "scale": 3.45,
+   "source": "curtain",
+   "name": "The central doors",
+   "text": "The central opening in the iconostasis is on the long axis of the choir. Notice the red curtain.",
+   "p": [
+    34.5036,
+    3.09696,
+    -0.0310362
+   ]
+  },
+  {
+   "line": 3,
+   "x": 253,
+   "y": 253,
+   "scale": 3.7,
+   "source": "bowl",
+   "name": "The omphalos",
+   "text": "A carved bowl stands on a short pedestal among the circles of the pavement. Its name comes from the Greek word for navel.",
+   "p": [
+    18.5777,
+    1.19641,
+    -0.0799659
+   ]
+  }
+ ],
+ "catholicon-dome": [
+  {
+   "line": 0,
+   "x": 339,
+   "y": 151,
+   "scale": 1.92,
+   "source": "crossing",
+   "name": "Four arches",
+   "text": "The arches frame a square around the circular foot of the dome. They spring from the four corners of the crossing.",
+   "p": [
+    21.2451,
+    19.1297,
+    5.85033
+   ]
+  },
+  {
+   "line": 1,
+   "x": 145,
+   "y": 69,
+   "scale": 2.7,
+   "source": "angel-west",
+   "name": "A pendentive",
+   "text": "Follow this concave triangle from the narrow corner up to the circular rim. Each of the four corners has one.",
+   "p": [
+    17.0547,
+    19.3295,
+    -4.06075
+   ]
+  },
+  {
+   "line": 2,
+   "x": 225,
+   "y": 146,
+   "scale": 3.15,
+   "source": "pantocrator",
+   "name": "Christ Pantocrator",
+   "text": "At the centre, Christ raises one hand in blessing and holds a book in the other. A wider ring of figures surrounds this image.",
+   "p": [
+    21.3332,
+    32.3568,
+    0.032
+   ]
+  }
+ ],
+ "apparition": [
+  {
+   "line": 0,
+   "x": 224,
+   "y": 139,
+   "scale": 2.15,
+   "source": "apparition",
+   "name": "The blue recess",
+   "text": "A tall arched field of small blue tiles draws the eye to the main altar. Look for the bright tabernacle on its axis.",
+   "p": [
+    10.9227,
+    2.77724,
+    -26.1339
+   ]
+  },
+  {
+   "line": 2,
+   "x": 191,
+   "y": 224,
+   "scale": 2.4,
+   "source": "apparition-candles",
+   "name": "The sanctuary",
+   "text": "Candlesticks frame a simple white altar table. The high-backed seat behind it stands out against the blue mosaic.",
+   "p": [
+    8.71571,
+    1.43209,
+    -26.6866
+   ]
+  }
+ ],
+ "eastern-stair": [
+  {
+   "line": 0,
+   "x": 282,
+   "y": 155,
+   "scale": 2.9,
+   "source": "stair",
+   "name": "The eastern descent",
+   "text": "The upper landing is tucked behind the curve of the sanctuary. The stair descends beyond the turn.",
+   "p": [
+    49.9546,
+    -0.00468757,
+    6.44982
+   ]
+  },
+  {
+   "line": 1,
+   "x": 300,
+   "y": 136,
+   "scale": 4.3,
+   "source": "carved-crosses",
+   "name": "Crosses beside the steps",
+   "text": "Look low on the pale wall at the turn. The photograph shows a closer view of the incisions along the stair.",
+   "p": [
+    51.9114,
+    -0.101321,
+    8.33509
+   ]
+  }
+ ],
+ "saint-helena": [
+  {
+   "line": 0,
+   "x": 156,
+   "y": 154,
+   "scale": 2.35,
+   "source": "screen",
+   "name": "Carved capitals",
+   "text": "Look for the two columns behind the nearer pair. Their carved tops broaden to meet the square bases of the arches.",
+   "p": [
+    70.714,
+    -1.45033,
+    2.63432
+   ]
+  },
+  {
+   "line": 1,
+   "x": 228,
+   "y": 48,
+   "scale": 2.6,
+   "source": "chapel-dome",
+   "name": "Daylight underground",
+   "text": "Windows admit daylight through the drum of the dome. The roof of this chapel rises in the courtyard above.",
+   "p": [
+    71.1246,
+    4.12733,
+    5.73431
+   ]
+  },
+  {
+   "line": 2,
+   "x": 255,
+   "y": 222,
+   "scale": 2.6,
+   "source": "hel-altar",
+   "name": "The sanctuary",
+   "text": "A low carved screen separates the pavement from the altar. Notice the metal gate in the middle.",
+   "p": [
+    70.7675,
+    -4.21184,
+    6.77743
+   ]
+  }
+ ],
+ "finding-of-the-cross": [
+  {
+   "line": 0,
+   "x": 315,
+   "y": 94,
+   "scale": 2.35,
+   "source": "curved-stone",
+   "name": "An arch against the rock",
+   "text": "The outline of the dressed stone arch is easy to follow against the darker, uneven ceiling of the grotto.",
+   "p": [
+    82.486,
+    -4.86067,
+    10.0996
+   ]
+  },
+  {
+   "line": 1,
+   "x": 231,
+   "y": 126,
+   "scale": 3.1,
+   "source": "finding",
+   "name": "Helena and the cross",
+   "text": "A bronze figure stands high over the altar beneath the cross. The association of this cavern with the discovery is a tradition.",
+   "p": [
+    82.7718,
+    -4.94266,
+    7.97331
+   ]
+  },
+  {
+   "line": 3,
+   "x": 220,
+   "y": 233,
+   "scale": 2.25,
+   "source": "cave-floor",
+   "name": "The lower chapel",
+   "text": "The altar table stands in front of a small curved apse. Look to its right for the railing at floor level.",
+   "p": [
+    81.4535,
+    -7.182,
+    8.80046
+   ]
+  }
+ ],
+ "floor-mosaic": [
+  {
+   "line": 0,
+   "x": 140,
+   "y": 213,
+   "scale": 3.35,
+   "source": "peacock",
+   "name": "The vine border",
+   "text": "Follow the stem across the front of the pavement. A winding line joins one small scene to the next.",
+   "p": [
+    66.3182,
+    -5.0003,
+    4.69082
+   ]
+  },
+  {
+   "line": 1,
+   "x": 232,
+   "y": 226,
+   "scale": 3.1,
+   "source": "gazelles",
+   "name": "A building in a circle",
+   "text": "Look inside the large round frame at the front of the mosaic. Other buildings lie in the panels behind it.",
+   "p": [
+    66.0862,
+    -5.0003,
+    5.44622
+   ]
+  },
+  {
+   "line": 2,
+   "x": 260,
+   "y": 265,
+   "scale": 3.3,
+   "source": "letters",
+   "name": "The inscription",
+   "text": "The band of lettering sits beyond the vine border. Look closely at the changes of colour that define each stroke.",
+   "p": [
+    65.698,
+    -5.0003,
+    5.59156
+   ]
+  }
+ ],
+ "helena-dome": [
+  {
+   "line": 0,
+   "x": 171,
+   "y": 223,
+   "scale": 3,
+   "source": "pend-h",
+   "name": "Between two arches",
+   "text": "The painted figure occupies a curved triangle. Trace its two lower edges along the crowns of the arches.",
+   "p": [
+    70.3283,
+    1.46508,
+    7.39081
+   ]
+  },
+  {
+   "line": 1,
+   "x": 278,
+   "y": 148,
+   "scale": 2.26,
+   "source": "chapel-dome",
+   "name": "The drum",
+   "text": "Above the four pendentives, the round wall of the drum carries a ring of windows.",
+   "p": [
+    66.3561,
+    4.50929,
+    6.96852
+   ]
+  },
+  {
+   "line": 2,
+   "x": 216,
+   "y": 178.5,
+   "scale": 3.05,
+   "source": "chapel-dome",
+   "name": "The windows",
+   "text": "Look at the bars across the round-headed windows. The dome rises above the roof of this underground chapel.",
+   "p": [
+    69.1679,
+    4.79969,
+    8.43684
+   ]
+  }
+ ],
+ "khachkar": [
+  {
+   "line": 0,
+   "x": 225,
+   "y": 119,
+   "scale": 2.54,
+   "source": "khachkar",
+   "name": "The cross stone",
+   "text": "The cross fills the upper part of the tall stone. A narrow border separates it from the surrounding wall.",
+   "p": [
+    68.2861,
+    -3.2426,
+    -0.798519
+   ]
+  },
+  {
+   "line": 1,
+   "x": 224,
+   "y": 241,
+   "scale": 3.81,
+   "source": "wheel",
+   "name": "The wheel",
+   "text": "Follow the interwoven lines around the circular rosette near the base.",
+   "p": [
+    68.2758,
+    -4.45616,
+    -0.794693
+   ]
+  },
+  {
+   "line": 2,
+   "x": 193,
+   "y": 172,
+   "scale": 3.21,
+   "source": "khachkar",
+   "name": "The carved border",
+   "text": "The Armenian letters follow the long edges. Compare their straight lines with the curling stems beside the cross.",
+   "p": [
+    67.9742,
+    -3.75587,
+    -0.814512
+   ]
+  }
+ ],
+ "three-nails": [
+  {
+   "line": 0,
+   "x": 141,
+   "y": 118,
+   "scale": 2.17,
+   "source": "cave-floor",
+   "name": "An iron enclosure",
+   "text": "A row of low iron arches protects a small section of floor alongside the altar.",
+   "p": [
+    84.4273,
+    -8.19578,
+    10.8221
+   ]
+  },
+  {
+   "line": 1,
+   "x": 224,
+   "y": 154,
+   "scale": 3.21,
+   "source": "three-nails",
+   "name": "Cross and nails",
+   "text": "The signs are worked into a panel near floor level. Look for the three long, narrow shapes beside the cross.",
+   "p": [
+    84.2415,
+    -8.116,
+    11.7571
+   ]
+  }
+ ],
+ "incised-crosses": [
+  {
+   "line": 0,
+   "x": 185,
+   "y": 123,
+   "scale": 2.07,
+   "source": "worn-crosses",
+   "name": "Along the stair",
+   "text": "Straight joints in the wall divide the surface into large blocks. The densely cut area runs diagonally down the steps.",
+   "p": [
+    54.8764,
+    -0.565801,
+    5.02375
+   ]
+  },
+  {
+   "line": 1,
+   "x": 202,
+   "y": 219,
+   "scale": 3.61,
+   "source": "carved-crosses",
+   "name": "Marks of visitors",
+   "text": "Short horizontal and vertical cuts meet at different angles. Some of the incisions overlap.",
+   "p": [
+    54.9813,
+    -1.37021,
+    5.00928
+   ]
+  },
+  {
+   "line": 2,
+   "x": 137,
+   "y": 173,
+   "scale": 3.29,
+   "source": "@stone-crosses",
+   "name": "Across the joints",
+   "text": "Compare the carved face of this block with its neighbour. Individual marks continue along the next course.",
+   "p": [
+    54.5203,
+    -0.82467,
+    5.08435
+   ]
+  }
+ ],
+ "north-altar": [
+  {
+   "line": 0,
+   "x": 218,
+   "y": 176,
+   "scale": 2.28,
+   "source": "north-arch",
+   "name": "The side altar",
+   "text": "A second, smaller arch frames the altar beyond the entrance to the north aisle.",
+   "p": [
+    76.1435,
+    -3.3195,
+    0.359902
+   ]
+  },
+  {
+   "line": 1,
+   "x": 213,
+   "y": 122,
+   "scale": 2.98,
+   "source": "north-altar",
+   "name": "A lamp and a canopy",
+   "text": "A gilded lamp hangs between the two dark supports. Trace the pale carved arch just above it.",
+   "p": [
+    74.6668,
+    -2.27476,
+    0.479343
+   ]
+  },
+  {
+   "line": 2,
+   "x": 221,
+   "y": 161,
+   "scale": 3.48,
+   "source": "two-altars",
+   "name": "The apse",
+   "text": "Look through the opening at the back of the canopy. The wall curves around the sanctuary.",
+   "p": [
+    76.235,
+    -2.94625,
+    0.42106
+   ]
+  }
+ ],
+ "grotto-stair": [
+  {
+   "line": 0,
+   "x": 212,
+   "y": 255,
+   "scale": 2.17,
+   "source": "stair-bay",
+   "name": "The next descent",
+   "text": "The broad flight descends between stone parapets just beside the sanctuary.",
+   "p": [
+    70.2198,
+    -5.45097,
+    9.99766
+   ]
+  },
+  {
+   "line": 1,
+   "x": 218,
+   "y": 222,
+   "scale": 2.79,
+   "source": "niche",
+   "name": "Longer treads",
+   "text": "Follow the pale edges of the steps. A deeper tread interrupts their even spacing.",
+   "p": [
+    70.8097,
+    -5.45638,
+    10.0475
+   ]
+  },
+  {
+   "line": 2,
+   "x": 236,
+   "y": 111,
+   "scale": 3.21,
+   "source": "lowest-stair",
+   "name": "The low arch",
+   "text": "The opening at the end of the flight leads into the grotto. The photograph looks back up the steps.",
+   "p": [
+    85.1265,
+    -6.87037,
+    10.888
+   ]
+  }
+ ],
+ "west-leaf": [
+  {
+   "line": 0,
+   "x": 219,
+   "y": 74,
+   "scale": 1.89,
+   "source": "@timber-door",
+   "name": "Recessed panels",
+   "text": "Two rows of panels frame the wider horizontal board. Notice the worn corners along the bottom of the door.",
+   "p": [
+    16.1951,
+    1.70464,
+    22.3363
+   ]
+  },
+  {
+   "line": 1,
+   "x": 222,
+   "y": 161,
+   "scale": 3.14,
+   "source": "@timber-door",
+   "name": "The two rings",
+   "text": "Follow the grain across the board from the larger iron ring to the smaller one. The split runs between them.",
+   "p": [
+    16.209,
+    1.04098,
+    22.3198
+   ]
+  },
+  {
+   "line": 2,
+   "x": 259,
+   "y": 145,
+   "scale": 4.33,
+   "source": "@timber-door",
+   "name": "Incisions",
+   "text": "Fine lines mark the face of the board near the smaller ring. Turn the detailed scan to see how they cut into the timber.",
+   "p": [
+    16.2192,
+    1.1621,
+    22.0169
+   ]
+  }
+ ],
+ "magdalene": [
+  {
+   "line": 0,
+   "x": 193,
+   "y": 251,
+   "scale": 2.23,
+   "source": "magdalene-arcade",
+   "name": "Black and white marble",
+   "text": "Dark lines turn through right angles around the roundels. Follow them from the organ to the altar platform.",
+   "p": [
+    7.50092,
+    0.0219998,
+    -17.0599
+   ]
+  },
+  {
+   "line": 1,
+   "x": 132.5,
+   "y": 242,
+   "scale": 3.58,
+   "source": "star-paving",
+   "name": "The star in the floor",
+   "text": "Find the pale points within the inner ring. Their tips meet in the dark centre of the roundel.",
+   "p": [
+    6.72152,
+    0.0219999,
+    -18.6779
+   ]
+  },
+  {
+   "line": 2,
+   "x": 348,
+   "y": 114,
+   "scale": 2.7,
+   "source": "noli",
+   "name": "The bronze panel",
+   "text": "The two figures stand out in relief above the line of candles. Compare the light on their faces with the dark field around them.",
+   "p": [
+    10.4642,
+    3.23841,
+    -14.6945
+   ]
+  }
+ ],
+ "noli-me-tangere": [
+  {
+   "line": 0,
+   "x": 251,
+   "y": 118,
+   "scale": 2.7,
+   "source": "meeting",
+   "name": "Mary Magdalene",
+   "text": "Look for the tilt of the head and the gesture of the arm as the figure on the right turns towards Christ.",
+   "p": [
+    10.2882,
+    2.90968,
+    -14.5451
+   ]
+  },
+  {
+   "line": 1,
+   "x": 196,
+   "y": 85,
+   "scale": 2.83,
+   "source": "mag-bronze-eight",
+   "name": "Christ and Mary",
+   "text": "In the Gospel of John the encounter turns on one word, Mary’s name. Notice how the figures face each other across the empty centre.",
+   "p": [
+    10.2222,
+    3.35356,
+    -15.1968
+   ]
+  },
+  {
+   "line": 2,
+   "x": 220,
+   "y": 103,
+   "scale": 2.92,
+   "source": "mag-bronze-side",
+   "name": "A reaching hand",
+   "text": "Trace the arm across the gap. Seen from the side, the hand projects from the surface of the bronze.",
+   "p": [
+    10.4517,
+    3.20165,
+    -14.9409
+   ]
+  }
+ ],
+ "pipe-organ": [
+  {
+   "line": 0,
+   "x": 151,
+   "y": 118.5,
+   "scale": 3.12,
+   "source": "organ-mouths",
+   "name": "The mouths of the pipes",
+   "text": "The gold-coloured openings make a continuous line even though the pipes differ in length.",
+   "p": [
+    3.51708,
+    3.97384,
+    -19.6588
+   ]
+  },
+  {
+   "line": 1,
+   "x": 192,
+   "y": 75,
+   "scale": 2.44,
+   "source": "organ",
+   "name": "Around the corner",
+   "text": "The organ turns with the wall. The shortest pipes stand near the inside of the angle.",
+   "p": [
+    4.21963,
+    5.02481,
+    -20.1994
+   ]
+  },
+  {
+   "line": 2,
+   "x": 311,
+   "y": 169,
+   "scale": 2.7,
+   "source": "holy-doors",
+   "name": "Bronze doors",
+   "text": "The open doors lead into the Chapel of the Apparition. Look for a brighter wall just beyond the threshold.",
+   "p": [
+    6.18404,
+    2.75474,
+    -21.6779
+   ]
+  }
+ ],
+ "bronze-stations": [
+  {
+   "line": 0,
+   "x": 173,
+   "y": 173,
+   "scale": 2.03,
+   "source": "bronze-station-12",
+   "name": "A single ledge",
+   "text": "A narrow reddish ledge runs under the small bronze figures. The distance between groups separates the different scenes.",
+   "p": [
+    6.58874,
+    2.72018,
+    -28.8711
+   ]
+  },
+  {
+   "line": 1,
+   "x": 210,
+   "y": 136,
+   "scale": 2.9,
+   "source": "bronze-station-12",
+   "name": "The Crucifixion",
+   "text": "The tall upright of the cross sets this group apart. The burial scene lies to the right.",
+   "p": [
+    6.83475,
+    3.0673,
+    -28.9657
+   ]
+  },
+  {
+   "line": 2,
+   "x": 351,
+   "y": 186,
+   "scale": 3.35,
+   "source": "bronze-station-15",
+   "name": "The fifteenth station",
+   "text": "Look for the raised arm at the end of the shelf. This last group represents the Resurrection.",
+   "p": [
+    8.06613,
+    2.98829,
+    -28.9995
+   ]
+  }
+ ],
+ "arches-of-the-virgin": [
+  {
+   "line": 0,
+   "x": 254,
+   "y": 119,
+   "scale": 2.49,
+   "source": "north-shafts",
+   "name": "The smaller arch",
+   "text": "Trace the inner curve behind the taller arch. The two sets of supports stand very close together here.",
+   "p": [
+    21.891,
+    7.46716,
+    -18.6256
+   ]
+  },
+  {
+   "line": 1,
+   "x": 185,
+   "y": 119,
+   "scale": 2.17,
+   "source": "north-vault",
+   "name": "An earlier opening",
+   "text": "Look beyond the leafy capital to the lower row of stonework. This arcade once faced an open space.",
+   "p": [
+    18.4574,
+    7.69335,
+    -17.5722
+   ]
+  },
+  {
+   "line": 2,
+   "x": 205,
+   "y": 83,
+   "scale": 2.85,
+   "source": "north-crown",
+   "name": "Two building periods",
+   "text": "Where the arches meet the upper ledge, compare the widths and heights of the two adjacent capitals.",
+   "p": [
+    21.8184,
+    5.85483,
+    -13.5926
+   ]
+  }
+ ],
+ "basket-capital": [
+  {
+   "line": 0,
+   "x": 211,
+   "y": 124,
+   "scale": 3.09,
+   "source": "north-basket",
+   "name": "Interlaced bands",
+   "text": "Diagonal ribbons of pale stone cross one another, leaving small dark openings between them.",
+   "p": [
+    21.9986,
+    4.6717,
+    -15.4688
+   ]
+  },
+  {
+   "line": 1,
+   "x": 206,
+   "y": 133,
+   "scale": 3.45,
+   "source": "north-acanthus",
+   "name": "The basket",
+   "text": "Follow the outward flare above the shaft. Compare the open weave with the foliage on the neighbouring support.",
+   "p": [
+    22.0517,
+    4.59266,
+    -15.4342
+   ]
+  },
+  {
+   "line": 2,
+   "x": 219,
+   "y": 98,
+   "scale": 3.34,
+   "source": "north-impost",
+   "name": "The scrolls",
+   "text": "Small outward curls occupy the space between the basket and the square block above it.",
+   "p": [
+    21.91,
+    5.02451,
+    -15.5402
+   ]
+  }
+ ],
+ "north-portico": [
+  {
+   "line": 0,
+   "x": 225,
+   "y": 128,
+   "scale": 2.68,
+   "source": "north-arcade",
+   "name": "The line of lamps",
+   "text": "The suspended lamps diminish in size towards the far end of the aisle. Compare their alignment with the wall on the right.",
+   "p": [
+    20.9316,
+    4.3718,
+    -17.5398
+   ]
+  },
+  {
+   "line": 1,
+   "x": 212,
+   "y": 68,
+   "scale": 2.12,
+   "source": "north-aperture",
+   "name": "A vaulted bay",
+   "text": "The curved ridges over the passage meet along diagonal lines. A transverse arch marks the end of each bay.",
+   "p": [
+    20.8104,
+    7.7109,
+    -16.8439
+   ]
+  },
+  {
+   "line": 2,
+   "x": 134,
+   "y": 140,
+   "scale": 1.94,
+   "source": "north-aisle",
+   "name": "The transept",
+   "text": "Look between the shafts on the left. The short vaults along this passage sit below the adjoining space.",
+   "p": [
+    27.3097,
+    2.47349,
+    -15.63
+   ]
+  }
+ ],
+ "chapel-of-the-bonds": [
+  {
+   "line": 0,
+   "x": 179,
+   "y": 162,
+   "scale": 2.21,
+   "source": "bonds-door",
+   "name": "The outer doorway",
+   "text": "Two light shafts form a frame for the narrow doorway beyond. The low stone shelves on the sides are enclosed.",
+   "p": [
+    38.3547,
+    1.46243,
+    -19.1701
+   ]
+  },
+  {
+   "line": 1,
+   "x": 219,
+   "y": 120,
+   "scale": 2.47,
+   "source": "bonds-old",
+   "name": "The earlier surround",
+   "text": "Compare the arch here with the triangular top visible in the historical photograph.",
+   "p": [
+    38.685,
+    2.24149,
+    -18.4741
+   ]
+  },
+  {
+   "line": 2,
+   "x": 199,
+   "y": 168,
+   "scale": 3.9,
+   "source": "bonds-inner",
+   "name": "The inner opening",
+   "text": "Look past the outer supports for the second, smaller pair of columns. The inner room is visible on the same axis.",
+   "p": [
+    38.6275,
+    1.33396,
+    -18.8483
+   ]
+  }
+ ],
+ "carved-doorway": [
+  {
+   "line": 0,
+   "x": 226,
+   "y": 119,
+   "scale": 2.84,
+   "source": "bonds-head",
+   "name": "Bird and animal",
+   "text": "Start just below the square block at the top. The small carved figures occupy the face of the capital.",
+   "p": [
+    38.2896,
+    1.74395,
+    -19.1225
+   ]
+  },
+  {
+   "line": 2,
+   "x": 123,
+   "y": 224,
+   "scale": 2.97,
+   "source": "bonds-shaft",
+   "name": "Twisted shafts",
+   "text": "Follow the spiral ridges down the slender stone shafts beside the dark iron screen.",
+   "p": [
+    38.4734,
+    1.4745,
+    -19.4874
+   ]
+  }
+ ],
+ "prison-of-christ": [
+  {
+   "line": 0,
+   "x": 226,
+   "y": 143,
+   "scale": 2.1,
+   "source": "prison-triple",
+   "name": "Three altars",
+   "text": "A thick pier separates each of the low altars from the next. The central table projects into the room.",
+   "p": [
+    43.309,
+    0.816658,
+    -18.3545
+   ]
+  },
+  {
+   "line": 1,
+   "x": 227,
+   "y": 110,
+   "scale": 3.74,
+   "source": "prison-throne",
+   "name": "The middle recess",
+   "text": "Look above the ironwork for the painted figure in the central recess. The name of this chapel rests on a devotional tradition.",
+   "p": [
+    43.3006,
+    1.22135,
+    -18.343
+   ]
+  },
+  {
+   "line": 2,
+   "x": 220,
+   "y": 180,
+   "scale": 3.45,
+   "source": "prison-middle",
+   "name": "Beneath the table",
+   "text": "The floor under the middle altar is uneven. Compare it with the flatter stone surfaces on either side.",
+   "p": [
+    43.8702,
+    0.13224,
+    -18.4363
+   ]
+  }
+ ],
+ "prison-grille": [
+  {
+   "line": 0,
+   "x": 125,
+   "y": 157,
+   "scale": 2.77,
+   "source": "prison-middle",
+   "name": "The left bird",
+   "text": "Follow the long tail through the curling leaves. Below it a row of small hearts runs across the grille.",
+   "p": [
+    43.3202,
+    1.03577,
+    -18.7298
+   ]
+  },
+  {
+   "line": 1,
+   "x": 312,
+   "y": 156,
+   "scale": 2.67,
+   "source": "prison-middle",
+   "name": "Paired birds",
+   "text": "The central join divides two leaves of the gate. The pattern is reversed on the other side.",
+   "p": [
+    43.326,
+    1.02373,
+    -18.0061
+   ]
+  },
+  {
+   "line": 2,
+   "x": 220,
+   "y": 133,
+   "scale": 2.74,
+   "source": "prison-throne",
+   "name": "The book",
+   "text": "A round panel of openwork partially covers the figure. The photograph gives a clearer view of the book behind it.",
+   "p": [
+    43.901,
+    1.03447,
+    -18.3228
+   ],
+   "obscured": true
+  }
+ ],
+ "holy-light": [
+  {
+   "line": 0,
+   "x": 200,
+   "y": 150,
+   "scale": 2.74,
+   "source": "light-opening",
+   "name": "The marble rim",
+   "text": "A dark ring marks the mouth of a short passage through the wall. The columns to each side help locate it.",
+   "p": [
+    1.47124,
+    1.33488,
+    -1.64403
+   ]
+  },
+  {
+   "line": 1,
+   "x": 237,
+   "y": 156,
+   "scale": 2.93,
+   "source": "light-opening",
+   "name": "An angled passage",
+   "text": "Compare the near edge with the darker surface inside. The outer mouth of the passage lies farther east.",
+   "p": [
+    1.66595,
+    1.19877,
+    -2.02272
+   ]
+  },
+  {
+   "line": 2,
+   "x": 226,
+   "y": 160,
+   "scale": 2.07,
+   "source": "light-opening",
+   "name": "The Holy Light",
+   "text": "This is one of two wall openings associated with the ceremony on Holy Saturday. A similar passage lies in the opposite wall.",
+   "p": [
+    1.59801,
+    1.20913,
+    -1.90924
+   ]
+  }
+ ],
+ "stone-case": [
+  {
+   "line": 0,
+   "x": 215,
+   "y": 215,
+   "scale": 2.19,
+   "source": "pedestal",
+   "name": "The stone case",
+   "text": "Four small corner posts frame a square of glass. Below it, a narrower pedestal rises from the floor.",
+   "p": [
+    0.758087,
+    0.838815,
+    0.201073
+   ]
+  },
+  {
+   "line": 1,
+   "x": 220,
+   "y": 126,
+   "scale": 2.88,
+   "source": "under-glass",
+   "name": "Under glass",
+   "text": "Two candles mark the outer corners of the case. The rough piece of stone can be seen beneath the glass.",
+   "p": [
+    0.577005,
+    0.961,
+    0.0736804
+   ]
+  },
+  {
+   "line": 2,
+   "x": 252,
+   "y": 205,
+   "scale": 3.71,
+   "source": "case-side",
+   "name": "The inscription",
+   "text": "A narrow band of lettering runs along the side. Where photographs were unclear the reconstruction leaves gaps in the text.",
+   "p": [
+    0.766067,
+    0.809288,
+    0.0842288
+   ]
+  }
+ ],
+ "chapel-lamps": [
+  {
+   "line": 0,
+   "x": 199,
+   "y": 120,
+   "scale": 2.12,
+   "source": "angel-lamp",
+   "name": "The chains",
+   "text": "Trace one chain past the body of the lamp to its suspension point. The lamps hang at several heights.",
+   "p": [
+    0.130939,
+    3.70897,
+    0.0217509
+   ]
+  },
+  {
+   "line": 1,
+   "x": 206,
+   "y": 221,
+   "scale": 2.55,
+   "source": "angel",
+   "name": "Fifteen lamps",
+   "text": "Five belong to the Orthodox, five to the Latin community, four to the Armenians and one to the Copts. The exact positions vary.",
+   "p": [
+    -0.715857,
+    3.04075,
+    -0.997918
+   ]
+  },
+  {
+   "line": 2,
+   "x": 239.5,
+   "y": 63,
+   "scale": 2.95,
+   "source": "lamp-oculus",
+   "name": "Vent in the dome",
+   "text": "The centre of the dome opens into a narrow shaft. Look past the rings of moulding to its inner wall.",
+   "p": [
+    0.743951,
+    5.3303,
+    -0.202758
+   ]
+  }
+ ],
+ "myrrh-bearers": [
+  {
+   "line": 0,
+   "x": 134,
+   "y": 217,
+   "scale": 3.28,
+   "source": "door-flank",
+   "name": "The women",
+   "text": "The three women share the narrow panel on the left side of the opening. Look for their three heads in a row.",
+   "p": [
+    -0.660956,
+    1.25993,
+    0.528174
+   ]
+  },
+  {
+   "line": 1,
+   "x": 134,
+   "y": 233,
+   "scale": 3.62,
+   "source": "carving",
+   "name": "The myrrh bearers",
+   "text": "Tradition identifies the women as Mary of James, Salome and Mary Magdalene. They carry spices to the Tomb.",
+   "p": [
+    -0.653417,
+    1.19603,
+    0.531992
+   ]
+  },
+  {
+   "line": 2,
+   "x": 211,
+   "y": 164,
+   "scale": 2.95,
+   "source": "carving",
+   "name": "The folded scroll",
+   "text": "The folds carry a question about seeking the living among the dead. Follow the band around the small central cross.",
+   "p": [
+    -0.649651,
+    1.45098,
+    0.200168
+   ]
+  },
+  {
+   "line": 3,
+   "x": 299.5,
+   "y": 178,
+   "scale": 3.27,
+   "source": "angel-palms",
+   "name": "The angel",
+   "text": "Gabriel stands on the opposite jamb from the women. Some of the carving on this side is obscured in the photographic record.",
+   "p": [
+    -0.685688,
+    1.32493,
+    -0.318557
+   ]
+  }
+ ],
+ "tomb-marble": [
+  {
+   "line": 0,
+   "x": 223,
+   "y": 164,
+   "scale": 2.18,
+   "source": "slabs",
+   "name": "Joint between the slabs",
+   "text": "Follow the fine dark line to the front of the bench. It continues through the rounded moulding at the edge.",
+   "p": [
+    -2.72525,
+    0.663324,
+    -0.210166
+   ]
+  },
+  {
+   "line": 1,
+   "x": 156,
+   "y": 146,
+   "scale": 2.19,
+   "source": "bench-wide",
+   "name": "The marble covering",
+   "text": "The research team examined the surface marble and stone beneath it. The marks shown here do not identify the sample locations.",
+   "p": [
+    -3.00792,
+    0.668802,
+    -0.122658
+   ]
+  },
+  {
+   "line": 2,
+   "x": 295,
+   "y": 187,
+   "scale": 2.41,
+   "source": "slabs",
+   "name": "Marble from Proconnesos",
+   "text": "The six samples studied from the two chambers point to the same island in the Sea of Marmara.",
+   "p": [
+    -2.44254,
+    0.664806,
+    -0.273369
+   ]
+  }
+ ],
+ "three-images": [
+  {
+   "line": 0,
+   "x": 225,
+   "y": 147,
+   "scale": 2.33,
+   "source": "relief",
+   "name": "The central relief",
+   "text": "The marble panel in the centre belongs to the Orthodox community. Notice how the neighbouring frames overlap its edges.",
+   "p": [
+    -2.84314,
+    1.90777,
+    -0.908668
+   ]
+  },
+  {
+   "line": 1,
+   "x": 236,
+   "y": 45,
+   "scale": 2.87,
+   "source": "angel-crown",
+   "name": "Angels and crown",
+   "text": "Look between the lamps above the carved ribbon. Two angels hold a crown over the central panel.",
+   "p": [
+    -2.78027,
+    2.58549,
+    -0.963798
+   ]
+  },
+  {
+   "line": 2,
+   "x": 126,
+   "y": 174,
+   "scale": 2.94,
+   "source": "tomb-silver",
+   "name": "The silver image",
+   "text": "The Latin relief on the left is worked in silver. Compare the raised surface with the painted Armenian image on the right.",
+   "p": [
+    -3.37524,
+    1.74752,
+    -0.782774
+   ]
+  }
+ ],
+ "tomb-lamps": [
+  {
+   "line": 0,
+   "x": 234,
+   "y": 85,
+   "scale": 2.22,
+   "source": "lamp-flute",
+   "name": "Fine chains",
+   "text": "Trace the lines of suspension upwards into the darker dome. The heights of the fittings are estimates.",
+   "p": [
+    -2.85278,
+    3.48235,
+    0.175998
+   ]
+  },
+  {
+   "line": 1,
+   "x": 267,
+   "y": 146,
+   "scale": 2.19,
+   "source": "lamp-order",
+   "name": "Forty-three lamps",
+   "text": "Thirteen lamps belong to each of three communities, Orthodox, Latin and Armenian. Four belong to the Copts.",
+   "p": [
+    -2.71384,
+    2.41708,
+    0.0233025
+   ]
+  },
+  {
+   "line": 2,
+   "x": 234,
+   "y": 254,
+   "scale": 2.51,
+   "source": "lamp-ribbon",
+   "name": "The carved ribbon",
+   "text": "A hymn runs along the band of stone beneath the dome. Lamps and chains obscure parts of the text from this angle.",
+   "p": [
+    -2.95287,
+    2.24825,
+    -0.882048
+   ]
+  }
+ ],
+ "surviving-rock": [
+  {
+   "line": 0,
+   "x": 180,
+   "y": 155,
+   "scale": 2.2,
+   "source": "@survey",
+   "name": "The rock window",
+   "text": "A narrow glazed opening interrupts the marble facing of the south wall, opposite the bench.",
+   "p": [
+    -2.8981,
+    1.305,
+    0.90611
+   ]
+  },
+  {
+   "line": 1,
+   "x": 216,
+   "y": 138,
+   "scale": 2.77,
+   "source": "@survey",
+   "name": "Behind the glass",
+   "text": "The rough face you see behind the glazing is an interpretation based on a photograph after restoration. Its exact surface is unknown.",
+   "p": [
+    -3.03781,
+    1.34139,
+    0.962995
+   ]
+  },
+  {
+   "line": 2,
+   "x": 228,
+   "y": 183,
+   "scale": 2.27,
+   "source": "@survey",
+   "name": "What survives",
+   "text": "The published floor plan locates surviving rock on both sides of the chamber. Use the plan overlay to examine its extent.",
+   "p": [
+    -3.08807,
+    1.13319,
+    0.971423
+   ]
+  }
+ ],
+ "year-1810": [
+  {
+   "line": 0,
+   "x": 201,
+   "y": 155,
+   "scale": 2.32,
+   "source": "inscription",
+   "name": "An oval inscription",
+   "text": "A carved wreath encloses the Greek letters directly above the low passage back into the first chamber.",
+   "p": [
+    -1.67476,
+    1.68908,
+    0.0289492
+   ]
+  },
+  {
+   "line": 1,
+   "x": 238,
+   "y": 197,
+   "scale": 3.41,
+   "source": "inscription",
+   "name": "The date",
+   "text": "The four digits at the foot of the oval record the rebuilding after the fire of 1808.",
+   "p": [
+    -1.64526,
+    1.55798,
+    0.141703
+   ]
+  },
+  {
+   "line": 2,
+   "x": 234,
+   "y": 152,
+   "scale": 2.62,
+   "source": "inscription",
+   "name": "The architect",
+   "text": "The inscription commemorates Komnenos of Mytilene. Look for the name in the lower lines above the date.",
+   "p": [
+    -1.64808,
+    1.69922,
+    0.129569
+   ]
+  }
+ ],
+ "arch-bays": [
+  {
+   "line": 0,
+   "x": 147,
+   "y": 184,
+   "scale": 2.81,
+   "source": "ring-portico",
+   "name": "A tall icon",
+   "text": "A gold surround with a fan at its crown frames the image behind the two round shafts.",
+   "p": [
+    9.88667,
+    2.66125,
+    7.05424
+   ]
+  },
+  {
+   "line": 1,
+   "x": 380,
+   "y": 182,
+   "scale": 2.07,
+   "source": "ring-pier",
+   "name": "The pier",
+   "text": "The support at the far right has a broad flat face. Compare it with the curved shafts of the two columns in front.",
+   "p": [
+    1.7746,
+    2.24645,
+    10.138
+   ]
+  },
+  {
+   "line": 2,
+   "x": 220,
+   "y": 62,
+   "scale": 2.17,
+   "source": "ring-stone",
+   "name": "The upper arcade",
+   "text": "A second level of arches rises behind the capitals. Look for the smaller supports along the gallery edge.",
+   "p": [
+    9.92123,
+    8.23,
+    10.1023
+   ]
+  }
+ ],
+ "pier-cross": [
+  {
+   "line": 0,
+   "x": 259,
+   "y": 199,
+   "scale": 2.61,
+   "source": "ring-shaft",
+   "name": "A pale cross",
+   "text": "A small cross stands out against the darker stone of the projecting base, just below the shaft.",
+   "p": [
+    -7.2252,
+    0.616086,
+    -7.28359
+   ]
+  },
+  {
+   "line": 1,
+   "x": 281,
+   "y": 198,
+   "scale": 3.79,
+   "source": "ring-pier",
+   "name": "Four flared arms",
+   "text": "The arms narrow towards the centre and widen abruptly at their tips.",
+   "p": [
+    -7.0785,
+    0.621493,
+    -7.4276
+   ]
+  },
+  {
+   "line": 2,
+   "x": 221,
+   "y": 230,
+   "scale": 1.81,
+   "source": "ring-doors",
+   "name": "Along the arcade",
+   "text": "The stepped base here is wider than the shaft it carries. The photograph shows other bases along this part of the arcade.",
+   "p": [
+    -7.47921,
+    0.324814,
+    -7.03998
+   ]
+  }
+ ],
+ "leaf-capital": [
+  {
+   "line": 0,
+   "x": 222,
+   "y": 142,
+   "scale": 2.83,
+   "source": "ring-carving",
+   "name": "The neck",
+   "text": "A narrow ring separates the pink shaft from the pale leaves. Trace it towards the side to see how the capital opens out.",
+   "p": [
+    -7.67596,
+    4.98688,
+    -7.19479
+   ]
+  },
+  {
+   "line": 1,
+   "x": 229,
+   "y": 88,
+   "scale": 2.69,
+   "source": "ring-arch",
+   "name": "Two rows of leaves",
+   "text": "The shorter leaves curl away from the stone at the front. Taller leaves rise in the spaces between them.",
+   "p": [
+    -7.62153,
+    5.63677,
+    -7.04287
+   ]
+  },
+  {
+   "line": 2,
+   "x": 303,
+   "y": 126,
+   "scale": 2.85,
+   "source": "ring-stone",
+   "name": "The corner",
+   "text": "Look beneath the square block at the corner. A small scroll projects beyond the tips of the leaves.",
+   "p": [
+    -6.99231,
+    5.72623,
+    -7.42775
+   ]
+  }
+ ],
+ "twin-shafts": [
+  {
+   "line": 0,
+   "x": 171,
+   "y": 149,
+   "scale": 1.79,
+   "source": "ring-halves",
+   "name": "Two reused shafts",
+   "text": "Charles Coüasnon recorded lengths of 3.545 m for the shaft on the left and 3.600 m for its neighbour. The difference is 55 mm.",
+   "p": [
+    5.06839,
+    3.05178,
+    -9.1593
+   ]
+  },
+  {
+   "line": 1,
+   "x": 285,
+   "y": 196,
+   "scale": 2.25,
+   "source": "ring-halves",
+   "name": "Different ends",
+   "text": "Compare the curved lower mouldings. Saw marks were reported during restoration. They are too fine to identify in this view.",
+   "p": [
+    7.28384,
+    1.91288,
+    -7.53702
+   ]
+  },
+  {
+   "line": 2,
+   "x": 268,
+   "y": 136,
+   "scale": 1.7,
+   "source": "ring-halves",
+   "name": "A proposed reconstruction",
+   "text": "The mouldings and lengths led Coüasnon to suggest these pieces once formed a single longer shaft. Their shared origin remains a hypothesis.",
+   "p": [
+    7.31879,
+    3.53331,
+    -7.95324
+   ]
+  }
+ ],
+ "above-edicule": [
+  {
+   "line": 1,
+   "x": 281,
+   "y": 187,
+   "scale": 2.63,
+   "source": "above",
+   "name": "Roof of the first chamber",
+   "text": "Look for the small square housing over the chapel in front of the Tomb. The roof here is almost flat.",
+   "p": [
+    0.953959,
+    5.736,
+    -1.93807
+   ]
+  },
+  {
+   "line": 2,
+   "x": 209,
+   "y": 152,
+   "scale": 3.31,
+   "source": "above",
+   "name": "The open lantern",
+   "text": "A ring of slender supports stands over the burial chamber. You can see the wall beyond through the little arches.",
+   "p": [
+    -4.32367,
+    6.26946,
+    -1.29689
+   ]
+  },
+  {
+   "line": 3,
+   "x": 144,
+   "y": 63,
+   "scale": 3.09,
+   "source": "ring-west",
+   "name": "Western organ pipes",
+   "text": "Behind the lantern, vertical pipes occupy several arches on the far wall of the Rotunda.",
+   "p": [
+    -12.1632,
+    11.5161,
+    -0.436921
+   ]
+  }
+ ],
+ "gallery-vault": [
+  {
+   "line": 0,
+   "x": 205,
+   "y": 263,
+   "scale": 2.52,
+   "source": "vault-west",
+   "name": "Blind arches",
+   "text": "A band of recessed arches runs above the gallery. Look for the stone backing each recess.",
+   "p": [
+    -6.45555,
+    20.0762,
+    -8.74156
+   ]
+  },
+  {
+   "line": 1,
+   "x": 208,
+   "y": 223,
+   "scale": 2.31,
+   "source": "vault-south",
+   "name": "The windows",
+   "text": "The next ring has actual openings. Thin dark bars stand out against the light.",
+   "p": [
+    -6.44468,
+    24.2661,
+    -8.81945
+   ]
+  },
+  {
+   "line": 2,
+   "x": 201,
+   "y": 143,
+   "scale": 2.16,
+   "source": "vault-eye",
+   "name": "A circle of light",
+   "text": "Follow one folded ray towards the centre of the dome. Its narrow end points to the glazed opening.",
+   "p": [
+    -5.14804,
+    31.0915,
+    -3.47212
+   ]
+  }
+ ]
+}

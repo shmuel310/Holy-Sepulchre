@@ -13,7 +13,7 @@ vec3 sampleRoom(vec3 position,vec3 dir,float soft){
   if(localX < 4.15 && localX>-3.7 && abs(z)<2.2 && y<5.9){
     if(localX<-.42){
       site=0.;centre=vec3(-1.938,1.552,.299);
-      low=vec3(-3.05,.113,-1.074);high=vec3(-.88,2.56,.836);
+      low=vec3(-3.056,.113,-1.139);high=vec3(-.804,2.96,.975);
     }else{
       site=1.;centre=vec3(1.454,1.435,.577);
       low=vec3(-.035,.112,-1.603);high=vec3(2.93,3.76,1.666);

@@ -54,7 +54,7 @@ export function frameIntro(){
 export function setCamera(cam,v,w=innerWidth,h=innerHeight){
  cam.fov=v.fov;cam.aspect=w/h;cam.position.copy(v.eye)
  cam.rotation.set(-v.pitch,v.yaw,0,'YXZ')
- if(v.shift)cam.setViewOffset(w,h,-v.shift*h,0,w,h)
+ if(v.shift||v.lift)cam.setViewOffset(w,h,-v.shift*h,(v.lift||0)*h,w,h)
  else if(cam.view?.enabled)cam.clearViewOffset()
  cam.updateProjectionMatrix();cam.updateMatrixWorld()
 }
@@ -83,12 +83,52 @@ export function sectionLevel(h){
 export const cuts={
  main:{title:'Main floor',cut:mainLevel,eye:[48,90,56],look:[20,2,9],fov:46},
  edicule:{title:'Edicule',cut:1.20+chapelDatum,eye:inShrine([2.47,10.64,7.172]),look:inShrine([.374,.378,.212]),fov:45,offset:chapelDatum},
+ balcony:{title:'Gallery',cut:11.2,eye:[6.72,42.456,19.274],look:[.892,6.713,1.642],fov:46},
  calvary:{title:'Calvary',cut:7.4,eye:[31.56,29.47,31.144],look:[28.896,5.2,18.176],fov:43},
- helena:{title:'St Helena',cut:-2.77,eye:[66.98,20,22.56],look:[64.977,-3.804,6.267],fov:44},
+ helena:{title:'St Helena',cut:-3.183,eye:[66.98,20,22.56],look:[64.977,-4.217,6.267],fov:44},
  terrace:{title:'Rooftop',cut:5.4,eye:[69.252,50.571,21.524],look:[66.452,4.515,13.902],fov:54},
  grotto:{title:'Grotto',cut:-6.17,eye:[80.817,2.366,18.106],look:[77.387,-7.658,10.877],fov:45}
 }
-export function sectionView(key='main'){
+// Reserve the visible area above or beside the cut controls. Use the
+// larger scale for the two rooms, including room for the lantern on
+// upright screens. These bounds affect the initial view and Reset only.
+function frameSection(v,vertical,saved){
+ const w=innerWidth,h=innerHeight,lie=h<=525&&w>h
+ const phone=w<=720&&w<=h,table=w>=721&&w<h
+ const panel=phone?w-40:lie?330:clamp(.35*w,450,502)
+ const pad=w<900?23:w<1210?30:47
+ const top=phone?131:lie?68:98
+ const margin=saved?49:0
+ const under=phone?(w<=510?254:217)+margin:lie?231:282+margin
+ const side=panel+pad+9
+ // Normalise the projected span of the shrine to the width of the
+ // drawing. Its plan is shallow in landscape and taller in portrait.
+ const X=vertical?9.32:phone||table?7.07:9.94
+ const Y=vertical?6.97:phone||table?8.83:6.04
+ const diff=vertical?0:.17
+ const across={x:phone?6:pad,y:top,a:w-(phone?34:pad*2),b:h-top-under}
+ const beside={x:side,y:top-5,a:w-side-(lie?62:95),b:h-top-(lie?60:87)}
+ const score=({a,b})=>min(a/X,b/Y)
+ const q=score(across)>score(beside)||phone?across:beside
+ if(q===across&&w>750)q.a-=28
+ let ratio=max(15,score(q))
+ // Keep the shrine centred above the card and leave the space above
+ // it free for the dome. At small landscape widths shrink the model.
+ const cenY=vertical&&phone?min(q.y+q.b*.64,q.y+q.b-Y*ratio*.5-5):q.y+q.b*.5
+ const cx=q.x+q.a*.5
+ v.range=clamp(h/(2*tan(rad*v.fov*.5)*ratio)+diff,vertical?14.66:11.21,vertical?62:43)
+ v.shift=(cx-w*.5)/h
+ v.lift=(h*.5-cenY)/h
+ return locate(v)
+}
+export function sectionView(key='main',lengthwise=false,saved=false){
+ if(key==='edicule'&&lengthwise){
+   // The introductory perspective is concentrated on both occupied
+   // chambers. Scroll back to take in the complete upper lantern.
+   const focus=inShrine([.156,3.382,.012])
+   const v=pose(inShrine([1.76,4.583,15.71]),focus,34)
+   return frameSection(v,true,saved)
+ }
  const s=cuts[key]
  let v=pose(s.eye,s.look,s.fov)
  if(innerWidth<innerHeight){
@@ -97,20 +137,29 @@ export function sectionView(key='main'){
    if(key==='edicule'){v.yaw=1.334;v.range*=1.075}
    if(key==='helena'){v.yaw=1.244;v.range*=1.15}
    if(key==='grotto')v.yaw=.59
+   if(key==='balcony'){v.pitch=1.339;v.yaw=.197;v.range*=.875}
    if(key==='terrace'){v.pitch=1.426;v.yaw=.097;v.range*=.759}
    v.focus.x+=.048*v.range*sin(v.yaw);v.focus.z+=.048*v.range*cos(v.yaw)
    v.fov+=9
  }
- return locate(v)
+ return key==='edicule'?frameSection(v,false,saved):locate(v)
 }
-export function cutLabel(h){
+export function cutLabel(h,lengthwise=false){
+ if(lengthwise)return h===0?'Centre':Math.abs(h).toFixed(2)+' m '+(h<0?'N':'S')
  return (h>0?'+':h<0?'−':'')+Math.abs(h).toFixed(1)+' m'
 }
 export function stopView(id,height=1.67){
  let s=station(id),v=pose(s.pos,s.look,s.fov)
  let aspect=innerWidth/innerHeight
  if(aspect<1.27)v.fov=min(100,s.fov+clamp((1.27-aspect)/.78)*min(35,s.fov*.49))
- if(!s.type&&Math.abs(height-1.67)>.001)eyePosition(v,height)
+ if(!s.type&&Math.abs(height-1.67)>.001){
+  eyePosition(v,height)
+  if(s.shrine||s.arcade||s.descent||id==='west-leaf'||id==='tomb'||id==='chapel-of-the-angel'){
+    // The near carving can move outside the frame when the eye is
+    // lowered. Keep the same architectural target at both eye heights.
+    v=pose(v.eye,s.look,v.fov)
+  }
+ }
  return v
 }
 export function exteriorView(){
@@ -129,19 +178,26 @@ export function exposure(v,walk,cut=200){
  if(x>33&&z< -14.64)return lerp(1.334,1.178,ease(clamp((x-33.22)/2.1)))
  if(x>36)return y<-6?1.58:1.48
  if(z>17.52)return lerp(1.42,1.03,ease(clamp((z-17.52)/7.12)))
- if(x+shrineWest<4.95&&x+shrineWest>-4&&abs(z)<2.5)return 1.21
+ if(x+shrineWest<4.95&&x+shrineWest>-4&&abs(z)<2.5){
+  const room=ease(clamp((4.61-x-shrineWest)/1.738))
+  const inside=ease(clamp((-x-shrineWest-.378)/.874))
+  return 1.21+room*(.081+.107*inside+.087*clamp(-v.pitch))
+ }
  return 1.334
 }
 export function levelFor(k){
  if(byId[k]?.roof)return 'terrace'
+ if(byId[k]?.balcony)return 'balcony'
+ if(byId[k]?.shrine||k==='chapel-of-the-angel'||k==='tomb')return 'edicule'
  if(k==='calvary'||k==='nailing'||k==='our-lady'||k==='exposed-rock'||k==='silver-disc'||k==='crucifix'||k==='prothesis'||k==='calvary-vault')return 'calvary'
- if(['saint-helena','khachkar','helena-dome','floor-mosaic'].includes(k))return 'helena'
+ if(byId[k]?.descent&&k!=='eastern-stair'&&k!=='finding-of-the-cross'&&k!=='three-nails')return 'helena'
  if(k==='finding-of-the-cross'||k==='three-nails')return 'grotto'
  return 'main'
 }
 export function interpolate(v,to,t,walking=false){
  let u=cloneView(v)
  for(let k of ['range','pitch','shift','fov'])u[k]=lerp(v[k],to[k],t)
+ u.lift=lerp(v.lift||0,to.lift||0,t)
  u.yaw=v.yaw+wrap(to.yaw-v.yaw)*t
  if(walking)u.eye.lerp(to.eye,t)
  else u.focus.lerp(to.focus,t)
@@ -187,6 +243,8 @@ export const paths=[
  ['cloister','cistern',3760,[[63.339,11.319],[62.937,13.016]]],
  ['cistern','monastery-bells',5950,[[62.844,16.083],[62.805,17.682],[62.787,19.365],[63.528,21.315],[64.646,23.597]]],
  ['syriac-chapel','rock-tomb',4720,[[-18.487,-.743],[-17.583,.308],[-17.329,1.345],[-17.315,2.314],[-17.317,3.012],[-17.337,3.405],[-17.398,3.555]]],
+ ['portals','west-leaf',6810,[[18.116,29.074],[17.623,26.831],[17.564,24.693],[17.688,23.466]]],
+ ['west-leaf','stone-of-unction',4390,[[17.635,21.362],[17.639,19.804],[17.999,18.284]]],
  ['courtyard','portals',3050,[[19.78,38.4]]],
  ['portals','stone-of-unction',5760,[[18.16,29.28],[17.592,26.331],[17.486,24.326],[17.475,21.182],[17.851,19.087]]],
  ['chapel-of-adam','rock-window',3270,[[30.632,14.589],[31.761,14.526]]],
@@ -213,6 +271,17 @@ export const paths=[
  ['calvary','nailing',4650,[[31.45,14.419],[30.782,15.248],[30.333,17.746]]],
  ['rotunda','edicule',5260,[[5.821,5.914],[7.527,4.611],[8.347,3.45],[9.942,2.897],[10.627,2.318]]],
  ['edicule','chapel-of-the-angel',4180,[[8.817,.46],[6.958,.039],[5.677,.03],[4.346,.016]]],
+ ['chapel-of-the-angel','holy-light',2960,[[2.968,.01],[2.667,-.121]]],
+ ['holy-light','stone-case',2970,[[2.21,.044],[2.142,.289]]],
+ ['holy-light','chapel-lamps',3690,[[2.32,.14],[2.161,.512]]],
+ ['stone-case','chapel-lamps',3080,[[2.031,.603]]],
+ ['chapel-lamps','myrrh-bearers',4090,[[1.828,.781],[1.494,.764]]],
+ ['myrrh-bearers','tomb',5010,[[.822,.675],[.612,.42],[.497,.135],[.252,.082],[-.362,.073],[-.863,.099],[-1.109,.188],[-1.309,.405]]],
+ ['tomb','tomb-marble',3080,[[-1.638,.526]]],
+ ['tomb-marble','three-images',2650,[[-1.578,.551]]],
+ ['three-images','tomb-lamps',2920,[[-1.987,.588]]],
+ ['tomb-lamps','surviving-rock',3760,[[-2.192,.331]]],
+ ['surviving-rock','year-1810',3350,[[-2.319,.202]]],
  ['chapel-of-the-angel','tomb',5490,[[2.839,.099],[2.551,.328],[2.065,.742],[1.319,.76],[.722,.688],[.572,.273],[.48,.081],[-.182,.041],[-.817,.112],[-1.084,.218],[-1.238,.405]]],
  ['catholicon','omphalos',2940,[[15.473,-.135],[15.914,.785],[16.617,1.178],[17.44,1.171]]],
  ['omphalos','icons',2740,[[18.93,.921],[19.579,.487],[19.871,-.198]]],
@@ -225,7 +294,7 @@ export const paths=[
  ['division','derision',3540,[[46.63,1.063],[46.248,2.472],[45.024,4.086],[44.121,5.074]]],
  ['longinus','derision',5320,[[44.631,-4.932],[45.578,-3.747],[46.561,-1.876],[46.827,.13],[46.552,2.058],[45.678,3.69],[44.358,4.93]]],
  ['longinus','eastern-stair',4340,[[44.652,-4.991],[45.695,-3.537],[46.553,-1.025],[46.576,.925],[46.078,2.541]]],
- ['eastern-stair','saint-helena',6710,[[46.318,4.181],[47.711,4.953],[49.372,5.712],[51.719,6.459],[55.483,6.124],[59.75,5.866],[61.504,5.825]]],
+ ['eastern-stair','saint-helena',6710,[[46.318,4.181],[47.535,4.721],[48.412,5.584],[49.36,6.434],[50.421,6.74],[51.883,6.886],[55.372,6.293],[57.641,5.896],[59.75,5.766],[61.504,5.71]]],
  ['saint-helena','floor-mosaic',2470,[[63.056,5.393]]],
  ['saint-helena','helena-dome',3890,[[63.219,4.528],[63.791,2.519],[64.628,1.495],[66.028,1.351]]],
  ['saint-helena','khachkar',3820,[[63.225,4.112],[63.644,2.252],[64.787,1.306],[66.24,1.291]]],
@@ -235,7 +304,26 @@ export const paths=[
  ['finding-of-the-cross','three-nails',2870,[[79.866,11.813],[81.197,12.616]]],
  ['saint-helena','finding-of-the-cross',8830,[[63.272,6.642],[63.875,9.381],[65.251,10.103],[67.308,10.189],[69.241,10.115],[72.733,10.117],[74.842,10.122],[76.718,10.14],[77.655,10.628]]]
 ]
-for(let edge of paths)if(['rotunda','edicule','chapel-of-the-angel'].includes(edge[0]))edge[3]=edge[3].map(inShrine)
+for(let edge of paths)if(byId[edge[0]].shrine||['rotunda','edicule','chapel-of-the-angel','tomb'].includes(edge[0]))edge[3]=edge[3].map(inShrine)
+// Permanent points and their control vertices use church coordinates.
+// For the gallery we start a new path after the virtual change of floor.
+paths.push(
+ ['rotunda','arch-bays',5540,[[2.602,6.376],[.033,5.992],[-1.688,5.447]]],
+ ['arch-bays','pier-cross',9460,[[-4.862,4.23],[-6.155,3.656],[-7.631,3.167],[-8.637,2.178],[-8.944,.857],[-8.936,-.896],[-8.497,-2.194],[-7.46,-3.14],[-6.144,-3.706]]],
+ ['pier-cross','leaf-capital',3380,[[-5.844,-4.829],[-6.671,-5.227]]],
+ ['leaf-capital','twin-shafts',7910,[[-6.138,-5.7],[-4.897,-5.864],[-2.453,-6.217],[-.324,-6.296],[1.749,-5.803]]],
+ ['above-edicule','gallery-vault',9060,[[9.525,6.621],[9.676,6.763],[9.683,7.288],[9.621,7.989],[9.326,8.754],[8.872,9.333],[8.283,9.883],[7.358,10.654],[6.314,11.283],[5.461,11.781],[4.675,11.919],[4.135,11.58]]]
+)
+// Two stair flights, and a circuit outside the ropes around the central
+// mosaic. Use the original approach for the direct narrated route too.
+paths.push(
+ ['eastern-stair','incised-crosses',5270,[[46.318,4.181],[47.535,4.721],[48.412,5.584],[49.36,6.434],[50.421,6.74],[51.883,6.886],[53.302,6.677]]],
+ ['incised-crosses','saint-helena',4530,[[55.372,6.293],[57.641,5.896],[59.75,5.766],[61.504,5.71]]],
+ ['khachkar','north-altar',2870,[[68.653,1.351],[69.124,1.337]]],
+ ['north-altar','helena-dome',3380,[[68.914,1.108],[68.267,1.443]]],
+ ['helena-dome','grotto-stair',7430,[[66.597,1.457],[65.243,1.321],[64.238,1.502],[63.915,2.526],[63.935,5.206],[63.881,8.743],[64.315,9.707],[65.508,10.081],[66.821,10.163]]],
+ ['grotto-stair','finding-of-the-cross',5900,[[69.241,10.115],[72.733,10.117],[74.842,10.122],[76.718,10.14],[77.655,10.628]]]
+)
 export function guidedPath(a,b,v,dest,height){
  let edge=paths.find(r=>r[0]===a&&r[1]===b||r[0]===b&&r[1]===a)
  if(!edge)return
@@ -290,7 +378,17 @@ export function guidedPath(a,b,v,dest,height){
    if(w)h=hd/w
   }
   let cur=interpolate(v,dest,t,true)
-  if((edge[1]==='prison-of-christ'||edge[1]==='prison-grille')&&edge[0]!=='prison-of-christ'){
+  if(edge[0]==='above-edicule'){
+    const q=edge[0]===a?t:1-t
+    const first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
+    const turn=ease(clamp(q/.218)),aisle=ease(clamp((q-.246)/.51)),raise=ease(clamp((q-.724)/.276))
+    // Watch the passage ahead while skirting the piers. The dome
+    // appears through the last arch as the camera reaches the parapet.
+    cur.yaw=lerp(lerp(first.yaw,lerp(2.756,1.713,aisle),turn),last.yaw,raise)
+    cur.pitch=lerp(lerp(first.pitch,-.051,ease(clamp(q/.268))),last.pitch,ease(clamp((q-.733)/.267)))
+    const wide=ease(clamp(q/.192))*(1-ease(clamp((q-.809)/.191)))
+    cur.fov=lerp(cur.fov,max(cur.fov,77),wide)
+  }else if((edge[1]==='prison-of-christ'||edge[1]==='prison-grille')&&edge[0]!=='prison-of-christ'){
     const q=edge[0]===a?t:1-t
     const first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
     const turn=ease(clamp(q/(edge[0]==='carved-doorway'?.368:.45)))
@@ -303,7 +401,7 @@ export function guidedPath(a,b,v,dest,height){
     // Turn towards the lamps, then pass between the rails.
     const q=edge[0]===a?t:1-t
     const first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
-    const turn=ease(clamp(q/.623))
+    const turn=ease(clamp(q/.799))
     cur.yaw=first.yaw-wrap(first.yaw-last.yaw)*turn
     cur.pitch=lerp(first.pitch,last.pitch,turn)
   }else if(edge[0]==='bronze-stations'){
@@ -325,10 +423,18 @@ export function guidedPath(a,b,v,dest,height){
     const first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
     const face=atan2(x-7.106,max(.85,z+22.714))
     const y=first.yaw+wrap(face-first.yaw)*ease(clamp(q/.367))
-    const t0=ease(clamp((-z-22.067)/3.293))
+    const t0=ease(clamp((-z-21.368)/4.183))
     cur.yaw=y+wrap(last.yaw-y)*t0
     cur.pitch=lerp(lerp(first.pitch,.028,ease(clamp(q/.369))),last.pitch,t0)
-  }else if(edge[1]==='calvary'||edge[1]==='calvary-stairs'){
+  }else if(edge[1]==='calvary-stairs'){
+    // A short approach across the hall. Turn once towards the first
+    // tread instead of briefly looking back towards the south door.
+    const q=edge[0]===a?t:1-t
+    const first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
+    const turn=ease(clamp(q/.947))
+    cur.yaw=lerp(first.yaw,last.yaw,turn)
+    cur.pitch=lerp(first.pitch,last.pitch,ease(q))
+  }else if(edge[1]==='calvary'){
     const q=edge[0]===a?t:1-t
     const first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
     // Follow each turn just ahead of the eye. At the raised landing
@@ -339,12 +445,13 @@ export function guidedPath(a,b,v,dest,height){
     const [ax,az]=point(-.417),[bx,bz]=point(1.383)
     const aim=atan2(ax-bx,az-bz)
     const d=q*dist.at(-1)
-    let yaw=first.yaw+wrap(aim-first.yaw)*ease(clamp(d/1.521))
+    const approach=edge[0]==='stone-of-unction'?3.987:1.8
+    let yaw=first.yaw+wrap(aim-first.yaw)*ease(clamp(d/approach))
     let out=ease(clamp(1-(dist.at(-1)-d)/2.681))
     cur.yaw=yaw+wrap(last.yaw-yaw)*out
     let climbing=ease(clamp((x-19.839)/2.198))*ease(clamp((z-16.845)/2.758))
     let duck=ease(clamp((x-22.09)/1.019))*(1-ease(clamp((x-23.357)/.694)))
-    cur.pitch=lerp(lerp(first.pitch,-.056- .248*climbing+.296*duck,ease(clamp(d/1.771))),last.pitch,out)
+    cur.pitch=lerp(lerp(first.pitch,-.056- .248*climbing+.296*duck,ease(clamp(d/Math.max(approach*.82,1.771)))),last.pitch,out)
     cur.fov+=climbing*14
   }else if(edge[1]==='rotunda'&&edge[0]==='holy-women'){
     // Turn into the colonnade before lifting the gaze to the oculus.
@@ -366,6 +473,16 @@ export function guidedPath(a,b,v,dest,height){
     const turn=ease(clamp(q/.28)),into=ease(clamp((q-.481)/.45))
     cur.yaw=lerp(lerp(first.yaw,-1.544,turn),last.yaw,into)
     cur.pitch=lerp(lerp(first.pitch,-.008,turn),last.pitch,into)
+  }else if(edge.includes('west-leaf')){
+    const q=edge[0]===a?t:1-t
+    const first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
+    const entering=edge[1]==='west-leaf'
+    const turn=entering?ease(clamp((q-.696)/.304)):ease(clamp(q/.414))
+    const down=entering?ease(clamp((q-.661)/.339)):ease(clamp(q/.602))
+    const straight=entering?ease(clamp(q/.414)):ease(clamp((q-.581)/.419))
+    const face=entering?.054:-.109
+    cur.yaw=entering?lerp(lerp(first.yaw,face,straight),last.yaw,turn):lerp(lerp(first.yaw,face,turn),last.yaw,straight)
+    cur.pitch=entering?lerp(lerp(first.pitch,.003,straight),last.pitch,down):lerp(first.pitch,last.pitch,down)
   }else if(edge[0]==='portals'){
     const q=edge[0]===a?t:1-t
     let first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
@@ -373,6 +490,19 @@ export function guidedPath(a,b,v,dest,height){
     cur.yaw=lerp(cur.yaw,last.yaw,ease(clamp((q-.644)/.356)))
     cur.pitch=lerp(first.pitch,-.046,ease(clamp(q/.396)))
     cur.pitch=lerp(cur.pitch,last.pitch,ease(clamp((q-.601)/.399)))
+  }else if(edge.includes('incised-crosses')||edge.includes('grotto-stair')){
+    const q=edge[0]===a?t:1-t,first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
+    const cross=edge[0]==='helena-dome',start=edge[0]==='eastern-stair'
+    const leave=ease(clamp(q/(cross?.287:start?.339:.291)))
+    const face=ease(clamp((q-(cross?.726:.664))/(cross?.274:.336)))
+    // At the west end, keep the central chandelier in view while
+    // moving around the rope line. Approach the descent facing east.
+    const heading=cross?atan2(x-68.33,z-5.622):start?-1.914+.41*ease(clamp((q-.347)/.432)):-1.519
+    const tilt=cross?-.193:edge[0]==='grotto-stair'?.425:.312
+    const aim=first.yaw+wrap(heading-first.yaw)*leave
+    cur.yaw=aim+wrap(last.yaw-aim)*face
+    cur.pitch=lerp(lerp(first.pitch,tilt,leave),last.pitch,face)
+    cur.fov=lerp(lerp(first.fov,max(75,first.fov),leave),last.fov,face)
   }else if(edge[0]==='eastern-stair'&&edge[1]==='saint-helena'){
     const q=edge[0]===a?t:1-t
     let first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
@@ -389,7 +519,25 @@ export function guidedPath(a,b,v,dest,height){
     cur.pitch=lerp(first.pitch,.017,ease(clamp(q/.206)))
     cur.pitch=lerp(cur.pitch,.383,ease(clamp((q-.286)/.255)))
     cur.pitch=lerp(cur.pitch,last.pitch,ease(clamp((q-.761)/.239)))
-  }else if(edge[0]==='chapel-of-the-angel'){
+  }else if(edge[0]==='myrrh-bearers'&&edge[1]==='tomb'){
+    const forward=edge[0]===a
+    const q=forward?t:1-t
+    const first=forward?v:dest,last=forward?dest:v
+    // Step round the case, duck ahead of the draped hem, and turn
+    // north only as the eye clears the wall inside the tomb.
+    const u=x+shrineWest
+    const enter=ease(clamp((q-.062)/.267))
+    if(q<.55)h=min(h,lerp(first.eye.y,1.131,enter))
+    const take=ease(clamp(q/.208)),face=ease(clamp((q-.696)/.304))
+    const through=ease(clamp((q-.218)/.186))
+    const reach=max(.72,u+lerp(.098,1.35,through))
+    const axis=atan2(reach,z-.083)
+    const yaw=first.yaw+wrap(axis-first.yaw)*take
+    cur.yaw=yaw+wrap(last.yaw-yaw)*face
+    const pitch=atan2(h-lerp(.96,1.048,through),hypot(reach,z-.083))
+    cur.pitch=lerp(lerp(first.pitch,pitch,take),last.pitch,face)
+    cur.fov=lerp(lerp(first.fov,max(first.fov,83),take),last.fov,face)
+  }else if(edge[0]==='chapel-of-the-angel'&&edge[1]==='tomb'){
     const q=edge[0]===a?t:1-t
     // Bring the eye down before the turn and keep the 1.3 m doorway in
     // view as the route skirts the south side of the votive stand.
@@ -406,6 +554,13 @@ export function guidedPath(a,b,v,dest,height){
     const q=edge[0]===a?t:1-t
     const first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
     cur.pitch=lerp(first.pitch,last.pitch,ease(clamp((q-.204)/.796)))
+  }
+  // A few static shots place the lens slightly above the floor-derived
+  // eye. Taper that small offset as we leave and arrive at the mark.
+  if(h!=null&&(t<.1||t>.9)){
+    const end=t<.1?v.eye:dest.eye
+    const base=travelEye(end.x,end.z,t<.1?0:1)
+    if(base!=null&&abs(end.y-base)<.05)h+=(end.y-base)*ease(clamp(1-min(t,1-t)/.1))
   }
   cur.eye.set(x,h??cur.eye.y,z)
   return locate(cur,true)

@@ -164,7 +164,7 @@ export function watchBridge(){
    // Deep soffit and curtain between the bridge and the crossing arch.
    block('basilica',11.072,14.862,9.718,10.161,7.329,16.435)
    groin('dressed',13.222,6.947,11.983,3.822,7.484,2.709)
-   block('aspen',9.59,11.203,8.997,15.931,7.974,16.033)
+   block('aspen',10.223,11.203,8.997,15.931,7.974,16.033)
    block('basilica',10.671,11.765,-.035,10.237,7.946,8.637)
    block('dressed',10.178,11.673,.021,5.982,15.026,17.084)
    block('dressed',10.103,15.711,.001,10.266,15.585,17.49)

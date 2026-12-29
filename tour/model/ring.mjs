@@ -16,6 +16,9 @@ export const ringStations=supportPlan.map(([u,v,index],i)=>{
  let x=(u-pillarStep.x)/pillarStep.ppm,z=(v-pillarStep.z)/pillarStep.ppm
  return {x,z,i,index,a:Math.atan2(x,z)+(i>2?2*Math.PI:0),r:Math.hypot(x,z)}
 })
+// Top of the reconstructed south-east gallery paving.
+export const galleryFloor=9.038
+export const galleryBays=ringStations.slice(13).map(({a})=>a-2*Math.PI).concat(Math.PI/2-.469)
 // Coüasnon pp. 28–31 and Pl. XIX. Diameters in metres at the base,
 // above it and at the upper end. Shafts 2 and 3 were measured when
 // freed from later encasements. Remaining profiles are inferred.

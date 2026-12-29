@@ -1,0 +1,236 @@
+{
+ "door": {
+  "name": "door",
+  "object": {
+   "author": "Moshe Caine (https://sketchfab.com/mosheca)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/door-of-church-of-the-holy-sepulchre-jerusalem-7fcd78ffc4974f6597bb56c772794df3",
+   "title": "Door of Church of the Holy Sepulchre Jerusalem"
+  },
+  "doi": "https://doi.org/10.5281/zenodo.10317639",
+  "sha256": "b357a83ede93b4a53a48fed12a542a3b8725b0cdbb7e2d59e053b5522a578842",
+  "low": [
+   -3.411484956741333,
+   -8.203304290771484,
+   3.0108559131622314
+  ],
+  "high": [
+   3.8654561042785645,
+   2.6477620601654053,
+   5.758684158325195
+  ],
+  "groups": [
+   {
+    "stem": "door0",
+    "count": 485094,
+    "triangles": 714679,
+    "mime": "image/jpeg",
+    "compact": 485094,
+    "moving": 87187,
+    "error": 0.0007911050342954695,
+    "texture": [
+     0,
+     691495
+    ],
+    "vertices": [
+     691495,
+     4743004
+    ],
+    "faces": [
+     4743004,
+     5561472
+    ],
+    "coarse": [
+     5561472,
+     5819210
+    ]
+   }
+  ],
+  "N": 485094,
+  "faces": 714679,
+  "size": 5819210,
+  "bytes": 5194871,
+  "packetHash": "c594289d58f18a3f510e4d547b00c9cd38a15bdaca3f9e15dbc283852d233b17"
+ },
+ "crosses": {
+  "name": "crosses",
+  "object": {
+   "author": "Moshe Caine (https://sketchfab.com/mosheca)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/crosses-stone-from-saint-helena-chapel-ed438f5d8f254184a17e8a7a5c9ea6fc",
+   "title": "Crosses - Stone from Saint Helena Chapel"
+  },
+  "doi": "https://doi.org/10.5281/zenodo.10216631",
+  "sha256": "24662d32e6a377bfa81557ded8ac894d86863e9fb8ccb38ee40adf680fa1b3c5",
+  "low": [
+   -28.100929260253906,
+   -63.77438735961914,
+   53.125938415527344
+  ],
+  "high": [
+   124.97315979003906,
+   88.63787078857422,
+   63.33516311645508
+  ],
+  "groups": [
+   {
+    "stem": "crosses0",
+    "count": 174346,
+    "triangles": 281604,
+    "mime": "image/jpeg",
+    "compact": 174346,
+    "moving": 34353,
+    "error": 0.0008400750812143087,
+    "texture": [
+     0,
+     463325
+    ],
+    "vertices": [
+     463325,
+     1975605
+    ],
+    "faces": [
+     1975605,
+     2303405
+    ],
+    "coarse": [
+     2303405,
+     2418184
+    ]
+   },
+   {
+    "stem": "crosses1",
+    "count": 199509,
+    "triangles": 321082,
+    "mime": "image/jpeg",
+    "compact": 199509,
+    "moving": 39170,
+    "error": 0.0008276299922727048,
+    "texture": [
+     2418184,
+     2864223
+    ],
+    "vertices": [
+     2864223,
+     4593380
+    ],
+    "faces": [
+     4593380,
+     4967957
+    ],
+    "coarse": [
+     4967957,
+     5097602
+    ]
+   },
+   {
+    "stem": "crosses2",
+    "count": 175723,
+    "triangles": 279924,
+    "mime": "image/jpeg",
+    "compact": 175723,
+    "moving": 34148,
+    "error": 0.0008233257103711367,
+    "texture": [
+     5097602,
+     5553521
+    ],
+    "vertices": [
+     5553521,
+     7078749
+    ],
+    "faces": [
+     7078749,
+     7406133
+    ],
+    "coarse": [
+     7406133,
+     7519785
+    ]
+   },
+   {
+    "stem": "crosses3",
+    "count": 211735,
+    "triangles": 333831,
+    "mime": "image/jpeg",
+    "compact": 211735,
+    "moving": 40727,
+    "error": 0.0007323314202949405,
+    "texture": [
+     7519785,
+     7996217
+    ],
+    "vertices": [
+     7996217,
+     9825791
+    ],
+    "faces": [
+     9825791,
+     10214546
+    ],
+    "coarse": [
+     10214546,
+     10347159
+    ]
+   }
+  ],
+  "N": 761313,
+  "faces": 1216441,
+  "size": 10347159,
+  "bytes": 9316541,
+  "packetHash": "30105303b66658d8a2ce4496a1664f6cf94572e5bf603d61da152d48a4978f86"
+ },
+ "relief": {
+  "name": "relief",
+  "object": {
+   "author": "Moshe Caine (https://sketchfab.com/mosheca)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "source": "https://sketchfab.com/3d-models/marble-relief-holy-sepulchre-5473f47db9d84eaf82943a455ef3eb26",
+   "title": "Marble Relief - Holy Sepulchre"
+  },
+  "doi": "https://doi.org/10.5281/zenodo.10309479",
+  "sha256": "039aa1a026010787a6990eaaad42c1fbdb089474f5f6c6ce88e4cd7e615469c4",
+  "low": [
+   -478.28265380859375,
+   -427.13116455078125,
+   -40.10733413696289
+  ],
+  "high": [
+   416.67962646484375,
+   406.962646484375,
+   51.8776741027832
+  ],
+  "groups": [
+   {
+    "stem": "relief0",
+    "count": 227216,
+    "triangles": 333066,
+    "mime": "image/png",
+    "compact": 227216,
+    "moving": 40633,
+    "error": 0.0012202253565192223,
+    "texture": [
+     0,
+     1320267
+    ],
+    "vertices": [
+     1320267,
+     3253634
+    ],
+    "faces": [
+     3253634,
+     3638305
+    ],
+    "coarse": [
+     3638305,
+     3764611
+    ]
+   }
+  ],
+  "N": 227216,
+  "faces": 333066,
+  "size": 3764611,
+  "bytes": 3491144,
+  "packetHash": "8a43e371a370d1f534f1f5eff95c0385c46421474fa9433a09e303a03dccd6c9"
+ }
+}

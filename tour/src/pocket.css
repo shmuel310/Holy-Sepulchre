@@ -1,0 +1,18 @@
+.sheet{display:flex;flex-direction:column;min-height:0;max-width:100%}
+#modal .thumb{display:block;flex:none;position:relative;overflow:hidden;background-color:#5d5042}
+#modal .thumb img{position:absolute;display:block;left:50%;width:auto;max-width:none;max-height:none;pointer-events:none}
+.phone-about{max-width:800px;margin:0 auto;padding-bottom:40px;line-height:1.62;color:#eee9de;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.phone-about .big{font:400 clamp(26px,3.3vw,43px)/1.15 var(--serif);color:var(--gold);letter-spacing:-.01em}
+.phone-about p{margin-bottom:1.12em}
+.phone-about details{border-top:1px solid #faeed836;padding:0 0 4px}
+.phone-about details:last-child{border-bottom:1px solid #faeed836}
+.phone-about summary{cursor:pointer;font-size:18px;font-weight:540;padding:17px 0 13px;color:var(--gold)}
+.phone-about details>div{padding:10px 0 20px}
+.phone-about article{margin:0 0 20px}
+.phone-about :is(h3,h4){margin:25px 0 11px;font:400 28px/1.2 var(--serif)}
+.phone-about a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:.65px}
+.phone-about article p,.phone-about .photoBy,.phone-about small{font-size:14px;line-height:1.45;color:#e0d5c6}
+.phone-about .ico{display:inline-block;width:16px;height:16px;vertical-align:middle;margin-left:5px}
+.phone-about pre{white-space:pre-wrap;font-size:12.5px}
+.phone-about .database{background:var(--gold);color:var(--ink);padding:10px 18px;border-radius:32px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

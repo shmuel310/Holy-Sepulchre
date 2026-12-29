@@ -1,6 +1,7 @@
 import {PI,tau,rad,sin,cos,sqrt,atan2,hypot,abs,max,min,ceil,floor,pow,mix,clamp,rand,pick,plus,minus,mul,interp,unit,crossP,UP,group,ring,link,tint,tag,zone,uv,grain,grid,quad,tri,box,block,plane,panel,tube,cyl,profile,rod,sphere,disk,ellipsoid,coil,poly,halo,lamp} from './geom.mjs'
 import {arc,archPt,archRise,archBand,archWall,tympanum,mould,scallop,frame,windowArch,column,baluster,parapet,railing,cruciform,lintel,barrel,groin,cornice} from './arch.mjs'
 
+import {westLeaf} from './doorLeaf.mjs'
 import {cutRecord} from './geom.mjs'
 import {projectArt,leafScroll} from './ornament.mjs'
 import data from '../src/portico.json' with {type:'json'}
@@ -8,7 +9,8 @@ import data from '../src/portico.json' with {type:'json'}
 // frame is on the threshold between the two openings. Keep these offsets
 // shared between the visit, the photographic comparison and the GLB.
 export const [originX,originY,originZ]=data.frameOriginInChurch
-const A=2.51,Y=4.985,H=14.88,lint=4.352,back=-2.117
+import {portalOffset as A} from './observations.mjs'
+const Y=4.985,H=14.88,lint=4.352,back=-2.117
 const {params:[fx,cx,cy,lens],centre:O,R,width:W,height:Hpx}=data.ref
 export function sourceUV(p){
  const [x,y,z]=minus(p,O)
@@ -498,57 +500,117 @@ function colonnettes(){
    shaft(x,-.981,12.34,H+.012,.106,'slender',d===1?0:1)
  }
 }
-// Six rows of inset timber panels per leaf, iron nails, bosses, rings and
-// a small inset hatch. The doors swing into the entrance hall.
-function doors(){
- const ringHandle=(x,y,z,r,mat='iron')=>{
-   let pts=Array.from({length:15},(_,i)=>[x+r*sin(i*tau/14),y+r*cos(i*tau/14),z-.022*cos(i*tau/14)])
-   coil(mat,pts,r*.129,6)
-   rod(mat,[x,y+r,z-.074],[x,y+r,z+.018],.025,8,.033,true)
+// Follow the mitres of the mouldings in the source images, working in
+// image pixels at the reduced texture size. Four corners for every full
+// panel on the right (east) leaf in Israel Zeller's view. Top to base
+// in the image, indexed bottom-up in the model. Djampa recorded two
+// complete unadorned panels on the left leaf. Extend those over the top.
+const eastLeaf=[
+ [[[402,1191],[615,1191],[624,1429],[395,1433]],[[170,1188],[402,1191],[395,1433],[152,1436]]],
+ [[[186,940],[617,944],[619,1186],[170,1188]]],
+ [[[409,717],[614,725],[617,935],[404,931]],[[201,707],[409,717],[404,931],[187,932]]],
+ [[[413,515],[614,525],[613,723],[407,713]],[[214,506],[413,515],[407,713],[201,708]]],
+ [[[421,331],[612,343],[614,524],[414,515]],[[225,321],[421,331],[414,515],[214,507]]],
+ [[[426,151],[611,163],[611,341],[420,331]],[[236,140],[426,151],[420,331],[224,321]]]
+]
+const westLeafSamples=[
+ [[573,8],[763,13],[764,211],[574,209]],
+ [[574,217],[766,224],[769,423],[577,420]]
+]
+function timberPanel(f,i,j,u,v,w,h){
+ const west=f>0,wide=i===1,mat=west?'portalshaft':'portaldoor'
+ const [A,B,C,D]=west?westLeafSamples[(i+j)%2]:eastLeaf[i][j]
+ const Q=(s,t)=>[0,1].map(k=>mix(mix(D[k],C[k],s),mix(A[k],B[k],s),t))
+ // On the east leaf the little hatch and its hardware are modelled
+ // over the photograph. The register depths are estimates.
+ const gain=west?[1.235,1.205,1.179]:[1.007,.978,.948]
+ if(!west&&i===5)tint(1.602,panels)
+ else if(!west&&i===4)tint(1.287,panels)
+ else panels()
+ function panels(){
+  const outline=[[0,.104,0],[.019,.143,.026],[.042,.159,.057],[.063,.155,.082],[.081,.126,.114],[.101,.132,.141],[.12,.108,.171]]
+  const corner=([x,y],[inset,z,p])=>{
+   const [a,b]=Q(.5+x*(.5-p*.623/w),.5+y*(.5-p))
+   return [[u+x*(w*.5-inset),v+y*(h*.5-inset),z],a,b]
+  }
+  function patch([a,x,y],[b,j,k],[c,l,m],[d,r,s]){
+   let normal=unit(crossP(minus(b,a),minus(d,a)))
+   grid(mat,max(1,ceil(hypot(...minus(b,a))/.121)),max(1,ceil(hypot(...minus(d,a))/.118)),(q,p)=>{
+    const X=mix(mix(x,j,q),mix(r,l,q),p),Y=mix(mix(y,k,q),mix(s,m,q),p)
+    return [interp(interp(a,b,q),interp(d,c,q),p),normal,X/(west?850:810),1-Y/(west?1134:1437)]
+   })
+  }
+  const corners=[[-1,-1],[1,-1],[1,1],[-1,1]]
+  tint(gain,()=>{
+   const banks=outline.map(a=>corners.map(p=>corner(p,a)))
+   for(let n=1;n<banks.length;n++)for(let k=0;k<4;k++){
+    const a=banks[n-1],b=banks[n],l=(k+1)%4
+    patch(a[k],a[l],b[l],b[k])
+   }
+   patch(...banks.at(-1))
+  })
  }
+}
+function eastFittings(){
+ // Fixed annular boss, recessed hatch and slender strap on the second
+ // register. The ring in the next row stands proud of its mounting.
+ const iron='blackiron'
+ const x=-.865,y=1.111,z=.119
+ group(x,y,0,0,()=>{
+  const w=.194,h=.176
+  for(let g of [-1,1]){
+   box(iron,g*w,0,z,.041,.386,.025)
+   box(iron,0,g*h,z,.414,.036,.026)
+   for(let f of [-1,1])pebble('iron',w*g,h*f,z+.013,.009)
+  }
+ })
+ // Outer boss (nearly flush with the panel) and its round-headed nails.
+ const X=-.414,Y=1.033
+ function boss(a,z,r){
+   return [X+r*sin(a),Y+r*1.038*cos(a),z]
+ }
+ for(const [a,b,c,d,n,m] of [[.12,.106,.12,.118,1,0],[.12,.118,.115,.123,.707,.707],[.115,.123,.078,.124,.03,1],[.078,.124,.072,.119,-.707,.707],[.072,.119,.072,.104,-1,0]]){
+  grid(iron,40,1,(s,t)=>{
+   let e=s*tau
+   return [boss(e,mix(b,d,t),mix(a,c,t)),[n*sin(e),n*cos(e),m],s*.67,t*.026]
+  },true)
+ }
+ for(let j=0;j<6;j++)pebble('iron',...boss(j*tau/6,.125,.093),.008)
+ rod(iron,[-1.226,1.062,.139],[-.527,1.038,.146],.0068,8,.0068,true)
+ for(let x of [-1.108,-.638])box('iron',x,x<-.9?1.058:1.043,.126,.014,.022,.043)
+ // Annular movable ring and central fixing in the next register.
+ rod(iron,[-1.021,1.738,.103],[-1.021,1.738,.122],.057,16,.053,true)
+ rod('iron',[-1.021,1.802,.107],[-1.021,1.802,.164],.013,12,.017,true)
+ grid('iron',36,9,(s,t)=>{
+  const a=s*tau,b=t*tau,r=.066+.01*cos(b)
+  return [[-1.021+r*sin(a),1.73+r*cos(a),.17-.017*cos(a)+.01*sin(b)],
+    unit([sin(a)*cos(b),cos(a)*cos(b)+.244*sin(b),sin(b)]),s*.42,t*.06]
+ },true)
+ const cord=[[-1.068,1.191,.132],[-1.166,1.414,.174],[-1.179,1.494,.173],[-1.142,1.677,.168],[-1.09,1.864,.151],[-1.063,1.984,.128],[-1.173,2.008,.13],[-1.19,2.095,.185],[-1.127,2.245,.14],[-1.161,2.438,.146],[-1.171,2.532,.14],[-1.149,2.638,.169]]
+ coil(iron,cord,.0055,6)
+ for(let i of [0,6,11]){const [x,y,z]=cord[i];rod('iron',[x,y,.103],[x,y,z],.011,7,.017,true)}
+}
+// Six rows per leaf, with a photographed and scanned lower section
+// on the west side. The open doors swing into the entrance hall.
+function doors(){
  for(let f of [-1,1])group(-A-1.439*f,.034,-1.155,f*(PI/2-.034),()=>{
-   // The west hinge has f = +1. A local coordinate extends
-   // toward the inside at negative Z. Outer faces turn toward the walkway.
-   let mid=f*.71
+   let mid=f*.71,west=f>0
    box('doorframe',mid,2.132,0,1.423,4.253,.145)
-   box('wornframe',f*.047,2.138,.034,.116,4.277,.121,'K')
-   box('doorframe',1.372*f,2.128,.04,.101,4.26,.11,'K')
-   for(let i=0;i<6;i++){
-    let v=.396+i*.69
-    let wide=i===1
+   if(west)westLeaf()
+   else eastFittings()
+   const rise=west?2.087:0
+   for(let a of [0,1]){
+    let x=f*(a?1.372:.047),h=4.27-rise
+    box('wornframe',x,rise+.5*h,.049,.112,h,.131,'FK')
+    let samples=west?[[529,14],[563,16],[564,639],[534,640]]:a?[[203,642],[219,646],[194,893],[184,896]]:[[624,188],[648,191],[667,1081],[624,1081]]
+    let W=west?850:810,H=west?1134:1437
+    projectArt(west?'portalshaft':'portaldoor',x,rise+.5*h,.1145,.112,h,samples.map(([x,y])=>[x*1280/W,y*(west?1707:2271)/H]),west?1.224:1.046)
+   }
+   for(let i=west?3:0;i<6;i++){
+    let v=.396+i*.69,wide=i===1
     for(let j=0;j<(wide?1:2);j++){
-     let w=wide?1.244:.623,u=mid+f*(wide?0:(j-.5)*.632)
-     let h=.651
-     let P=(a,b,t,z)=>[u+a*(w*.5-t),v+b*(h*.5-t),z]
-     let profile=[[0,.098],[.021,.145],[.048,.163],[.061,.158],[.084,.113],[.097,.118],[.127,.084]]
-     for(let n=1;n<profile.length;n++){
-      let a=profile[n-1],b=profile[n],corners=[[-1,-1],[1,-1],[1,1],[-1,1]]
-      for(let k=0;k<4;k++){
-       let p=corners[k],q=corners[(k+1)%4]
-       quad(n===2||n===5?'doorframe':'wornframe',P(...p,...a),P(...q,...a),P(...q,...b),P(...p,...b))
-      }
-     }
-     
-     if(!wide){
-       if(f<0)projectArt('portaldoor',u,v,.088,w-.233,h-.235,[[731,957],[926,962],[925,1145],[727,1138]],.91)
-       else projectArt('portalshaft',u,v,.088,w-.233,h-.235,[927,403,1079,552],.97)
-     }else{
-       box('doorframe',u,v,.084,w-.233,h-.22,.025,'K')
-       if(f<0){
-        box('wornframe',u+f*.175,v,.117,.384,.374,.042)
-        for(let g of [-1,1]){
-         box('iron',u+f*.175+g*.195,v,.143,.031,.411,.025)
-         box('iron',u+f*.175,v+g*.202,.143,.427,.028,.025)
-        }
-        ringHandle(u+.284,v-.064,.169,.097)
-        box('iron',u-.15,v+.034,.158,.425,.038,.042)
-        for(let g of [-1,1])sphere('iron',u-.15+g*.171,v+.034,.184,.021,7,4)
-       }else{
-        for(let g of [-1,1])ringHandle(u+g*.251,v+.021,.165,.126)
-       }
-     }
-     if(f<0&&i===2&&j===1)ringHandle(u,v-.034,.16,.083)
-     for(let g of [-1,1])pebble('bronze',u+g*(w/2-.044),v+.279,.169,.013,.83)
+     let w=wide?1.257:.632,u=mid+f*(wide?0:(j-.5)*.632)
+     timberPanel(f,i,j,u,v,w,.6898)
     }
    }
    // Back faces and strip hinges visible on the return from the church.

@@ -117,7 +117,7 @@ function bell(y,Y,v,e){
 }
 function rosso(x,y,z,r,n,H,m,b){
  group(x,y,z,0,()=>{
-   const a=r*1.431
+   const a=r*1.525+(b?.056:.006)
    // Low plinths have irregular wide joints and recut top edges.
    box('shellstone',0,.038,0,2*a+.025,.076,2*a+.031,'B')
    box('coquina',0,.211,0,2*a,.283,a*2.023)
@@ -128,17 +128,17 @@ function rosso(x,y,z,r,n,H,m,b){
    let t=n-.682
    // Slight entasis. A different stone and a faint spiral across one shaft.
    grid(m,41,16,(s,u)=>{
-      const a=s*tau,L=.655+u*(n-.655),size=r*(1-.071*u+.015*sin(PI*u))
+      const a=s*tau,L=.655+u*(n-.655),size=r*(1-.042*u+.003*sin(PI*u))
       const q=sin(a),w=cos(a),k=b?u*2.168:.053*u
       return [[size*q,L,size*w],unit([q,.018,w]),2.329*s+.136*L,L+k+.043*sin(a*3.86)]
    })
-   cutRecord(1,0,.653,0,n-.653,r,.933*r,34,0)
+   cutRecord(1,0,.653,0,n-.653,r,.958*r,34,0)
    profile(m,0,0,0,[[.608,r*1.026],[.655,r*1.038],[.671,r*1.012],[.727,r*1.003]],35)
-   profile(m,0,n,0,[[-.046,r*.929],[-.014,r*.969],[.024,r*1.012],[.044,r*1.022]],36)
+   profile(m,0,n,0,[[-.046,r*.956],[-.014,r*.984],[.024,r*1.012],[.044,r*1.022]],36)
    if(b){
      grid('veinstone',229,3,(s,u)=>{
         const a=4.577*tau*s,L=.584+s*(n-.62)+.038*u+.013*sin(s*21)
-        const v=(L-.655)/(n-.655),radius=r*(1-.071*v+.015*sin(v*PI))+.00413
+        const v=(L-.655)/(n-.655),radius=r*(1-.042*v+.003*sin(v*PI))+.00413
         return [[radius*sin(a),L,radius*cos(a)],unit([sin(a),.018,cos(a)]),s*3.78,L]
      })
    }

@@ -8,11 +8,12 @@ stations={s['id']:s for s in data['stops']}
 area=os.environ.get('ROUTE','north')
 route=next(row for row in data['tours'] if row['id']==area)
 ds=json.load(open('tour/src/durations.json'))
+ds.update({k:s['length']for k,s in stations.items() if s.get('reading')})
 shots=set(os.environ.get('PRINTS','magdalene arches-of-the-virgin carved-doorway prison-grille').split())
 t0=time.time()
 def part(s,*args):print('%7.2f'%(time.time()-t0),s,*args,flush=True)
 with sync_playwright() as pw:
- b=browser(pw)
+ b=browser(pw) if 'stills' not in os.getenv('MODE','stills&reduced') else pw.chromium.launch(executable_path=__import__('os').getenv('CHROMIUM','/usr/bin/chromium'),args=['--disable-gpu','--disable-background-timer-throttling'])
  for geo in os.environ.get('WINDOWS','1280x812,390x844').split(','):
   w,h=map(int,geo.split('x'))
   p=page_for(b,w,h);p.set_default_timeout(65000)
@@ -23,6 +24,7 @@ with sync_playwright() as pw:
   p.wait_for_selector('body.ready',state='attached',timeout=150000)
   def go(s):p.locator(s+':visible').first.click()
   def shot(name):
+   if os.getenv('NO_SHOTS'):return
    p.evaluate("document.fonts.ready")
    p.wait_for_timeout(345)
    p.screenshot(path=out/('live-'+area+'-'+geo+'-'+name+'.png'))
@@ -39,8 +41,14 @@ with sync_playwright() as pw:
   for i,k in enumerate(route['stops']):
    if i:go('#now [data-go="next"]')
    s=stations[k]
-   p.wait_for_function('id=>atlas.context.active===id&&atlas.guide.key===id&&atlas.guide.element.readyState>2&&!atlas.ctrl.locked',arg=k)
-   p.wait_for_function('()=>atlas.guide.playing&&!atlas.guide.element.paused&&atlas.guide.time>.025')
+   p.wait_for_function('id=>atlas.context.active===id&&atlas.guide.key===id&&!atlas.ctrl.locked&&atlas.guide.playing&&atlas.guide.time>.025',arg=k)
+   want='rooftop' if s.get('roof') else 'exterior' if s.get('type')=='orbit' or k in ['courtyard','portals'] else 'interior'
+   actual=p.locator('#modes [aria-pressed=true]').get_attribute('data-go')
+   assert actual==want,(k,actual,want)
+   if s.get('reading'):
+    assert p.evaluate("atlas.guide.element.paused&&!document.querySelector('#captions').hidden")
+    assert p.locator('.reading-tag').count()==1
+   else:p.wait_for_function('()=>!atlas.guide.element.paused&&atlas.guide.element.readyState>2')
    info=p.evaluate("""()=>[atlas.context.tour,atlas.guide.duration,document.querySelector('#now h2').textContent,document.querySelector('#captions').textContent,location.hash,atlas.guide.time]""")
    assert info[0]==area and abs(info[1]-ds[k])<.13 and info[2]==s['title'] and info[3]==[cue for cue in data['cues'][k] if cue['time']<=info[5]][-1]['line'] and k in info[4],info
    if k in shots:shot(k)

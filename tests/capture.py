@@ -15,7 +15,7 @@ with sync_playwright() as pw:
  if page.locator('.fail').count():sys.exit(1)
  if 'control' in work:
   import json
-  page.evaluate('obj=>window.alternate=obj',json.loads(Path('studies/entrances/photo/front91.json').read_text()))
+  page.evaluate('obj=>window.alternate=obj',json.loads(Path('research/portico/check/front91.json').read_text()))
  if not work:work=['jerusalem']+page.evaluate('all')
  print('ready',time.time()-t,flush=True)
  for i,name in enumerate(work):

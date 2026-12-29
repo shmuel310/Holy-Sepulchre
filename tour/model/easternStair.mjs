@@ -3,20 +3,23 @@ import {arc,archPt,archRise,archBand,archWall,tympanum,mould,scallop,frame,windo
 
 import {withSeed} from './geom.mjs'
 import {vigil,seasonedFrame,projectArt} from './ornament.mjs'
-import {mouth,upperStep,lowerStep,flight,stairs,chapelY as Y} from './belowFrame.mjs'
+import {mouth,upperStep,lowerStep,flight,treadY,chapelY as Y} from './belowFrame.mjs'
 
-const join=55.977,turn=6.035
+// The axis turns before the first step, then runs obliquely into
+// the groin vault. Plan sections from the two Caine clouds inform
+// the exposed cheeks. The vault and head remain partly inferred.
+const join=56.296,turn=5.704
 // The cap of each limestone tread consists of several blocks. Upper arrises
 // slope down to the centre with the heaviest wear near the step nosing.
 const edge=(v,t,y)=>[mix(v[0][0],v[1][0],t),y,mix(v[0][1],v[1][1],t)]
 function treads(){
- const N=flight.length,T=Y/N
- const start=[[49.529,4.687],[49.021,7.29]]
+ const N=flight.length
+ const start=[[49.562,5.873],[49.033,7.642]]
  poly('floor',[mouth[0],mouth[1],start[1],start[0]],-.312,.0008)
  poly('sienna',[[48.951,4.277],[48.344,7.199],[49.68,7.414],[50.044,4.674]],-.416,-.053)
  for(let i=0;i<N;i++){
-   const p=flight[i],y=i*T
-   const L=i===0?[[49.451,4.366],[48.923,6.975]]:i===18?[[55.614,3.587],[55.63,8.472]]:flight[i-1]
+   const p=flight[i],y=treadY[i],T=treadY[i+1]-y
+   const L=i===0?[[49.517,5.443],[48.975,7.417]]:i===upperStep.length?[[55.68,3.052],[55.636,8.425]]:flight[i-1]
    const width=hypot(...minus(edge(p,0,0),edge(p,1,0)))
    let amount=width>4?rand(.008,.029):rand(.004,.018)
    // Recessed core catches light at deeper chips and at the mortar joints.
@@ -60,10 +63,10 @@ function treads(){
 // Orient all of the cheek walls with the inside surface facing local +Z.
 const bent=[
  [[48.312,3.588],[47.242,5.782],2.751,1.202],
- [[49.096,4.029],[47.961,6.244],2.762,1.193],
- [[50.206,4.841],[49.492,7.243],2.79,.866],
- [[52.004,5.202],[51.693,7.91],2.691,.907],
- [[56.038,4.418],[56.057,7.785],.391,1.751]
+ [[49.069,5.644],[48.422,7.008],2.698,.741],
+ [[50.231,5.649],[49.914,7.641],2.674,.748],
+ [[51.447,5.59],[51.727,8.366],1.982,1.292],
+ [[56.465,4.762],[56.577,7.648],-.067,1.485]
 ]
 function cheek(p,q,i,f){
   const P=f? q[f]:p[f],Q=f?p[f]:q[f]
@@ -150,30 +153,30 @@ function passage(){
        return [P(s,t),unit(crossP(b,a)),s*4.026,t*length]
     },true)
   }
-  group(49.856,0,6.049,1.281,()=>{
-     archBand('rubblebed',0,2.695,0,1.176,.16,.283,-.171,26)
-     archBand('aspen',0,2.688,.116,1.15,.068,.099,-.173,26)
+  group(50.093,0,6.637,1.414,()=>{
+     archBand('rubblebed',0,2.687,0,1.019,.16,.259,-.183,26)
+     archBand('aspen',0,2.676,.116,.986,.068,.099,-.188,26)
   })
   // The width increases abruptly at the threshold of the western bay.
-  group(join,0,turn,PI/2,()=>{
-    archWall('rubblebed',0,-2.691,.087,5.14,5.185,.573,1.611,3.034,.055,27,'B')
-    archBand('shellstone',0,.343,.345,1.569,.218,.208,.052,29)
+  group(join,-.292,6.153,PI/2,()=>{
+    archWall('rubblebed',0,-2.841,.087,5.994,5.972,.631,1.505,3.145,.051,27,'B')
+    archBand('shellstone',0,.304,.414,1.468,.218,.168,.052,29)
     for(let f of [-1,1]){
-       let x=f*1.694
-       box('shellstone',x,-1.163,.347,.241,3.057,.237)
-       cornice(x,.391,.373,.278,.213,'dressed')
+       let x=f*1.585
+       box('shellstone',x,-1.318,.448,.241,3.296,.197)
+       cornice(x,.451,.342,.278,.189,'dressed')
     }
     for(let i=-1;i<=1;i++){
-       projectArt('crosscut',1.861,-1.591+i*.342,.392,.416,.316,[123+179*(i+1),31,608+183*(i+1),608],.816)
+       projectArt('crosscut',1.841,-1.591+i*.342,.407,.416,.316,[123+179*(i+1),31,608+183*(i+1),608],.816)
     }
   })
 }
 
 
 function store(face){
- let X=58.645,Z=turn+2.405*face
+ let X=58.645,Z=turn+2.511*face
  group(X,0,Z,face>0?PI:0,()=>{
-    archWall('ancientwall',0,Y-.44,-.245,5.012,7.78,.525,1.825,4.193,.221,27,'B')
+    archWall('ancientwall',0,Y-.44,-.245,5.012,7.78,.525,1.804,4.193,.221,27,'B')
     archBand('shellstone',0,Y+3.753,.082,1.838,.229,.136,.22,26)
     archBand('dressed',0,Y+3.753,.057,1.773,.072,.087,.22,26)
     for(let f of [-1,1]){
@@ -214,9 +217,9 @@ function store(face){
     }
     box('lead',0,Y+3.006,-.117,3.813,.106,.084)
     // Small platform and shallow treads filling the gap at the base of the grilles.
-    for(let j=0;j<13;j++){
-       let [[a],[b]]=lowerStep[j],h=Y*(j+18)/31,x=(a+b)*.5
-       box('sienna',(x-X-.217)*(face>0?-1:1),h-.405,.019,.595,.806,.552,'B')
+    for(let j=0;j<lowerStep.length;j++){
+       let [[a],[b]]=lowerStep[j],h=treadY[j+upperStep.length],x=(a+b)*.5
+       box('sienna',(x-X-.198)*(face>0?-1:1),h-.405,.019, .543,.806,.594,'B')
     }
  })
 }
@@ -224,9 +227,9 @@ function hall(){
  // The expanding bay is covered by a four-part groin. Two store rooms
  // open off the sides. All access remains on the central stair.
  for(let f of [-1,1])store(f)
- groin('limeplaster',58.688,-.741,turn,5.567,4.941,2.923,24)
- block('rough',56.112,61.746,2.39,2.594,3.134,8.667)
- group(61.065,0,5.847,PI/2,()=>{
+ groin('limeplaster',58.688,Y+3.86,turn,5.428,5.122,2.814,24)
+ block('rough',56.112,61.746,2.327,2.594,2.963,8.667)
+ group(60.893,0,5.686,PI/2,()=>{
     archWall('shellstone',0,Y-.044,.036,5.148,7.062,.824,1.911,3.958,.371,34,'B')
     archBand('rubblebed',0,Y+3.914,-.379,1.863,.29,.197,.371,29)
     archBand('dressed',0,Y+3.914,.394,1.883,.257,.182,.371,29)
@@ -240,12 +243,12 @@ function hall(){
  // the passage. The terrace above is modelled with the cloister.
  block('rubblebed',48.563,54.294,3.851,4.533,3.445,7.934)
  block('rubblebed',54.25,56.541,3.821,3.957,3.445,7.934)
- block('rubblebed',55.669,56.279,2.212,3.935,4.168,7.872)
+ block('rubblebed',55.991,56.71,1.967,3.935,4.168,7.872)
 }
 function lightwell(){
- const cups=[[50.023,6.137,3.006,3.647,1],[51.435,6.612,2.191,3.653,0],
-  [52.774,6.231,1.881,3.321,0],[53.811,6.238,1.295,2.949,0],
-  [55.308,6.18,1.173,2.652,1],[56.81,6.163,.603,2.472,0],[58.182,6.012,-.378,2.315,1],[60.447,5.743,-.974,2.286,0]]
+ const cups=[[50.023,6.59,2.916,3.549,1],[51.435,6.941,2.363,3.601,0],
+  [52.774,6.712,1.815,3.121,0],[53.811,6.571,1.329,2.729,0],
+  [55.308,6.321,.941,2.37,1],[56.81,6.163,.397,2.472,0],[58.182,5.911,-.596,2.315,1],[60.447,5.743,-.974,2.286,0]]
  for(let [x,z,y,top,on] of cups){
     const r=.076+(on?.008:0)
     vigil(x,y,z,top-y,r,on?'chasedbrass':'antique',on?'opal':'smoke',true)
@@ -260,7 +263,7 @@ function lightwell(){
        lamp(x,y+.15,z,.847,.453,[1,.745,.411])
     }
  }
- lamp(49.082,2.347,5.468,1.468,.747,[1,.826,.572])
+ lamp(49.252,2.347,6.392,1.468,.747,[1,.826,.572])
  lamp(59.421,.188,5.732,3.114,1.183,[1,.883,.679])
 }
 export function descent(){

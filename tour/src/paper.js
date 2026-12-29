@@ -105,7 +105,10 @@ export function paper(frame,mount,{paint=()=>{},point=()=>{},custom=()=>false,sw
  })
  const observer=new ResizeObserver(resize)
  observer.observe(frame);observer.observe(mount)
+ // Recompute the pin positions within the viewport resize event as well.
+ // A previous frame's virtual paper must not outlive a rotation.
+ window.addEventListener('resize',resize)
  const api={show,zoom,resize,position,get scale(){return scale},center(l,t,k=scale){scale=clamp(k,1,limit);x=-(l-.5)*w*scale;y=-(t-.5)*h*scale;show()}}
  resize()
- return {api,release(){observer.disconnect()}}
+ return {api,release(){window.removeEventListener('resize',resize);observer.disconnect()}}
 }

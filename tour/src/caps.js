@@ -1,31 +1,12 @@
+import {lengthwise,lanternAt} from './lengthwise.js'
 import * as T from 'three'
-import {shrineWest,portCuts,entrance,entranceSection,passage,innerWall,boundary,tombWall} from '../model/measures.mjs'
+import {shrineWest,shrineCut,lantern} from '../model/measures.mjs'
 const {min,max,abs,cos,sin,sqrt,PI}=Math
 const tau=2*PI
-// Intersect the plan-derived shrine solid. A passage and a narrower gate
-// close separately as the section passes their crowns. The shafts on either
-// side are physical apertures through the shell.
-export function shrineCut(u){
- const holes=[]
- if(u<.022||u>5.96)return null
- const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
- const [a,b,c,d]=passage
- const t=.5-.5*sqrt(1-min(1,max(0,(u-1.173)/.258))**2)
- const throat=entrance[0][2]+entrance[0][3]
- const tombOpen=u<2.985,angelOpen=u<5.08
- const [n,s]=[innerWall.slice(0,7).reverse(),innerWall.slice(7).reverse()]
- const room=u<1.431?[...n,mix(b,c,t),mix(a,d,t),...tombWall,mix(d,a,t),mix(c,b,t),...s]:[...n,...s]
- if(tombOpen&&u>=1.431)holes.push(tombWall)
- holes.push(...portCuts(u))
- const north=entranceSection(u,0),south=entranceSection(u,1)
- if(u<throat)return [[...boundary.slice(0,6),...north.reverse(),...room,...south,...boundary.slice(6)],holes]
- if(angelOpen)holes.push(room)
- const i=entrance.findIndex(([a,b,y,r])=>y+r>u)
- return [i===-1?boundary:[...boundary.slice(0,6),...north.slice(i).reverse(),...south.slice(i),...boundary.slice(6)],holes]
-}
+export {shrineCut}
 // Generate a horizontal surface at exactly the selected height in metres.
 // Construction primitives preserve wall thickness across changes in LOD.
-export function cutTriangles(records,y,only,emit){
+export function cutTriangles(records,y,only,emit,cleared=false){
  let X=0,Z=0,C=1,S=0
  function tri(a,b,c,d,e,f){
    emit(X+a*C+b*S,Z+b*C-a*S,X+c*C+d*S,Z+d*C-c*S,X+e*C+f*S,Z+f*C-e*S)
@@ -42,7 +23,7 @@ export function cutTriangles(records,y,only,emit){
  }
  for(let i=0;i<records.length;i++){
    const r=records[i]
-   if(y<r[4]||y>=r[6]||only&&r[0]!==2||y<-.5&&r[0]!==1)continue
+   if(cleared&&r[1]===2||y<r[4]||y>=r[6]||only&&r[0]!==2||y<-.5&&r[0]!==1)continue
    X=r[3];Z=r[5];C=r[7];S=r[8]
    let t=y-r[4],a=r[9],b=r[10],c=r[11],d=r[12]
    switch(r[2]){
@@ -125,6 +106,11 @@ export function cutTriangles(records,y,only,emit){
     }
    }
  }
+ const collar=lanternAt(y)
+ if(collar){
+   X=lantern[0]-shrineWest;Z=lantern[1];C=1;S=0
+   ring(collar[1],collar[0],72,0,tau)
+ }
  let cut=shrineCut(y)
  if(cut){
    const vs=pts=>pts.map(([x,z])=>new T.Vector2(x-shrineWest,z))
@@ -136,9 +122,10 @@ export function cutTriangles(records,y,only,emit){
 }
 export function createCuts(scene,sections){
  if(!sections?.length)return null
- const material=new T.ShaderMaterial({side:T.DoubleSide,
-   vertexShader:`varying vec2 planeCoord;
-    void main(){ planeCoord=position.xz; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`,
+ const shrine=sections.filter(r=>r[0]===2)
+ const material=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{vertical:{value:0}},
+   vertexShader:`varying vec2 planeCoord; uniform float vertical;
+    void main(){ planeCoord=mix(position.xz,position.xy,vertical); gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`,
    fragmentShader:`varying vec2 planeCoord;
     void main(){
      float t=(planeCoord.x+planeCoord.y*.79)*8.;
@@ -155,19 +142,24 @@ export function createCuts(scene,sections){
  mesh.name='Cut stone'
  mesh.visible=false
  scene.add(mesh)
- let last=100,solo=false,data=new Float32Array(49152),count=0,attr
+ let last=100,cross=200,empty=false,solo=false,data=new Float32Array(49152),count=0,attr
  function write(a,b,c,d,e,f){
    if(count+9>data.length){let q=new Float32Array(data.length*2);q.set(data);data=q}
    data[count++]=a;data[count++]=last;data[count++]=b
    data[count++]=c;data[count++]=last;data[count++]=d
    data[count++]=e;data[count++]=last;data[count++]=f
  }
- function update(y,only=false){
+ function update(y,only=false,cleared=false,z=200){
    mesh.visible=y<100
    if(!mesh.visible)return null
-   if(y!==last||solo!==only){
+   if(y!==last||solo!==only||empty!==cleared||z!==cross){
      count=0;last=y;solo=only
-     cutTriangles(sections,y,solo,write)
+     empty=cleared;cross=z
+     material.uniforms.vertical.value=z<100?1:0
+     if(z<100){
+       lengthwise(shrine,z,empty,write)
+       for(let i=1;i<count;i+=3){data[i]=data[i+1];data[i+1]=z}
+     }else cutTriangles(only?shrine:sections,y,solo,write,cleared)
      if(data!==attr?.array){
        if(attr)geometry.dispose()
        attr=new T.BufferAttribute(data,3).setUsage(T.DynamicDrawUsage)

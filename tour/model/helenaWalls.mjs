@@ -151,9 +151,9 @@ function recess(north){
 
 function northCorner(){
   // Painted frame and free-standing door with its black grille.
-  group(5.022,0,.104,0,()=>recess(true))
+  group(5.022,0,.066,0,()=>recess(true))
   const W=.98,h=2.105
-  group(4.981,0,.094,0,()=>{
+  group(4.981,0,.14,0,()=>{
      block('walnut',-W/2,W/2,0,h,.002,.041)
      for(let j=-3;j<=3;j++)box('blackiron',j*.138,h*.5,.049,.132,h-.075,.018,'B')
      box('iron',0,h,.055,1.166,.068,.166)
@@ -228,29 +228,34 @@ function stoneBench(a,b){
  }
 }
 function wall(north){
- let Z=north?zLines[0]:southZ+.077
- group(0,0,Z,north?0:PI,()=>{
-   block('bedjoint',-7.123,7.53,-.129,2.582,-.723,.036,'B',.342)
-   block('limeplaster',-7.127,7.543,2.577,7.915,-.722,.01,'B')
-   bed(-6.916,6.921,2.597)
+ // The stone facing and the boards above it follow different lines.
+ // Local fits to Moshe Caine’s Chapel of St Helena, Zenodo 10308131.
+ // Keep the web bearings and the returns at both ends of the room.
+ let Z=north?-6.83:6.484
+ group(0,0,Z,north?.0153:PI+.035,()=>{
+   const face=north?.157:.036
+   block('bedjoint',-7.223,7.83,-.129,2.553,-.763,face+.036,'B',.342)
+   block('limeplaster',-7.228,7.843,2.544,7.915,-.822,.004,'B')
+   block('dressing',-7.147,7.814,2.503,2.561,.006,face+.064,'TB')
+   bed(-7.071,7.169,2.558,face)
    // Half piers either side of the large painting.
    for(let k of [-1,1]){
-      let g=north===(k>0)?2.921:2.981
-      group(k*g,0,0,0,()=>pier(.941,H,north?.286:.322))
+      let g=north===(k>0)?2.934:2.991
+      group(k*g,0,0,0,()=>pier(.941,H,north?.347:.394))
    }
    if(north){
-      group(-.094,0,.096,0,()=>large(true))
-      group(-5.102,0,.112,0,()=>recess(false))
+      group(-.067,0,.068,0,()=>large(true))
+      group(-5.104,0,.081,0,()=>recess(false))
       group(0,0,0,0,northCorner)
-      painting(-2.953,2.718,.34,.716,1.784,'hnorth',[[289,589],[406,580],[399,821],[275,817]],1.063)
-      plaques()
-      for(let j=0;j<3;j++)stoneBench(-5.977+1.697*j,-4.334+1.697*j)
+      painting(-2.953,2.718,.369,.716,1.784,'hnorth',[[289,589],[406,580],[399,821],[275,817]],1.063)
+      group(0,0,.114,0,plaques)
+      group(0,0,.164,0,()=>{for(let j=0;j<3;j++)stoneBench(-5.977+1.697*j,-4.334+1.697*j)})
    }else{
-      group(-.048,0,.166,0,()=>large(false))
-      painting(2.917,2.713,.379,.765,1.672,'hking',[[352,246],[882,252],[937,1685],[116,1664]],.934)
-      painting(-5.194,1.864,.177,2.034,1.343,'vesper',[[83,376],[311,346],[346,637],[109,629]],2.089)
-      painting(-3.312,3.071,.348,.598,.539,'vesper',[[390,121],[478,115],[491,217],[395,230]],2.292)
-      stoneBench(1.502,2.413)
+      group(-.022,0,.133,-.002,()=>large(false))
+      painting(2.917,2.713,.423,.765,1.672,'hking',[[352,246],[882,252],[937,1685],[116,1664]],.934)
+      painting(-5.194,1.864,.113,2.034,1.343,'vesper',[[83,376],[311,346],[346,637],[109,629]],2.089)
+      painting(-3.312,3.071,.404,.598,.539,'vesper',[[390,121],[478,115],[491,217],[395,230]],2.292)
+      group(0,0,.028,0,()=>stoneBench(1.502,2.413))
    }
  })
 }

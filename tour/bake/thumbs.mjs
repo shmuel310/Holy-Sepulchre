@@ -7,7 +7,9 @@ for(const [k,p] of Object.entries(photos)){
  if(!p.terms&&!p.asset)continue
  const src='assets/'+(p.asset||'photos/'+k)+'.webp',dest='assets/thumb/'+k+'.webp'
  if(!fs.existsSync(dest)||fs.statSync(dest).mtimeMs<fs.statSync(src).mtimeMs){
-  execFileSync('convert',[src,'-resize','392x290^','-gravity','center','-extent','392x290','-strip','-quality','73',dest])
+  const temp=dest+'.tmp.webp'
+  execFileSync('magick',[src,'-resize','392x290^','-gravity','center','-extent','392x290','-strip','-quality','73',temp])
+  fs.renameSync(temp,dest)
   total++
  }
 }

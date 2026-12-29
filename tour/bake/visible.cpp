@@ -51,6 +51,12 @@ int main(int argc,char** argv){
   for(float x=22.33f;x<28.359f;x+=.291f)for(float z:{13.912f,14.171f}){add(4,x,y,z);if(x<24.78)add(2,x,y,z);}
   for(float z=13.361f;z<16.471f;z+=.28f)add(4,32.819f,y,z);
  }
+ // South-east gallery with views over the Edicule and into the dome.
+ for(float x=2.742f;x<=10.02f;x+=.417f)for(float z=5.75f;z<=15.25f;z+=.421f){
+   float r=x*x+z*z;
+   if(r>121.f&&r<232.f&&x<1.58f*z)
+     for(float y:{10.235f,10.718f})add(5,x,y,z);
+ }
  // Rotunda and its ambulatory, inner chambers, Catholicon, galleries.
  for(float r:{3.21f,5.6f,9.26f,12.38f,15.56f})
   for(float a=0;a<2*PI;a+=2.3f/r)add(5,r*sin(a),1.68+.28*sin(7*a),r*cos(a));
@@ -89,15 +95,15 @@ int main(int argc,char** argv){
  grid(9,{23.57,1.671,7.82},{38.23,0,12.29},1.957);
  // Lower passages and grotto
  for(float x=45;x<62;x+=.626){
-  float y=1.672f-clamp((x-49.65f)*.415f,0.f,4.593f);
+  float y=1.672f-clamp((x-50.31f)*.456f,0.f,5.006f);
   add(10,x,y,x<49?4.744f+(x-47.71f)*.58f:x<55?6.282f:5.926f);
   if(x<51)add(9,x,y,5.53);
   if(x>55)add(11,x,y,5.61);
  }
- grid(11,{61.4,-2.89,-.13},{76,0,12.14},1.863);
+ grid(11,{61.4,-3.309,-.13},{76,0,12.14},1.863);
  grid(12,{76.94,-6.621,7.944},{84.992,0,13.864},1.111);
  for(float x=68;x<78;x+=.468){
-  float y=-2.91f-clamp((x-69.325f)*.457f,0.f,3.625f);
+  float y=-3.334f-clamp((x-69.325f)*.418f,0.f,3.212f);
   add(11,x,y,10.321);add(12,x,y,10.321);
  }
  // Roof walk above St Helena and the south approach between the cells.
