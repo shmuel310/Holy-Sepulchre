@@ -4,6 +4,7 @@ import json
 out=Path('tests')/os.getenv('CHECK','hl4');out.mkdir(exist_ok=True,parents=True)
 sizes=[tuple(map(int,s.split('x'))) for s in sys.argv[1:] or ['1366x850','390x844','568x320','768x1024','320x578','844x390']]
 sets=json.loads(Path('tour/src/helena-metrics.json').read_text())
+fourth=json.loads(Path('tour/src/helena-fourth.json').read_text())
 keys=['all']+[s['id'] for s in sets['sections']]
 errors=[]
 with sync_playwright() as pw:
@@ -26,7 +27,7 @@ with sync_playwright() as pw:
   p.locator('.hl-cycle select').select_option(k)
   p.wait_for_selector('.hl-view canvas[data-view='+k+']')
  def check():
-  mismatches=p.evaluate("""()=>[...document.querySelectorAll('#modal,.hl-panel,.hl-body,.hl-studio,.hl-pair,.hl-side,.hl-tools,.hl-score,.hl-section,.hl-ruler,.hl-data,.hl-copy,.hl-heat,.hl-label,.hl-probe,.hl-copy h3,.hl-notes,.hl-cycle,.hl-cycle button')].filter(e=>e.clientWidth>0&&e.scrollWidth-e.clientWidth>1).map(m=>[m.className,m.scrollWidth,m.clientWidth])""")
+  mismatches=p.evaluate("""()=>[...document.querySelectorAll('#modal,.hl-panel,.hl-body,.hl-history,.hl-history table,.hl-history-tables,.hl-studio,.hl-pair,.hl-side,.hl-tools,.hl-score,.hl-section,.hl-ruler,.hl-data,.hl-copy,.hl-heat,.hl-label,.hl-probe,.hl-copy h3,.hl-notes,.hl-cycle,.hl-cycle button')].filter(e=>e.clientWidth>0&&e.scrollWidth-e.clientWidth>1).map(m=>[m.className,m.scrollWidth,m.clientWidth])""")
   if mismatches:errors.append([size,mismatches])
  def snap(n):
   p.wait_for_timeout(110)
@@ -41,6 +42,13 @@ with sync_playwright() as pw:
  def metric(source,k):
   count=sets[source]['metrics'][k]
   assert format(count[0],',') in p.locator('.hl-sample').inner_text()
+  assert p.locator('.hl-history').get_attribute('data-view')==k
+  for i,src in enumerate(['stereo','lidar']):
+   table=p.locator('.hl-history table').nth(i)
+   n,a,b,c,d=sets[src]['metrics'][k]
+   m,e,f=fourth[src][k]
+   assert n==m and format(n,',') in table.locator('caption').text_content()
+   assert table.locator('td').all_text_contents()==[format(x,'.2f') for x in (a,b,e,f,c,d)]
  for j,(w,h) in enumerate(sizes):
   size=str(w)+'x'+str(h)
   print(size,flush=True)
@@ -63,6 +71,13 @@ with sync_playwright() as pw:
   action('reset')
   view('stairs')
   metric('stereo','stairs')
+  history=p.locator('.hl-notes').first.locator('summary')
+  history.click()
+  p.locator('.hl-history').scroll_into_view_if_needed()
+  check()
+  p.screenshot(path=out/(size+'-history.jpg'),quality=86)
+  history.click()
+  focus()
   action('paint','gap')
   action('edition',0)
   focus();snap('distance')

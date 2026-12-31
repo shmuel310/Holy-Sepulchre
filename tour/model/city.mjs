@@ -201,7 +201,9 @@ function surrounding(id,p,roof,type,x,z,w,d,dist){
  // This outline covers the stair, chapel dome and monastic court.
  // Their actual walls and open spans are emitted by the cloister model.
  if(id===1022663498)return
- const y0=id==1022663503?.13:-2.773
+ // The east end of this house is above St Vartan. Its western side
+ // should stop on the rock roof instead of cutting through the chamber.
+ const y0=id==1022663503?.13:id===1392518631?2.347:-2.773
  const shade=rand(.789,1.093),red=roof==='hipped',near=dist<94
  tint(shade,()=>poly(m,p,y0,y,'B'))
  if(!near){

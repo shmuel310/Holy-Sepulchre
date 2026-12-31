@@ -36,7 +36,7 @@ export function roomIndex(entry,source){
   const x=data.getUint32(8+4*i,true)
   vis[i]=x
   if(i&1){if(x%3)throw Error('Invalid region length');total+=x}
-  else if(x>=65536)throw Error('Unknown room mask')
+  else if(x>=(1<<19))throw Error('Unknown room mask')
  }
  if(total!==n)throw Error('Broken room index')
  return {vis,index:indices(count,n,source.subarray(stop+8+4*size,stroll))}

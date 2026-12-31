@@ -1,6 +1,7 @@
 // Coordinates in metres. +X points down the long axis towards the sanctuary,
 // +Y is up, +Z points to the parvis. Local yaw maps +Z to (sin a,0,cos a).
 import fs from 'node:fs'
+import {canMeet,openPassage} from './recess.mjs'
 import {ShapeUtils,Vector2} from 'three'
 export const {PI,sin,cos,sqrt,atan2,hypot,abs,max,min,ceil,floor,pow}=Math
 export const tau=2*PI, rad=PI/180, mix=(a,b,t)=>a+(b-a)*t, clamp=(x,a=0,b=1)=>max(a,min(x,b))
@@ -32,8 +33,8 @@ export function skin(fn){
 export function cutRecord(type,x,y,z,h,...params){
  if(!automaticCuts||part==='context'||h<.009)return
  const [u,v,w]=map(x,y,z)
- let family=area==='coptic'||part==='apron'?3:area==='chamber'||area==='edicule'?2:area==='helena'||area==='east'?1:0
- sections.push([family,area==='cloister'?1:part==='portable'?2:0,type,u,v,w,v+h,cosA,sinA,...params].map(f=>typeof f==='number'?Math.round(f*1e5)/1e5:f))
+ let family=area==='coptic'||part==='apron'?3:area==='chamber'||area==='edicule'?2:area==='helena'||area==='vartan'||area==='east'?1:0
+ sections.push([family,area==='cloister'?1:part==='portable'?2:canMeet(area)&&(u>19&&u<75&&w>4&&w<48||u>-11&&u<24&&w>18&&w<53||type===5)?3:0,type,u,v,w,v+h,cosA,sinA,...params].map(f=>typeof f==='number'?Math.round(f*1e5)/1e5:f))
 }
 export function cutRing(x,y,z,h,r0,r1,n=36,start=0,sweep=tau){
  cutRecord(3,x,y,z,h,r0,r1,n,start,sweep)
@@ -132,6 +133,9 @@ export function grid(m,cols,rows,cb,flip=false,flat=false){
  if(!motion&&(w*h<.042*factor||min(w,h)<.039*factor))return
  let u=flat?min(cols,ceil(w/3.1)):min(cols,max(ceil(w/1.37),ceil(cols/4)))
  let v=flat?min(rows,ceil(h/3.1)):min(rows,max(ceil(h/1.49),ceil(rows/4)))
+ // A coarse mortar plane crosses hundreds of joints. Give its shadow
+ // samples enough resolution to keep it behind the projecting masonry.
+ if(m==='varMortar'&&flat){u=min(cols,ceil(w/.244));v=min(rows,ceil(h/.244))}
  if(m==='roll'&&cols===4)u=2
  if(m==='pewter'||m==='leadSheet')v=max(v,ceil(rows/2))
  if(!flat&&cols>=5)u=max(u,4)
@@ -255,7 +259,7 @@ export function writeRaw(prefix,writer=fs){
  let fields=[]
  let groups=[],v=0,i=0,li=0,total=0,tags=writer.openSync(prefix+'.ids','w'),lod=writer.openSync(prefix+'.lod','w'),fd=writer.openSync(prefix+'.vert','w'),id=writer.openSync(prefix+'.tri','w')
  for(let b of buffers.values()){
-  if(!b.p.length)continue
+  if(!b.p.length||!openPassage(b))continue
   if(!b.p.every(Number.isFinite))throw Error('bad vertex '+[b.area,b.m,b.part])
   const vc=b.p.length/12
   if(b.material.art)fields.push([v,v+vc,b.material.texture].join(' '))

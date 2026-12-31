@@ -1,5 +1,7 @@
 import {lengthwise,lanternAt} from './lengthwise.js'
 import * as T from 'three'
+import {greekHollows,greekCutNear,cutGreek} from '../model/westernFrame.mjs'
+import {recesses,cutAway} from '../model/passageFrame.mjs'
 import {shrineWest,shrineCut,lantern} from '../model/measures.mjs'
 const {min,max,abs,cos,sin,sqrt,PI}=Math
 const tau=2*PI
@@ -8,8 +10,16 @@ export {shrineCut}
 // Construction primitives preserve wall thickness across changes in LOD.
 export function cutTriangles(records,y,only,emit,cleared=false){
  let X=0,Z=0,C=1,S=0
+ const rooms=only?[]:recesses.filter(r=>y>r[1]&&y<r[4]).map(r=>[r[0],r[2],r[3],r[5]])
+ const hollows=only?[]:greekHollows.filter(r=>y>r[1]&&y<r[4]).map(r=>[r[0],r[2],r[3],r[5]])
+ let adjoining=false
  function tri(a,b,c,d,e,f){
-   emit(X+a*C+b*S,Z+b*C-a*S,X+c*C+d*S,Z+d*C-c*S,X+e*C+f*S,Z+f*C-e*S)
+   const x0=X+a*C+b*S,z0=Z+b*C-a*S,x1=X+c*C+d*S,z1=Z+d*C-c*S,x2=X+e*C+f*S,z2=Z+f*C-e*S
+   if(adjoining&&hollows.length&&greekCutNear(min(x0,x1,x2),y,min(z0,z1,z2),max(x0,x1,x2),y,max(z0,z1,z2))){
+     cutGreek([[x0,z0],[x1,z1],[x2,z2]],hollows,2,(p,q,r)=>emit(...p,...q,...r),cutAway)
+   }else if(adjoining&&max(x0,x1,x2)>31.46&&min(x0,x1,x2)<57.02&&max(z0,z1,z2)>16.89&&min(z0,z1,z2)<30.08){
+     cutAway([[x0,z0],[x1,z1],[x2,z2]],rooms,2,(p,q,r)=>emit(...p,...q,...r))
+   }else emit(x0,z0,x1,z1,x2,z2)
  }
  const rect=(l,r,d)=>{tri(l,d,r,d,r,-d);tri(l,d,r,-d,l,-d)}
  function ring(inner,outer,n,start,span){
@@ -25,10 +35,55 @@ export function cutTriangles(records,y,only,emit,cleared=false){
    const r=records[i]
    if(cleared&&r[1]===2||y<r[4]||y>=r[6]||only&&r[0]!==2||y<-.5&&r[0]!==1)continue
    X=r[3];Z=r[5];C=r[7];S=r[8]
+   adjoining=(rooms.length||hollows.length)&&(r[1]===1||r[1]===3)
    let t=y-r[4],a=r[9],b=r[10],c=r[11],d=r[12]
    switch(r[2]){
     case 0:rect(-a,a,b);break
-    case 1:ring(0,a+(b-a)*t/(r[6]-r[4]),c,d,tau);break
+    case 1:{
+      const u=t/(r[6]-r[4])
+      if(r.length>13){
+        // Slightly off-axis shafts of St Helena.
+        X+=u*(C*r[13]+S*r[14])
+        Z+=u*(C*r[14]-S*r[13])
+      }
+      ring(0,a+(b-a)*u,c,d,tau)
+      break
+    }
+    case 10:{
+      // Section through the core of a capital changes from round to square.
+      const u=t/(r[6]-r[4]),w=a+(b-a)*u,j=c+(d-c)*u
+      let x=0,z=0
+      for(let i=0;i<=72;i++){
+        const v=tau*i/72,l=sin(v),m=cos(v),k=w/(1-j*(1-max(.732,abs(l),abs(m))))
+        if(i)tri(0,0,x,z,k*l,k*m)
+        x=k*l;z=k*m
+      }
+      break
+    }
+    case 11:{
+      const w=a+(b-a)*t/(r[6]-r[4])
+      let x=w,z=-w
+      for(let i=0;i<4;i++)for(let k=1;k<=12;k++){
+         const j=k/6-1,h=w-c*(1-j*j)
+         const l=[w*j,h,-w*j,-h][i],m=[h,-w*j,-h,w*j][i]
+         if(i||k>1)tri(0,0,x,z,l,m)
+         else tri(0,0,-w,w,l,m)
+         x=l;z=m
+      }
+      break
+    }
+    case 9:{
+      // Rounded rectangle through an individual course of a pedestal.
+      const u=t/(r[6]-r[4]),w=a+(d-a)*u,h=b+(r[13]-b)*u,k=c+(r[14]-c)*u
+      let l=0,f=0
+      for(let i=0;i<=36;i++){
+        const j=i%36,q=Math.floor(j/9),v=(q+(j%9)/8)*PI/2
+        const x=(q<2?w-k:k-w)+k*sin(v),z=(q===0||q===3?h-k:k-h)+k*cos(v)
+        if(i)tri(0,0,l,f,x,z)
+        l=x;f=z
+      }
+      break
+    }
     case 2:{
       // Match the elliptical, semicircular or pointed opening in arch.mjs.
       let inner=b<0?sqrt(max(0,a*a-t*t/(1+2*b))):max(0,sqrt(max(0,(1+b)**2*a*a-t*t))-b*a)

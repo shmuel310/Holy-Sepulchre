@@ -66,7 +66,7 @@ int main(int argc,char**argv){
  // independently of the large displacements in the depth comparison.
  vector<vector<Record>> skin(T,vector<Record>(mask.size()));
  vector<vector<unsigned>> bySkin(T,vector<unsigned>(mask.size()));
- for(int region=0;region<16;region++){
+ for(int region=0;region<19;region++){
    vector<int> views;
    for(int i=0;i<probes.size();i++)if(probes[i].zone==region)views.push_back(i);
    if(views.empty())continue;

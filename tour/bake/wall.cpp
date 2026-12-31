@@ -183,5 +183,6 @@ int main(int argc,char**argv){
    if(v>=675)warm=im[3].image[k]*Colour{.813f,.731f,.689f};
    north[k]=warm;
  }
- output(dst+"/procession.webp",south);output(dst+"/river.webp",north);
+ output(dst+"/procession.webp",south);// Preserve the later north-wall composite, prepared in studies5/river.py.
+ output(dst+"/river-study.webp",north);
 }

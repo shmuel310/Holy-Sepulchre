@@ -24,10 +24,20 @@ static inline SkyRGB horizon(float x,float y,float z){
  float w=min(1.f,.219f+v*v*v);
  return {207.57f+47.43f*w,213.94f+9.43f*w,220.83f-37.49f*w};
 }
+inline SkyRGB tintAir(SkyRGB q,float x,float y,float z){
+ if(!mood)return q;
+ const float low=1.f-smooth((y+.046f)*1.769f);
+ const float t=1.f-sat(-.871f*x+.297f*y+.392f*z);
+ if(mood==1){
+  const float sun=1.f/(1.f+t*19.f),a=1.f/(1.f+t*368.f);
+  return {q.r*(.884f+.212f*low)+32.f*sun+108.f*a,q.g*(.796f-.042f*low)+19.f*sun+85.f*a,q.b*(.923f-.325f*low)+13.f*sun+51.f*a};
+ }
+ return {q.r*(.112f+.148f*low),q.g*(.166f+.134f*low),q.b*(.304f+.134f*low)};
+}
 static inline SkyRGB domeLight(U *sky,U *ridge,float x,float y,float z,float offset,float far,bool empty){
  SkyRGB air=horizon(x,y,z);
- if(!empty&&far<.0001f)return air;
- if(y<-.729f)return air;
+ if(!empty&&far<.0001f)return tintAir(air,x,y,z);
+ if(y<-.729f)return tintAir(air,x,y,z);
  float hz=root(sq(x)+sq(z));
  float elevation=(y/max(.07f,hz)+offset)*1.123f;
  float u=turns(x,-z)+.5f;
@@ -51,7 +61,7 @@ static inline SkyRGB domeLight(U *sky,U *ridge,float x,float y,float z,float off
    q=q.mix({181.815f-106.335f*t,209.865f-83.13f*t,229.755f-35.445f*t},.389f);
    air=air.mix(q,smooth((y+.021f)/.128f));
  }
- return air;
+ return tintAir(air,x,y,z);
 }
 extern "C" void airPass(U *sky,U *ridge){
  const float offset=min(.616f,max(-.077f,(axis[1]-37.f)*.00241f))+.047f;
@@ -86,7 +96,9 @@ extern "C" void lamps(float *p,int count){
   float w=q(3);
   if(w<near||w>38.f)continue;
   float x=(q(0)/w+1)*W*.5f-.5f,y=(1.f-q(1)/w)*H*.5f-.5f;
+  bool exterior=mood==2&&p[2]>26.4f&&p[2]<26.5f&&p[0]>15.8f&&p[0]<15.9f;
   float r=p[3]*axis[12]*H*.66f/w;
+  if(exterior)r*=2.55f;
   if(r<.68f||x+r<0||x-r>=W||y+r<0||y-r>=H)continue;
   float t=ifast(w-min(.155f,p[3]*.466f)),scale=ifast(r);
   int right=min(W,ceilInt(x+r)),bottom=min(H,ceilInt(y+r));
@@ -98,7 +110,7 @@ extern "C" void lamps(float *p,int count){
     float dist=(sq(i-x)+sq(j-y))*scale*scale;
     if(dist>1.f)continue;
     float spot=.71f*glow(76.f*dist)+.34f*glow(9.4f*dist)+.104f*glow(3.f*dist);
-    screen[l]=(rgb(screen[l])+color*(p[7]*spot)).rgba();
+    screen[l]=(rgb(screen[l])+color*(p[7]*spot*(exterior?4.24f:1.f))).rgba();
   }
  }
 }

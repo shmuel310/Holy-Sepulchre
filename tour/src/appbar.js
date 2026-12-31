@@ -21,8 +21,8 @@ export function paintCard(ctrl,guide,{active,tour,saved,minimized,free},settings
  section.hidden=state.mode!=='section'
  if(!section.hidden){
    const key=state.level,special=key==='edicule',long=!!state.lengthwise
-   const h=long?state.depth:state.cut-(cuts[key]?.offset||0),lo=long?-1.8:special?.2:-8.7,hi=long?1.8:special?13.3:39.6
-   const title=long?'Offset from centre':special?'Above chapel floor':'Virtual section · Main floor'
+   const h=long?state.depth:state.cut-(cuts[key]?.offset||0),lo=long?-1.8:special?.2:-10.5,hi=long?1.8:special?13.3:39.6
+   const title=long?'Offset from centre':special?'Above chapel floor':'Height from main floor'
    const label=long?'Cut position in metres, north to south across the Edicule':'Horizontal cut height in metres from the '+(special?'chapel':'main')+' floor'
    const modes=special?`<div class="cut-modes">
      <div role="group" aria-label="Cut direction"><button data-go="horizontal" aria-pressed="${!long}">Horizontal</button>
@@ -34,7 +34,7 @@ export function paintCard(ctrl,guide,{active,tour,saved,minimized,free},settings
     ${modes}
     <div id="levels">${Object.entries(cuts).map(([k,s])=>`<button data-slice="${k}" aria-pressed="${k===key}">${s.title}</button>`).join('')}</div>`
  }
- const compare=active==='rotunda'||active==='gallery-vault'?button('vault','Compare the dome','compare'):s?.arcade?button('arcade','Compare the arcades','compare'):active==='edicule'?button('shrine','Compare the Edicule entrance','compare'):['chapel-of-the-angel','myrrh-bearers'].includes(active)?button('lowdoor','Compare the low door','compare'):(active==='tomb'||s?.shrine)?button('survey','Compare survey plans','compare'):['courtyard','portals','ladder'].includes(active)?button('facade','Compare the entrance','compare'):''
+ const compare=s?.type==='orbit'?button('skyline','Compare the roof photographs','compare'):s?.excavation?button('excavation','Study the excavation','layers'):active==='rotunda'||active==='gallery-vault'?button('vault','Compare the dome','compare'):s?.arcade?button('arcade','Compare the arcades','compare'):active==='edicule'?button('shrine','Compare the Edicule entrance','compare'):['chapel-of-the-angel','myrrh-bearers'].includes(active)?button('lowdoor','Compare the low door','compare'):(active==='tomb'||s?.shrine)?button('survey','Compare survey plans','compare'):['courtyard','portals','ladder'].includes(active)?button('facade','Compare the entrance','compare'):''
  const resume=saved?`<button class="pill resume" data-go="resume">${icon('play')}Return to tour</button>`:''
  now.hidden=true
  now.className=''

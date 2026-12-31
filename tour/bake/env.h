@@ -1,4 +1,4 @@
-// The portable renderer uses the same 18 ray-traced environments as
+// The portable renderer uses the same 28 ray-traced environments as
 // reflections.js. Sample the two smaller, padded, prefiltered maps.
 // Inputs are positions in church coordinates, with Y pointing up.
 struct Dir {
@@ -28,11 +28,34 @@ static constexpr Room rooms[]={
  {{23.154f,3.804f,-16.778f},{15.22f,.003f,-19.814f},{29.871f,7.182f,-11.917f}},
  {{41.992f,1.108f,-18.39f},{39.781f,-.328f,-20.842f},{43.907f,1.954f,-16.073f}},
  {{36.234f,1.539f,-18.527f},{33.76f,.001f,-20.647f},{38.647f,4.325f,-15.762f}},
- {{29.699f,2.051f,-11.142f},{25.049f,.003f,-15.524f},{33.78f,8.83f,-7.277f}}
+ {{29.699f,2.051f,-11.142f},{25.049f,.003f,-15.524f},{33.78f,8.83f,-7.277f}},
+ {{36.68f,1.797f,27.452f},{33.363f,.143f,23.396f},{39.615f,8.14f,30.005f}},
+ {{48.74f,5.224f,19.935f},{38.511f,3.441f,17.361f},{53.216f,8.51f,21.781f}},
+ {{82.246f,-4.198f,2.554f},{80.51f,-5.87f,-1.282f},{89.01f,-2.39f,5.14f}},
+ {{1.616f,37.594f,.31f},{-18.f,24.f,-18.f},{18.f,62.f,18.f}},
+ {{22.949f,37.217f,-.416f},{8.f,24.f,-14.f},{38.f,64.f,14.f}},
+ {{6.482f,23.546f,28.068f},{2.44f,21.78f,23.15f},{10.98f,27.96f,30.68f}},
+ {{7.396f,1.85f,36.06f},{2.03f,.092f,31.29f},{11.53f,7.95f,40.724f}},
+ {{6.584f,1.832f,44.605f},{1.896f,.1f,42.036f},{10.99f,10.02f,47.784f}},
+ {{8.131f,2.041f,27.033f},{5.477f,.13f,23.587f},{10.916f,6.736f,30.448f}},
+ {{-1.905f,1.732f,42.799f},{-4.291f,.103f,35.51f},{.41f,4.24f,47.328f}}
 };
 static int siteOf(Dir p) {
  float x=p.x,y=p.y,z=p.z,a=x+shrineWest;
+ if(y>33.904f&&__builtin_fabsf(z)<7.f&&x>-7&&x<27.89f)return x<11.8f?21:22;
+ if(y>19.95f&&x>1.34f&&x<12.61f&&z>21.58f&&z<32.18f)return 23;
+ // Rotate into the chapels' own axes for the irregular southern edge.
+ float u=x*.99884822f+z*.04798157f,w=z*.99884822f-x*.04798157f;
+ if(u>-2.54f&&u<15.85f&&w>23.04f&&w<47.61f&&y>.026f&&y<10.56f){
+    if(u<2.71f&&w>35.532f&&y<4.61f)return 27;
+    if(w>40.966f&&u>2.71f&&(u<13.31f||(w>42.78f&&w<46.33f)))return 25;
+    if(w<30.46f&&u>6.351f&&u<14.923f&&y<7.062f)return 26;
+    if(u>1.888f&&w>=30.46f&&w<40.966f&&y<8.112f)return 24;
+ }
  if(a<4.15f&&a>-3.7f&&__builtin_fabsf(z)<2.2f&&y<5.9f)return a<-.42f?0:1;
+ if(x>32.93f&&x<43.5f&&z>23.257f&&z<30.23f&&y<8.3f)return 18;
+ if(x>38.25f&&x<57.2f&&z>17.12f&&z<22.038f&&y>3.23f&&y<8.86f)return 19;
+ if(x>77.51f&&x<90.71f&&z>-4.38f&&z<5.437f&&y<.624f)return 20;
  if(x>52.f&&y<2.56f)return x>76.686f||(x>73.7f&&y<-5.8f)?10:9;
  if(z< -10.4f&&x>1.36f&&x<46.3f&&y<8.6f){
    if(x<11.2f)return z<-21.718f?13:12;
@@ -62,8 +85,8 @@ static inline SkyRGB sampleLight(Dir p,Dir d,int site,bool sharp){
  }
  const float u=.5f+turns(d.x,d.z),v=.5f+2.f*turns(d.y,root(sq(d.x)+sq(d.z)));
  const float k=sharp?.5f:.125f;
- const int W=sharp?816:204;
- float x=(16+(site%3)*544+512*u)*k-.5f,y=(16+(5-site/3)*288+256*v)*k-.5f;
+ const int W=sharp?1024:256;
+ float x=(16+(site%4)*512+480*u)*k-.5f,y=(16+(6-site/4)*272+240*v)*k-.5f;
  int i=int(x),j=int(y);
  U *a=(sharp?clearLight:softLight)+i+j*W;
  SkyRGB c=rgb(*a).mix(rgb(a[1]),x-i).mix(rgb(a[W]).mix(rgb(a[W+1]),x-i),y-j);

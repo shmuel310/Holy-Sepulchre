@@ -7,6 +7,7 @@ import {xLines,zLines,arches,southZ,northZ,westX} from './helenaFrame.mjs'
 import {york,medal} from './helenaRail.mjs'
 import {projectArt} from './ornament.mjs'
 import {chapelUV} from './helenaPhotos.mjs'
+import {ironGate} from './vartanGate.mjs'
 import {khachkar} from './helenaCross.mjs'
 const pale='aspen',edge='carving',joint='dressing',coal='blackiron'
 const dark='bronzeshade',black='charcoal',bright='polished'
@@ -78,7 +79,7 @@ function large(n){
  const y=2.512,r=n?2.556:2.473
  const v=n?4.416:4.504,top=n?6.966:6.966,q=.5*(((top-v)/r)**2-1)
  const zs=.018
- const uv=(s,t)=>n?[mix(.044,.958,s),1-mix(.947,.087,t)]:[mix(.071,.954,s),1-mix(.956,.049,t)]
+ const uv=(s,t)=>n?[mix(.065,.954,s),1-mix(.958,.091,t)]:[mix(.071,.954,s),1-mix(.956,.049,t)]
  const f=(x,Y)=>[[x,Y,zs],[0,0,1],...uv((x/r+1)/2,(Y-y)/(top-y))]
  // The surface and the bottom register are separated by a projecting
  // raised band. The latter follows the inscription.
@@ -152,31 +153,9 @@ function recess(north){
 function northCorner(){
   // Painted frame and free-standing door with its black grille.
   group(5.022,0,.066,0,()=>recess(true))
-  const W=.98,h=2.105
-  group(4.981,0,.14,0,()=>{
-     block('walnut',-W/2,W/2,0,h,.002,.041)
-     for(let j=-3;j<=3;j++)box('blackiron',j*.138,h*.5,.049,.132,h-.075,.018,'B')
-     box('iron',0,h,.055,1.166,.068,.166)
-     box('bronzeshade',0,1.836,.103,1.021,.032,.047)
-     for(let d of [-1,1]){
-       box('charcoal',d*.54,h/2,.056,.068,h,.172)
-       box('lead',d*.483,h/2,.111,.032,h,.039)
-       for(let j=0;j<10;j++)sphere('bronzeshade',d*.479,.047+j*.221,.142,.019,6,3)
-     }
-     for(let j=0;j<2;j++)for(let k of [-1,1]){
-        const x=k*.233,y=1.277-.764*j
-        medal('lead',x,y,.092,.194,.213,.028,16)
-        medal(dark,x,y,.091,.113,.129,.03,12)
-     }
-     for(let k=-1;k<=1;k++)medal('lead',k*.312,1.966,.117,.117,.132,.021,12)
-     medal('iron',0,1.351,.12,.256,.277,.044,24)
-     medal(dark,0,1.351,.127,.219,.232,.037,18)
-     york(0,1.351,.149,.168,'bronze')
-     for(let j=0;j<12;j++)box(coal,0,.075+j*.151,.107,.978,.019,.029)
-     for(let j=0;j<6;j++)box(coal,(j-2.5)*.159,.901,.081,.017,1.783,.029)
-  })
+  ironGate()
   // Angled reading desk just east of the door.
-  group(6.029,0,.566,.038,()=>{
+  group(6.029,.147,.566,.038,()=>{
     box(coal,0,.719,0,.05,1.438,.063)
     for(let f of [-1,1]){
        rod(coal,[0,.184,0],[.219*f,.023,.009],.023,6)
@@ -234,10 +213,20 @@ function wall(north){
  let Z=north?-6.83:6.484
  group(0,0,Z,north?.0153:PI+.035,()=>{
    const face=north?.157:.036
-   block('bedjoint',-7.223,7.83,-.129,2.553,-.763,face+.036,'B',.342)
+   if(north){
+     block('bedjoint',-7.223,4.372,-.129,2.553,-.763,face+.036,'B',.342)
+     block('bedjoint',5.596,7.83,-.129,2.553,-.763,face+.036,'B',.342)
+     block('bedjoint',4.37,5.613,2.106,2.553,-.763,face+.036,'B',.342)
+   }else block('bedjoint',-7.223,7.83,-.129,2.553,-.763,face+.036,'B',.342)
    block('limeplaster',-7.228,7.843,2.544,7.915,-.822,.004,'B')
    block('dressing',-7.147,7.814,2.503,2.561,.006,face+.064,'TB')
-   bed(-7.071,7.169,2.558,face)
+   if(north){
+     withSeed(72392,()=>{
+      bed(-7.071,4.367,2.558,face)
+      bed(5.606,7.169,2.558,face)
+      bed(4.371,5.612,2.558,face,2.119)
+     })
+   }else bed(-7.071,7.169,2.558,face)
    // Half piers either side of the large painting.
    for(let k of [-1,1]){
       let g=north===(k>0)?2.934:2.991

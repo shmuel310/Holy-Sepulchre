@@ -78,7 +78,7 @@ export function layoutCharts({groups,textures},vertices,indices,ranges,build='di
  const sets={},out={}
  for(let g of groups){
    let t=textures[g.m]
-   if(!t.art)continue
+   if(!t.art||t.relief)continue
    let k=t.texture
    sets[k]??={charts:[],dim:dim(fs.readFileSync(src(k))),materials:new Set()}
    let {dim:[w,h],charts,materials}=sets[k]

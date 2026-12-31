@@ -5,6 +5,7 @@ import {bytes} from './engine.js'
 import {icon} from './icons.js'
 import {link,references} from './library.js'
 import meta from './helena-metrics.json'
+import fourth from './helena-fourth.json'
 
 const titles={
  all:['The whole descent','saint-helena','The long stair on the left drops into a chapel under a dome. At the far right a second flight turns down to the grotto. Slide the cut towards the south to bring the nearest wall back.'],
@@ -23,6 +24,20 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
 const pair=(key,label,first,last)=>`<div role="group" aria-label="${label}" class="hl-pair">${[first,last].map(([id,name])=>`<button data-hl="${key}" value="${id}">${name}</button>`).join('')}</div>`
 const termLink=link('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/')
 const credit=k=>link(references[k][1],references[k][3])
+function historyTable(key){
+ const stats=(src,title)=>{
+  const [n,early,upper,now,tail]=meta[src].metrics[key]
+  const [matching,old,high]=fourth[src][key]
+  if(n!==matching)return ''
+  const row=(name,mid,p95)=>`<tr><th scope="row">${name}</th><td>${mid.toFixed(2)}</td><td>${p95.toFixed(2)}</td></tr>`
+  return `<table><caption>${title} · ${comma(n)} points</caption>
+   <thead><tr><th scope="col">Model</th><th scope="col">Median</th><th scope="col">95th pct.</th></tr></thead>
+   <tbody>${row('Earlier',early,upper)}${row('Version 4',old,high)}${row('Version 5',now,tail)}</tbody></table>`
+ }
+ return `<h3>${titles[key][0]}</h3><p>Distances in millimetres. All three comparisons use the same points and alignment. The outlines and colours above compare the earlier model with Version 5. The middle row preserves the previous release.</p>
+ <div class="hl-history-tables">${stats('stereo','Photographs')}${stats('lidar','iPad LiDAR')}</div>
+ <p>Two decimal places help track small changes in the calculations. The original measurements are much less precise. ${meta.lidar.metrics[key][0]<500?'Too few laser points reach this section for a reliable comparison.':key==='flight'?'The iPad captured two overlapping profiles on parts of the lower stair. Compare both scans to see where they diverge.':'The samples differ in coverage, drift and density. Read each column down the page to see how the fit changed.'}</p>`
+}
 export function helenaPage(){
  return `<div class="modal-scroll hl-body">
  <div class="hl-studio">
@@ -60,10 +75,15 @@ export function helenaPage(){
    ${pair('edition','Model to compare',['0','Earlier model'],['1','Revised model'])}
    <button class="hl-load" data-hl="load"></button>
    <div class="study-links"><button class="hl-enter" data-visit="saint-helena">${icon('walk')} Visit in 3D ${icon('next')}</button>
+   <button data-go="then-and-now">${icon('photo')} St Helena in old photographs ${icon('next')}</button>
+   <button data-go="traces">${icon('compare')} Compare both scans ${icon('next')}</button>
    <button data-go="stone-crosses">${icon('layers')} Crosses in stone ${icon('next')}</button>
    <button data-start="below">${icon('play')} Below the church ${icon('next')}</button></div>
   </div>
  </div>
+ <details class="hl-notes"><summary>Compare distances across three models</summary>
+  <div class="hl-history"></div>
+ </details>
  <details class="hl-notes"><summary>How to read the scans and distances</summary>
  <p>We levelled the central paving and aligned four column shafts with the plan. We kept the mobile laser scan at its original scale and enlarged the photographic cloud by about 2.7%. In each model we use the chapel floor as the local zero. Distances show how well the observations fit after this alignment. They cannot certify the building’s dimensions.</p>
  <p>For every recorded point we found the nearest triangle in the chapel model, including furnishings. Half the distances lie at or below the median. The 95th percentile shows how far the larger discrepancies extend. We used these same photographs and scans to refine the model, so the comparison is not an independent test.</p>
@@ -75,7 +95,7 @@ export function helenaPage(){
  </div>`
 }
 
-async function unpack(part){
+export async function unpack(part){
  const payload=await bytes('data/plans/'+part.key+'.bin')
  if(payload[0]===31&&payload[1]===139){
   const s=new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'))
@@ -282,8 +302,13 @@ export function prepareHelena(root,place){
  function sync(){
   const info=meta[source],count=info.metrics[key]
   const [title,visit,note]=titles[key]
+  const history=$('.hl-history')
+  if(history.dataset.view!==key){
+   history.innerHTML=historyTable(key)
+   history.dataset.view=key
+  }
   const sparse=source==='lidar'&&count[0]<500
-  const danger=sparse?'Very few laser points reach this section. Switch to photographs to see it clearly.':source==='lidar'&&key==='stairs'?'Overlapping traces in the laser scan disagree on the slope of the upper flight.':null
+  const danger=sparse?'Very few laser points reach this section. Switch to photographs to see it clearly.':source==='lidar'&&key==='stairs'?'Overlapping traces in the laser scan disagree on the slope of the upper flight.':source==='lidar'&&key==='flight'?'Here the iPad recorded two stair profiles. The reconstruction follows the profile seen in the photographs. Use Compare both scans to examine the split.':null
   $('.hl-copy').innerHTML='<h3>'+title+'</h3><p>'+(danger||note)+'</p>'
   $('.hl-enter').dataset.visit=visit
   const card=(label,j)=>`<div class="hl-measure ${j===edition?'hl-chosen':''}">

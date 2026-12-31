@@ -1,0 +1,281 @@
+[
+ [
+  "roofscape",
+  0,
+  "The two domes",
+  "The Rotunda rises over the Tomb. The smaller dome covers the Catholicon. Follow the seams in the lead as they turn from the sun.",
+  {
+   "eye": [
+    55,
+    53,
+    76
+   ],
+   "quat": [
+    -0.1877893873753476,
+    0.260853024618753,
+    0.05180796284199091,
+    0.9455193179002759
+   ],
+   "fov": 37,
+   "ev": 1,
+   "walk": false,
+   "near": 0.086,
+   "region": 0,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5
+  }
+ ],
+ [
+  "tomb",
+  0,
+  "The burial chamber",
+  "The marble bench lies beneath the reliefs on the right. At close range, the flame beside the roses sends a soft reflection across the wall.",
+  {
+   "eye": [
+    -2.584,
+    1.602,
+    0.55
+   ],
+   "quat": [
+    -0.13193952619376673,
+    0.08808100318316239,
+    0.011771255140738589,
+    0.9872664968783372
+   ],
+   "fov": 83,
+   "ev": 1.398,
+   "walk": true,
+   "near": 0.045,
+   "region": 6,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5
+  }
+ ],
+ [
+  "courtyard",
+  2,
+  "The entrance at night",
+  "Two pools of light fall on different generations of stone. Look for the shadow inside the open western door. A photograph by Hynek Moravec informed these colours.",
+  {
+   "eye": [
+    20.218,
+    1.682,
+    43.714
+   ],
+   "quat": [
+    0.16891714906417646,
+    0.005354887594896492,
+    -0.0009177336884525463,
+    0.9856152797596809
+   ],
+   "fov": 64,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5
+  }
+ ],
+ [
+  "saint-helena",
+  0,
+  "The chapel of St Helena",
+  "Four ancient shafts support the dome of this sunken chapel. Look from the carvings in shadow beneath the arches to the bright windows above the altar.",
+  {
+   "eye": [
+    62.132,
+    -3.33,
+    5.761
+   ],
+   "quat": [
+    0.08319303047049675,
+    -0.6952722568347596,
+    0.08155439433939929,
+    0.7092420527020157
+   ],
+   "fov": 72,
+   "ev": 1.48,
+   "walk": true,
+   "near": 0.045,
+   "region": 11,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5
+  }
+ ],
+ [
+  "rotunda",
+  0,
+  "The Rotunda",
+  "Twelve bright rays spread from the opening of the dome. Look between the ribs for the changing depth of the shadow.",
+  {
+   "eye": [
+    3.805,
+    1.702,
+    6.583
+   ],
+   "quat": [
+    0.5472099451185699,
+    0.22359765934456619,
+    -0.15456088691052414,
+    0.7916288871285554
+   ],
+   "fov": 72,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5
+  }
+ ],
+ [
+  "saint-james",
+  1,
+  "St James",
+  "Beyond the wooden benches, lamps hang between the columns and the painted icon screen. Look at the lower ledges to see how reflected light reaches the carvings.",
+  {
+   "eye": [
+    4.7518965930901675,
+    1.773,
+    44.508267139584056
+   ],
+   "quat": [
+    0.05117703238919302,
+    -0.7474630078689924,
+    0.05797773141838224,
+    0.6597867427304461
+   ],
+   "fov": 67,
+   "ev": 1.113,
+   "walk": true,
+   "near": 0.045,
+   "region": 18,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5
+  }
+ ],
+ [
+  "edicule",
+  2,
+  "The shrine by lamplight",
+  "The Edicule stands beneath the Rotunda dome. Behind its hanging lamps, the marble piers catch a warmer light than the stone arcade beyond.",
+  {
+   "eye": [
+    10.149999999999999,
+    1.909,
+    0.04
+   ],
+   "quat": [
+    0.07961568197087825,
+    0.7017484770085128,
+    -0.0794181892327684,
+    0.7034935461107891
+   ],
+   "fov": 68,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5
+  }
+ ],
+ [
+  "cutaway-lengthwise",
+  0,
+  "A section through the Edicule",
+  "The low opening at the centre connects the Chapel of the Angel on the right to the burial chamber on the left. Hatching shows where the model has been cut.",
+  {
+   "eye": [
+    1.045607630815946,
+    4.639611449258075,
+    16.44995547914509
+   ],
+   "quat": [
+    -0.03792357693288126,
+    0.05085392161441781,
+    0.00193245855907668,
+    0.9979839410396181
+   ],
+   "fov": 34,
+   "ev": 1.32,
+   "walk": false,
+   "near": 0.086,
+   "region": -1,
+   "context": true,
+   "onlyShrine": true,
+   "cut": 50,
+   "crossCut": 0.25,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5
+  }
+ ],
+ [
+  "intro",
+  0,
+  "Jerusalem from the south",
+  "Look past the bell tower to the western drum. The model fades into a photographic skyline beyond the blocks of the Old City.",
+  {
+   "eye": [
+    38.988,
+    39.292,
+    120.058
+   ],
+   "quat": [
+    -0.09447290387809572,
+    0.18649262943938322,
+    0.01801966260250267,
+    0.977737521708826
+   ],
+   "fov": 31.375,
+   "ev": 1,
+   "walk": false,
+   "near": 0.086,
+   "region": 0,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5
+  }
+ ]
+]

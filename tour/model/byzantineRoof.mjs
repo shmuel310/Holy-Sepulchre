@@ -6,11 +6,12 @@ import {leadRoof} from './dome.mjs'
 // uses the round wall with four shallow salients in Harvey II. The leadwork,
 // brackets and cross are read from the elevated photographs, especially
 // Kyle Taylor (2009), Markus Bollen (1996) and Immanuel Giel (2018).
-const gold='crownGold',face='gilt',edge='brass'
+const gold='roofGold',face='crossFace',edge='crossEdge'
 function crossbody(){
  // Outline in elevation of the splayed shaft, recessed decoration and
- // small openwork crosses. Figures from the face-on 1996 photograph.
- const k=.00945,polyline=(pts,z,m,t)=>{
+ // small openwork crosses. The outline follows Bollen’s face-on view.
+ // Scale estimated from the independent oblique views of the lantern.
+ const k=.008835,polyline=(pts,z,m,t)=>{
     const p=pts.map(([x,y])=>[(x-218)*k,(532-y)*k])
     // These slender extrusions are vertical, in a local XY plane.
     const F=(i,j)=>[...p[i],z+j*t*.5]
@@ -26,7 +27,7 @@ function crossbody(){
        quad(edge,F(i,-1),F(j,-1),F(j,1),F(i,1))
     }
  }
- const slab=pts=>polyline(pts,0,gold,.228)
+ const slab=pts=>polyline(pts,0,gold,.222)
  slab([[192,504],[196,406],[241,406],[243,504]])
  slab([[196,429],[186,402],[198,381],[239,381],[251,402],[241,429]])
  slab([[196,389],[205,214],[231,214],[241,389]])
@@ -39,7 +40,7 @@ function crossbody(){
     channel([[208,361],[212,98],[218,91],[225,98],[228,361],[218,368]])
     channel([[91,212],[340,211],[347,220],[340,230],[91,228],[86,220]])
     rod('gilt',fn(218,403,.119,j),fn(218,403,.198,j),.198,24,.155,true)
-    ellipsoid('crownGold',...fn(218,403,.191,j),.171,.172,.047,12,8)
+    ellipsoid('roofGold',...fn(218,403,.191,j),.171,.172,.047,12,8)
     for(let i=-4;i<5;i++)for(let r of [1,0]){
        if(i===0&&r===0)continue
        let x=218+29*i*r,y=220+i*29*(1-r)
@@ -186,8 +187,10 @@ export function crossingRoof({base=21.265,sill=22.164,spring=24.596,crown=26.811
  const R=6.29,y=crown+.139
  stoneArcade(base,R,sill,spring-sill,crown-.167)
  modillions(R,crown)
- cutDome(0,y-.064,0,5.984,6.961,inside,innerY-y+.064,innerRise,96)
- leadRoof(5.962,y,6.998,72,1.40)
- lantern(y+6.659)
+ // Change the lead envelope independently of the registered inner mosaic.
+ const radius=5.825,rise=6.609
+ cutDome(0,y,0,radius,rise,inside,innerY-y,innerRise,96)
+ leadRoof(radius,y,rise,72,1.40)
+ lantern(y+6.262)
 }
 

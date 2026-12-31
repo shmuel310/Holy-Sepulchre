@@ -1,0 +1,1068 @@
+[
+ {
+  "key": "john-hall",
+  "asset": "john-hall",
+  "visit": "saint-john",
+  "where": "St John · The screen and its doors",
+  "also": [
+   "john-icons",
+   "john-vault"
+  ],
+  "title": "The screen and its doors",
+  "text": "The carved trim of the narrow icon case stands proud of the two large paintings. Its own central painting sits back in the wall.",
+  "note": "The three main arches are easier to place than the small modern display over the side door.",
+  "features": [
+   [
+    "Case",
+    3.2,
+    0.677,
+    0.698,
+    "The case has its own little cornice and a recess behind the carved rim."
+   ],
+   [
+    "Frieze",
+    2.8,
+    0.413,
+    0.472,
+    "The arches of the upper frieze carry a line of small gold and painted figures."
+   ],
+   [
+    "Side door",
+    3,
+    0.815,
+    0.706,
+    "An arched grille and the royal doors have different outlines. The hinges and fittings are approximate."
+   ]
+  ],
+  "size": [
+   1280,
+   848
+  ],
+  "dots": []
+ },
+ {
+  "key": "john-axis",
+  "asset": "john-axis",
+  "visit": "well",
+  "where": "St John · The cistern and canopy",
+  "also": [
+   "stone-basin"
+  ],
+  "title": "The cistern and canopy",
+  "text": "Four slender shafts carry the canopy. Look through them to the royal doors. From this position, the cross over the water almost touches the cross at the top of the screen.",
+  "note": "The 9.20 by 9.15 m room in figure 93 gives an approximate scale for the camera group. Paving joints and the crown of the canopy still differ.",
+  "features": [
+   [
+    "Drum",
+    3.4,
+    0.515,
+    0.819,
+    "Follow the bases to the carved drum, surrounded by stones of a different colour."
+   ],
+   [
+    "Crosses",
+    2.9,
+    0.541,
+    0.207,
+    "This camera is far enough west for the two crosses to overlap."
+   ],
+   [
+    "Shelf",
+    3.2,
+    0.533,
+    0.647,
+    "Pictures stand on a short shelf. The objects on it vary between photographs."
+   ]
+  ],
+  "size": [
+   1280,
+   1707
+  ],
+  "dots": []
+ },
+ {
+  "key": "john-stalls",
+  "asset": "john-stalls",
+  "visit": "john-lamp",
+  "where": "St John · The vault and the stalls",
+  "also": [],
+  "title": "The vault and the stalls",
+  "text": "From the south, the arms of the chandelier overlap the upper paintings. Compare the curve of the vault with the arch above the opening.",
+  "note": "Seventeen photographs gave 5,935 points. We modelled the vault in greater detail from the shifts in stonework in five of these views.",
+  "features": [
+   [
+    "Vault",
+    2.6,
+    0.442,
+    0.176,
+    "The stones near the centre come from several views. The sides of the vault are less well documented."
+   ],
+   [
+    "Lamp",
+    3.1,
+    0.298,
+    0.411,
+    "The chandelier has an open frame. Look between the branches for the paintings on the opposite wall."
+   ],
+   [
+    "Candles",
+    2.9,
+    0.465,
+    0.766,
+    "Look for the turned bases of the brass stands. The number of tapers changes from visit to visit."
+   ]
+  ],
+  "size": [
+   1280,
+   960
+  ],
+  "dots": []
+ },
+ {
+  "key": "james-hall",
+  "asset": "james-hall",
+  "visit": "saint-james",
+  "where": "St James · Looking down the aisle",
+  "also": [
+   "james-back"
+  ],
+  "title": "Looking down the aisle",
+  "text": "The black strips in the paving lead towards the screen. The royal doors, the cross above them and the pendant lamp are each on a slightly different axis.",
+  "note": "The camera is beneath the gallery. The fringes of the doorway on the left are among the least certain points in this view.",
+  "features": [
+   [
+    "Screen",
+    2.7,
+    0.625,
+    0.546,
+    "The crest sits to the left of the gate. Trace a vertical line through the two leaves to see the difference."
+   ],
+   [
+    "Lamps",
+    2.9,
+    0.468,
+    0.379,
+    "The opal globe is nearest the camera. The warm metal ball hangs between the two gilt baskets."
+   ],
+   [
+    "Arch",
+    3.1,
+    0.127,
+    0.652,
+    "Compare the crown of the opening with the small painting at its right. A higher springing improved the position of the crown."
+   ]
+  ],
+  "size": [
+   1280,
+   849
+  ],
+  "dots": [
+   [
+    "Opal globe",
+    0.364114,
+    0.509041,
+    0.3625,
+    0.50318,
+    0.350771
+   ],
+   [
+    "Brass globe",
+    0.52813,
+    0.556391,
+    0.52875,
+    0.555948,
+    0.057172
+   ],
+   [
+    "West pendant",
+    0.470939,
+    0.527709,
+    0.4725,
+    0.525795,
+    0.167693
+   ],
+   [
+    "Pulpit tip",
+    0.164522,
+    0.438529,
+    0.16625,
+    0.43722,
+    0.161131
+   ],
+   [
+    "Fan hub",
+    0.224414,
+    0.4273,
+    0.22375,
+    0.431567,
+    0.242229
+   ],
+   [
+    "Mary",
+    0.053974,
+    0.320778,
+    0.0575,
+    0.320377,
+    0.29467
+   ],
+   [
+    "St George, top",
+    0.243879,
+    0.525041,
+    0.2475,
+    0.525795,
+    0.304619
+   ],
+   [
+    "Paired figures",
+    0.261961,
+    0.399055,
+    0.2625,
+    0.407067,
+    0.445158
+   ],
+   [
+    "Large cross",
+    0.578087,
+    0.10474,
+    0.5775,
+    0.103651,
+    0.077549
+   ],
+   [
+    "Floor star",
+    0.595291,
+    0.900259,
+    0.6,
+    0.900824,
+    0.393696
+   ],
+   [
+    "Third icon",
+    0.69688,
+    0.661463,
+    0.695,
+    0.6596,
+    0.187504
+   ],
+   [
+    "Second icon",
+    0.567491,
+    0.661176,
+    0.5675,
+    0.661484,
+    0.017028
+   ],
+   [
+    "First icon",
+    0.449261,
+    0.659758,
+    0.45125,
+    0.663369,
+    0.259421
+   ],
+   [
+    "Upper icon",
+    0.680814,
+    0.193686,
+    0.68,
+    0.199764,
+    0.342783
+   ],
+   [
+    "St George, base",
+    0.241648,
+    0.730622,
+    0.23875,
+    0.731213,
+    0.243735
+   ],
+   [
+    "Door arch",
+    0.098019,
+    0.571945,
+    0.0825,
+    0.56914,
+    1.30254
+   ]
+  ]
+ },
+ {
+  "key": "james-pulpit",
+  "asset": "james-pulpit",
+  "visit": "james-pulpit",
+  "where": "St James · The hanging pulpit",
+  "also": [],
+  "title": "The hanging pulpit",
+  "text": "Follow the fine white rail into the pulpit. The painted facets taper to a narrow point above the door.",
+  "note": "The tip and the adjacent fan can be located in four photographs. The octagonal appearance from below is created by a fan of angled panels.",
+  "features": [
+   [
+    "Rail",
+    2.8,
+    0.321,
+    0.363,
+    "The gallery rail turns a corner just before the timberwork. Its shape is reconstructed."
+   ],
+   [
+    "Facets",
+    3.2,
+    0.513,
+    0.527,
+    "Each face has a gilded boss and two slender ribs. The actual workmanship is finer than this reconstruction."
+   ],
+   [
+    "Fan",
+    3,
+    0.651,
+    0.751,
+    "The electric fan and vertical fitting below it help establish the position and height of the pulpit."
+   ]
+  ],
+  "size": [
+   1280,
+   1707
+  ],
+  "dots": [
+   [
+    "Pulpit tip",
+    0.503408,
+    0.783153,
+    0.502315,
+    0.782833,
+    0.070396
+   ],
+   [
+    "Mary",
+    0.184872,
+    0.651553,
+    0.175926,
+    0.656122,
+    0.649342
+   ],
+   [
+    "Paired figures",
+    0.773024,
+    0.723634,
+    0.777778,
+    0.725553,
+    0.323875
+   ],
+   [
+    "Fan hub",
+    0.657053,
+    0.752808,
+    0.657407,
+    0.749854,
+    0.237344
+   ],
+   [
+    "St George, top",
+    0.778912,
+    0.901643,
+    0.800926,
+    0.89913,
+    1.335891
+   ]
+  ]
+ },
+ {
+  "key": "james-shrine",
+  "asset": "james-shrine",
+  "visit": "james-chair",
+  "where": "St James · The canopy on the south wall",
+  "also": [],
+  "title": "The canopy on the south wall",
+  "text": "Two arcades flank a chair with a carved crest. Slender twisted columns frame an upright painting. There is a smaller image in a frame below.",
+  "note": "The model assembles details seen on different dates. The chair is shown without the modern heater and papers visible in the foreground.",
+  "features": [
+   [
+    "Crest",
+    3,
+    0.515,
+    0.205,
+    "The gilt crest is modelled as a pierced plate. Its carved sides project from the wall."
+   ],
+   [
+    "Frame",
+    2.8,
+    0.52,
+    0.656,
+    "The small image appears in several photographs with different framing and reflections."
+   ],
+   [
+    "Oval",
+    3.5,
+    0.746,
+    0.431,
+    "The oval picture, high on the right, helped place the canopy between the two arches."
+   ]
+  ],
+  "size": [
+   1280,
+   1707
+  ],
+  "dots": [
+   [
+    "Oval painting",
+    0.756439,
+    0.436909,
+    0.752,
+    0.436415,
+    0.269246
+   ],
+   [
+    "Silver frame",
+    0.518827,
+    0.659831,
+    0.518,
+    0.655372,
+    0.360161
+   ],
+   [
+    "Small arch",
+    0.309731,
+    0.361935,
+    0.31,
+    0.367428,
+    0.439798
+   ],
+   [
+    "Horse and rider",
+    0.17102,
+    0.175944,
+    0.172,
+    0.176965,
+    0.100706
+   ]
+  ]
+ },
+ {
+  "key": "james-windows",
+  "asset": "james-windows",
+  "visit": "james-lights",
+  "where": "St James · The two high windows",
+  "also": [],
+  "title": "The two high windows",
+  "text": "Compare the lower edges of the two gilt baskets against the high windows. The lamp between them is lower and carries a reflective sphere.",
+  "note": "The two windows illuminate a row of pictures. The light level, lamps in use and position of the desks differ between photographs.",
+  "features": [
+   [
+    "Windows",
+    2.3,
+    0.561,
+    0.212,
+    "A second frame sits inside each opening above the wall paintings."
+   ],
+   [
+    "Basket",
+    2.7,
+    0.819,
+    0.243,
+    "The drop beneath the basket is easy to pick out in this side view, where the lamps are unlit."
+   ],
+   [
+    "Desk",
+    3,
+    0.324,
+    0.817,
+    "The wooden desk stands below the pointed arch. Its position is estimated from several views."
+   ]
+  ],
+  "size": [
+   1280,
+   960
+  ],
+  "dots": [
+   [
+    "Brass globe",
+    0.50411,
+    0.529271,
+    0.504348,
+    0.521739,
+    0.452311
+   ],
+   [
+    "West pendant",
+    0.909058,
+    0.429065,
+    0.910145,
+    0.425121,
+    0.252141
+   ],
+   [
+    "East pendant",
+    0.239099,
+    0.55148,
+    0.236232,
+    0.556522,
+    0.379654
+   ],
+   [
+    "Oval painting",
+    0.785941,
+    0.631152,
+    0.788406,
+    0.629952,
+    0.209883
+   ],
+   [
+    "Small arch",
+    0.575889,
+    0.5832,
+    0.572464,
+    0.577778,
+    0.425362
+   ],
+   [
+    "Silver frame",
+    0.666552,
+    0.827192,
+    0.669565,
+    0.825121,
+    0.271171
+   ],
+   [
+    "Canopy cross",
+    0.636824,
+    0.296216,
+    0.650725,
+    0.295652,
+    1.112555
+   ],
+   [
+    "Upper icon",
+    0.223418,
+    0.134204,
+    0.228986,
+    0.13913,
+    0.534594
+   ]
+  ]
+ },
+ {
+  "key": "james-link",
+  "asset": "james-link",
+  "visit": "james-door",
+  "where": "St James · Under the pulpit",
+  "also": [],
+  "title": "Under the pulpit",
+  "text": "The pointed opening goes north into St John. The door is partly shut in the photograph. In the tour the timber leaves stand open to allow passage.",
+  "note": "Door movement and the arrangement of the benches vary. The model retains a small raised sill.",
+  "features": [
+   [
+    "Point",
+    3,
+    0.59,
+    0.427,
+    "A narrow fitting supports the faceted underside of the pulpit."
+   ],
+   [
+    "St George",
+    2.8,
+    0.833,
+    0.572,
+    "A separate round-headed painting hangs beside the pointed arch."
+   ],
+   [
+    "Sill",
+    2.6,
+    0.445,
+    0.801,
+    "The dark bands in the paving turn to mark the side passage."
+   ]
+  ],
+  "size": [
+   1280,
+   2775
+  ],
+  "dots": [
+   [
+    "Pulpit tip",
+    0.59415,
+    0.446079,
+    0.593583,
+    0.447695,
+    0.148668
+   ],
+   [
+    "Fan hub",
+    0.728159,
+    0.430905,
+    0.729947,
+    0.430428,
+    0.086466
+   ],
+   [
+    "Mary",
+    0.322626,
+    0.384323,
+    0.323529,
+    0.384795,
+    0.05722
+   ],
+   [
+    "Paired figures",
+    0.853776,
+    0.414894,
+    0.84492,
+    0.411929,
+    0.458369
+   ],
+   [
+    "Door arch",
+    0.442788,
+    0.52803,
+    0.457219,
+    0.526627,
+    0.617754
+   ],
+   [
+    "St George, top",
+    0.819566,
+    0.500043,
+    0.831551,
+    0.499494,
+    0.504463
+   ],
+   [
+    "St George, base",
+    0.838461,
+    0.649626,
+    0.831551,
+    0.651192,
+    0.3225
+   ]
+  ]
+ },
+ {
+  "key": "james-centre",
+  "asset": "james-centre",
+  "visit": "james-screen",
+  "where": "St James · The floor star",
+  "also": [],
+  "title": "The floor star",
+  "text": "A star of alternating stones marks the aisle. Beyond it, a dark step runs the length of the painted screen.",
+  "note": "The position of the star is estimated from three views of the floor. It is a useful check on perspective near the ground.",
+  "features": [
+   [
+    "Paving",
+    3.4,
+    0.469,
+    0.843,
+    "The star is inset in the paving just short of the screen. It is off-centre in the room."
+   ],
+   [
+    "Door",
+    3.1,
+    0.512,
+    0.634,
+    "Small openwork leaves sit in front of a purple hanging."
+   ],
+   [
+    "Crest",
+    2.8,
+    0.493,
+    0.199,
+    "The large cross is flanked by smaller pictures. Compare its height with the highest window."
+   ]
+  ],
+  "size": [
+   1280,
+   847
+  ],
+  "dots": [
+   [
+    "Opal globe",
+    0.27743,
+    0.485547,
+    0.274784,
+    0.478769,
+    0.43427
+   ],
+   [
+    "Brass globe",
+    0.421678,
+    0.541725,
+    0.421336,
+    0.540651,
+    0.065786
+   ],
+   [
+    "West pendant",
+    0.374277,
+    0.510107,
+    0.373922,
+    0.511338,
+    0.074126
+   ],
+   [
+    "Pulpit tip",
+    0.009496,
+    0.398203,
+    0.008621,
+    0.397346,
+    0.086994
+   ],
+   [
+    "Fan hub",
+    0.080717,
+    0.389446,
+    0.079741,
+    0.387575,
+    0.131458
+   ],
+   [
+    "St George, top",
+    0.100353,
+    0.500582,
+    0.102371,
+    0.499939,
+    0.171984
+   ],
+   [
+    "Paired figures",
+    0.122467,
+    0.360851,
+    0.12069,
+    0.358262,
+    0.205841
+   ],
+   [
+    "Large cross",
+    0.464595,
+    0.084761,
+    0.455819,
+    0.08468,
+    0.731855
+   ],
+   [
+    "Floor star",
+    0.480274,
+    0.890262,
+    0.479526,
+    0.890771,
+    0.068414
+   ],
+   [
+    "Third icon",
+    0.570611,
+    0.647794,
+    0.568966,
+    0.648129,
+    0.138496
+   ],
+   [
+    "Second icon",
+    0.443158,
+    0.648557,
+    0.443966,
+    0.646501,
+    0.13195
+   ],
+   [
+    "First icon",
+    0.319319,
+    0.648143,
+    0.320043,
+    0.649758,
+    0.107621
+   ],
+   [
+    "Fourth icon",
+    0.641236,
+    0.647205,
+    0.639009,
+    0.648129,
+    0.192642
+   ],
+   [
+    "Oval painting",
+    0.780653,
+    0.546252,
+    0.793103,
+    0.542279,
+    1.061244
+   ],
+   [
+    "Upper icon",
+    0.564522,
+    0.186897,
+    0.563578,
+    0.195416,
+    0.476679
+   ],
+   [
+    "St George, base",
+    0.096284,
+    0.730474,
+    0.09375,
+    0.727924,
+    0.253877
+   ]
+  ]
+ },
+ {
+  "key": "james-lights",
+  "asset": "james-lights",
+  "visit": "james-screen",
+  "where": "St James · Two brass stands",
+  "also": [],
+  "title": "Two brass stands",
+  "text": "Two stands flank the centre of the screen in this earlier view. The small pictures above them rest on individual shelves.",
+  "note": "This photograph dates to 2009. Other photographs of the same area show different furnishings, including a table in the aisle.",
+  "features": [
+   [
+    "Stands",
+    2.8,
+    0.482,
+    0.75,
+    "Each stem divides at the foot. Compare the position of the feet with the edge of the step."
+   ],
+   [
+    "Opening",
+    3.2,
+    0.331,
+    0.557,
+    "Beyond the opening there is a glimpse of the inner wall. The shape and depth of the space are inferred."
+   ],
+   [
+    "Ribs",
+    3.3,
+    0.318,
+    0.221,
+    "The gilded ribs of the lower basket are visible between the drops."
+   ]
+  ],
+  "size": [
+   1280,
+   960
+  ],
+  "dots": [
+   [
+    "Opal globe",
+    0.222304,
+    0.313325,
+    0.227848,
+    0.327908,
+    0.980964
+   ],
+   [
+    "Brass globe",
+    0.381333,
+    0.427543,
+    0.381555,
+    0.433996,
+    0.387592
+   ],
+   [
+    "West pendant",
+    0.327052,
+    0.372081,
+    0.325497,
+    0.373719,
+    0.158538
+   ],
+   [
+    "Floor star",
+    0.455066,
+    0.851184,
+    0.453888,
+    0.853526,
+    0.169233
+   ],
+   [
+    "Third icon",
+    0.576195,
+    0.583432,
+    0.575045,
+    0.583484,
+    0.09202
+   ],
+   [
+    "Second icon",
+    0.399721,
+    0.583356,
+    0.405063,
+    0.585895,
+    0.45374
+   ],
+   [
+    "First icon",
+    0.228071,
+    0.581924,
+    0.235081,
+    0.581073,
+    0.563137
+   ],
+   [
+    "Fourth icon",
+    0.672771,
+    0.583288,
+    0.665461,
+    0.588306,
+    0.657763
+   ],
+   [
+    "Royal doors",
+    0.488022,
+    0.732477,
+    0.490054,
+    0.730561,
+    0.199103
+   ]
+  ]
+ },
+ {
+  "key": "forty-screen",
+  "asset": "forty-screen",
+  "visit": "forty-martyrs",
+  "where": "Forty Martyrs · Doors within the screen",
+  "also": [],
+  "title": "Doors within the screen",
+  "text": "Find the two low doors. Above the narrower one on the left, the view continues into another space. A cloth hangs behind the broader pair.",
+  "note": "Deror Avi photographed part of this screen. The model uses its painted and gilded surfaces. The return at the right edge and most of the lamps have been inferred.",
+  "features": [
+   [
+    "Small door",
+    3.4,
+    0.282,
+    0.542,
+    "A round medallion balances above the gilded leaf. In the photograph, the room behind it is almost dark."
+   ],
+   [
+    "Vine",
+    3.3,
+    0.557,
+    0.382,
+    "A raised vine coils around the narrow post to the right of the Mother of God."
+   ],
+   [
+    "Candles",
+    2.9,
+    0.511,
+    0.826,
+    "The bowl overlaps the paintings as you move. Its distance from the screen is an estimate."
+   ]
+  ],
+  "size": [
+   1280,
+   960
+  ],
+  "dots": []
+ },
+ {
+  "key": "forty-cross",
+  "asset": "forty-cross",
+  "visit": "forty-martyrs",
+  "where": "Forty Martyrs · The date below the cross",
+  "also": [],
+  "title": "The date below the cross",
+  "text": "Two painted panels flank a cross. Trace the green bodies curling in from both ends of the ledge. They frame a small tablet below the cross.",
+  "note": "We fitted the cross and panels to this view, which also preserves the tops of eight small paintings. The clear space around the cross, depth of the carvings and shape of the window are uncertain.",
+  "features": [
+   [
+    "Date",
+    5.6,
+    0.525,
+    0.811,
+    "The tablet gives 1903 in two forms of numerals. It belongs to this fitting. The masonry beneath the tower is much older."
+   ],
+   [
+    "Wing",
+    3.9,
+    0.329,
+    0.624,
+    "One red wing fans out over the dark green scales of the body."
+   ],
+   [
+    "Daylight",
+    2.8,
+    0.32,
+    0.106,
+    "Daylight catches the curve of a small opening beyond the screen."
+   ]
+  ],
+  "size": [
+   1280,
+   960
+  ],
+  "dots": []
+ },
+ {
+  "key": "forty-ceiling",
+  "asset": "forty-ceiling",
+  "visit": "tower-stair",
+  "where": "Forty Martyrs · A ceiling under the bells",
+  "also": [],
+  "title": "A ceiling under the bells",
+  "text": "Follow the long line up to a fixing on the plaster. Smaller holes are scattered on either side of it. The largest opening at the foot of the picture is almost rectangular.",
+  "note": "We traced 24 outlines from this one photograph. Their spacing, depths and the direction of the view in the building are estimates. The comparison cuts away the low part of the hanging light to show the vault.",
+  "features": [
+   [
+    "Wire",
+    3.3,
+    0.369,
+    0.53,
+    "At this joint the two visible lines meet at an angle."
+   ],
+   [
+    "Lower opening",
+    4,
+    0.475,
+    0.839,
+    "Compare the thick dark edge of the long opening with the rounder ones above it."
+   ],
+   [
+    "Row",
+    2.3,
+    0.588,
+    0.426,
+    "Four of the openings lie almost in line. Others form an irregular pattern."
+   ]
+  ],
+  "size": [
+   1280,
+   1707
+  ],
+  "dots": []
+ },
+ {
+  "key": "forty-casket",
+  "asset": "forty-casket",
+  "visit": "forty-caskets",
+  "where": "Forty Martyrs · Two curved lids",
+  "also": [],
+  "title": "Two curved lids",
+  "text": "A small cross rises from each of the two adjoining lids. Look down the long edge to see how the repeating pattern turns the corner and continues beneath the plaques.",
+  "note": "A single oblique view gives the relative proportions of these chests. The pedestal, flowers and frames differ. Their placement in the north-west corner of the chapel is conjectural.",
+  "features": [
+   [
+    "Lids",
+    2.7,
+    0.389,
+    0.436,
+    "The two crosses and the seam between the lids separate the pair of chests."
+   ],
+   [
+    "Inlay",
+    3.2,
+    0.505,
+    0.578,
+    "Small stars fill the end panel around the stems of the flowers."
+   ],
+   [
+    "Plaque",
+    3.3,
+    0.661,
+    0.851,
+    "Below the marble lip, a cross stands out from a dark plate."
+   ]
+  ],
+  "size": [
+   1280,
+   1707
+  ],
+  "dots": []
+ }
+]

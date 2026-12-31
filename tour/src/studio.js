@@ -1,6 +1,8 @@
 import {PerspectiveCamera,Vector3,Matrix4} from 'three'
 import {shrineWest,inShrine,chapelDatum} from '../model/measures.mjs'
 import {V} from './engine.js'
+import {westernExposure,inWestern} from './western.mjs'
+import {passageExposure,inPassage} from './passage.mjs'
 import {byId,stops} from './stops.mjs'
 import {clamp,lerp,ease,eyeAt} from './navigation.mjs'
 const {cos,sin,tan,atan,atan2,PI,asin,hypot,max,min,sqrt,abs}=Math
@@ -76,9 +78,15 @@ export function eyePosition(v,height){
  if(y!==null)p.y=y
  return locate(v,true)
 }
+import {flightPath,flights} from './flightGuide.mjs'
+export {flights}
+import {westernPaths,westernTurns} from './westernGuide.mjs'
+import {passagePaths} from './passageGuide.mjs'
+import {vartanPaths} from './vartanGuide.mjs'
+import {trench,vy} from '../model/vartanFrame.mjs'
 export const mainLevel=3.4
 export function sectionLevel(h){
- return h< -5.83?'grotto':h< -.49?'helena':h>=5.01&&h<=11?'calvary':'main'
+ return h< -8.23?'quarry':h< -5.83?'grotto':h< -.49?'helena':h>=5.01&&h<=11?'calvary':'main'
 }
 export const cuts={
  main:{title:'Main floor',cut:mainLevel,eye:[48,90,56],look:[20,2,9],fov:46},
@@ -86,7 +94,11 @@ export const cuts={
  balcony:{title:'Gallery',cut:11.2,eye:[6.72,42.456,19.274],look:[.892,6.713,1.642],fov:46},
  calvary:{title:'Calvary',cut:7.4,eye:[31.56,29.47,31.144],look:[28.896,5.2,18.176],fov:43},
  helena:{title:'St Helena',cut:-3.183,eye:[66.98,20,22.56],look:[64.977,-4.217,6.267],fov:44},
+ western:{title:'Greek chapels',cut:2.176,eye:[6.628,31.244,46.858],look:[5.654,.942,35.393],fov:51},
+ passage:{title:'Ethiopian chapels',cut:5.063,eye:[46.515,31.045,33.882],look:[43.146,2.821,22.846],fov:45},
  terrace:{title:'Rooftop',cut:5.4,eye:[69.252,50.571,21.524],look:[66.452,4.515,13.902],fov:54},
+ vartan:{title:'St Vartan',cut:-4.618,eye:[84.498,6.751,8.189],look:[84.751,-5.746,1.678],fov:44},
+ quarry:{title:'Quarry',cut:-8.318,eye:[88.745,1.773,6.671],look:[85.782,-9.473,1.279],fov:43},
  grotto:{title:'Grotto',cut:-6.17,eye:[80.817,2.366,18.106],look:[77.387,-7.658,10.877],fov:45}
 }
 // Reserve the visible area above or beside the cut controls. Use the
@@ -137,7 +149,10 @@ export function sectionView(key='main',lengthwise=false,saved=false){
    if(key==='edicule'){v.yaw=1.334;v.range*=1.075}
    if(key==='helena'){v.yaw=1.244;v.range*=1.15}
    if(key==='grotto')v.yaw=.59
+   if(key==='vartan'||key==='quarry'){v.yaw=1.13;v.pitch=1.29;v.range*=.857}
    if(key==='balcony'){v.pitch=1.339;v.yaw=.197;v.range*=.875}
+   if(key==='western'){v.pitch=1.421;v.yaw=.076;v.range*=1.071}
+   if(key==='passage'){v.yaw=1.213;v.pitch=1.318;v.range*=.793}
    if(key==='terrace'){v.pitch=1.426;v.yaw=.097;v.range*=.759}
    v.focus.x+=.048*v.range*sin(v.yaw);v.focus.z+=.048*v.range*cos(v.yaw)
    v.fov+=9
@@ -154,7 +169,7 @@ export function stopView(id,height=1.67){
  if(aspect<1.27)v.fov=min(100,s.fov+clamp((1.27-aspect)/.78)*min(35,s.fov*.49))
  if(!s.type&&Math.abs(height-1.67)>.001){
   eyePosition(v,height)
-  if(s.shrine||s.arcade||s.descent||id==='west-leaf'||id==='tomb'||id==='chapel-of-the-angel'){
+  if(s.excavation||s.western||s.passage||s.shrine||s.arcade||s.descent||id==='west-leaf'||id==='tomb'||id==='chapel-of-the-angel'){
     // The near carving can move outside the frame when the eye is
     // lowered. Keep the same architectural target at both eye heights.
     v=pose(v.eye,s.look,v.fov)
@@ -170,12 +185,22 @@ export function exteriorView(){
 }
 export function exposure(v,walk,cut=200){
  if(cut<100)return 1.32
- if(!walk)return 1
  const {x,y,z}=v.eye
- if(x>54&&y>3.5)return 1.018
+ if(!walk){
+   const d=min(x-1.502,11.851-x,z-22.159,31.397-z,y-21.417,28.065-y)
+   return 1+1.06*ease(clamp((d+1.59)/3.36))
+ }
+ if(inWestern(x,y,z))return westernExposure(x,z)
+ if(inPassage(x,y,z))return passageExposure(x,z)
+ if(x>54&&y>3.5){
+   // Follow the eye from the shaded doorway out into the courtyard.
+   const end=ease(clamp((z-12.184)/2.666))*ease(clamp((17.539-z)/1.16))
+   return 1.018+.437*end*ease(clamp((59.61-x)/2.829))
+ }
  if(z>=24.8)return 1.03
  if(x>22&&x<38&&z>13&&y<3)return 1.58
  if(x>33&&z< -14.64)return lerp(1.334,1.178,ease(clamp((x-33.22)/2.1)))
+ if(trench(x,z))return y<vy-.53?1.65:1.494
  if(x>36)return y<-6?1.58:1.48
  if(z>17.52)return lerp(1.42,1.03,ease(clamp((z-17.52)/7.12)))
  if(x+shrineWest<4.95&&x+shrineWest>-4&&abs(z)<2.5){
@@ -186,6 +211,7 @@ export function exposure(v,walk,cut=200){
  return 1.334
 }
 export function levelFor(k){
+ if(byId[k]?.excavation||byId[k]?.western||byId[k]?.passage)return byId[k].level
  if(byId[k]?.roof)return 'terrace'
  if(byId[k]?.balcony)return 'balcony'
  if(byId[k]?.shrine||k==='chapel-of-the-angel'||k==='tomb')return 'edicule'
@@ -324,7 +350,25 @@ paths.push(
  ['helena-dome','grotto-stair',7430,[[66.597,1.457],[65.243,1.321],[64.238,1.502],[63.915,2.526],[63.935,5.206],[63.881,8.743],[64.315,9.707],[65.508,10.081],[66.821,10.163]]],
  ['grotto-stair','finding-of-the-cross',5900,[[69.241,10.115],[72.733,10.117],[74.842,10.122],[76.718,10.14],[77.655,10.628]]]
 )
+paths.push(...vartanPaths,...passagePaths,...westernPaths)
+// Preserve the speed through intermediate key frames of a pan. A
+// weighted harmonic mean gives zero tangent when the pan changes
+// direction. Unwrap short yaw differences before finding the slopes.
+function panValue(nodes,i,axis,t){
+ const delta=j=>{
+   const d=nodes[j][axis]-nodes[j-1][axis]
+   return axis===1?wrap(d):d
+ }
+ const slope=j=>{
+   if(j===0||j+1===nodes.length)return 0
+   const l=nodes[j][0]-nodes[j-1][0],r=nodes[j+1][0]-nodes[j][0]
+   const a=delta(j)/l,b=delta(j+1)/r
+   return a*b<=0?0:3*(l+r)/((l+2*r)/a+(2*l+r)/b)
+ }
+ return nodes[i-1][axis]+delta(i)*ease(t)+(nodes[i][0]-nodes[i-1][0])*t*(1-t)*((1-t)*slope(i-1)-t*slope(i))
+}
 export function guidedPath(a,b,v,dest,height){
+ if(byId[a]?.type&&byId[b]?.type)return flightPath(a,b,v,dest,pose)
  let edge=paths.find(r=>r[0]===a&&r[1]===b||r[0]===b&&r[1]===a)
  if(!edge)return
  let mid=edge[0]===a?edge[3]:edge[3].slice().reverse()
@@ -378,7 +422,27 @@ export function guidedPath(a,b,v,dest,height){
    if(w)h=hd/w
   }
   let cur=interpolate(v,dest,t,true)
-  if(edge[0]==='above-edicule'){
+  const turns=westernTurns[edge[1]]
+  if(turns||edge[0]==='cross-in-stone'||edge[0]==='carved-chair'||edge[0]==='chapel-stair'||edge[0]==='monastery-door'){
+    // Look along both legs of the stair landing and into daylight
+    // before looking back at the lintel. Run the same pans in reverse.
+    const q=edge[0]===a?t:1-t
+    const first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
+    const list=turns?turns:edge[0]==='cross-in-stone'?
+      [[.086,-1.486,.07],[.259,-.094,.089],[.414,-.443,.051],[.665,-1.768,-.054],[.791,-1.902,-.039]]:
+      edge[0]==='carved-chair'?
+      [[.25,-1.588,.047],[.503,-1.528,.088],[.671,-.004,.16],[.756,.027,.048]]:
+      edge[0]==='chapel-stair'?
+      [[.241,-1.571,-.398],[.704,-1.556,-.312],[.869,-1.617,.013]]:
+      [[.384,-.826,-.046],[.547,-.671,-.097]]
+    const nodes=[[0,first.yaw,first.pitch],...list,[1,last.yaw,last.pitch]]
+    const i=nodes.findIndex(n=>n[0]>=q&&n[0]>0)
+    const [l,u,w]=nodes[i-1],[r,theta,tilt]=nodes[i]
+    const t0=clamp((q-l)/(r-l))
+    cur.yaw=turns?panValue(nodes,i,1,t0):u+wrap(theta-u)*ease(t0)
+    cur.pitch=turns?panValue(nodes,i,2,t0):lerp(w,tilt,ease(t0))
+    cur.fov=lerp(cur.fov,max(cur.fov,76),ease(clamp(q/.19))*ease(clamp((1-q)/.19)))
+  }else if(edge[0]==='above-edicule'){
     const q=edge[0]===a?t:1-t
     const first=edge[0]===a?v:dest,last=edge[0]===a?dest:v
     const turn=ease(clamp(q/.218)),aisle=ease(clamp((q-.246)/.51)),raise=ease(clamp((q-.724)/.276))
@@ -549,6 +613,18 @@ export function guidedPath(a,b,v,dest,height){
     cur.yaw=lerp(lerp(first.yaw,atan2(x+shrineWest+.384,z-.031),look),last.yaw,turn)
     let aim=atan2(h-.974,hypot(x+shrineWest+.652,z-.035))
     cur.pitch=lerp(lerp(first.pitch,aim,look),last.pitch,ease(clamp((q-.69)/.31)))
+  }else if(edge[0]==='ship-inscription'||edge[1]==='masons-marks'){
+    // Turn through the space at normal magnification, then tighten the
+    // field of view as the camera settles on the inscription or the drum.
+    const u=edge[0]===a?t:1-t
+    const from=edge[0]===a?v:dest,to=edge[0]===a?dest:v
+    const broad=edge[1]==='masons-marks'?57:68
+    const take=ease(clamp(u/.246)),arrive=ease(clamp((u-.686)/.314))
+    cur.fov=lerp(lerp(from.fov,broad,take),to.fov,arrive)
+    const pan=ease(clamp((u-.089)/.805))
+    cur.yaw=from.yaw+wrap(to.yaw-from.yaw)*pan
+    const p=edge[0]==='ship-inscription'?.054:lerp(from.pitch,to.pitch,pan)
+    cur.pitch=lerp(lerp(from.pitch,p,take),to.pitch,arrive)
   }else if(edge[1]==='floor-mosaic'){
     // Lower the camera after the rope standards have passed under the sightline.
     const q=edge[0]===a?t:1-t

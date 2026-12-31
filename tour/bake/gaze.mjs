@@ -1,6 +1,6 @@
 // Test the sightlines of the entire guided walk, including close-up views.
 // Run from the project folder as node bake/gaze.mjs | ./bake/sight | python bake/gaze.py
-import {paths,stopView,guidedPath} from '../src/studio.js'
+import {paths,flights,stopView,guidedPath} from '../src/studio.js'
 import {stops} from '../src/stops.mjs'
 import {Vector3} from 'three'
 globalThis.innerWidth=1400;globalThis.innerHeight=880
@@ -16,7 +16,7 @@ const point=(r,name)=>{
 for(let seat of [0,1]){
  const y=seat?1.22:1.67
  for(let s of stops)point(stopView(s.id,y),s.id+':'+seat+':0')
- for(let [a,b] of paths){
+ for(let [a,b] of [...paths,...flights]){
    if(process.argv[2]&&!(a+'>'+b).match(process.argv[2]))continue
    let from=stopView(a,y),to=stopView(b,y)
    const path=guidedPath(a,b,from,to,y)

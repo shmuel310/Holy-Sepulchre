@@ -1,148 +1,107 @@
 import {PI,tau,rad,sin,cos,sqrt,atan2,hypot,abs,max,min,ceil,floor,pow,mix,clamp,rand,pick,plus,minus,mul,interp,unit,crossP,UP,group,ring,link,tint,tag,zone,uv,grain,grid,quad,tri,box,block,plane,panel,tube,cyl,profile,rod,sphere,disk,ellipsoid,coil,poly,halo,lamp} from './geom.mjs'
 import {arc,archPt,archRise,archBand,archWall,tympanum,mould,scallop,frame,windowArch,column,baluster,parapet,railing,cruciform,lintel,barrel,groin,cornice} from './arch.mjs'
 
-import {withSeed,cutRecord} from './geom.mjs'
-import {rows} from './helenaFrame.mjs'
-const chalk='carving',old='shellstone',shade='oldcut'
-// The reused capitals are different. On the east side a tight plait
-// wraps the swelling lower bell. Each thread dips under the next one.
-function plait(y,h,R){
- const n=43,angle=tau/n,m=1.962
- const p=(a,u,r)=>[(R+r)*sin(a),y+u*h,(R+r)*cos(a)]
- // A narrower stone cylinder is visible in the holes of the band.
- profile(shade,0,y,0,[[0,R-.032],[.222*h,R-.049],[.694*h,R-.041],[h,R-.016]],38)
- for(let f of [-1,1])for(let j=0;j<n;j++){
-   const base=angle*(j+rand(-.031,.031))
-   const size=rand(.905,1.085)
-   tint(rand(.826,1.013),()=>{
-     grid(chalk,4,18,(s,t)=>{
-       const k=s*2-1
-       const a=base+angle*(f*(t-.5)*m+.204*k)
-       const b=PI*t
-       // w is periodic over 1/(2m). An opposite phase produces the crossing.
-       const u=cos(b*m*2+.239)
-       const r=-.017+.033*sin(b*.849+.134)+size*(.013*f*u-.0084*k*k)
-       const dir=unit([sin(a)+k*.728*cos(a),-.223-f*k*.736-.341*cos(b)+f*.309*sin(b*m*2+.239),cos(a)-k*.728*sin(a)])
-       return [p(a,t,r),dir,a*R,t*h]
-     })
-   })
- }
- profile(chalk,0,y+h,0,[[-.019,R+.017],[.009,R+.031],[.024,R+.011],[.039,R-.017],[.056,R-.016]],38)
- grid(old,92,3,(s,t)=>{let x=s*tau,k=t*PI,r=R+.008+.013*sin(k)+.006*cos(x*37+k*.735)
-  return [[sin(x)*r,y+h+.005+t*.029,r*cos(x)],unit([sin(x),-cos(k),cos(x)]),s*R*tau,t*.03]})
-}
-// Curving leaves carved in high relief. The edge parameter is measured
-// circumferentially, with a second sine rib just beyond the spine.
-function branches(y,h,r,a,n,phase,kind){
- const width=tau/n
- const round=q=>min(1.354,1/max(abs(cos(q)),abs(sin(q))))
- for(let j=0;j<n;j++){
-   const root=width*j+phase,dh=h*rand(.956,1.038)
-   let low=kind===0
-   const core=(t,x)=>mix(r*.996,a*(low?1:round(x)),clamp(t)**1.741)
-   const pt=(u,v)=>{
-     const q=root+u*width
-     return [q,core(v,q),dh*v]
-   }
-   const strip=(U,V,begin,end,sweep,surf,w,e,rot=1)=>{
-     const pos=(s,t)=>{
-       const k=2*s-1,mag=.82+.18*sin(t*PI)
-       const u=U+V*t+sweep*sin(PI*t*.993)+k*w*mag
-       const top=mix(begin,end,t)-pow(abs(k),1.61)*.061*t
-       let [q,A,b]=pt(u,top)
-       let radius=A+e*(.259+.716*sin(PI*top*.941)+.248*t)*(.62+.348*cos(k*PI*.793))
-       radius+=h*(.008*cos(k*PI*2)+.014*max(0,cos(k*PI)))*sin(t*PI)
-       return [radius*sin(q),y+b,radius*cos(q)]
-     }
-     grid(surf,4,6,(s,t)=>{
-       let ds=minus(pos(s+.0011,t),pos(s-.0011,t)),dt=minus(pos(s,t+.0011),pos(s,t-.0011))
-       return [pos(s,t),unit(crossP(ds,dt)),s*.122,t*dh]
-     })
-   }
-   tint(rand(.846,1.021),()=>{
-     strip(0,0,-.014,1.019,0,chalk,.083,.047)
-     for(let f of [-1,1]){
-       strip(f*.048,f*.358,.012,.528,-f*.078,chalk,.084,.039)
-       strip(f*.068,f*.416,.237,.807,-f*.085,old,.067,.05)
-       strip(f*.064,f*.346,.403,.922,-f*.045,chalk,.069,.059)
-       strip(f*.217,f*.199,.447,.526,f*.096,chalk,.06,.032)
-       if(!low){
-         let [u,v,w]=pt(f*.34,.734)
-         ellipsoid('carving',sin(u)*(v+.023),y+w,(v+.023)*cos(u),.052,.061,.052,7,5)
+import {withSeed,cutRecord,keepGrid} from './geom.mjs'
+import {rows,flanks,shaftAt} from './helenaFrame.mjs'
+import {capital} from './helenaBells.mjs'
+// Two different western pedestals. Half-width, half-depth and corner
+// radius are local dimensions of the square courses at the stated height.
+// Each face blends into a worn quarter-round, sharing the edge normals.
+// The final ring sits just inside the round moulding.
+function pedestal(contour){
+ for(let i=1;i<contour.length;i++){
+   const [y,a,b,c,m]=contour[i-1],[Y,A,B,C]=contour[i]
+   const h=Y-y
+   if(h>.009)cutRecord(9,0,y,0,h,a,b,c,A,B,C)
+   for(let j=0;j<4;j++){
+     const g=j*PI/2,x=j<2?1:-1,z=j===0||j===3?1:-1
+     for(let flat of [false,true]){
+       const point=(s,t)=>{
+          const w=mix(a,A,t),d=mix(b,B,t),k=mix(c,C,t)
+          const angle=g+(flat?1:s)*PI/2
+          const u=x*(w-k),v=z*(d-k)
+          return [(flat&&j%2===1?u*(1-2*s):u)+k*sin(angle),y+h*t,
+                  (flat&&j%2===0?v*(1-2*s):v)+k*cos(angle)]
        }
+       keepGrid(flat?1:2,1,()=>grid(m,flat?6:8,h>.18?4:1,(s,t)=>{
+          const P=point(s,t),D=minus(point(s,1),point(s,0))
+          const r=g+(flat?1:s)*PI/2
+          const normal=unit([h*sin(r),-D[0]*sin(r)-D[2]*cos(r),h*cos(r)])
+          const uvh=hypot(D[0],h,D[2])*t
+          return [P,normal,(j+.482)*1.18+(flat?s*(j%2===0?b+B-c-C:a+A-c-C):c*(s-1)*PI/2),y+uvh]
+       }))
      }
-   })
+   }
  }
 }
-function bell(y,Y,v,e){
- const h=Y-y,w=e?.586:.608,a=e?.531:.505
- const level=e?.567:.3
- const skip=level*h
- group(0,y,0,0,()=>{
-  profile(chalk,0,0,0,[[-.02,v*.902],[0,v*.932],[.038,v*1.038],[.078,v*1.12],[h*(e?.251:.231),a*.968],[h*(e?.306:.26),a]])
-  if(e){
-    plait(.296*h,.235*h,a)
-  }else{
-    profile(chalk,0,0,0,[[.226*h,a*.969],[.256*h,a+.004],[.289*h,a+.008],[.31*h,a-.012]],29)
-    branches(.277*h,.221*h,a-.007,a+.021,12,.043,0)
-  }
-  // The bell broadens to the square abacus above. Its face is set
-  // back behind the open carving, including the diagonals.
-  const B=(e?.552:.27)*h,T=.872*h
-  grid(shade,64,8,(s,t)=>{
-    let b=s*tau,c=cos(b),u=sin(b)
-    let r=mix(a-.041,(w-.019)*min(1.35,1/max(abs(c),abs(u))),t*t)
-    return [[r*u,mix(B,T,t),r*c],unit([u,-.217-.39*t,c]),s*3.11,t*.671]
-  })
-  cutRecord(1,0,B,0,T-B,a,w,28,0)
-  let rest=e?.289:.407
-  let start=e?.552:.448
-  branches(h*start,h*rest,a-.016,w-.022,e?12:16,0,1)
-  if(!e)branches(.298*h,.179*h,a-.036,a-.007,10,.291,0)
-  // Upper angle points and four shallow cavetto curves.
-  for(let j=0;j<4;j++)group(0,0,0,j*PI*.5,()=>{
-    const profile=[[.807,.903],[.817,.968],[.853,.986],[.858,1.048],[.885,1.054],[.915,1.003],[.949,.991],[.978,1.089],[1,1.09]]
-    for(let i=1;i<profile.length;i++){
-      let [p,l]=profile[i-1],[q,r]=profile[i]
-      grid(i%4===0?old:chalk,9,1,(s,t)=>{
-        let u=2*s-1,d=mix(l,r,t)*w,b=.084*(1-u*u)
-        return [[u*d,mix(p,q,t)*h,d-b],unit([-.126*u,-(r-l)*w/(h*(q-p)),1]),d*u,t*.081]
-      })
-    }
-    quad(old,[-.483,.813*h,.495],[.483,.813*h,.495],[.538,.813*h,.558],[-.538,.813*h,.558])
-  })
-  box(old,0,h*.889,0,1.042,h*.157,1.041,'TKLRF')
-  box(chalk,0,h*.992,0,1.168,h*.015,1.168,'B')
- })
-}
-function rosso(x,y,z,r,n,H,m,b){
- group(x,y,z,0,()=>{
-   const a=r*1.525+(b?.056:.006)
-   // Low plinths have irregular wide joints and recut top edges.
-   box('shellstone',0,.038,0,2*a+.025,.076,2*a+.031,'B')
-   box('coquina',0,.211,0,2*a,.283,a*2.023)
-   box('oldcut',0,.356,0,a*2.03,.039,a*2.04)
-   box('shellstone',0,.398,0,a*2.12,.071,a*2.12)
-   box('sienna',0,.437,0,a*2.037,.028,a*2.037)
-   profile('coquina',0,0,0,[[.441,r*1.368],[.48,r*1.339],[.542,r*1.138],[.558,r*1.167],[.571,r*1.18],[.61,r*1.125],[.641,r*1.064],[.657,r*1.065]],24)
-   let t=n-.682
-   // Slight entasis. A different stone and a faint spiral across one shaft.
-   grid(m,41,16,(s,u)=>{
-      const a=s*tau,L=.655+u*(n-.655),size=r*(1-.042*u+.003*sin(PI*u))
-      const q=sin(a),w=cos(a),k=b?u*2.168:.053*u
-      return [[size*q,L,size*w],unit([q,.018,w]),2.329*s+.136*L,L+k+.043*sin(a*3.86)]
+function westernFoot(j){
+ if(!j){
+   group(.036,0,.032,.021,()=>{
+     pedestal([
+      [-.012,.361,.375,.023,'oldcut'],[.042,.355,.369,.021,'shellstone'],
+      [.072,.348,.362,.018,'shellstone'],[.081,.344,.358,.016,'coquina'],
+      [.099,.327,.341,.014,'sienna'],[.105,.322,.336,.013,'coquina'],
+      [.369,.322,.336,.017,'sienna'],[.379,.32,.334,.014,'oldcut'],
+      [.387,.32,.334,.013,'shellstone'],[.397,.331,.345,.019,'shellstone'],
+      [.406,.345,.36,.024,'coquina'],[.423,.352,.365,.027,'shellstone'],
+      [.466,.352,.365,.028,'coquina'],[.48,.348,.361,.029,'coquina'],
+      [.494,.342,.356,.025,'oldcut'],[.499,.337,.351,.023,'sienna'],
+      [.504,.337,.351,.023,'shellstone'],[.516,.33,.344,.024,'shellstone'],
+      [.538,.326,.34,.03,'shellstone'],[.556,.319,.333,.041,'shellstone'],
+      [.569,.313,.327,.064,'coquina'],[.581,.298,.307,.263]
+     ])
    })
-   cutRecord(1,0,.653,0,n-.653,r,.958*r,34,0)
-   profile(m,0,0,0,[[.608,r*1.026],[.655,r*1.038],[.671,r*1.012],[.727,r*1.003]],35)
-   profile(m,0,n,0,[[-.046,r*.956],[-.014,r*.984],[.024,r*1.012],[.044,r*1.022]],36)
-   if(b){
-     grid('veinstone',229,3,(s,u)=>{
-        const a=4.577*tau*s,L=.584+s*(n-.62)+.038*u+.013*sin(s*21)
-        const v=(L-.655)/(n-.655),radius=r*(1-.042*v+.003*sin(v*PI))+.00413
-        return [[radius*sin(a),L,radius*cos(a)],unit([sin(a),.018,cos(a)]),s*3.78,L]
-     })
+   profile('coquina',.028,0,.023,[[.536,.289],[.57,.324],[.58,.34],[.595,.35],
+     [.608,.351],[.621,.341],[.633,.326],[.642,.305],[.65,.293],[.658,.291],[.666,.272]],56)
+ }else{
+   group(.026,0,-.018,-.019,()=>{
+     pedestal([
+       [-.014,.554,.528,.051,'coquina'],[.03,.55,.524,.053,'shellstone'],
+       [.064,.54,.515,.056,'coquina'],[.237,.532,.504,.066,'coquina'],
+       [.268,.528,.5,.068,'shellstone'],[.287,.517,.492,.072,'shellstone'],
+       [.303,.505,.481,.086,'shellstone'],[.319,.481,.46,.109,'oldcut'],
+       [.325,.473,.454,.116,'sienna'],[.331,.467,.448,.12,'coquina'],
+       [.344,.436,.425,.167,'shellstone'],[.355,.394,.385,.283],
+     ])
+   })
+   profile('coquina',.031,0,-.012,[[.318,.37],[.329,.39],[.345,.417],[.359,.432],
+     [.372,.433],[.391,.42],[.408,.393],[.427,.366],[.442,.35],[.451,.335],
+     [.462,.329],[.471,.331],[.478,.323],[.49,.315]],56)
+ }
+}
+function eastFoot(r){
+ const a=r*1.525+.006
+ box('shellstone',0,.038,0,2*a+.025,.076,2*a+.031,'B')
+ box('coquina',0,.211,0,2*a,.283,a*2.023)
+ box('oldcut',0,.356,0,a*2.03,.039,a*2.04)
+ box('shellstone',0,.398,0,a*2.12,.071,a*2.12)
+ box('sienna',0,.437,0,a*2.037,.028,a*2.037)
+ profile('coquina',0,0,0,[[.441,r*1.368],[.48,r*1.339],[.542,r*1.138],[.558,r*1.167],[.571,r*1.18],[.61,r*1.125],[.641,r*1.064],[.657,r*1.065]],40)
+}
+function support(x,z,r,n,H,m,j){
+ group(x,0,z,0,()=>{
+   if(j<2)westernFoot(j)
+   else eastFoot(r)
+   const [start,base,neck,dx,dz,ux,uz,swell]=flanks[j]
+   const h=n-start
+   const visible=(angle,y)=>{
+      const [p,l,size]=shaftAt(j,y),d=size
+      const q=sin(angle),w=cos(angle),u=(y-start)/h
+      const slope=(base-neck-PI*swell*cos(PI*u)-q*(ux-dx)-w*(uz-dz))/h
+      return [[p+d*q,y,l+d*w],unit([q,slope,w])]
    }
-   bell(n,H,r,n<2.6)
+   const left=(j&1)*980+10,top=(j>>1)*1124+10
+   keepGrid(16,5,()=>grid('helShaft',64,23,(s,u)=>{
+      const a=s*tau,L=start+u*h
+      return [...visible(a,L),(left+960*s)/1960,1-(top+1104*(1-u))/2248]
+   }))
+   for(let k=0;k<4;k++){
+     const y=start+h*k/4,[u,v,c]=shaftAt(j,y),[U,V,C]=shaftAt(j,y+h/4)
+     cutRecord(1,u,y,v,h/4,c,C,64,0,U-u,V-v)
+   }
+   profile(m,dx,start,dz,[[-.016,base*.968],[.001,base*1.025],[.018,base*1.014],[.047,base*.999]],56)
+   profile(m,ux,n,uz,[[-.053,neck*.996],[-.022,neck*1.018],[.005,neck*1.044],[.027,neck*1.058],[.044,neck*1.064]],56)
+   group(ux,0,uz,0,()=>capital(j,H))
  })
 }
 export function helenaSupports(){
@@ -150,7 +109,7 @@ export function helenaSupports(){
   const stones=['easternred','greenstone','luna','luna']
   let j=0
   for(let row of rows)for(let [x,z,r,n,h] of row){
-     rosso(x,0,z,r,n,h,stones[j],j===1)
+     support(x,z,r,n,h,stones[j],j)
      j++
   }
  })

@@ -1,0 +1,26 @@
+{
+  "id": "courtyard",
+  "dimensions": [
+    450,
+    300
+  ],
+  "passes": 4,
+  "triangles": 400000,
+  "mean_absolute": 0.0031703703703703703,
+  "rms": 0.10366136701947201,
+  "psnr_db": 67.81846497392455,
+  "percentiles": {
+    "50": 0,
+    "90": 0,
+    "95": 0,
+    "99": 0,
+    "99.9": 1,
+    "99.99": 1
+  },
+  "maximum": 31,
+  "units": "8-bit RGB levels, per channel",
+  "cpu": "80d7bb87c3c6b885688544df100980a96794b34e08e2b38faeff6f847cf16c22",
+  "gpu": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "cpu_png": "44266dc8f865796b58194059c7ef31de431ea585101684aec55cf41f4b3246d1",
+  "gpu_png": "4e301c540b96e3563b6958120bee6f733e39d7c9b576cabf0b0707c4a9d51cd0"
+}

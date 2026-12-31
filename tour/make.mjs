@@ -1,11 +1,7 @@
 import * as fs from 'node:fs'
-import {readingTimes as chamberTimes} from './src/insideGuide.mjs'
-import {arcadeTimes} from './src/ringGuide.mjs'
-import {descentTimes} from './src/descentGuide.mjs'
-import {doorNote} from './src/timber.mjs'
-const readingTimes={[doorNote.id]:doorNote.length,...chamberTimes,...arcadeTimes,...descentTimes}
+import {spheres} from './src/sphereStops.mjs'
 import {cues} from './src/cues.mjs'
-import {stops,byId,tours,narrated} from './src/stops.mjs'
+import {stops,byId,tours,narrated,readingTimes} from './src/stops.mjs'
 import {build} from 'esbuild'
 const out=process.env.BUILD_DIR||'dist'
 const durations=JSON.parse(fs.readFileSync('src/durations.json'))
@@ -15,6 +11,9 @@ for(const [key,p] of Object.entries(JSON.parse(fs.readFileSync('src/photos.json'
   if(!fs.existsSync(path))throw Error('Missing '+path+' · check the photo register and run node bake/thumbs.mjs')
  }
 }
+const tourKeys=new Set(spheres)
+if(tourKeys.size!==spheres.length||spheres.some(id=>!byId[id]))throw Error('Unknown or duplicate panorama')
+for(const {id} of stops)if(!tourKeys.has(id))throw Error('Missing panorama camera for '+id)
 const complete=tours.find(t=>t.id==='complete').stops
 if(complete.length!==narrated.length||narrated.some(s=>!complete.includes(s.id)))throw Error('Complete route and guide recordings disagree')
 if(new Set(stops.map(s=>s.id)).size!==stops.length)throw Error('Stop IDs must be unique')
@@ -22,7 +21,7 @@ for(const {id,stops:places,cover,readings} of tours){
  if(!byId[cover]||new Set(places).size!==places.length)throw Error('Unknown cover or duplicate stop in '+id)
  for(const k of places){
  const line=cues[k],reading=byId[k]?.reading
- if(reading&&(!readingTimes[k]||!readings))throw Error('Route does not support reading stop '+k)
+ if(reading&&(!(readingTimes[k]>0)||!readings))throw Error('Route does not support reading stop '+k)
  if(!line||line[0].time!==0||line.some((c,i)=>!c.line||c.time>=(reading?readingTimes[k]:durations[k])||i&&line[i-1].time>=c.time))throw Error('Check captions at '+k)
  if(reading)continue
  if(!byId[k]||!cues[k]?.length||!durations[k]||!fs.existsSync('assets/voice/'+k+'.mp3'))throw Error('No narration in '+id+' for '+k)
@@ -35,8 +34,40 @@ const notices={
 }
 fs.writeFileSync('src/licenses.json',JSON.stringify(Object.fromEntries(Object.entries(notices).map(([k,p])=>[k,fs.readFileSync('node_modules/'+p,'utf8')])),null,1))
 fs.mkdirSync(out+'/data',{recursive:true})
-if(!process.env.SKIP_ASSETS)fs.cpSync('assets',out+'/data',{recursive:true})
+// Do not copy over an earlier snapshot through a shared inode. If the
+// candidate is already the same file there is no work to do. Detach all
+// other linked outputs before changing them, including on a local rebuild.
+if(!process.env.SKIP_ASSETS)fs.cpSync('assets',out+'/data',{recursive:true,filter(src,dest){
+ const old=fs.statSync(dest,{throwIfNoEntry:false})
+ if(!old?.isFile()||old.nlink<2)return true
+ const next=fs.statSync(src)
+ if(old.dev===next.dev&&old.ino===next.ino)return false
+ const tmp=dest+'.building-'+process.pid
+ fs.copyFileSync(src,tmp,fs.constants.COPYFILE_EXCL)
+ fs.renameSync(tmp,dest)
+ return false
+}})
 fs.copyFileSync('src/tour.css',out+'/tour.css')
-fs.writeFileSync(out+'/pages.css',['pages','sphere'].map(key=>fs.readFileSync('src/'+key+'.css','utf8')).join('\n'))
-fs.copyFileSync('src/index.html',out+'/index.html')
+fs.writeFileSync(out+'/pages.css',['pages','sphere','chapelStudy','roomViewer','lighting','comparison'].map(key=>fs.readFileSync('src/'+key+'.css','utf8')).join('\n'))
+const entry=fs.readFileSync('src/index.html','utf8')
+const keys=stops.map(s=>s.id)
+if(!keys.every(k=>/^[a-z0-9-]+$/.test(k)))throw Error('Use a simple stop id for the initial frame')
+fs.writeFileSync(out+'/index.html',entry.replace('/* arrival-views */[]',JSON.stringify(keys)))
+// Optional path renderer. Use its own release of Three.js. The browser
+// only fetches these bytes after the visitor chooses Render with ThreeRT.
+import {gzipSync} from 'node:zlib'
+if(!process.env.SKIP_TRACE){
+ const result=await build({entryPoints:['src/ray/render.js'],bundle:true,write:false,format:'iife',minify:true,platform:'browser',target:'es2022',loader:{'.wgsl':'text'},alias:{three:'three-rt'},define:{'import.meta.url':'self.location.href'}})
+ const publish=(name,data)=>{
+   const file=out+'/data/rt/'+name
+   fs.mkdirSync(out+'/data/rt',{recursive:true})
+   fs.writeFileSync(file+'.new',data)
+   fs.renameSync(file+'.new',file)
+ }
+ publish('worker.bin',gzipSync(result.outputFiles[0].contents,{level:9}))
+ const cpu=await build({entryPoints:['src/ray/processor.js'],bundle:true,write:false,format:'iife',minify:true,platform:'browser',target:'es2022',loader:{'.wgsl':'text'},alias:{three:'three-rt'},define:{'import.meta.url':'self.location.href'}})
+ publish('processor.bin',gzipSync(cpu.outputFiles[0].contents,{level:9}))
+ publish('notices.json',JSON.stringify({project:'ThreeRT',text:fs.readFileSync('rt/THIRD-PARTY-RT.txt','utf8')}))
+}
+
 await build({entryPoints:['src/main.js'],outfile:out+'/viewer.js',bundle:true,format:'iife',minify:true,target:'es2020'})

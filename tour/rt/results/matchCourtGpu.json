@@ -1,0 +1,61 @@
+{
+  "id": "courtyard",
+  "title": "The entrance at night",
+  "mode": "preview",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+    "id": "courtyard",
+    "eye": [
+      20.218,
+      1.682,
+      43.714
+    ],
+    "quat": [
+      0.16891714906417646,
+      0.005354887594896492,
+      -0.0009177336884525463,
+      0.9856152797596809
+    ],
+    "fov": 64,
+    "ev": 1.03,
+    "walk": true,
+    "near": 0.045,
+    "region": 1,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.5,
+    "mood": 2
+  },
+  "level": {
+    "long": 450,
+    "pixels": 135000,
+    "count": 4,
+    "side": 1024,
+    "budget": 400000,
+    "lights": 66,
+    "texels": 12800000,
+    "extra": 320000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 2
+  },
+  "result": {
+    "phase": "complete",
+    "frames": 4,
+    "faces": 400000,
+    "depth": 30,
+    "bands": 1
+  },
+  "dimensions": [
+    450,
+    300
+  ],
+  "outputHash": "4e301c540b96e3563b6958120bee6f733e39d7c9b576cabf0b0707c4a9d51cd0",
+  "assets": 45,
+  "bytes": 96536072,
+  "elapsedSeconds": 160.820097113
+}

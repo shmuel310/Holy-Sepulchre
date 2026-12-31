@@ -1,6 +1,10 @@
 // Interpretive copy and camera positions are editable independently of the mesh.
 // pos, look and route vertices use the same local metre frame as model/geom.mjs.
 import {inShrine} from '../model/measures.mjs'
+import {flightRoute,setFlightGuide} from './flightGuide.mjs'
+import {westernRoute,westernStops} from './westernGuide.mjs'
+import {passageRoute,passageStops} from './passageGuide.mjs'
+import {vartanRoute,vartanStops} from './vartanGuide.mjs'
 import {descentRoute,lowerStops,setDescentGuide} from './descentGuide.mjs'
 import {arcadeReadings} from './ringGuide.mjs'
 import {inside,insideRoute} from './insideGuide.mjs'
@@ -196,8 +200,15 @@ export const fieldNotes=[
 ]
 // Preserve the permanent order used by the plan, hash links and camera tools.
 // Narration is independent of whether a stop also has extended field notes.
-export const stops=[...originalGuide,...fieldNotes,...inside,...arcadeReadings,...lowerStops,doorNote]
+export const stops=[...originalGuide,...fieldNotes,...inside,...arcadeReadings,...lowerStops,doorNote,...vartanStops,...passageStops]
+setFlightGuide(stops)
 setDescentGuide(stops)
+stops.push(...westernStops)
+for(let [id,target] of [['courtyard','michael-door'],['courtyard','greek-door'],['cloister','monastery-door'],['deir-es-sultan','monastery-door']]){
+ let s=stops.find(a=>a.id===id)
+ s.nearby=[...(s.nearby||(id==='courtyard'?['portals','ladder']:[])),target]
+}
+stops.find(s=>s.id==='north-altar').nearby.push('vartan-gate')
 export const descentReadings=stops.filter(s=>s.reading&&s.descent)
 for(let s of inside){
  s.speech=s.lines.join(' ')
@@ -217,7 +228,8 @@ for(const stop of stops)if(stop.shrine||['edicule','chapel-of-the-angel','tomb',
  for(let key of ['pos','look','focus'])stop[key]=inShrine(stop[key])
 }
 export const previewLayout={columns:8,rows:Math.ceil(stops.length/8),width:252,height:168}
-export const byId=Object.fromEntries(stops.map((s,index)=>[s.id,{...s,index}]))
+export const readingTimes=Object.fromEntries(stops.filter(s=>s.reading).map(s=>[s.id,s.length]))
+export const byId=Object.assign(Object.create(null),Object.fromEntries(stops.map((s,index)=>[s.id,{...s,index}])))
 const north=['magdalene','noli-me-tangere','pipe-organ','apparition','bronze-stations','arches-of-the-virgin','basket-capital','north-portico','chapel-of-the-bonds','carved-doorway','prison-of-christ','prison-grille']
 const complete=originalGuide.flatMap(s=>s.id==='apparition'?north:s.id==='chapel-of-the-angel'?[s.id,'holy-light','chapel-lamps','myrrh-bearers']:[s.id])
 export const tours=[
@@ -227,6 +239,10 @@ export const tours=[
  {id:'north',title:'The northern chapels',detail:'From the Franciscan organ to the Chapel of the Bonds',cover:'magdalene',stops:north},
  {id:'inside',title:'Inside the Edicule',detail:'From the Holy Light opening to the date above the Tomb',cover:'myrrh-bearers',stops:insideRoute,readings:true},
  {id:'below',title:'Below the church',detail:'Two staircases, the Armenian chapel and the rock of the grotto',cover:'helena-dome',photo:'chapel-dome',stops:descentRoute,readings:true},
+ {id:'excavations',title:'Under St Vartan',detail:'A virtual visit to the ship drawing and the quarry beneath the chapel',cover:'saint-vartan',photo:'ship-stone',stops:vartanRoute,readings:true,textOnly:true},
+ {id:'passage',title:'Through the Ethiopian chapels',detail:'Follow the stairs from the south courtyard to Deir es-Sultan',cover:'four-creatures',photo:'living-front',stops:passageRoute,readings:true,textOnly:true},
+ {id:'sky',title:'The bells and the two domes',detail:'Enter the belfry, climb the lead roofs and compare the two crosses',cover:'tower-flag',photo:'both-domes',stops:flightRoute,readings:true},
+ {id:'western',title:'Three chapels on the parvis',detail:'Step beneath the bell tower, pass the cistern and enter St James',cover:'saint-james',photo:'james-hall',stops:westernRoute,readings:true,textOnly:true},
  {id:'complete',title:'The complete visit',detail:'Every narrated stop, from roofscape to grotto',cover:'rotunda',photo:'rotunda',stops:complete}
 ].map(it=>({...it,stops:it.stops.map(i=>typeof i==='number'?stops[i].id:i)}))
-export const byTour=Object.fromEntries(tours.map(t=>[t.id,t]))
+export const byTour=Object.assign(Object.create(null),Object.fromEntries(tours.map(t=>[t.id,t])))

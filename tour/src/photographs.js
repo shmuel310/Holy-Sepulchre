@@ -5,10 +5,15 @@ import {icon} from './icons.js'
 // Keep each picture with its physical location, independent of filenames
 // or the order the photographs were incorporated in the reconstruction.
 const collections=[
- ['Above the city',{'roofscape':'roofs southeast roof-plan both-domes southwest-dome lanterns drum lead-sheets west-eaves roof-cross tower-2021 tower-2015 patriarchate','cupola':'cupola-screen cupola-open east-arcade','lead-roofs':'lead-ribs','north-roofs':'wiki-air-north wiki-air-nw from-hospice from-hospice-old'}],
+ ['Above the city',{'roofscape':'roofs southeast roof-plan both-domes southwest-dome lanterns drum lead-sheets west-eaves roof-cross cross-arms crosses-east tower-2021 tower-2015 patriarchate','cupola':'cupola-screen cupola-open east-arcade','lead-roofs':'lead-ribs','north-roofs':'wiki-air-north wiki-air-nw from-hospice from-hospice-old'}],
+ ['Then and now',{
+   portals:'era-lintels',ladder:'era-window',bell:'era-tower',courtyard:'era-parvis',
+   'saint-helena':'era-chamber','deir-es-sultan':'era-cupola','roof-light':'era-terrace',
+   'north-altar':'era-sanctuary','floor-mosaic':'era-columns'
+ }],
  ['The courtyard',{
    courtyard:'front flanks wall-east wall-west stjohn stjohn-light metochion colonnade convent courtsteps courtchapels monastery flags omar trefoil metoch-roof',
-   bell:'belfry-arches buttress tower-ridge southwest-dome court',ladder:'ladder',portals:'arch capital cornice fissure doorway'
+   bell:'belfry-arches buttress tower-ridge southwest-dome court bands suspended belfry-west western-bells matson-bells matson-slide tower-flag',ladder:'ladder',portals:'arch capital cornice fissure doorway'
  }],
  ['Calvary and the entrance',{
    'stone-of-unction':'stone unction-high polished-stone unction-text unction-east unction-back unction-rail unction-chains unction-sides unction-late mosaic anoint-figures mosaic-west mosaic-centre mosaic-east mosaic-wall mosaic-tiles south-arcade painted-shells gallery-detail vaults-detail gallery-icons gallery-canopy bridge-west return-west',calvary:'calvary upper-landing greek-front greek-cloth greek-turn greek-west greek-middle greek-dawn greek-table greek-red screen-order greek-tiles greek-sun greek-inlay greek-chapel greek-tray','prothesis':'prothesis prothesis-east prothesis-south prothesis-panels prothesis-icon screen-foot screen-veil greek-west greek-turn','calvary-vault':'calvary-arch calvary-oil calvary-lights calvary-overhead calvary-pulpit calvary-chandelier calvary-sky calvary-gold greek-middle greek-tiles vault-silver vault-crossing vault-step vault-hall vault-arch vault-side vault-lower pulpit pulpit-icons pulpit-floor vault-floor vault-north vault-east vault-pillar vault-balcony vault-red vault-out vault-tray vault-door stars-book stars-lamps stars-chain stars-light stars-gold stars-west','crucifix':'screen-high screen-veil screen-foot screen-behind cross-profile cross-rays cross-sign cross-john cross-mother screen-old screen-north screen-registry screen-low screen-angle cross-south screen-eastern','silver-disc':'greek-disc greek-open greek-icon greek-christ greek-marble greek-bridegroom greek-side greek-text greek-step greek-level','exposed-rock':'calvary-glass limestone-split limestone-sides limestone-vein limestone-high limestone-below limestone-cross limestone-lamps limestone-face limestone-north limestone-mary limestone-north-stand limestone-far limestone-side limestone-dark limestone-detail limestone-return','calvary-stairs':'curved-treads stair-light stair-cross keystone north-stair gallery-west west-calvary south-bays calvary-wall marble-tablet',nailing:'nailing latin-overview latin-pier latin-inlays altar-nails latin-floor latin-panels latin-mosaic latin-face latin-south latin-isaac latin-vault latin-medallion latin-gold latin-cross latin-turn latin-arch latin-west latin-window latin-boss latin-opening latin-border latin-porch latin-crown latin-arm latin-lamb altar-bronze altar-medici altar-raising altar-trim','our-lady':'sorrows sorrows-altar sorrows-side sorrows-conch sorrows-close sorrows-vault','chapel-of-adam':'adam chapel-return altar-wall gate-icon conch apse-lamp apses-rise chalice-table folded-notes adam-oval tomb-script return-entry early-screen','rock-window':'crack rock-window rock-north rock-side rock-south'
@@ -58,8 +63,37 @@ const collections=[
    'prison-grille':'prison-middle prison-throne prison-left prison-right'
  }],
  ['The ambulatory',{'eastern-stair':'south-curve round-steps north-curve',derision:'derision relic pilate mocking burden',division:'division division-rail armenia-cross',longinus:'longinus soldier'}],
+ ['The Ethiopian chapels',{
+   'michael-door':'michael-door','saint-michael':'michael-front michael-rail','screen-crosses':'michael-side michael-mary',
+   'michael-vault':'michael-vault blue-medallion','chapel-stair':'michael-drawing',
+   'cross-in-stone':'landing-cross stair-roundel stair-case',
+   'four-creatures':'living-front living-screen living-drawing living-aisle living-rail living-capital high-lights living-candles',
+   'queen-of-sheba':'sheba-wall sheba-room sheba-inscription two-crowns gifts',
+   'carved-chair':'coral-chair canopy-cut','monastery-door':'low-warning'
+ }],
+ ['The Greek chapels',{
+  'greek-door':'west-door',
+  'saint-john':'john-hall john-stalls john-screen john-slant john-centre john-crowd',
+  'well':'cistern-2009 john-axis john-well cistern-silver cistern-relief cistern-icons cistern-floor cistern-side',
+  'stone-basin':'john-basin john-rider john-stand',
+  'john-icons':'john-frieze john-mary john-christ john-saint john-leaves john-case',
+  'john-lamp':'john-lamp john-cross',
+  'john-vault':'john-vault john-paint john-sky john-gallery john-lunette',
+  'james-door':'james-link james-reveal james-marble',
+  'saint-james':'james-hall james-centre james-lights james-screen james-angles james-south',
+  'james-screen':'james-icons james-doorway james-wide james-virgin james-panel james-detail james-silver',
+  'james-lights':'james-glass james-nave james-crown james-stars',
+  'james-pulpit':'james-pulpit',
+  'james-chair':'james-windows james-seat james-side james-wood james-aisle james-shrine james-case james-bay james-stones james-bench',
+  'james-back':'james-back james-west',
+  'james-cloth':'james-rows',
+  'forty-martyrs':'forty-screen forty-icon forty-cross',
+  'tower-stair':'forty-ceiling',
+  'forty-caskets':'forty-casket'
+ }],
  ['The rooftop courtyard',{'deir-es-sultan':'rooftop-court overhead dome-edge east-wing garden-corner east-blocks hanging-leaves dome-post sunny-dome vent-cap red-grille terrace-dome barred roof-level rooftop stepped-wall western-return old-doors old-windows stone-console worn-twins grille-south doorstone north-flight north-angle cell-stair red-tiles blocked-entry three-arches gateway green-gate patriarchate-door grilles western-tree flush-stones pavement south-run iron-lever canopies tank-cover old-cells limed-cells cistern dark-door cell-arches two-lights corner-vault old-groin groin four-bells'}],
- ['Down to St Helena',{'eastern-stair':'stair carved-crosses worn-crosses stair-vigil lower-flight','saint-helena':'eight-points helena screen basket lantern-h north-wing chapel-dome pend-h side-sanctuary north-wall gate-angel wide-chapel stone-benches khachkar wheel opposite-icon twin front-altar arm-altar north-altar two-altars north-arch altar-chain hel-altar carried-cross strings side-scene broad-panel armenia figure earlier-screen mosaic-floor gate-mosaic peacock gazelles letters'}],
+ ['Down to St Helena',{'eastern-stair':'stair carved-crosses worn-crosses stair-vigil lower-flight','saint-helena':'eight-points helena screen basket lantern-h north-wing chapel-dome pend-h side-sanctuary north-wall gate-angel wide-chapel stone-benches khachkar wheel opposite-icon twin front-altar arm-altar north-altar two-altars north-arch altar-chain hel-altar carried-cross strings side-scene broad-panel gold-arms armenia figure earlier-screen mosaic-floor gate-mosaic peacock gazelles letters'}],
+ ['St Vartan',{'vartan-gate':'vartan-gate','ship-stone':'ship-stone'}],
  ['The grotto',{'finding-of-the-cross':'stair-bay grille niche cave-floor latin-altar finding beam veil curved-stone plinth apse-crux rock-ceiling paint-fragment rock-screen white-scarp blocked-arch three-nails lowest-stair'}]
 ]
 // Give a source a single position in the photo browser. Some photographs
@@ -85,14 +119,18 @@ export const albums=collections.map(([title,d])=>{
  return {title,keys}
 }).filter(d=>d.keys.length)
 for(const [location,group] of Object.entries({
- 'lead-roofs':'lead-sheets west-eaves',
+ 'suspended-bells':'suspended', 'west-bells':'belfry-west western-bells',
+ 'bell-loft':'matson-bells matson-slide', 'tower-flag':'tower-flag',
+ hatch:'lead-sheets', 'lead-seams':'west-eaves', 'vent-ring':'lead-ribs',
+ 'wheel-cross':'crosses-east', 'east-crown':'roof-cross cross-arms',
+ 'eastern-drum':'drum', 'roof-plan-view':'roof-plan',
  'roof-light':'dome-edge dome-post sunny-dome vent-cap red-grille terrace-dome barred roof-level rooftop',
  'cloister':'western-return old-doors old-windows stone-console worn-twins grille-south doorstone flush-stones',
  'north-gate':'north-flight north-angle cell-stair red-tiles blocked-entry three-arches gateway green-gate patriarchate-door grilles',
  cistern:'pavement south-run iron-lever canopies tank-cover old-cells limed-cells cistern dark-door',
  'monastery-bells':'cell-arches two-lights corner-vault old-groin groin four-bells',
  'incised-crosses':'carved-crosses worn-crosses lower-flight',
- 'north-altar':'north-altar north-arch two-altars earlier-screen',
+ 'north-altar':'north-altar north-arch two-altars earlier-screen gold-arms broad-panel',
  'grotto-stair':'stair-bay grille niche lowest-stair',
  'three-nails':'three-nails rock-screen paint-fragment',
  'floor-mosaic':'mosaic-floor gate-mosaic peacock gazelles letters eight-points',

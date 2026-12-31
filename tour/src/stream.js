@@ -3,16 +3,20 @@
 // the order of unfinished jobs without interrupting the camera or guide.
 function order(x,y,z,region,cut,solo){
  if(solo)return ['shrine']
- if(cut<-.49)return ['chapel','ambulatory']
+ if(cut<-.49)return x>77.5&&z<5.44?['quarry','chapel','ambulatory']:['chapel','ambulatory','quarry']
  if(cut<100){
-   if(cut>=5&&cut<11)return ['entrance','parvis','crossing','ambulatory','rotunda','choir','shrine','north','terrace']
-   return ['rotunda','shrine','entrance','parvis','crossing','choir','ambulatory','north','terrace',...(cut>2?['chapel']:[])]
+   if(x<16&&z>21.6)return ['western','parvis','entrance','crossing','rotunda','passage','north']
+   if(x>31&&z>15&&z<31&&x<59)return ['passage','terrace','parvis','crossing','entrance','ambulatory','north','rotunda']
+   if(cut>=5&&cut<11)return ['entrance','parvis','crossing','ambulatory','rotunda','choir','shrine','north','terrace','passage','western']
+   return ['rotunda','shrine','entrance','parvis','crossing','choir','ambulatory','north','terrace','passage','western',...(cut>2?['chapel']:[])]
  }
  if(region===0)return (x>53&&z<47?
   ['terrace','ambulatory','crossing','north','parvis','rotunda','entrance','city']:
   ['parvis','rotunda','crossing','north','ambulatory','entrance','city','terrace'])
  switch(region){
-   case 1:return ['parvis','entrance','crossing','rotunda','city']
+   case 18:return ['western','parvis','entrance','passage','city']
+   case 1:if(x<18.6&&z>29&&z<35.52)return ['parvis','western','entrance','rotunda','city','crossing','passage']
+    return x>24?['parvis','passage','entrance','crossing','rotunda','city']:['parvis','entrance','crossing','rotunda','city','passage','western']
    case 2:return ['entrance','parvis','rotunda','crossing','shrine','choir','ambulatory']
    case 3:case 4:return ['entrance','parvis','crossing','rotunda','shrine']
    case 5:return ['rotunda','shrine','north','entrance','crossing','choir','parvis']
@@ -23,7 +27,9 @@ function order(x,y,z,region,cut,solo){
    case 8:return ['north','rotunda','shrine','crossing','ambulatory','choir']
    case 9:return ['ambulatory','entrance','crossing','north','choir','chapel','parvis']
    case 10:return ['chapel','ambulatory']
-   case 13:return ['terrace','ambulatory','chapel','crossing','north','parvis','city']
+   case 16:return ['quarry']
+   case 17:return x>41.78?['passage','terrace','ambulatory','parvis','city']:['passage','parvis','entrance','terrace','city']
+   case 13:return ['terrace','passage','ambulatory','chapel','crossing','north','parvis','city']
    default:return ['chapel']
  }
 }

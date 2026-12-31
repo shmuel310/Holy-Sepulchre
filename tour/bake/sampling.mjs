@@ -1,5 +1,5 @@
 // Reproducible cameras for comparing movement geometry with the full model.
-import {paths,stopView,guidedPath} from '../src/studio.js'
+import {paths,flights,stopView,guidedPath} from '../src/studio.js'
 import fs from 'node:fs'
 import {visibility} from '../src/engine.js'
 import {stops} from '../src/stops.mjs'
@@ -16,6 +16,12 @@ function add(u,id,walk){
 const apart=Number(process.env.INTERVAL||420)
 for(let height of [1.67,1.22]){
  if(!process.env.IN_BETWEEN)for(let s of stops)if(!s.type||height===1.67)add(stopView(s.id,height),s.id+'@'+height,!s.type)
+ if(height===1.67)for(const [a,b] of flights){
+   const p=guidedPath(a,b,stopView(a),stopView(b),height)
+   const steps=ceil(p.ms/apart)
+   const offset=process.env.IN_BETWEEN?.5:1
+   for(let j=offset;j<steps;j++)add(p.at(j/steps),a+'>'+b+'@sky/'+j+'-'+steps,false)
+ }
  for(let [a,b] of paths){
     const p=guidedPath(a,b,stopView(a,height),stopView(b,height),height)
     if(!p)throw Error('Missing guided path '+a+' '+b)

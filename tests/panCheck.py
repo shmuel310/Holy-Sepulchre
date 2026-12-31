@@ -184,9 +184,9 @@ try:
    p.wait_for_function('t=>atlas.guide.playing&&atlas.guide.position>t+.15',arg=paused)
    assert p.evaluate("__clips.filter(a=>!a.paused).length===1")
    p.keyboard.press('v');ready('tomb')
-   cmd('prev');ready('holy-light')
+   cmd('prev');ready('chapel-of-the-angel')
    p.locator('#pan-visit').click()
-   p.wait_for_function("atlas.context.active==='holy-light'&&!atlas.panels.isOpen")
+   p.wait_for_function("atlas.context.active==='chapel-of-the-angel'&&!atlas.panels.isOpen")
    assert not single or not events
   print('touch, audio, controls and context ok')
   b.close()

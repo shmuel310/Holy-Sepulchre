@@ -1,0 +1,29 @@
+html{background:#27231f}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 60% 22%,#534635,#1c1917 115%)}
+#modal{margin:auto;display:block}
+#modal[data-page=proofs] .modal-bar{gap:10px}
+#modal[data-page=proofs] h1{color:#2c241b;text-shadow:none;font:400 clamp(25px,2.9vw,35px)/1.05 var(--serif);letter-spacing:-.021em;margin:0}
+#modal[data-page=proofs].proof-wide h1{font-size:25px}
+.modal-bar .eyebrow{color:#745122}
+.tools{display:flex;align-items:center;gap:10px}
+.tools button,#sources button.close{min-width:38px;min-height:38px;padding:5px 14px;border-radius:24px;border:1px solid #876c4b78;font-size:13px;font-weight:560;gap:8px}
+#help{width:38px;padding:0;font-size:18px}
+#tally{font:510 13px/1.15 var(--font);color:#715d3e;margin-right:8px}
+#sources{border:none;border-radius:21px;background:#fffaf0;color:#352919;width:min(740px,94vw);max-height:92dvh;padding:0;overflow:hidden;box-shadow:0 16px 100px #0004}
+#sources[open]{display:flex;flex-direction:column}
+#sources::backdrop{background:#1a1412bd}
+#sources h2{font:400 30px/1 var(--serif);margin:0}
+#sources>div{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(14px,3vw,30px);gap:14px;border-bottom:1px solid #a88c562f}
+#sources article.legal-list{overflow:auto;overscroll-behavior:contain;padding:13px clamp(14px,3vw,30px) 32px;overflow-wrap:anywhere;user-select:text;touch-action:pan-y}
+#sources a{color:#76521c;text-decoration:underline;text-underline-offset:2px}
+#sources summary{font-weight:600;font-size:16px;cursor:pointer}
+#sources pre{font:12px/1.56 monospace;margin:15px 0;white-space:pre-wrap}
+@media(max-width:910px){#tally{display:none}}
+@media(max-width:660px){
+ .tools{gap:5px}
+ .tools button{font-size:12px;padding-inline:10px}
+ #help{display:none}
+ #modal[data-page=proofs] h1{font-size:clamp(20px,5.5vw,26px)}
+ #modal[data-page=proofs] .eyebrow{font-size:9px;line-height:1.4;letter-spacing:.09em}
+}
+@media(max-height:549px){#modal[data-page=proofs] h1{font-size:22px}#modal[data-page=proofs] .eyebrow{display:none}}

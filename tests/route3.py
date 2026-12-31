@@ -36,13 +36,17 @@ with sync_playwright() as pw:
   assert p.locator('#modal button.itinerary').count()==len(route['stops'])
   shot('list')
   go('[data-start="'+area+'"]')
-  go('#toggleCC')
+  if stations[route['stops'][0]].get('reading'):
+   assert p.locator('.reading-tag').count()==1
+   assert p.locator('#toggleCC').count()==0
+   p.evaluate('()=>{atlas.settings.cc=true;atlas.guide.update()}')
+  else:go('#toggleCC')
   cues=0
   for i,k in enumerate(route['stops']):
    if i:go('#now [data-go="next"]')
    s=stations[k]
    p.wait_for_function('id=>atlas.context.active===id&&atlas.guide.key===id&&!atlas.ctrl.locked&&atlas.guide.playing&&atlas.guide.time>.025',arg=k)
-   want='rooftop' if s.get('roof') else 'exterior' if s.get('type')=='orbit' or k in ['courtyard','portals'] else 'interior'
+   want='rooftop' if s.get('roof') else 'exterior' if s.get('type')=='orbit' or k in ['courtyard','portals','michael-door','greek-door'] else 'interior'
    actual=p.locator('#modes [aria-pressed=true]').get_attribute('data-go')
    assert actual==want,(k,actual,want)
    if s.get('reading'):

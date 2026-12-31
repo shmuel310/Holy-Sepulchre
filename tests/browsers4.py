@@ -35,7 +35,7 @@ def run(b,name,w,h,url):
     p.keyboard.press('p')
     p.wait_for_selector('.map-tabs')
     shot('plan')
-    assert p.locator('.stop-row').count()==45
+    assert p.locator('.stop-row').count()==46
     press=p.keyboard.press
     click('dialog .stop-row[data-place=stone-of-unction]')
     wait("atlas.context.active==='stone-of-unction' && !atlas.ctrl.locked")
@@ -69,7 +69,7 @@ def run(b,name,w,h,url):
     p.wait_for_selector('.pan-roll')
     shot('browse')
     at('panorama index',p.locator('.pan-roll button').count())
-    assert p.locator('.pan-roll button').count()==33
+    assert p.locator('.pan-roll [data-pan=select]').count()==int(p.locator('.pan-top .eyebrow').inner_text().split('/')[-1])
     p.goto(url+'?reduced#cutaway-lengthwise',wait_until='domcontentloaded')
     wait("atlas.ctrl.state.mode==='section' && atlas.ctrl.state.lengthwise && !atlas.ctrl.locked")
     shot('section')

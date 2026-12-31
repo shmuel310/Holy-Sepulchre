@@ -78,7 +78,7 @@ export function detailLinks(id){
    `<button class="row" data-detail="${i}">${icon('zoom')}<span>${e.name}</span><small>${clock(timeAt(id,e))}</small>${icon('next')}</button>`).join('')}</section>`
 }
 
-const evidence={'@survey':'Compare floor plans','@timber-door':'Turn the door in 3D','@stone-crosses':'Inspect the crosses in 3D'}
+const evidence={'@excavation':'Explore the excavation','@ship':'Read the ship stone','@survey':'Compare floor plans','@timber-door':'Turn the door in 3D','@stone-crosses':'Inspect the crosses in 3D'}
 export function detailPage(id,i,resume,reading){
  const list=forStop(id),e=list[i]
  if(!e)return

@@ -29,17 +29,18 @@ export function streetBed(){
  pts.push(458)
  // A rectangular opening in the ground allows for the below-grade chapels.
  // Leave a small margin beyond the outside of the stair.
- let xs=[...pts,41.07,85.52].sort((a,b)=>a-b),zs=[...pts,-3.48,15.931].sort((a,b)=>a-b)
+ let xs=[...pts,41.07,85.52,90.45].sort((a,b)=>a-b),zs=[...pts,-3.48,5.49,15.931].sort((a,b)=>a-b)
  const surface=(x,z)=>[x,ground(x,z),z]
  for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++){
    let a=xs[i-1],b=xs[i],c=zs[j-1],d=zs[j]
    if(a>=41&&b<=85.53&&c>=-3.49&&d<=15.94)continue
+   if(a>=85.51&&b<=90.46&&c>=-3.49&&d<=5.5)continue
    if(distance((a+b)*.5,(c+d)*.5)>436)continue
    let corners=[surface(a,d),surface(b,d),surface(b,c),surface(a,c)]
    let m='street'
    tri(m,corners[0],corners[1],corners[2]);tri(m,corners[2],corners[3],corners[0])
  }
- plane('cityash',63.29,-11.237,6.216,45.524,24.737,18)
+ plane('cityash',65.57,-11.237,6.216,50.284,24.737,18)
  const widths={steps:1.89,service:3.69,tertiary:6.187,trunk:7.34,residential:4.78,footway:1.94,pedestrian:3.426}
  for(let [i,p,t] of map.lanes)for(let k=1;k<p.length;k++){
    const [a,b]=p[k-1],[c,d]=p[k]

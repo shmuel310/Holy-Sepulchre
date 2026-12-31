@@ -1,3 +1,9 @@
+import {westernRoute} from './westernGuide.mjs'
+import {inWestern} from './western.mjs'
+import {flightRoute} from './flightGuide.mjs'
+import {domeX,domeZ} from '../model/crossPhotos.mjs'
+import {inPassage} from './passage.mjs'
+import {trench,vy} from '../model/vartanFrame.mjs'
 import {shrineWest} from '../model/measures.mjs'
 import {resource} from './engine.js'
 import {icon} from './icons.js'
@@ -6,13 +12,41 @@ import bounds from './layout.json'
 import {stops,byId} from './stops.mjs'
 import {paper, controls} from './paper.js'
 import {clamp} from './navigation.mjs'
-import {sectionLevel,station,cuts,levelFor,deg} from './studio.js'
+import {sectionLevel,station,cuts,levelFor,deg,guidedPath,stopView} from './studio.js'
+// The roof plan has a camera at infinity, looking down onto XZ. Distant
+// views are marked at the plan edge along the sightline, not at the subject.
+export const maps={main:cuts.main,roofs:{title:'Roof plan'},...cuts}
+const [ax,az,bx,bz]=bounds.roofs
+const aerial=[...flightRoute,...stops.filter(s=>s.type==='orbit'&&!flightRoute.includes(s.id)).map(s=>s.id)]
+function roofEye(id){
+ const {pos:[x,,z],look:[u,,v]}=byId[id]
+ // Allow room at the edge for the label and the bearing chevron.
+ const t=Math.max(1,(x-u)/(bx-u-2.3),(x-u)/(ax-u+2.3),(z-v)/(bz-v-2.3),(z-v)/(az-v+2.3))
+ return [u+(x-u)/t,v+(z-v)/t]
+}
+function routeTrace(roof){
+ const route=roof?flightRoute:westernRoute
+ const [x0,z0,x1,z1]=bounds[roof?'roofs':'western']
+ const V=id=>stopView(id),points=[]
+ for(let i=1;i<route.length;i++){
+   const a=route[i-1],b=route[i],track=guidedPath(a,b,V(a),V(b),1.67)
+   for(let j=0;j<48;j++){
+     const {x,z}=track.at(j/48).eye
+     points.push([x.toFixed(3),z.toFixed(3)])
+   }
+ }
+ const {pos:[x,,z]}=byId[route.at(-1)]
+ points.push(roof?roofEye(route.at(-1)):[x,z])
+ const d='M'+points.join('L')
+ return `<svg aria-hidden="true" class="air-route${roof?'':' chapel-route'}" viewBox="${x0} ${z0} ${x1-x0} ${z1-z0}"><path d="${d}"/><path d="${d}"/></svg>`
+}
 // Keys follow permanent place identifiers. Reordering a tour or adding a
 // field note must never move an unrelated chapel marker across the plan.
 const locations={
+ roofs:Object.fromEntries(aerial.map(id=>[id,roofEye(id)])),
  main:{
   'arch-bays':[1.325,9.877],'pier-cross':[-7.732,-7.743],'leaf-capital':[-9.412,-4.957],'twin-shafts':[5.939,-8.477],
-  courtyard:[20.513,39.323],portals:[17.46,26.18],'west-leaf':[16.243,22.323],'stone-of-unction':[18.447,11.889],'holy-women':[5.959,13.563],'chapel-of-adam':[28.253,14.217],'calvary-stairs':[21.703,20.721],'rock-window':[35.085,15.289],
+  courtyard:[20.513,39.323],portals:[17.46,26.18],'west-leaf':[16.243,22.323],'stone-of-unction':[18.447,11.889],'holy-women':[5.959,13.563],'winged-lamp':[7.077,13.418],'chapel-of-adam':[28.253,14.217],'calvary-stairs':[21.703,20.721],'rock-window':[35.085,15.289],
   rotunda:[-.48,-7.12],edicule:[7.581-shrineWest,2.481],'chapel-of-the-angel':[2.49-shrineWest,.046],
   tomb:[-2.143-shrineWest,.074],'coptic-chapel':[-7.427-shrineWest,.041],
   'syriac-chapel':[-16.264,-1.819],'rock-tomb':[-17.783,4.496],panachranta:[8.457,7.424],
@@ -27,23 +61,33 @@ const locations={
   'surviving-rock':[-2.237,.979],'year-1810':[-.908,.118]
  }).map(([k,[x,z]])=>[k,[x-shrineWest,z]])),
  calvary:{calvary:[32.824,14.24],'calvary-vault':[29.486,14.146],prothesis:[36.29,11.711],crucifix:[37.38,14.074],'silver-disc':[35.928,13.711],'our-lady':[35.737,17.083],'exposed-rock':[36.447,15.23],nailing:[32.949,20.554]},
- helena:{'incised-crosses':[54.619,5.089],'north-altar':[75.663,.413],'grotto-stair':[69.571,10.112],'saint-helena':[62.226,5.782],'helena-dome':[68.295,2.476],khachkar:[68.289,-.376],'floor-mosaic':[67.568,5.619]},
+ helena:{'vartan-gate':[73.307,-.936],'incised-crosses':[54.619,5.089],'north-altar':[75.663,.413],'grotto-stair':[69.571,10.112],'saint-helena':[62.226,5.782],'helena-dome':[68.295,2.476],khachkar:[68.289,-.376],'floor-mosaic':[67.568,5.619]},
  balcony:{'above-edicule':[9.169,6.765],'gallery-vault':[4.027,10.58]},
+ western:Object.fromEntries(westernRoute.map(id=>{const [x,,z]=byId[id].pos;return [id,[x,z]]})),
+ passage:{'michael-door':[32.291,27.808],'saint-michael':[34.833,28.333],'screen-crosses':[38.762,27.36],'michael-vault':[36.114,26.51],'chapel-stair':[35.883,24.048],'cross-in-stone':[41.36,23.822],'four-creatures':[44.864,19.839],'queen-of-sheba':[47.715,21.119],'carved-chair':[51.301,21.058],'monastery-door':[56.279,16.731]},
  terrace:{'deir-es-sultan':[75.364,10.239],'roof-light':[68.294,5.61],cloister:[55.972,5.162],'north-gate':[62.021,-6.987],cistern:[65.162,19.362],'monastery-bells':[65.435,32.464]},
+ vartan:{'saint-vartan':[82.246,2.554],'vartan-altar':[87.331,1.061],'ship-stone':[87.64,4.156],'ship-inscription':[87.382,3.117],'cellar-stair':[82.349,-.513],'masons-marks':[82.232,-1.379]},
+ quarry:{'quarry-floor':[84.849,2.262],'wall-two':[87.691,2.166]},
  grotto:{'finding-of-the-cross':[81.527,9.237],'three-nails':[84.262,11.754]}
 }
+export const onPlan=(id,key)=>Object.hasOwn(locations[key]||{},id)
 const labels={},floors={}
 for(const [k,pins] of Object.entries(locations)){
  labels[k]=Object.entries(pins).map(([id,p])=>[byId[id].index,...p])
  floors[k]=labels[k].map(([index])=>index)
 }
 const links={
+ roofs:[],
  edicule:[['main',4.555,-2.158,'Main floor']],
  balcony:[['main',-.213,-3.724,'Main floor below']],
- main:[['balcony',6.602,10.239,'Virtual gallery'],['edicule',-.21,-3.48,'Inside the Edicule'],['calvary',24.634,19.804,'Up to Calvary'],['helena',51.113,6.382,'Down to St Helena']],
+ western:[['main',17.307,36.944,'South courtyard']],
+ main:[['western',12.818,32.519,'Through the Greek chapels'],['passage',32.233,27.823,'Through the Ethiopian chapels'],['balcony',6.602,10.239,'Virtual gallery'],['edicule',-.21,-3.48,'Inside the Edicule'],['calvary',24.634,19.804,'Up to Calvary'],['helena',51.113,6.382,'Down to St Helena']],
  calvary:[['main',23.727,16.314,'Down to main floor']],
- terrace:[['helena',68.321,10.891,'St Helena below']],
- helena:[['terrace',68.311,1.001,'Rooftop above'],['main',49.176,5.776,'Main floor'],['grotto',74.338,10.217,'Down to grotto']],
+ passage:[['main',29.111,29.223,'South courtyard'],['terrace',58.916,14.595,'Rooftop courtyard']],
+ terrace:[['passage',56.216,16.5,'Down to the Ethiopian chapels'],['helena',68.321,10.891,'St Helena below']],
+ helena:[['vartan',76.395,-1.683,'Virtual visit to St Vartan'],['terrace',68.311,1.001,'Rooftop above'],['main',49.176,5.776,'Main floor'],['grotto',74.338,10.217,'Down to grotto']],
+ vartan:[['helena',78.876,.296,'Return to St Helena'],['quarry',83.571,-.659,'Below the chapel']],
+ quarry:[['vartan',81.91,-.466,'Up to St Vartan']],
  grotto:[['helena',73.126,10.245,'Up to St Helena']]
 }
 // In a small overview, keep the most useful landmarks. Extra stops reappear
@@ -57,32 +101,37 @@ const landmarks=[
 export function activeLevel(ctrl){
  const {mode,id,cut,exact}=ctrl.state
  if(mode==='section')return ctrl.state.level||sectionLevel(cut)
- if(mode!=='interior')return 'main'
+ if(mode!=='interior')return station(id)?.type==='orbit'?'roofs':'main'
  const {x,y,z}=ctrl.view.eye
  if(x+shrineWest> -3.22&&x+shrineWest<4.78&&Math.abs(z)<1.927&&y>0&&y<3.26)return 'edicule'
  if(x<18&&y>8)return 'balcony'
+ if(inWestern(x,y,z)||exact&&byId[id]?.western)return 'western'
+ if(inPassage(x,y,z)||exact&&byId[id]?.passage)return 'passage'
  if(x>54&&y>3.5)return 'terrace'
+ if(trench(x,z))return y<vy-.53?'quarry':'vartan'
  if(y< -5.63)return 'grotto'
  if(y< -.25)return 'helena'
  if(y>3.24&&z>7&&x>19)return 'calvary'
  return exact?levelFor(id):'main'
 }
 export function plan(ctrl,level,active){
- const [x0,y0,x1,y1]=bounds[level]
+ const [x0,y0,x1,y1]=bounds[level],roof=level==='roofs',western=level==='western'
  const style=(x,z)=>`left:${100*(x-x0)/(x1-x0)}%;top:${100*(z-y0)/(y1-y0)}%`
  const {eye:p,yaw}=ctrl.view
  const locate=activeLevel(ctrl)===level&&ctrl.state.mode==='interior'&&p.x>x0&&p.x<x1&&p.z>y0&&p.z<y1
  const you=locate?`<span class="you" role="img" data-name="Current location" style="${style(p.x,p.z)};--turn:${-deg*yaw}deg" aria-label="Current location, ${ctrl.state.exact&&byId[ctrl.state.id]?.title||ctrl.location}"></span>`:''
- const number=i=>padded(i+1)
+ const number=i=>padded(western?westernRoute.indexOf(stops[i].id)+1:roof?aerial.indexOf(stops[i].id)+1:i+1)
  const floorLabels=labels[level].map(([i,x,z])=>{
   const s=stops[i]
-  return `<button style="${style(x,z)}" data-name="${s.title}" data-place="${s.id}" class="plan-pin" aria-label="Visit ${s.title}" aria-pressed="${active===s.id}"><span>${number(i)}</span></button>`
+  const outside=roof&&s.pos[2]!==clamp(s.pos[2],az,bz)
+  return `<button style="${style(x,z)}" ${outside?'data-edge="'+(s.pos[2]>bz?'south':'north')+'"':''} data-name="${s.title}${outside?' · beyond plan':''}" data-place="${s.id}" class="plan-pin" aria-label="Visit ${s.title}" aria-pressed="${active===s.id}"><span>${number(i)}</span></button>`
  }).join('')
- const linksHTML=links[level].map(([id,x,z,n])=>`<button style="${style(x,z)}" class="connector" data-layer="${id}" aria-label="${n}" data-tip="${n}">${icon(level==='grotto'||level==='main'&&(id==='calvary'||id==='balcony')||level==='helena'&&id!=='grotto'?'up':'down')}</button>`).join('')
- return `<nav class="map-tabs" aria-label="Choose floor">${Object.entries(cuts).map(([k,v])=>`<button data-layer="${k}" aria-pressed="${k===level}">${v.title}</button>`).join('')}</nav>
- <div class="plan-columns"><div class="map-illustration" tabindex="0" aria-label="Interactive plan. Plus or minus to zoom. Arrow keys to pan after zooming." data-span="${x1-x0},${y1-y0}">
+ const linksHTML=links[level].map(([id,x,z,n])=>`<button style="${style(x,z)}" class="connector" data-layer="${id}" aria-label="${n}" data-tip="${n}">${icon(western?'next':id==='western'?'prev':level==='grotto'||level==='quarry'||level==='vartan'&&id==='helena'||level==='main'&&(id==='calvary'||id==='balcony'||id==='passage')||level==='passage'&&id==='terrace'||level==='helena'&&!['grotto','vartan'].includes(id)?'up':'down')}</button>`).join('')
+ return `<nav class="map-tabs" aria-label="Choose floor">${Object.entries(maps).map(([k,v])=>`<button data-layer="${k}" aria-pressed="${k===level}">${v.title}</button>`).join('')}</nav>
+ <div class="plan-columns"><div class="map-illustration${roof?' roof-map':western?' west-map':''}" tabindex="0" aria-label="Interactive plan. Plus or minus to zoom. Arrow keys to pan after zooming." data-span="${x1-x0},${y1-y0}">
  <div class="map-crop" style="aspect-ratio:${(x1-x0)/(y1-y0)};--ratio:${(x1-x0)/(y1-y0)}">
-   <img src="${resource('data/plans/'+level+'.webp')}" alt="${cuts[level].title} plan with walkable areas in green">
+   <img src="${resource('data/plans/'+level+'.webp')}" alt="${roof?'Overhead view showing the bell tower, both domes and the virtual flight':maps[level].title+' plan with walkable areas in green'}">
+   ${roof||western?routeTrace(roof):''}
  </div>
  <svg class="map-lines" aria-hidden="true"></svg>
  <div class="map-places">${floorLabels+linksHTML+you}</div>
@@ -90,17 +139,23 @@ export function plan(ctrl,level,active){
  ${controls('plan').replace('</div>','<button data-paper="measure" aria-label="Measure on the model" aria-pressed="false" title="Measure on the model">'+icon('ruler')+'</button></div>')}
  <div class="map-ruler" hidden><span aria-live="polite"></span><button aria-label="Finish measuring">${icon('close')}</button></div>
  <div class="orientation"><b>N</b><i></i></div>
- <div class="map-key"><span><b></b>Walking route</span>${locate?'<span><b></b>Your view</span>':''}<span class="map-scale"></span>${level==='main'?'<span class="map-hint" hidden>Zoom for more</span>':''}</div>
+ <div class="map-key"><span><b></b>${western?'Guided walk':roof?'Flight path':'Walking route'}</span>${locate?'<span><b></b>Your view</span>':''}<span class="map-scale"></span>${level==='main'?'<span class="map-hint" hidden>Zoom for more</span>':''}</div>
  </div>
  <div class="map-list">
-   <div class="subtext">${level==='balcony'?'Virtual gallery':'Select a stop'}</div>
+   <div class="subtext">${western?'Three chapels on the parvis':roof?'The bells and the two domes':level==='balcony'?'Virtual gallery':'Select a stop'}</div>
+   ${roof?`<div class="roof-about"><p class="gallery-info">The line follows a virtual flight through the belfry. Pins mark camera positions. Arrows indicate views from beyond the edge of the plan.</p>
+    <div><button data-tour="sky">${icon('play')} Guided flight</button><button data-centres>${icon('ruler')} Dome centres</button></div></div>`:''}
+   ${western?`<div class="roof-about"><p class="gallery-info">Enter from the right. St John connects the Forty Martyrs below the bell tower to St James on the south. The line follows the tour in stop order.</p>
+   <div><button data-tour="western">${icon('play')} Guided walk</button><button data-go="chapel-views">${icon('compare')} Compare photos</button><button data-go="drawing-parvis">${icon('ruler')} 1914 plan</button></div></div>`:''}
+   ${level==='passage'?'<p class="gallery-info">The two chapels appear together here. The stair rises about 3.3 m from St Michael to the upper chapel in this reconstruction.</p>':''}
    ${level==='balcony'?'<p class="gallery-info">Explore the reconstructed passage above the south aisle. Access here is virtual.</p>':''}
+   ${level==='vartan'?'<p class="gallery-info">This virtual visit begins beyond the closed grille in St Helena. Physical access is restricted.</p>':level==='quarry'?'<p class="gallery-info">These two virtual viewpoints show separate sides of the same foundation. The wall between them remains in place.</p>':''}
    ${floors[level].map(i=>{
     const s=stops[i]
-    return `<button class="row stop-row" data-place="${s.id}" aria-pressed="${active===s.id}"><small>${number(i)}</small><span>${s.title}</span>${icon('next')}</button>`
+    return (roof&&i===floors.roofs[flightRoute.length]?'<div class="subtext roof-others">More exterior views</div>':'')+`<button class="row stop-row" data-place="${s.id}" aria-pressed="${active===s.id}"><small>${number(i)}</small><span>${s.title}</span>${icon('next')}</button>`
    }).join('')}
    ${links[level].map(([id,x,z,title])=>`<button data-layer="${id}" class="row floor-row">${icon('layers')}<span>${title}</span>${icon('next')}</button>`).join('')}
-   <button class="map-cut" data-slice="${level}">${icon('orbit')}View in 3D</button>
+   ${roof?'<button class="map-cut roof-return" data-layer="main">'+icon('layers')+' Main floor</button>':`<button class="map-cut" data-slice="${level}">${icon('orbit')}View in 3D</button>`}
  </div></div>`
 }
 
@@ -108,7 +163,7 @@ export function plan(ctrl,level,active){
 // At small scales, untangle the pins and connect them to their actual position.
 export function preparePlan(modal){
  const $=s=>modal.querySelector(s)
- const frame=$('.map-illustration'),mount=$('.map-crop')
+ const frame=$('.map-illustration'),mount=$('.map-crop'),roof=frame.classList.contains('roof-map')
  const [width,depth]=frame.dataset.span.split(',').map(Number)
  const labels=Array.from(frame.querySelectorAll('.plan-pin,.connector,.you'),el=>({
   el,l:parseFloat(el.style.left)/100,t:parseFloat(el.style.top)/100,
@@ -119,7 +174,7 @@ export function preparePlan(modal){
  const scaleBar=$('.map-scale'),ruler=$('.map-ruler'),lines=$('.map-lines'),tip=$('.map-tip')
  const pins=$('.map-places'),measure=$('[data-paper=measure]'),tools=$('.paper-tools'),north=$('.orientation')
  const {hypot,max,min}=Math
- let measuring=false,points=[],hovered=null,layout
+ let measuring=false,centres=false,points=[],hovered=null,layout
  function highlight(item,scroll,painting=false){
    const previous=hovered
    if(hovered&&hovered!==item)hovered.el.classList.remove('pin-hover')
@@ -181,6 +236,7 @@ export function preparePlan(modal){
   const delta=max(size+5.25,26)
   const safety=Math.ceil(delta*.5)+2
   const l=tools.offsetLeft-safety,t=tools.offsetTop-safety
+  const key=roof&&$('.map-key'),keyRight=key?key.offsetLeft+key.offsetWidth+safety:0,keyBottom=key?key.offsetTop+key.offsetHeight+safety:0
   const up=north.offsetTop+north.offsetHeight+safety,left=north.offsetLeft-safety
   for(let k=0;k<78;k++){
    let moved=false
@@ -199,6 +255,7 @@ export function preparePlan(modal){
     }
     if(!a.fixed&&scale<1.05){
       let x=clamp(a.x,18,W-18),y=clamp(a.y,18,H-18)
+      if(x<keyRight&&y<keyBottom)y=keyBottom
       if(x>l&&y>t)x=l
       if(x>left&&y<up)x=left
       if(x!==a.x||y!==a.y)moved=true
@@ -222,12 +279,12 @@ export function preparePlan(modal){
    else{
     const [[u,v],[a,b]]=points
     const d=hypot((u-a)*width,(v-b)*depth)
-    message='Model distance ≈ '+d.toFixed(d<2?2:1)+' m'
+    message=(centres?'Dome centres':'Model distance')+' ≈ '+d.toFixed(d<2?2:1)+' m'
    }
    ruler.querySelector('span').textContent=message
  }
  function toggle(){
-   measuring=!measuring;points=[]
+   measuring=!measuring;points=[];centres=false
    highlight(null)
    ruler.hidden=!measuring;pins.hidden=measuring
    if(measuring)info()
@@ -239,7 +296,7 @@ export function preparePlan(modal){
    if(k==='measure'){toggle();return true}
    if(k==='in'&&api.scale===1&&!measuring){
      const target=viewer||current
-     const center=width>=60?[.424,.366]:[.5,.5]
+     const center=roof?[.335,.45]:width>=60?[.424,.366]:[.5,.5]
      api.center(target?.l??center[0],target?.t??center[1],1.82)
      return true
    }
@@ -247,9 +304,18 @@ export function preparePlan(modal){
  }
  const {api,release}=paper(frame,mount,{paint,custom,limit:8,point(p){
    if(!measuring||p.some(q=>q<0||q>1))return
-   if(points.length===2)points=[]
+   if(points.length===2){points=[];centres=false}
    points.push(p);info();api.show()
  }})
+ if(roof) $('button[data-centres]').onclick=()=>{
+    if(!measuring)toggle()
+    const list=$('.map-list')
+    list.scrollTop=0
+    centres=true
+    points=[[0,0],[domeX,domeZ]].map(([x,z])=>[(x-ax)/width,(z-az)/depth])
+    info();api.center((domeX*.5-ax)/width,(domeZ*.5-az)/depth,Math.min(2.67,layout.W/layout.w*2.67))
+    ruler.querySelector('button').focus({preventScroll:true})
+ }
  ruler.querySelector('button').onclick=()=>{toggle();measure.focus()}
  for(let item of labels){
    if(item.fixed)continue
@@ -266,7 +332,7 @@ export function preparePlan(modal){
  let touched=false
  function reveal(){
    let row=list.querySelector('[aria-pressed=true]')
-   if(row&&!touched){
+   if(row&&!touched&&!measuring){
      const a=row.getBoundingClientRect(),b=list.getBoundingClientRect()
      if(a.top<b.top+9||a.bottom>b.bottom-9)list.scrollTop+=a.top-b.top-(b.height-a.height)*.5
    }

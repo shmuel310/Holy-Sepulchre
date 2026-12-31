@@ -1,6 +1,8 @@
+import {inWestern} from './western.mjs'
+import {inPassage} from './passage.mjs'
 import {shrineWest} from '../model/measures.mjs'
 import * as T from 'three'
-import {checkGraphics,emulated} from './graphics.js'
+import {checkGraphics,emulated,slowCanvas} from './graphics.js'
 import {reflections} from './reflections.js'
 import {createCuts} from './caps.js'
 import {createPortable} from './portable.js'
@@ -14,7 +16,7 @@ async function loadSurfaceImage(path){
  if(window.book)await window.book.wait(path)
  return loader.loadAsync(resource(path))
 }
-export async function bytes(path){
+export async function bytes(path,signal){
  if(window.book)return window.book.bytes(path)
  let uri=resource(path)
  if(uri.startsWith('data:')){
@@ -24,12 +26,13 @@ export async function bytes(path){
   for(let i=0;i<b.length;i++)b[i]=str.charCodeAt(i)
   return b
  }
- let response=await fetch(uri)
+ let response=await fetch(uri,{signal})
  if(!response.ok)throw Error('Failed to load '+path)
  return new Uint8Array(await response.arrayBuffer())
 }
 let maps={}
 export const def={
+ mikaelShell:[84,62,53,.992],tetraShell:[83,61,52,.991],
  galleryStone:[163,154,139,.834],bellFlutes:[168.81,166.81,158.32,.814],
  rotundaRose:[156.7,142.6,125.7,.65],rotundaHoney:[156.6,142.6,125.6,.65],
  alley0:[183.8,164.8,142.5,.655],alley1:[183.4,166.3,144.6,.641],alley2:[186.3,166.4,143.2,.69],
@@ -56,10 +59,12 @@ function texture(id,url,wrap){
  }
  return maps[id]
 }
-const matrices={radial:{value:0},ridge:{value:null},radiance:{value:null},view:{value:0},cut:{value:200},crossCut:{value:200},exposure:{value:1},shadow:{value:null},shadowPV:{value:new T.Matrix4()},streetPV:{value:new T.Matrix4()},streetDepth:{value:null},sun:{value:sun},fogColor:{value:rgb(.926,.867,.776)},edge:{value:0}}
+const matrices={mood:{value:0},radial:{value:0},ridge:{value:null},radiance:{value:null},view:{value:0},cut:{value:200},crossCut:{value:200},exposure:{value:1},shadow:{value:null},shadowPV:{value:new T.Matrix4()},streetPV:{value:new T.Matrix4()},streetDepth:{value:null},sun:{value:sun},fogColor:{value:rgb(.926,.867,.776)},edge:{value:0}}
 const VS=`
 uniform float radial;
 attribute vec4 tint;
+attribute vec3 localLamp;
+uniform float mood;
 varying vec3 vP,vN;
 varying vec2 vUv;
 varying vec4 vC;
@@ -68,6 +73,23 @@ void main(){
  vP=position;
  vN=normal;
  vC=vec4(tint.xyz*tint.xyz*4.67,tint.w*1.275);
+ if(mood>.5){
+   float a=floor(localLamp.x*.25)*(1./31.);a*=a;
+   vC.rgb*=mood>1.5?vec3(.145,.212,.418)+a*vec3(1.273,.874,.261):vec3(.755,.646,.684)+a*vec3(.415,.422,.265);
+   if(mood>1.5){
+     // The two emitter colours use root-compressed irradiance.
+     vec2 t=localLamp.yz*localLamp.yz*(8./65025.);
+     float court=smoothstep(23.23,23.988,position.z)*(1.-smoothstep(28.6,35.846,position.z))*(1.-smoothstep(5.7,9.184,abs(position.x-20.)));
+     float deep=(1.-smoothstep(4.25,6.903,position.y))*smoothstep(0.,.8,position.y)*court;
+     float soft=1.-.57*smoothstep(13.4,17.805,position.y);
+     float nearDoor=smoothstep(14.5,16.981,position.x)*(1.-smoothstep(23.5,26.695,position.x));
+     float bounce=deep*nearDoor*.664;
+     float west=.83+.261*smoothstep(19.,24.128,position.x);
+     float l=t.x*soft*(.911+.035*court),u=t.y*soft*west;
+     vC.b*=1.-.683*court*smoothstep(0.,1.,11.3*(t.x+t.y));
+     vC.rgb+=l*vec3(2.02,.793,.118)+u*vec3(1.93,1.597,.602)+bounce*vec3(1.48,.503,.036);
+   }
+ }
  vec4 eye=viewMatrix*vec4(position,1.);
  if(radial!=0.&&eye.z<-.1){
    vec2 p=eye.xy/eye.z;
@@ -103,6 +125,7 @@ const foliage=`
    amb*=.73+.27*lit;
    diff*=.13+.87*lit;
    vec3 shade=vec3(amb)+diff*vec3(1.149,.97,.71);
+   if(mood>.5)shade*=mood>1.5?vec3(.414,.49,.665):vec3(.971,.783,.644);
    vec3 col=leaf.rgb*vC.w*shade;
    vec3 dir=normalize(vP-cameraPosition);
    float range=length(vP.xz-vec2(11.,7.));
@@ -172,7 +195,8 @@ void main(){
  if(kind>.5&&kind<2.9)c=1.+(c-1.)*.24;
  c=1.+(c-1.)*variation;
  vec3 albedo=c*vC.w*baseColor*(kind>2.96?1.86:1.);
- vec3 light=vC.rgb*mix(.71,.477,view)+lit*vec3(2.01,1.56,1.11)+vec3(.033*metal);
+ if(mood>1.5)lit=0.;
+ vec3 light=vC.rgb*mix(.71,.477,view)+lit*(mood>.5?vec3(1.68,.82,.363):vec3(2.01,1.56,1.11))+vec3(.033*metal);
  #ifdef OPAL_GLASS
  light+=vec3(.038)+vec3(2.42,1.16,.407)*glow*exp(-115.*pow(abs(vUv.y-.135),2.));
  #else
@@ -186,6 +210,7 @@ void main(){
    float rim=(1.-side)*(1.-side);
    vec3 ray=reflect(-V,N);
    vec3 env=sampleRoom(vP,ray,clamp(4.75-3.65*metal,1.5,3.82));
+   if(mood>.5)env*=mood>1.5?vec3(.61,.545,.632):vec3(.943,.822,.758);
    if(abs(kind-2.94)<.002){
      float wick=exp(-22.*(vUv.y-.718)*(vUv.y-.718));
      energy=albedo*albedo*(.237+glow*(.51+3.16*wick))*(.41+.675*side)
@@ -334,9 +359,10 @@ void main(){
  if(cut<100.)sunD=mix(sunD,max(dot(n,normalize(vec3(.08,1.,.24))),0.),.38);
  vec3 ind=vC.rgb*mix(.743,.489,view);
  vec3 warm=vec3(1.,.774,.543);
+ if(mood>.5)warm=mood>1.5?vec3(0.):vec3(.834,.407,.18);
  vec3 key=warm*2.014;
  vec3 light=ind*vec3(.94,.955,1.04)+key*sunD;
- vec3 c=base*(light+vec3(glow));
+ vec3 c=base*(light+vec3(glow*(mood>1.5?1.14:1.)));
  float fres=pow(1.-clamp(dot(n,eye),0.,1.),4.);
  vec3 refl=reflect(-eye,n);
  vec3 halfV=normalize(sun+eye);
@@ -348,14 +374,20 @@ void main(){
  float overhead=smoothstep(-.43,.631,refl.y);
  vec3 roofLight=mix(vec3(.385,.316,.238),vec3(.497,.691,.974),overhead);
  float catchLight=(pow(spec,14.)*.098+pow(spec,59.)*.122)*vis;
+ if(mood>1.5){roofLight*=vec3(.18,.23,.367);catchLight=0.;}
+ else if(mood>.5){roofLight*=vec3(.902,.747,.7);catchLight*=.625;}
  float deposit=smoothstep(.976,1.253,sampleC.r);
  c=c*(.579+.233*overhead)+roofLight*(.267+.364*fres)*base+vec3(.967,.986,1.)*catchLight*mix(1.1,.723,deposit);
  #else
- if(metal>0.){
-  vec3 env=sampleRoom(vP,refl,clamp(4.387-3.989*metal+grit.r*.453,.35,4.1));
+ // The relief image follows the original full photographic coordinates.
+ // Its blue component distinguishes the gilded edges from painted faces.
+ float polishLevel=kind==3.125?mix(.063,metal,grit.b*.5+.5):metal;
+ if(polishLevel>0.){
+  vec3 env=sampleRoom(vP,refl,clamp(4.387-3.989*polishLevel+grit.r*.453,.35,4.1));
+  if(mood>.5)env*=mood>1.5?vec3(.61,.545,.632):vec3(.943,.822,.758);
   vec3 reflectance=mix(base,vec3(1.),.096+.61*fres);
   // Preserve broad bands and sharp glints in the hammered vessels.
-  vec3 luster=env*(.347+.891*metal*metal);
+  vec3 luster=env*(.347+.891*polishLevel*polishLevel);
   luster+=warm*(.391+.88*fres)*pow(spec,18.)*vis;
   luster+=warm*vis*(3.*pow(spec,96.)+2.*pow(spec,306.));
   // The spots over Calvary are smaller than one pixel of the
@@ -367,12 +399,12 @@ void main(){
     float first=clamp(dot(normalize(a-vP),refl),0.,1.);
     float second=clamp(dot(normalize(b-vP),refl),0.,1.);
     float third=clamp(dot(normalize(d-vP),refl),0.,1.);
-    float smoothness=clamp((metal-.068)*1.9,0.,1.);
+    float smoothness=clamp((polishLevel-.068)*1.9,0.,1.);
     vec3 rim=vec3(1.14,.992,.764)*pow(first,92.)*2.164+vec3(.953,1.062,1.123)*pow(second,43.)*1.63+vec3(2.12,1.625,.688)*pow(third,122.);
     // The narrow lamps around the two cruciform bays sit in deep
   // relief. Sharpen the loss of light at grazing occlusion, and
   // preserve bright specular streaks on the silver bowls.
-  float polish=clamp((metal-.51)*2.38,0.,1.);
+  float polish=clamp((polishLevel-.51)*2.38,0.,1.);
   float mask=clamp(dot(ind,vec3(.7,.86,.44)),0.,1.);
   vec3 dark=env*sqrt(max(vec3(.03),env*3.35));
   luster=mix(luster,min(vec3(8.),dark)*1.05,polish*.77);
@@ -393,8 +425,8 @@ void main(){
   }
   }
   vec3 aedicule=vP+vec3(${shrineWest},0.,0.);
-  if(metal>.441&&abs(aedicule.z)<1.761&&aedicule.y<4.52&&(aedicule.x>.035||aedicule.x<-.883&&aedicule.x> -3.03&&abs(aedicule.z)<1.174)&&aedicule.x<2.89){
-    float polish=smoothstep(.441,.875,metal);
+  if(polishLevel>.441&&abs(aedicule.z)<1.761&&aedicule.y<4.52&&(aedicule.x>.035||aedicule.x<-.883&&aedicule.x> -3.03&&abs(aedicule.z)<1.174)&&aedicule.x<2.89){
+    float polish=smoothstep(.441,.875,polishLevel);
     float openLight=clamp(dot(ind,vec3(.67,.726,.25)),0.,1.);
     vec3 contrasted=env*min(vec3(2.014),.146+1.286*env);
     vec3 lamp=aedicule.x>.035?chapelGleam(aedicule,refl):burialGleam(aedicule,refl);
@@ -403,12 +435,12 @@ void main(){
       // The annealed silver is duller than the vase on the shelf.
       // Diffuse the reflection and keep its narrow highlights.
       vec3 satin=sampleRoom(vP,refl,2.513);
-      float frost=smoothstep(.23,.907,metal)*.263;
+      float frost=smoothstep(.23,.907,polishLevel)*.263;
       luster=mix(luster,.024+.821*satin+.161*lamp,frost);
     }
     c*=1.-.687*polish;
   }
-  c=mix(c,c*.25+reflectance*luster*(.37+1.117*metal),metal);
+  c=mix(c,c*.25+reflectance*luster*(.37+1.117*polishLevel),polishLevel);
  }
  #endif
  if(kind==2.94){
@@ -496,6 +528,7 @@ void main(){
  #endif
  if(kind==1.0||kind==3.05){
    vec3 env=sampleRoom(vP,refl,3.68);
+   if(mood>.5)env*=mood>1.5?vec3(.61,.545,.632):vec3(.943,.822,.758);
    float gloss=.038+.437*fres;
    if(vP.y>4.603&&vP.y<4.701&&n.y>.84&&vP.z>11.581&&vP.z<21.582&&vP.x>26.211&&vP.x<37.569){
      float g=clamp(.492*grit.b+.035*grit.r,-.233,.261);
@@ -514,7 +547,7 @@ void main(){
    c=crossCut<100.?mix(face,c,.22):vec3(.127,.082,.052);
  }
  if(view>.1&&cut>100.&&length(cameraPosition.xz)<17.8&&cameraPosition.y<33.91){
-   c+=vec3(1.,.863,.635)*inscatter(-eye,d);
+   if(mood<1.5)c+=(mood>.5?vec3(.719,.391,.215):vec3(1.,.863,.635))*inscatter(-eye,d);
  }
  // The vault beyond the sunlit parvis looks dark until the eye enters.
  c*=throughOpening(cameraPosition,vP,view,cut);
@@ -529,9 +562,9 @@ void main(){
  }
  float aerial=clamp(view,0.,1.);
  if(edge<.5){
-  col=mix(col,horizonColor(-eye),hz*.085*(1.-aerial));
+  col=mix(col,tintAir(horizonColor(-eye),-eye),hz*.085*(1.-aerial));
  }
- col=mix(col,vec3(.817,.838,.889),aerial*smoothstep(18.,111.,d)*.22);
+ col=mix(col,tintAir(vec3(.817,.838,.889),-eye),aerial*smoothstep(18.,111.,d)*.22);
  #ifdef GLAZING
  vec3 glaze=film(sampleRoom(vP,refl,1.256)*exposure);
  gl_FragColor=vec4(mix(vec3(.67,.779,.808),glaze,.75),clamp(.105+.567*fres,.1,.62));
@@ -541,7 +574,7 @@ void main(){
 }`
 function shader(m,edge,initial){
  let {rgb:albedo,texture:id,metal=0,glow=0,art=false}=m
- let kind=m.cup?2.94:m.sheet?2.61:m.plant?4:id==='marble'?1:id==='wood'?2:art?(m.stone?3.05:3):id==='metal'||id==='bronzed'?2.8:0
+ let kind=m.cup?2.94:m.sheet?2.61:m.plant?4:id==='marble'?1:id==='wood'?2:art?(m.relief?3.125:m.stone?3.05:3):id==='metal'||id==='bronzed'?2.8:0
  let key=m.chart||(id==='plain'?'grain':id)
  let ps=def[key],amp=1
  if(id==='metal')amp=.64
@@ -549,8 +582,8 @@ function shader(m,edge,initial){
  if(kind==1)amp=.4
  if(m.matte)amp=m.matte
  let color=ps?ps.slice(0,3).map(v=>255/v):[1,1,1]
- let tex=initial(key,kind<3),nTex=initial(kind>=3?'grainN':key+'N',true)
- let vars={baseColor:V(...albedo),mult:V(...color),kind,variation:m.variation??1,bump:ps?ps[3]*amp:.04,glow,metal,edge}
+ let tex=initial(key,kind<3),nTex=initial(m.relief?key+'N':kind>=3?'grainN':key+'N',!m.relief)
+ let vars={baseColor:V(...albedo),mult:V(...color),kind,variation:m.variation??1,bump:m.relief||(ps?ps[3]*amp:.04),glow,metal,edge}
  const uniforms={...matrices,img:tex,detail:nTex,...(m.mosaic?{mosaicSize:{value:new T.Vector2(...m.mosaic)}}:{}),...Object.fromEntries(Object.entries(vars).map(([k,v])=>[k,{value:v}]))}
  return [FS,FSLow,FS,FSLow].map((fs,i)=>new T.ShaderMaterial({vertexShader:VS,fragmentShader:m.plant?FSPlant:fs,side:T.DoubleSide,uniforms,transparent:!!m.clear,depthWrite:!m.clear,forceSinglePass:true,defines:{...(m.tessera?{TESSERA:1}:{}),...(m.mosaic?{MOSAIC:1}:{}),...(m.opalglass?{OPAL_GLASS:1}:{}),...(m.clear?{GLAZING:1}:{}),...(i>=2?{SECTION:1}:{}),...(m.sheet?{WROUGHT:1}:{})}}))
 }
@@ -560,8 +593,11 @@ export function visibility(p,inside,open){
  if(!inside)return 0
  const {x,y,z}=p
  if(y>8&&x<13&&z<16&&x>0&&z>0)return 5
+ if(inPassage(x,y,z))return 17
+ if(inWestern(x,y,z))return 18
  if(x>54&&y>3.5)return 13
  if(x>47.2&&Math.abs(z-5.962)<2.365&&x<61.674)return 10
+ if(x>77.51&&z<5.437&&y<1.047)return 16
  if(x>77.593||x>68.4&&z>8.712&&y< -4.11)return 12
  if(x>54.5)return 11
  if(z>23.04)return 1
@@ -592,7 +628,7 @@ function indicesFor(mesh,zone){
  }
  return mesh.cache[zone]=new T.BufferAttribute(indices,1)
 }
-async function unpack(path){
+export async function unpack(path){
  const packed=await bytes(path)
  if(path.endsWith('stone.bin'))performance.mark('geometry-received')
  if(packed[0]!==31||packed[1]!==139)return packed
@@ -668,6 +704,7 @@ async function loadModel(scene,progress){
    const entry=details[k],{area,part,m,packet}=entry
    const id=m+(area==='saviour'?'!':part==='context'?'~':'')
    const shaders=mats[id]??=shader(textures[m],area==='saviour'?2:+(part==='context'),initial)
+   for(const material of shaders)material.defaultAttributeValues.localLamp=[0,0,0]
    const {packed,index}=firstLevel(entry,body)
    let g=surface(entry,packed,index)
    let mesh=new T.Mesh(g,shaders[0])
@@ -712,7 +749,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
    probe=document.createElement('canvas').getContext('webgl2',{powerPreference:'high-performance'})
  }catch{}
  const id=probe?.getExtension('WEBGL_debug_renderer_info')
- const software=!probe||!!id&&emulated(probe.getParameter(id.UNMASKED_RENDERER_WEBGL))
+ const software=!probe||!!id&&emulated(probe.getParameter(id.UNMASKED_RENDERER_WEBGL))||slowCanvas(probe,portableOnly)
  // Software WebGL can block input for minutes compiling and drawing fine
  // surfaces during streaming. Use the dedicated CPU rasterizer for the
  // entire visit on these devices, including the highest-detail setting.
@@ -760,7 +797,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
   for(let m of scene.children)if(!m.shaders){restore.push([m,m.visible]);m.visible=false}
   for(let m of objects){
    const {part,area,m:id}=m.userData
-   m.visible=(part!=='furnish'||area==='edicule'||area==='chamber')&&area!=='helena'&&!texturesExcluded.includes(id)
+   m.visible=(part!=='furnish'||area==='edicule'||area==='chamber')&&area!=='helena'&&area!=='vartan'&&!texturesExcluded.includes(id)
    const {kind,img}=m.shaders[0].uniforms
    if(kind.value>3.5){
      if(!m.leafDepth)m.leafDepth=new T.MeshBasicMaterial({side:T.DoubleSide,map:img.value,alphaTest:.44,colorWrite:false})
@@ -786,7 +823,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
  matrices.radiance.value=await roomPromise
  matrices.ridge.value=await ridgePromise
  const clouds=await skyPromise
- let sky=createSky(scene,clouds,matrices.ridge.value),halo=createGlows(scene,glows)
+ let sky=createSky(scene,clouds,matrices.ridge.value),halo=createGlows(scene,glows,matrices.mood)
  const cuts=createCuts(scene,sections)
  let portable,layer
  if(software&&!print){
@@ -798,6 +835,58 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
      canvas.after(layer)
     }
   }catch(e){if(fallback)throw e;else console.warn(e.message)}
+ }
+ // Load the extra lighting only on request. The byte includes a three-ray
+ // visibility value for the lower sun and the local-light share for the
+ // hardware and portable paths. Keep the original midday shadow bit.
+ let lightingData,waitingLight
+ function relight(mesh,g){
+   if(!lightingData||!g||g.userData.hasLight)return
+   const count=g.attributes.position.count
+   const start=g===mesh.coarse?mesh.localCoarse:mesh.localFine
+   const values=lightingData.subarray(start,start+count)
+   const normals=g.attributes.normal
+   if(normals.isInterleavedBufferAttribute&&normals.data.stride===4){
+     const bytes=normals.data.array
+     for(let i=0,j=3;i<count;i++,j+=4)bytes[j]=(bytes[j]&1)|(values[i]<<1)
+   }
+   const extra=g===mesh.coarse?mesh.courtCoarse:mesh.courtFine
+   if(extra){
+     const pools=g.userData.parvis=lightingData.subarray(extra,extra+2*count)
+     if(renderer){
+       const rgb=new Uint8Array(3*count)
+       for(let i=0;i<count;i++){
+         rgb[3*i]=values[i];rgb[3*i+1]=pools[2*i];rgb[3*i+2]=pools[2*i+1]
+       }
+       g.setAttribute('localLamp',new T.BufferAttribute(rgb,3))
+     }
+   }else if(renderer)g.setAttribute('localLamp',new T.BufferAttribute(values,1))
+   g.userData.hasLight=true
+ }
+ async function lightFields(){
+   if(lightingData)return
+   if(waitingLight)return waitingLight
+   waitingLight=unpack('data/rt/lighting.bin').then(data=>{
+     if(data[0]!==86||data[1]!==76||data[2]!==84||data[3]!==50)throw Error('Unknown lighting edition')
+     let offset=4
+     for(const mesh of objects){
+       const {initial,count}=mesh.entry
+       const court=data[offset++]
+       if(court!==0&&court!==1)throw Error('Unknown lighting layout')
+       mesh.localCoarse=offset
+       offset+=initial
+       mesh.localFine=count===initial?mesh.localCoarse:offset
+       if(count!==initial)offset+=count
+       mesh.courtCoarse=court?offset:0
+       if(court)offset+=initial*2
+       mesh.courtFine=court?(count===initial?mesh.courtCoarse:offset):0
+       if(court&&count!==initial)offset+=count*2
+     }
+     if(offset!==data.length)throw Error('This lighting file needs the matching model.')
+     lightingData=data
+     for(const m of objects){relight(m,m.coarse);relight(m,m.fine)}
+   })
+   try{await waitingLight}finally{waitingLight=null}
  }
  // Keep the complete motion meshes resident. A fine mesh is attached once
  // its entire packet has decoded. Coarse and fine motion indices use
@@ -815,7 +904,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
      if(performance.now()-last>12){await pause();last=performance.now()}
    }
    for(const [m,g,moving] of staged){
-     m.fine=g;m.high=g.index;m.moving=moving
+     m.fine=g;m.high=g.index;m.moving=moving;relight(m,g)
      if(!mobile||prefetch)m.packed=null
    }
    if(!software)shadowsReady=false
@@ -896,8 +985,22 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
  performance.mark('renderer-ready')
  progress(.95)
  const liveCamera=camera
- function render({cut=200,walk=0,exposure=1,fast=false,context=true,cpu=false,scale=1,captureCamera=null,onlyShrine=false,uncapped=false,cleared=false,roomsOnly=false,crossCut=200,enhanced=false}={}){
+ function render({mood=0,cut=200,walk=0,exposure=1,fast=false,context=true,cpu=false,scale=1,captureCamera=null,onlyShrine=false,uncapped=false,cleared=false,roomsOnly=false,crossCut=200,enhanced=false}={}){
   const camera=captureCamera||liveCamera,pos=camera.position
+  if(!lightingData)mood=0
+  const low=mood===1
+  if((matrices.mood.value===1)!==low){
+    if(low)sun.set(-.91,.31,.41).normalize()
+    else sun.set(-.54,.855,.63).normalize()
+    cam.position.copy(sun).multiplyScalar(129).add(origin)
+    cam.lookAt(origin);cam.updateMatrixWorld()
+    matrices.shadowPV.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)
+    streetCam.position.copy(sun).multiplyScalar(369).add(target)
+    streetCam.lookAt(target);streetCam.updateMatrixWorld()
+    matrices.streetPV.value.multiplyMatrices(streetCam.projectionMatrix,streetCam.matrixWorldInverse)
+    shadowsReady=false
+  }
+  sky.material.uniforms.mood.value=matrices.mood.value=mood
   const open=cut<100
   const exterior=!walk&&!open&&pos.distanceTo(V(14,8,6))>40
   const stage=open?2:0
@@ -931,17 +1034,26 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
    if(onlyShrine&&(part==='apron'||area!=='chamber'&&area!=='edicule'))continue
    if(part=='context'&&(!context||open))continue
    if(area==='redeemer'&&Math.hypot(pos.x-68.711,pos.z-82.08)<20.5)continue
-   if(open&&cut<-.5&&area!=='helena'&&area!=='east')continue
-   if(exterior&&(part=='furnish'||part==='portable'||part==='packing'||part==='apron'||area=='helena'))continue
+   if(open&&cut<-.5&&area!=='helena'&&area!=='vartan'&&area!=='east')continue
+   if(exterior&&(part=='furnish'||part==='portable'||part==='packing'||part==='apron'||area=='helena'||area=='vartan'))continue
    if(terrace){
-    if(part==='furnish'||part==='portable'||part==='packing'||part==='apron'||bb.max.y<3.125&&area!=='helena')continue
+    if(part==='furnish'&&area!=='passage'||part==='portable'||part==='packing'||part==='apron'||bb.max.y<3.125&&area!=='helena'&&area!=='vartan')continue
+   }else if(walk&&region===18){
+    if(!['westgroup','chapels','facade','court','grounds','tower','abutments','precinct','passage','calvary','south','stone'].includes(area)&&part!=='context')continue
+    if(bb.distanceToPoint(pos)>59||part==='context'&&pos.x<10.5)continue
+   }else if(walk&&region===17){
+    if(!['passage','chapels','facade','court','grounds','tower','precinct','abutments','cloister','calvary','east','south','stone'].includes(area)&&part!=='context')continue
+    if(bb.distanceToPoint(pos)>64||part==='context'&&pos.x>35&&pos.x<52)continue
+    if(pos.x>43&&['tower','stone','calvary','south','court','facade'].includes(area))continue
+    if(pos.x<40&&['east','cloister'].includes(area))continue
    }else if(walk){
+    if(area==='westgroup'&&(pos.z<20.9||pos.x>29.4))continue
     let deep=pos.x>54.41
-    if(deep&&!['helena','east','cloister'].includes(area))continue
+    if(deep&&!['helena','vartan','east','cloister'].includes(area))continue
     if(!deep){
-     if(pos.x<27&&['helena','cloister'].includes(area))continue
+     if(pos.x<27&&['helena','vartan','cloister'].includes(area))continue
      if(pos.z<0&&['chapels','tower'].includes(area))continue
-     if(pos.z>25&&!['facade','court','tower','chapels','stone','south','cath','grounds','calvary','rotunda'].includes(area)&&part!=='context')continue
+     if(pos.z>25&&!['facade','court','tower','chapels','stone','south','cath','grounds','calvary','rotunda','passage','westgroup'].includes(area)&&part!=='context')continue
      if(part=='context'&&(pos.z<18||area=='skyline'||area=='saviour'))continue
      if(bb.distanceToPoint(pos)>57)continue
     }
@@ -953,7 +1065,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
    m.renderOrder=(part=='context'?2000:0)+Math.round(bb.distanceToPoint(pos)*2)
   }
   if(portable&&(fast||fallback||cpu)){
-   let info=portable.draw(camera,cut,terrace?0:walk,exposure,fast,scale,caps,sky.visible,crossCut)
+   let info=portable.draw(camera,cut,terrace?0:walk,exposure,fast,scale,caps,sky.visible,crossCut,mood)
    layer.style.display='block'
    if(!fallback)canvas.style.opacity=0
    return info
@@ -963,6 +1075,6 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
   renderer.render(scene,camera)
   return renderer.info.render
  }
- return {camera,renderer,scene,render,resize,castShadows,glows,objects,T,software,portable,cuts,stream,
+ return {lightFields,get readyLight(){return !!lightingData},camera,renderer,scene,render,resize,castShadows,glows,objects,T,software,portable,cuts,stream,
    prepare({cut,walk}){stream.priority(camera.position,visibility(camera.position,walk,cut<100),cut)}}
 }

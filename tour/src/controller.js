@@ -1,12 +1,20 @@
 import {shrineWest,inShrine} from '../model/measures.mjs'
 import {PerspectiveCamera,Vector3} from 'three'
-import {createWorld,resource,V} from './engine.js'
+import {createWorld,resource,V,visibility} from './engine.js'
 import {pose,frameIntro,station,stopView,exposure,cloneView,locate,setCamera,project,deg,rad,trueNorth,wrap,guidedPath,interpolate,sectionView,sectionLevel,cuts,exteriorView,landmarks,portrait,opening,upright} from './studio.js'
 import {eyeAt,clamp,ease,lerp,moveFeet,levelName} from './navigation.mjs'
+import {inPassage} from './passage.mjs'
+import {inWestern} from './western.mjs'
+import {westernStops} from './westernGuide.mjs'
+import {chapelUV} from '../model/westernFrame.mjs'
+import {passageStops} from './passageGuide.mjs'
+import {vartanStops} from './vartanGuide.mjs'
+import {trench,vy} from '../model/vartanFrame.mjs'
 import {byId} from './stops.mjs'
 import {icon} from './icons.js'
 import {createRuler} from './ruler.js'
 import {createMarker} from './details.js'
+import {idleFrames} from './refine.js'
 import {phoneLayout} from './framing.js'
 const {cos,sin,min,max,pow,abs,exp,hypot,PI,tan,sqrt,round}=Math
 const $=s=>document.querySelector(s)
@@ -60,7 +68,9 @@ export function createController(settings,hooks){
  const walking=()=>state.mode==='interior'
  const section=()=>state.mode==='section'
  const inFrame=()=>state.id&&station(state.id)?.type==='orbit'&&!section()
+ const onFlight=()=>inFrame()&&station(state.id)?.flight
  const markerData={
+   ...Object.fromEntries([...vartanStops,...passageStops,...westernStops].map(s=>[s.id,s.focus.slice()])), 
    'arch-bays':[5.019,4.684,8.769],'pier-cross':[-7.303,.803,-7.261],'leaf-capital':[-7.602,5.817,-7.201],'twin-shafts':[5.059,3.832,-9.119],
    'above-edicule':[9.196,10.424,6.787],'gallery-vault':[3.859,10.624,10.629],
    courtyard:[17.93,1.28,32.1],portals:[21.871,3.84,24.65],'west-leaf':[16.271,1.044,22.33],ladder:[22.536,11.46,24.469],
@@ -87,11 +97,62 @@ export function createController(settings,hooks){
  }
  for(let k of ['tomb','edicule','chapel-of-the-angel','coptic-chapel'])markerData[k]=inShrine(markerData[k])
  const internal=Object.entries(markerData).map(([key,p])=>[key,byId[key].title,p])
+ // The full opening still uses the same lens and pixel proportions
+ // as its small first frame. Never let a completed download replace
+ // a guided stop or the other orientation after a resize.
+ let arrival,arrivalId=0
+ const fullCovers=new Set()
+ function loadFrame(key,url){
+   const ticket=++arrivalId
+   const live=()=>ticket===arrivalId&&img.dataset.view===key
+   const fail=()=>{
+     if(!live())return
+     cover.hidden=true
+     if(world)draw(false,false,true)
+   }
+   img.onload=null
+   img.onerror=fail
+   delete img.dataset.arrival
+   img.dataset.view=key
+   const isCover=key==='intro'||key==='upright'
+   if(!isCover||window.book||window.LOCAL||fullCovers.has(key)){
+     img.src=url
+     return
+   }
+   img.onerror=()=>{
+     if(!live())return
+     img.onerror=fail
+     img.onload=null
+     img.src=url
+   }
+   img.onload=()=>{
+     if(!live())return
+     img.onload=null
+     img.onerror=fail
+     if(navigator.connection?.saveData)return
+     requestAnimationFrame(()=>requestAnimationFrame(async()=>{
+       if(!live()||cover.hidden)return
+       const high=arrival=new Image()
+       high.decoding='async'
+       high.fetchPriority='low'
+       high.src=url
+       try{
+         await high.decode()
+         if(!live()||arrival!==high)return
+         fullCovers.add(key)
+         img.src=url
+         img.dataset.arrival='full'
+       }catch{/* Keep the available image if the larger file fails. */}
+       finally{if(arrival===high)arrival=null}
+     }))
+   }
+   img.src=resource('data/arrival-'+(key==='intro'?'jerusalem':'vertical')+'.webp')
+   img.dataset.arrival='preview'
+ }
  function staticFrame(key,adjust=true){
    if(!key){cover.hidden=true;return}
    const url=resource('data/'+(key==='intro'?'jerusalem':key==='upright'?'vertical':'views/'+key)+'.webp')
-   img.onerror=()=>{cover.hidden=true;if(world)draw(false,false,true)}
-   if(img.dataset.view!==key){img.src=url;img.dataset.view=key}
+   if(img.dataset.view!==key)loadFrame(key,url)
    const a=innerWidth/innerHeight
    const intro=key==='intro'?opening:key==='upright'?upright:null
    let base=intro?.frame??station(key)?.fov??v.fov,ratio=intro?.ratio??1.5
@@ -153,7 +214,7 @@ export function createController(settings,hooks){
     ['chapel-of-the-angel','Chapel of the Angel',[1.604,min(1.106,state.cut-.07),-.303],0],
     ['edicule','Shrine entrance',[4.369,min(1.108,state.cut-.07),.001],0]
    ].map(([id,title,p,n])=>[id,title,inShrine(p),n])
-   const set=state.level==='balcony'?'above-edicule gallery-vault edicule rotunda':state.level==='terrace'?'deir-es-sultan roof-light cloister north-gate cistern monastery-bells':state.cut< -5.83?'finding-of-the-cross three-nails':state.cut<-.49?'eastern-stair incised-crosses saint-helena khachkar floor-mosaic north-altar grotto-stair finding-of-the-cross':
+   const set=state.level==='western'?'greek-door saint-john forty-martyrs well saint-james james-back james-cloth':state.level==='passage'?(state.cut<3.51?'michael-door saint-michael screen-crosses chapel-stair':'michael-door saint-michael chapel-stair cross-in-stone four-creatures queen-of-sheba carved-chair monastery-door'):state.level==='vartan'?'saint-vartan vartan-altar ship-stone cellar-stair masons-marks':state.level==='quarry'?'quarry-floor wall-two':state.level==='balcony'?'above-edicule gallery-vault edicule rotunda':state.level==='terrace'?'deir-es-sultan roof-light cloister north-gate cistern monastery-bells':state.cut< -5.83?'finding-of-the-cross three-nails':state.cut<-.49?'eastern-stair incised-crosses saint-helena khachkar floor-mosaic north-altar vartan-gate grotto-stair finding-of-the-cross':
      state.cut<5.22?'courtyard stone-of-unction holy-women chapel-of-adam rotunda edicule coptic-chapel catholicon apparition magdalene arches-of-the-virgin north-aisle chapel-of-the-bonds prison-of-christ eastern-stair division derision longinus syriac-chapel rock-tomb panachranta iconostasis':
      state.cut<11?'calvary nailing stone-of-unction rotunda edicule catholicon eastern-stair apparition':
         'roofscape courtyard calvary rotunda catholicon eastern-stair saint-helena'
@@ -177,7 +238,39 @@ export function createController(settings,hooks){
    }
    if(y>5.39&&y<5.733&&x>35.253&&x<35.998&&abs(z-14.205)<.333)return k==='calvary'
    let d=v.eye.distanceTo(V(...p))
-   if(d<1.27)return false
+   if(inWestern(x,y,z)){
+     if(!byId[k]?.western||d<.84)return false
+     const [u,w]=chapelUV(x,z)
+     if(w<31.038)return ['forty-martyrs','forty-caskets','tower-stair'].includes(k)
+     if(u<2.53&&w>36.26)return ['james-back','james-cloth'].includes(k)&&d<5.78
+     if(w>40.237)return k==='james-door'&&w<43.87||['saint-james','james-lights','james-chair','james-back','james-pulpit','james-screen'].includes(k)&&d<7.62
+     if(k==='greek-door')return u>8.85&&w<32.576
+     if(k==='well'||k==='james-door'||k==='stone-basin')return d<6.17
+     if(k==='john-vault'||k==='john-lamp')return d<7.53
+     return u<8.634?k==='saint-john':k==='john-icons'&&d<5.73
+   }
+   if(byId[k]?.western)return k==='greek-door'&&x>12.285&&z>25.854&&y<3.41&&d<14.371
+   if(inPassage(x,y,z)){
+     if(!byId[k]?.passage)return false
+     if(k==='cross-in-stone')return d>.591&&d<3.617
+     if(k==='michael-door')return x<36.572&&d>1.474
+     if(k==='michael-vault')return x<38.689&&z>23.806
+     if(k==='four-creatures')return x>40.638&&z<21.657&&d<11.48
+     if(k==='screen-crosses'&&x<35.027)return false
+     if(k==='saint-michael'&&x>=35.027)return false
+     return d>1.241&&d<(k==='chapel-stair'?7.46:6.607)
+   }
+   if(byId[k]?.passage)return k==='michael-door'?x<31.402&&z>25.28&&d<14.367:k==='monastery-door'&&x>54&&y>3.5&&d<11.467
+   if(k==='vartan-gate')return x>64.25&&x<73.454&&y< -1.9&&z<3.614&&z>-.68&&d>1.39
+   if(trench(x,z)&&y<1.05){
+     if(!byId[k]?.excavation)return false
+     if(y<vy-.53)return k===(x<86.03?'quarry-floor':'wall-two')&&d>1.52
+     if(k==='ship-inscription')return d>=.93&&d<2.15
+     if(k==='ship-stone')return d>=2.15&&d<6.77
+     if(k==='saint-vartan')return false
+     return byId[k].level==='vartan'&&d>=1.311&&d<7.71
+   }
+   if(byId[k]?.excavation||d<1.27)return false
    if(x>54&&y>3.5){
      if(k==='monastery-bells')return z>9.35&&d<28
      if(k==='cistern')return z>3.119&&d<17
@@ -285,7 +378,7 @@ export function createController(settings,hooks){
       if(id==='north-roofs'&&(z> -12||x< -45||x>88))continue
       if(id==='catholicon-dome'&&x< -20&&v.pitch<.41)continue
       if(id==='rotunda'&&x>60&&v.pitch<.2)continue
-      if(inFrame()&&state.id==='ladder')continue
+      if(inFrame()&&(state.id==='ladder'||station(state.id)?.flight&&state.id!=='bell'))continue
     }
     let [x,y,d]=project(cam,p)
     if(d>1||d<0||x<24||x>w-28||y<(w<=720&&portrait()?140:86)||y>h-62||blocked(x,y))continue
@@ -303,11 +396,77 @@ export function createController(settings,hooks){
    const html=result.join('')
    if(html!==marks.dataset.last){marks.innerHTML=html;marks.dataset.last=html}
  }
+ const refinement=idleFrames(settings,{
+   notify:hooks.notify,
+   restore(){if(world&&!locked&&!moving&&!ruler.active&&!observer)draw(false,true)}
+ })
+ // Use an unshifted lens for the light study and its registered
+ // comparison. Returning to the guide restores the margins for captions.
+ // Visiting a stored comparison or an address may happen before
+ // the model is ready. One lighting request belongs to the whole visit.
+ let pendingLight=null
+ function cancelLight(){pendingLight=null}
+ async function openLight(choice){
+   if(!choice||body.classList.contains('static')||![0,1,2].includes(choice.mood)||!Number.isFinite(choice.adjust)||Math.abs(choice.adjust)>1.5)return
+   if(settings.mood===choice.mood&&settings.adjust===choice.adjust){cancelLight();return}
+   pendingLight=choice
+   if(!world)return
+   try{
+     if(choice.mood&&!world.readyLight){
+       hooks.notify('Opening the lighting for this view…',2600)
+       await world.lightFields()
+     }
+     if(pendingLight!==choice)return
+     settings.mood=choice.mood
+     settings.adjust=choice.adjust
+     pendingLight=null
+     const used=!!(settings.mood||settings.adjust)
+     $('#tools [data-go="lighting"]')?.classList.toggle('light-set',used)
+     // During a movement the next frame will use the changed lighting.
+     if(!locked&&!moving&&!body.classList.contains('raw'))draw(false,true)
+   }catch{
+     if(pendingLight!==choice)return
+     pendingLight=null
+     hooks.lightingChanged()
+     hooks.notify('The requested lighting could not be loaded. The tour is still available.',4600)
+   }
+ }
+ let observer
+ function studyFrames(update){
+   refinement.reset()
+   observer=update
+   if(world)draw(false,false,true)
+   return ()=>{
+     if(observer!==update)return
+     observer=null
+     if(world)draw(false,true)
+   }
+ }
+ function lightingView(flags){
+   const canvas=world.portable?.canvas
+   const source=canvas&&canvas.style.display!=='none'?canvas:world.renderer?.domElement
+   if(!source)return
+   const {walk,cut,context,onlyShrine=false,cleared=false,crossCut=200}=flags
+   const name=state.id?station(state.id).title:section()?cuts[state.level]?.title||'Cutaway':'Church of the Holy Sepulchre'
+   const spec={eye:cam.position.toArray(),quat:cam.quaternion.toArray(),near:cam.near,far:cam.far,
+    fov:cam.fov,region:visibility(cam.position,walk,cut<100),walk,cut,context,onlyShrine,cleared,crossCut,
+    ev:exposure(v,walk,state.cut),mood:flags.mood,adjust:settings.adjust,aspect:cam.aspect,
+    name,id:state.id||(section()?'section-'+state.level:state.intro?'overview':'exterior')}
+   if(observer)observer({source,spec})
+   else{
+     const p=cam.projectionMatrix.elements
+     spec.offset=[p[8],p[9]]
+     spec.overlay=true
+     refinement.queue(spec)
+   }
+ }
  function draw(fast=false,rest=false,force=false){
    if(!world||body.classList.contains('raw'))return
-   setCamera(cam,v)
-   if(ruler.active)force=true
-   if(!ruler.active&&!state.intro&&!section())layout.applyCamera(cam,v,state.id,state.exact&&!locked)
+   setCamera(cam,observer?{...v,shift:0,lift:0}:v)
+   const refine=refinement.active()
+   if(fast||ruler.active||observer)refinement.reset()
+   if(ruler.active||observer||refine||settings.mood||settings.adjust)force=true
+   if(!ruler.active&&!observer&&!state.intro&&!section())layout.applyCamera(cam,v,state.id,state.exact&&!locked)
    world.stream.detail(settings.quality)
    let still=stillKey(),walk=+walking(),cpu=world.software&&!!world.portable&&(!world.renderer||settings.quality!=='full')
    if(!force&&!fast&&rest&&still&&settings.context&&displayStill(still)){
@@ -320,7 +479,7 @@ export function createController(settings,hooks){
    let scale=settings.quality==='eco'?.69:1
    if(fast&&!world.software)scale*=settings.quality==='full'?.92:.719
    if(scale!==activeScale){world.resize(scale);activeScale=scale}
-   let flags={cut:state.cut,walk,fast,exposure:exposure(v,walk,state.cut),cpu,scale,context:settings.context,
+   let flags={cut:state.cut,walk,fast,mood:settings.mood,exposure:exposure(v,walk,state.cut)*Math.pow(2,settings.adjust),cpu,scale,context:settings.context,
      enhanced:settings.quality==='full'||settings.quality==='auto'&&!world.software}
    if(section()&&state.level==='edicule'){
      flags.onlyShrine=true
@@ -328,6 +487,7 @@ export function createController(settings,hooks){
      if(state.lengthwise){flags.cut=50;flags.crossCut=state.depth}
    }
    world.render(flags)
+   if(!fast&&(observer||refine&&!ruler.active&&!moving))lightingView(flags)
    if(ruler.active)ruler.show()
    cover.hidden=true
    if(fast){marks.hidden=true;updateCompass()}else mark(true)
@@ -341,6 +501,7 @@ export function createController(settings,hooks){
    },delay??(world?.software?210:145))
  }
  function dirty(){
+  refinement.reset()
   if(!world)return
   marker.hide()
   moving=true;clearTimeout(finalTimer);marks.hidden=true
@@ -360,7 +521,7 @@ export function createController(settings,hooks){
     let pitch=on('KeyE')-on('KeyQ')
     if(walking()){
       let n=max(1,hypot(fw,right))
-      const pace=v.eye.x+shrineWest<5.76&&v.eye.x+shrineWest>-3.6&&abs(v.eye.z)<2.32?.94:2.38
+      const pace=trench(v.eye.x,v.eye.z)&&v.eye.y<1.05?(v.eye.y<vy-.53?.54:1.223):v.eye.x+shrineWest<5.76&&v.eye.x+shrineWest>-3.6&&abs(v.eye.z)<2.32?.94:2.38
       let d=pace*dt*(on('ShiftLeft')||on('ShiftRight')?1.65:1)/n
       if(fw||right){
        let ok=moveFeet(v.eye,(right*cos(v.yaw)-fw*sin(v.yaw))*d,(-right*sin(v.yaw)-fw*cos(v.yaw))*d,settings.height)
@@ -376,13 +537,13 @@ export function createController(settings,hooks){
     if(!stick[0]&&!stick[1]&&(!held.size||[...held].every(k=>k.startsWith('Shift'))))marching=false
   }
   if(turn[0]||turn[1]){
-   let speed=walking()?clamp(v.fov*rad/innerHeight,.00085,.00345):3.61/(innerWidth+innerHeight*.51)
-   if(!walking())speed=max(.002,min(.006,speed*1.6))
-   v.yaw+=turn[0]*speed*(walking()?1:-1);v.pitch+=turn[1]*speed*(walking()?-1:1)
+   let speed=walking()||onFlight()?clamp(v.fov*rad/innerHeight,.00085,.00345):3.61/(innerWidth+innerHeight*.51)
+   if(!walking()&&!onFlight())speed=max(.002,min(.006,speed*1.6))
+   v.yaw+=turn[0]*speed*(walking()||onFlight()?1:-1);v.pitch+=turn[1]*speed*(walking()||onFlight()?-1:1)
    turn=[0,0];didChange=true
   }
   if(pan[0]||pan[1]){
-   if(!walking()){
+   if(!walking()&&!onFlight()){
     const s=2*tan(v.fov*rad/2)*v.range/innerHeight
     v.focus.addScaledVector(V(cos(v.yaw),0,-sin(v.yaw)),-pan[0]*s)
     v.focus.addScaledVector(V(sin(v.yaw)*sin(v.pitch),-cos(v.pitch),cos(v.yaw)*sin(v.pitch)),-pan[1]*s)
@@ -390,7 +551,8 @@ export function createController(settings,hooks){
    pan=[0,0];didChange=true
   }
   if(scroll){
-    if(walking())v.fov=clamp(v.fov*exp(scroll),22,103)
+    if(walking())v.fov=clamp(v.fov*exp(scroll),id==='masons-marks'?9:22,103)
+    else if(onFlight())v.fov=clamp(v.fov*exp(scroll),9,106)
     else if(inFrame()&&['ladder','bell','lead-roofs','cupola'].includes(id))v.fov=clamp(v.fov*exp(scroll),14,88)
     else{v.range*=exp(scroll);if(!section()&&v.range<55){v.fov=clamp(v.fov*exp(scroll*.5),15,63)}}
     scroll=0;didChange=true
@@ -401,7 +563,7 @@ export function createController(settings,hooks){
       state.intro=false;updateUi()
     }
     if(state.exact&&didChange){state.exact=false;hooks.moved()}
-    locate(v,walking());draw(true)
+    locate(v,walking()||onFlight());draw(true)
     if(walking())hooks.place(levelName(v.eye.x,v.eye.y,v.eye.z))
   }
   if(marching)dirty()
@@ -410,6 +572,8 @@ export function createController(settings,hooks){
  function limits(){
   if(walking()){
     v.pitch=clamp(v.pitch,-1.546,1.49)
+  }else if(onFlight()){
+    v.pitch=clamp(v.pitch,-1.55,1.55)
   }else if(section()&&state.lengthwise){
     v.pitch=clamp(v.pitch,-.34,1.28)
     v.yaw=clamp(wrap(v.yaw),-1.275,1.275)
@@ -421,8 +585,8 @@ export function createController(settings,hooks){
   }else if(section()){
     v.range=clamp(v.range,state.level==='edicule'?3.01:4.27,state.level==='edicule'?49:220)
     v.pitch=clamp(v.pitch,.375,1.567)
-    v.focus.x=clamp(v.focus.x,-20.2,81);v.focus.z=clamp(v.focus.z,-30.7,48)
-    v.focus.y=clamp(v.focus.y,-9.5,32)
+    v.focus.x=clamp(v.focus.x,-20.2,91.16);v.focus.z=clamp(v.focus.z,-30.7,48)
+    v.focus.y=clamp(v.focus.y,-10.5,32)
     v.focus.y=max(v.focus.y,state.cut+1.12-v.range*sin(v.pitch))
   }else if(inFrame()&&['ladder','bell','lead-roofs','cupola'].includes(state.id)){
     let s=stopView(state.id,settings.height)
@@ -441,6 +605,7 @@ export function createController(settings,hooks){
   }
  }
  function cancel(){
+   refinement.reset()
    cancelAnimationFrame(request);request=0
    clearTimeout(finalTimer);cancelAnimationFrame(frame);frame=0
    pointers.clear();held.clear();pressed.clear();marching=false;stick=[0,0];stickId=undefined
@@ -503,7 +668,7 @@ export function createController(settings,hooks){
     if(path||smooth){
       if(!applied){apply();applied=true}
       let u=path?p*.52+ease(p)*.48:ease(p)
-      v=path?path.at(u):interpolate(from,target,u,walking())
+      v=path?path.at(u):interpolate(from,target,u,walking()||onFlight())
       draw(true)
     }else{
      if(p>=.5&&!applied){
@@ -536,9 +701,10 @@ export function createController(settings,hooks){
     return
   }
   const preset=state.level==='edicule'
-  const next=preset?'edicule':state.level==='balcony'&&value>=8.82?'balcony':state.level==='terrace'&&value>=3.3?'terrace':sectionLevel(value)
-  const nowLow=next==='helena'||next==='grotto'
-  const prevLow=state.level==='helena'||state.level==='grotto'
+  const dig=state.level==='vartan'||state.level==='quarry'
+  const next=preset?'edicule':state.level==='western'&&value>=0?'western':state.level==='passage'&&value>=0?'passage':state.level==='balcony'&&value>=8.82?'balcony':state.level==='terrace'&&value>=3.3?'terrace':dig&&value<-.49?(value<vy-.18?'quarry':'vartan'):sectionLevel(value)
+  const nowLow=['helena','grotto','vartan','quarry'].includes(next)
+  const prevLow=['helena','grotto','vartan','quarry'].includes(state.level)
   const relocate=!preset&&(state.level==='balcony'&&next!=='balcony'||state.level==='terrace'&&next!=='terrace'||nowLow!==prevLow||nowLow&&state.level!==next||state.level==='calvary'&&next==='main'&&Math.abs(v.focus.x-28.896)<2)
   if(relocate)v=sectionView(next)
   state.level=next;state.cut=value;state.exact=false;cutSlider=!done
@@ -559,6 +725,10 @@ export function createController(settings,hooks){
    navigate({mode:'exterior',id:null,intro,cut:200,exact:true},intro?frameIntro():exteriorView(),options)
  }
  function north(){
+   if(onFlight()){
+     const next=cloneView(v);next.yaw=trueNorth;locate(next,true)
+     navigate({...state,exact:false},next,{glide:true});hooks.moved();return
+   }
    if(inFrame()&&['ladder','bell','lead-roofs','cupola'].includes(state.id)){
      let next=cloneView(v);next.yaw=trueNorth;locate(next);navigate({...state,exact:false},next,{glide:true});return
    }
@@ -682,7 +852,8 @@ export function createController(settings,hooks){
  function prepare(){
    v=frameIntro()
    setCamera(cam,v)
-   staticFrame(portrait()?'upright':'intro',true)
+   // routeFromLink requests an exact stop synchronously after boot().
+   if(!station(location.hash.slice(1).split('?',1)[0]))staticFrame(portrait()?'upright':'intro',true)
    updateUi();mark()
  }
  async function boot(){
@@ -699,9 +870,9 @@ export function createController(settings,hooks){
       })
     })
     world=await createWorld(canvas,f=>{$('#loading b').style.width=(100*f)+'%'},()=>{
-     if(!world||locked||moving||body.classList.contains('raw')||state.intro&&settings.context&&!ruler.active)return
+     if(!world||locked||moving||body.classList.contains('raw')||state.intro&&settings.context&&!ruler.active&&!observer&&!settings.mood&&!settings.adjust)return
      // Nothing underneath a fixed rendering needs to be redrawn.
-     if(!ruler.active&&settings.context&&!cover.hidden&&img.dataset.view===stillKey()&&world.software&&settings.quality!=='full')return
+     if(!observer&&!settings.mood&&!settings.adjust&&!ruler.active&&settings.context&&!cover.hidden&&img.dataset.view===stillKey()&&world.software&&settings.quality!=='full')return
      draw(false,true)
     })
     cam=world.camera
@@ -715,9 +886,11 @@ export function createController(settings,hooks){
     else if(state.id)v=stopView(state.id,settings.height)
     $('#stick').hidden=!walking()
     if(!pending)draw(false,true)
+    if(pendingLight)openLight(pendingLight)
    }catch(e){
     console.warn('Using fixed views.',e.message)
     body.classList.add('static')
+    cancelLight()
     hooks.fallback()
    }
    body.classList.remove('loading')
@@ -725,7 +898,7 @@ export function createController(settings,hooks){
    if(pending&&world){let action=pending;pending=null;action()}
    else{hooks.arrived(state);mark(true)}
  }
- return {annotate:marker.annotate,ruler,boot,reframe,overview,showStop,selectLevel,reset,sectionCut,furnishings,north,zoom,keyDown,freeze,mark,draw,
+ return {openLight,cancelLight,lightingChanged:hooks.lightingChanged,get lightState(){const {mood,adjust}=pendingLight||settings;return {mood,adjust}},studyFrames,refinement,annotate:marker.annotate,ruler,boot,reframe,overview,showStop,selectLevel,reset,sectionCut,furnishings,north,zoom,keyDown,freeze,mark,draw,
  finishTravel(){finishTravel?.()},get view(){return v},get world(){return world},get state(){return state},get locked(){return locked},get waiting(){return !world&&!body.classList.contains('static')},get location(){return levelName(v.eye.x,v.eye.y,v.eye.z)},move(x,z){if(locked||!walking())return false;let ok=moveFeet(v.eye,x,z,settings.height);if(ok){state.exact=false;hooks.moved()};locate(v,true);draw();return ok},
  changeEye(){
    if(walking()){

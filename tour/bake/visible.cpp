@@ -106,6 +106,49 @@ int main(int argc,char** argv){
   float y=-3.334f-clamp((x-69.325f)*.418f,0.f,3.212f);
   add(11,x,y,10.321);add(12,x,y,10.321);
  }
+ // Variable-height steps and both low openings. The outer and inner
+ // masks overlap so the same vista survives the change of exposure.
+ for(float h:{1.22f,1.67f}){
+   for(float x=30.196f;x<35.971f;x+=.34f){
+     add(17,x,min(1.721f,h+.083f),27.802f);
+     add(1,x,min(1.734f,h+.054f),27.853f);
+   }
+   for(float z=14.968f;z<17.94f;z+=.26f){
+     float y=3.768f-(z>17.4f?.278f:0)+min(h,z<16.3f?1.67f:1.221f);
+     add(13,56.248f,y,z);add(17,56.33f,y,z);
+   }
+   for(float x=33.934f;x<42.746f;x+=.433f)
+    add(17,x,h+clamp(.143f+(x-34.781f)*.556f,.143f,3.441f),24.02f);
+   for(float z=20.842f;z<=24.119f;z+=.371f)add(17,42.345f,3.441f+h,z);
+   grid(17,{33.787f,.144f+h,24.816f},{36.708f,0,29.57f},.798f);
+   grid(17,{39.554f,3.441f+h,17.785f},{46.233f,0,21.471f},.843f);
+   for(float x=45.604f;x<56.513f;x+=.517f)add(17,x,3.441f+h,17.873f);
+ }
+ // The virtual visit to the exposed quarry and the space above it.
+ grid(16,{81.37,-4.29,-.704},{88.68,0,4.32},.783);
+ grid(16,{83.596,-8.124,.362},{85.43,0,2.375},.644);
+ grid(16,{88.078,-8.212,-.02},{88.748,0,2.541},.577);
+ for(float x=86.24;x<88.33;x+=.183f)add(16,x,-4.693,3.183f);
+ // The rooms on the west of the court share a daylight threshold.
+ // Take both masks at the transition to avoid a white flash in motion.
+ auto chapel=[&](float u,float v,float h,int id=18){
+    const float c=.99884822f,s=.04798157f;
+    add(id,c*u-s*v,h,s*u+c*v);
+ };
+ for(float h:{1.372f,1.736f}){
+   for(float u=8.835f;u<17.457f;u+=.281f){
+      chapel(u,31.97f,h);
+      if(u>12.31f)chapel(u,31.97f,h,1);
+   }
+   for(float v=29.35f;v<34.148f;v+=.27f)chapel(9.073f,v,h);
+   for(float v=38.342f;v<43.802f;v+=.27f)chapel(7.053f,v,min(h,1.633f));
+   for(float u=4.569f;u<12.115f;u+=.796f)for(float v=32.604f;v<39.779f;v+=.768f){
+      if(hypotf(u-6.339f,v-35.638f)>.758f)chapel(u,v,h);
+   }
+   for(float u=-1.586f;u<11.899f;u+=.536f)chapel(u,44.75f,h);
+   for(float u:{3.781f,7.129f,8.756f,10.743f,11.726f})for(float v=42.658f;v<46.72f;v+=.611f)chapel(u,v,h);
+   for(float u=7.437f;u<11.53f;u+=.713f)for(float v=24.832f;v<29.351f;v+=.77f)chapel(u,v,h);
+ }
  // Roof walk above St Helena and the south approach between the cells.
  grid(13,{55.76,5.467,-.65},{77.879,0,15.181},1.464);
  grid(13,{61.111,5.319,-6.947},{78.671,0,1.854},1.707);

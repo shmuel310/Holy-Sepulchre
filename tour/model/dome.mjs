@@ -36,31 +36,80 @@ export function leadRoof(r,y,h,n=72,opening=0,mat='leadSheet'){
  tube('roofedge',0,y,0,r+.125,r+.065,.115,n)
  tube('seam',0,y-.092,0,r+.307,r+.117,.108,n)
 }
-function trefoilCross(y,h,w,t){
- group(0,y,0,0,()=>{
-  const ybar=h*.64
-  cruciform('gold',0,0,0,h,w,t)
-  for(let j=0;j<=2;j++){
-    const a=(j-1)*PI/2,dx=sin(a),dy=cos(a)
-    let L=j==1?h-ybar:w*.5
-    for(let i=-1;i<=1;i++){
-      let u=L+.13*t-abs(i)*t*.96,v=i*t*.998,x=dx*u+dy*v,Y=ybar+dy*u-dx*v
-      rod('gold',[x,Y,-t*.51],[x,Y,t*.51],t*.76,12,t*.76,true)
+// The thin gilt shaft and wheel are clear on the north-east photograph
+// by Jiří Bubeníček and on the view from the Austrian Hospice. The metal
+// section, sculpting of the leaves and reverse face remain interpretive.
+function wheelCross(){
+ const body='roofGold',edge='crossFace',shade='crossEdge'
+ const y=39.234
+ group(0,y,0,PI*.5,()=>{
+   // Two concentric bars with back braces leave the sky visible in the ring.
+   const pt=(a,r,z=0)=>[r*sin(a),r*cos(a),z]
+   for(let j of [-1,1]){
+    const z=j*.025
+    for(let i=0;i<48;i++){
+      let a=i*tau/48,b=(i+1)*tau/48
+      rod(i%3===1?edge:body,pt(a,.295,z),pt(b,.295,z),.015,7)
+      if(!(i%6))rod(shade,pt(a,.295,z),pt(a,.295,0),.021,6)
     }
-  }
-  for(let f of [-1,1]){
-   let d=f*t*.553
-   box('brass',0,ybar*.728,d,t*.319,h*.887,t*.117,'K')
-   box('brass',0,ybar,d,w*.927,t*.34,t*.117,'K')
-   rod('gold',[0,ybar,d],[0,ybar,d+f*t*.23],t*.87,19,t*.626,true)
-  }
+    // The centre stands proud of the two faces, with an eight-leaf boss.
+    rod(body,[0,0,z],[0,0,.082*j],.126,24,.097,true)
+    ellipsoid(edge,0,0,.081*j,.083,.083,.032,18,9)
+    for(let i=0;i<8;i++){
+      const a=tau*i/8
+      let f=(u,t,l)=>[u*sin(a)+t*cos(a),u*cos(a)-t*sin(a),j*l]
+      let centre=f(.119,0,.094)
+      let P=[f(.069,0,.079),f(.113,.028,.066),f(.174,0,.034),f(.113,-.028,.066)]
+      for(let h=0;h<4;h++){
+        let A=P[h],B=P[(h+1)%4]
+        if(j>0)[A,B]=[B,A]
+        tri(h%2?body:edge,A,B,centre)
+      }
+      sphere(edge,...f(.153,0,.045),.019,7,4)
+    }
+   }
+   for(let i=0;i<8;i++){
+     const a=i*PI*.25
+     let q=(u,t=0,l=0)=>[u*sin(a)+t*cos(a),u*cos(a)-t*sin(a),l]
+     if(i%2){
+       // Pierced angular volutes tie the diagonal rays to the circular rim.
+       rod(body,q(.091),q(.395),.025,7,.011)
+       rod(shade,q(.253),q(.328),.034,8,.028)
+       rod(edge,q(.368),q(.409),.029,8,.006,true)
+       sphere(body,...q(.352),.031,7,5)
+       for(let j of [-1,1]){
+         let curve=t=>q(.187+.041*cos(t),j*(.056+.045*sin(t)))
+         let path=[q(.222,j*.006),q(.232,j*.051)]
+         for(let b=0;b<9;b++)path.push(curve(.322+b*.531))
+         coil(body,path,.0092,5)
+       }
+       continue
+     }
+     const tip=i===0?.720:i===4?2.514:.685
+     if(i===4){
+       rod(body,q(.064),q(tip),.044,9,.069)
+       continue
+     }
+     rod(body,q(.061),q(tip-.13),.043,10,.029)
+     rod(shade,q(.276),q(.348),.056,9,.029)
+     rod(edge,q(.486),q(.529),.033,9,.054,true)
+     rod(body,q(.528),q(tip-.034),.059,10,.034)
+     rod(edge,q(tip-.049),q(tip),.048,8,.009,true)
+     sphere(body,...q(tip-.079),.057,10,6)
+     for(let j of [-1,1]){
+       rod(body,q(tip-.142,j*.012),q(tip-.103,j*.069),.023,6,.041)
+       rod(edge,q(tip-.106,j*.067),q(tip-.087,j*.096),.041,7,.008,true)
+     }
+     for(let j of [-1,1])rod(edge,q(.069,0,j*.038),q(.472,0,j*.027),.011,6,.008)
+   }
  })
 }
 // Position and base width traced from the stair on Plate II (1935).
-// Four image stations constrain the shape of the lantern and the cross.
+// Six traced photographs constrain the outer leadwork. A seventh, from
+// the north, helps locate the lanterns. The crossing axes stay fixed.
 // The hatch, risers, curved haunch and railing follow the photographs
 // from the southwest and from the Redeemer tower. All heights estimated.
-const eaves=21.958,skinR=11.732,riseOuter=13.207,walk=16.201
+const eaves=21.958,skinR=11.732,riseOuter=13.028,walk=16.201
 function accessHatch(){
  group(0,0,0,.582,()=>{
   const P=eaves,D=12.087
@@ -167,25 +216,41 @@ function upperDrum(){
 function lantern(){
  // Louvered apertures below the crown's narrow, projecting brim.
  const n=32,r=2.631,Y=35.021
- profile('slate',0,0,0,[[34.407,3.635],[34.687,3.366],[34.82,3.019],[34.936,2.798],[34.976,2.736],[Y,2.717,'lead'],[35.081,2.697],[35.131,r-.07,'lanternVent'],[35.571,r-.07],[35.62,2.706,'roofedge'],[35.667,3.058,'lanternEdge'],[35.72,3.058,'lanternCap'],[36.387,.382]],96)
+ group(0,-.042,0,0,()=>{
+ profile('slate',0,0,0,[[34.281,3.743],[34.473,3.418],[34.687,3.085],[34.82,3.019],[34.936,2.798],[34.976,2.736],[Y,2.717,'lead'],[35.081,2.697],[35.131,r-.07,'lanternVent'],[35.571,r-.07],[35.62,2.706,'roofedge'],[35.667,3.058,'lanternEdge'],[35.72,3.058,'lanternCap'],[36.387,.382]],96)
  ring(0,0,0,0,n,()=>{
     let x=r*Math.tan(PI/n)
     box('lanternVent',0,35.335,r-.041,x*2+.001,.469,.082)
+    for(let side of [-1,1]){
+      const u=side*(x-.046)
+      box('lanternEdge',u,35.346,r+.041,.028,.442,.087,'K')
+      for(let h of [35.176,35.516])rod('seam',[u,h,r+.078],[u,h,r+.099],.017,7,.013,true)
+    }
     box('lanternEdge',x,35.338,r+.025,.058,.587,.126)
     box('seam',x,35.336,r+.079,.071,.493,.031,'K')
     for(let y=35.152;y<35.555;y+=.0684){
-      quad('roll',[-x,y+.044,r-.024],[x,y+.044,r-.024],[x,y,r+.033],[-x,y,r+.033])
+      quad('roll',[-x,y,r+.061],[x,y,r+.061],[x,y+.048,r-.008],[-x,y+.048,r-.008])
+      rod('lanternEdge',[-x,y,r+.061],[x,y,r+.061],.0075,5)
     }
     rod('lanternEdge',[x,35.518,r+.036],[x,35.674,2.982],.033,5)
+    for(let h of [35.84,36.041,36.246]){
+      let z=mix(3.084,.386,(h-35.733)/.66)
+      box('seam',0,h+.029,z,.102,.021,.047)
+      sphere('lanternEdge',0,h+.046,z,.015,7,4)
+    }
     rod('lanternEdge',[0,36.393,.386],[0,35.733,3.084],.0375,6)
     rod('seam',[0,35.68,3.093],[0,35.72,3.093],.054,6)
-    coil('roll',[[0,35.046,2.747],[0,34.919,2.803],[0,34.833,3.041],[0,34.636,3.438]],.029,5)
+    coil('roll',[[0,35.046,2.747],[0,34.919,2.803],[0,34.833,3.04],[0,34.687,3.103],[0,34.46,3.444],[0,34.327,3.716]],.029,5)
  })
- profile('crownGold',0,36.314,0,[[0,.606],[.061,.617],[.114,.568],[.173,.568],[.213,.395],[.291,.388],[.354,.287],[.645,.142],[.769,.117],[.816,.098]],32)
- group(0,0,0,PI*.5,()=>trefoilCross(36.941,2.888,1.416,.104))
- for(let y of [37.12,37.514,37.98,38.401]){
-   profile('crownGold',0,y,0,[[0,.079],[.037,.097],[.053,.105],[.072,.1],[.104,.078]],12)
+ profile('roofGold',0,36.314,0,[[0,.606],[.061,.617],[.114,.568],[.173,.568],[.213,.395],[.291,.388],[.354,.287],[.645,.142],[.769,.117],[.816,.098]],32)
+ })
+ // The four unequal shaft beads and the finials are distinct from
+ // the separate open crosses at the ends of the Catholicon arms.
+ wheelCross()
+ for(let y of [37.181,37.56,37.893,38.19]){
+   profile('roofGold',0,y,0,[[0,.079],[.037,.097],[.053,.105],[.072,.1],[.104,.078]],12)
    disk('gold',0,y+.101,0,.084,12)
+   rod('gilt',[0,y+.054,0],[0,y+.064,0],.113,14)
  }
 }
 import {drum,lining,liningWork} from './anastasis.mjs'
@@ -194,7 +259,7 @@ function anastasis(){
  // Exterior cap
  cutDome(0,eaves,0,skinR,riseOuter,lining.R,lining.Y-eaves,lining.H,160)
  cutRing(0,33.39,0,1.669,2.148,2.506,64)
- cutRing(0,35.057,0,.71,2.084,2.641,64)
+ cutRing(0,35.057,0,.672,2.084,2.641,64)
  leadRoof(skinR,eaves,riseOuter,124,2.724)
  accessHatch()
  lantern()

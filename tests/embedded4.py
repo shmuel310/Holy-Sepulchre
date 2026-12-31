@@ -1,12 +1,12 @@
 """Compare a self-contained tour with its website, checking every embedded resource.
-Run this test from the extracted project directory. Pass --compact or --phone
+Run this test from the extracted project directory. Pass --compact, --panoramas or --phone
 and a cache folder for editions built with smaller photographs or panoramas.
 """
 from pathlib import Path
 import argparse, base64, hashlib, json, re
 def digest(data):
  return hashlib.sha256(data).digest()
-def verify(html,site,compact=None,phone=None):
+def verify(html,site,compact=None,phone=None,panoramas=None):
  assets={p.relative_to(site).as_posix():p for p in (site/'data').rglob('*') if p.is_file()}
  if not phone:
   # Unfiltered development sites may have extra files. Only expect the
@@ -30,9 +30,9 @@ def verify(html,site,compact=None,phone=None):
  def reference(key):
     original=assets[key]
     if key in small:return compact/key
-    if phone and key.startswith('data/panoramas/'):
+    if (phone or panoramas) and key.startswith('data/panoramas/'):
         mark=hashlib.sha256(original.read_bytes()).hexdigest()[:16]
-        files=list(phone.glob(original.stem+'-*-*-'+mark+'.webp'))
+        files=list((phone or panoramas).glob(original.stem+'-*-*-'+mark+'.webp'))
         assert len(files)==1,(key,files)
         return files[0]
     return original
@@ -79,5 +79,7 @@ if __name__=='__main__':
  choice=args.add_mutually_exclusive_group()
  choice.add_argument('--compact',type=Path)
  choice.add_argument('--phone',type=Path)
+ args.add_argument('--panoramas',type=Path,help='Phone cache used in the 3D edition')
  a=args.parse_args()
- verify(a.html,a.site,a.compact,a.phone)
+ if a.phone and a.panoramas:args.error('Use just --phone for the panorama-only viewer')
+ verify(a.html,a.site,a.compact,a.phone,a.panoramas)

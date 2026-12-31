@@ -107,7 +107,7 @@ vector<Tri> faces;
 vector<v> irradiance;
 vector<uint16_t> groups;
 Camera view;
-float angle;int threads=2;
+float angle,pixelPitch=0;int threads=2;
 istream& operator>>(istream& f,v& p){return f>>p.x>>p.y>>p.z;}
 void prepare(){
  auto t0=omp_get_wtime();
@@ -135,6 +135,7 @@ void prepare(){
  if(find(groups.begin(),groups.end(),65535)!=groups.end())throw runtime_error("Unassigned triangles");
  RTCDevice device=rtcNewDevice(("threads="+to_string(threads)).c_str());
  world=rtcNewScene(device);
+ rtcSetSceneFlags(world,RTC_SCENE_FLAG_ROBUST);
  RTCGeometry g=rtcNewGeometry(device,RTC_GEOMETRY_TYPE_TRIANGLE);
  rtcSetSharedGeometryBuffer(g,RTC_BUFFER_TYPE_VERTEX,0,RTC_FORMAT_FLOAT3,vertices.data(),0,sizeof(Vertex),vertices.size());
  rtcSetSharedGeometryBuffer(g,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,faces.data(),0,sizeof(Tri),faces.size());
@@ -158,7 +159,7 @@ inline v lightProbe(v p,v ray,float blur){
    ray=mix(ray,(p+ray*max(.022f,k)-centre).unit(),.89f).unit();
  }
  float u=fract(.5f+atan2f(ray.x,ray.z)*(.5f/pi)),t=.5f+asinf(clamp(ray.y,-1.f,1.f))/pi;
- v q=radiance.at(((j%3)*544+16+512*u)/1632.f,((5-j/3)*288+16+256*t)/1728.f,blur,false);
+ v q=radiance.at(((j%4)*512+16+480*u)/2048.f,((6-j/4)*272+16+240*t)/1904.f,blur,false);
  auto decode=[](float x){x*=x;return min(5.72f,x/max(.043f,1-x));};
  return {decode(q.x),decode(q.y),decode(q.z)};
 }
@@ -246,15 +247,59 @@ inline v panelMetal(v p,v r,float metal,v env,v ind,v luster){
 }
 
 
-struct Hit {float distance;v p,n,tex,light;float tint,level,levelN,du,dv;v T,B;const Material* part;};
-bool cast(v d,float near,Hit& h){
- const v eye=view.origin;
+#ifdef CUT_PAGES
+// A parallel cut needs its own visibility set. Keep the full, uncut
+// church for sunlight so a missing roof does not introduce daylight.
+struct SectionSpace {
+ bool vertical=false;
+ RTCScene scene=nullptr;
+ vector<Tri> triangles;
+ vector<unsigned> source;
+ int selection=0;
+ void clear(){
+  if(scene)rtcReleaseScene(scene);
+  scene=nullptr;triangles.clear();source.clear();selection=0;
+ }
+ void set(int mask){
+  if(mask==selection)return;
+  clear();
+  if(!mask)return;
+  auto type=read<uint8_t>("bake/survey.groups");
+  if(type.size()!=mats.size())throw runtime_error("Run node bake/survey.mjs for this scene");
+  for(size_t i=0;i<mats.size();i++)if(type[i]&mask){
+   const auto& m=mats[i];
+   for(int j=m.first;j<m.first+m.count;j++){triangles.push_back(faces[j]);source.push_back(j);}
+  }
+  if(triangles.empty())throw runtime_error("No geometry in section");
+  auto device=rtcGetSceneDevice(world);
+  scene=rtcNewScene(device);
+  rtcSetSceneFlags(scene,RTC_SCENE_FLAG_ROBUST);
+  RTCGeometry geom=rtcNewGeometry(device,RTC_GEOMETRY_TYPE_TRIANGLE);
+  rtcSetSharedGeometryBuffer(geom,RTC_BUFFER_TYPE_VERTEX,0,RTC_FORMAT_FLOAT3,vertices.data(),0,sizeof(Vertex),vertices.size());
+  rtcSetSharedGeometryBuffer(geom,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,triangles.data(),0,sizeof(Tri),triangles.size());
+  rtcCommitGeometry(geom);rtcAttachGeometry(scene,geom);rtcReleaseGeometry(geom);rtcCommitScene(scene);
+  rtcReleaseDevice(device);
+  selection=mask;
+ }
+} sectionSpace;
+#endif
+
+struct Hit {bool back=false;float distance;v p,n,tex,light;float tint,level,levelN,du,dv;v T,B;const Material* part;};
+bool cast(v d,float near,Hit& h,v eye=view.origin){
  for(int pass=0;pass<26;pass++){
    RTCRayHit q;
-   q.ray=ray(eye,d,635.f);q.ray.tnear=near;q.hit.geomID=RTC_INVALID_GEOMETRY_ID;
+   // Some matched aerial photographs are taken from over a kilometre away.
+   q.ray=ray(eye,d,max(635.f,near+521.f));q.ray.tnear=near;q.hit.geomID=RTC_INVALID_GEOMETRY_ID;
+#ifdef CUT_PAGES
+   rtcIntersect1(sectionSpace.scene?sectionSpace.scene:world,&q);
+#else
    rtcIntersect1(world,&q);
+#endif
    if(q.hit.geomID==RTC_INVALID_GEOMETRY_ID)return false;
    unsigned i=q.hit.primID;
+#ifdef CUT_PAGES
+   if(sectionSpace.scene)i=sectionSpace.source[i];
+#endif
    const Material& m=mats[groups[i]];
    auto f=faces[i];
    const Vertex &A=vertices[f.a],&B=vertices[f.b],&C=vertices[f.c];
@@ -271,12 +316,13 @@ bool cast(v d,float near,Hit& h){
    v N=e.cross(z);
    float area=max(N.size(),1e-12f);N=N*(1.f/area);
    v normal=(A.n*a+B.n*b+C.n*c).unit();
+   h.back=N.dot(d)>0.f;
    if(normal.dot(d)>0.f)normal=normal*-1.f;
    if(normal.dot(normal)<.25f)normal=N.dot(d)<0.f?N:N*-1.f;
    h.n=normal;
    auto grad=[&](float rb,float rc){return (z.cross(N)*rb+N.cross(e)*rc)*(1.f/area);};
    v X=grad(B.u-A.u,C.u-A.u),Y=grad(B.w-A.w,C.w-A.w);
-   float sz=angle*dist,gu=X.size(),gv=Y.size();
+   float sz=angle*dist+pixelPitch,gu=X.size(),gv=Y.size();
    float foreshorten=1.f/root(max(.08f,fabsf(N.dot(d))));
    h.du=gu*sz;h.dv=gv*sz;
    const float s=1.f/max(1e-7f,max(gu,gv));
@@ -298,7 +344,7 @@ inline v mosaic(v color,const Hit& h,const Material& m,v dir,v sample,v light){
  const bool painted=m.mosaicX>0;
  float x=painted?h.tex.x*m.mosaicX:(fabsf(N.x)>fabsf(N.z)?p.z:p.x);
  float y=painted?h.tex.y*m.mosaicY:p.y;
- float cover=1-smooth(.41f,1.53f,(painted?max(h.du*m.mosaicX,h.dv*m.mosaicY):angle*h.distance)*108.f);
+ float cover=1-smooth(.41f,1.53f,(painted?max(h.du*m.mosaicX,h.dv*m.mosaicY):angle*h.distance+pixelPitch)*108.f);
  x*=108;y*=112;x+=floorf(y)*.386f;
  float dx=fabsf(fract(x)-.5f),dy=fabsf(fract(y)-.5f);
  auto rnd=[](float a,float b){return fract(52.982f*fract(a*.06711056f+b*.00583715f))-.5f;};
@@ -314,9 +360,10 @@ inline v mosaic(v color,const Hit& h,const Material& m,v dir,v sample,v light){
 inline v shade(const Hit& h,v dir,float sunAngle){
  const auto &m=*h.part;
  const v p=h.p,eye=dir*-1.f,N=h.n;
- const float kind=m.kind,metal=m.metal,glow=m.glow;
+ const float kind=m.kind,glow=m.glow;
  v sample=maps[m.map].at(h.tex.x,h.tex.y,h.level,kind<3.f)*m.mult;
- v grit=maps[m.detail].at(h.tex.x,h.tex.y,h.levelN)*2.f-white;
+ v grit=maps[m.detail].at(h.tex.x,h.tex.y,h.levelN,kind!=3.125f)*2.f-white;
+ const float metal=kind==3.125f?.063f+(m.metal-.063f)*(.5f*grit.z+.5f):m.metal;
  v n=(N+(h.T*grit.x+h.B*grit.y)*m.bump).unit();
  if(kind>.5f&&kind<2.9f)sample=mix(white,sample,kind>2.7f?.26f:kind<1.5f?.54f:.53f);
  sample=mix(white,sample,m.variation);
@@ -332,7 +379,12 @@ inline v shade(const Hit& h,v dir,float sunAngle){
  v incident=(sun+v{.0029f*cosf(sunAngle),.00061f,-.0031f*sinf(sunAngle)}).unit();
  float vis=nL>.001f&&p.y>-.5f&&visible(p+N*.003f,incident,240.f)?1.f:0.f;
  v warm{1.f,.774f,.543f},ind=h.light*(view.walk?.489f:.743f);
- v light=ind*v{.94f,.955f,1.04f}+warm*(2.014f*nL*vis);
+ float sunD=nL*vis;
+#ifdef CUT_PAGES
+ // Same reading light as the section viewer, independent of roof removal.
+ if(sectionSpace.scene)sunD=.62f*sunD+.38f*max(0.f,n.dot(v{.08f,1.f,.24f}.unit()));
+#endif
+ v light=ind*v{.94f,.955f,1.04f}+warm*(2.014f*sunD);
  v c=base*(light+gray(glow));
  float side=sat(eye.dot(n)),fres=sq(sq(1-side));
  v refl=dir-n*(2*dir.dot(n));
@@ -391,6 +443,12 @@ inline v shade(const Hit& h,v dir,float sunAngle){
     c=mix(c,env,gl);
  }
  if(kind==2.f)c+=lightProbe(p,refl,3.82f)*(.021f+.18f*fres);
+#ifdef CUT_PAGES
+ if(sectionSpace.scene&&h.back){
+    v face=base*(gray(.316f)+mix(v{.681f,.647f,.564f},v{.895f,.884f,.811f},max(0.f,N.z))*(.22f+.56f*max(0.f,N.dot(sun))));
+    c=sectionSpace.vertical?mix(face,c,.22f):v{.127f,.082f,.052f};
+ }
+#endif
  if(view.walk&&hypotf(view.origin.x,view.origin.z)<17.8f&&view.origin.y<33.91f)c+=v{1,.863f,.635f}*inscatter(dir,h.distance);
  v col=film(c*(view.ev*adapt(p)));
  col=mix(col,col*v{1.018f,.994f,1.003f}+v{-.008f,.003f,.018f},.82f);
@@ -430,9 +488,9 @@ void lightBins(){
    }
  }
 }
-inline v trace(v d,float u,float t,float seed){
+inline v trace(v d,float u,float t,float seed,float start=.045f){
  Hit h;float depth=1e5f,glass=0;v c,glint;
- if(cast(d,.045f,h)){
+ if(cast(d,start,h)){
    if(h.part->clear()){
      float k=sat(-h.n.dot(d));glass=.105f+.507f*sq(sq(1-k));
      glint=mix({.67f,.779f,.808f},film(lightProbe(h.p,d+h.n*(2*k),1.256f)*view.ev),.75f);
@@ -463,13 +521,21 @@ void drawView(string path,int w,int h,int spp,int quality){
    for(int col=0;col<w;col++){
       int k=row*w+col;
       v sum{};
-      const float phase=hashN(k*2017+97);
+      const float phase=hashN(U(k)*2017U+97U);
       for(int j=0;j<spp;j++){
         // Rotated stratified pixels. Preserve the one-ray centre for tests.
         float x=spp==1?.5f:fract(.5f/spp+j*.754877666f);
         float y=spp==1?.5f:fract(.5f/spp+j*.569840296f);
         if(spp==2){x=.25f+.5f*j;y=j==0?.25f:.75f;}
         if(spp==4){x=.125f+.25f*((2*j+1-j/2)&3);y=.125f+.25f*j;}
+        if(spp==8||spp==12||spp==16||spp==24){
+          // One sample per coordinate stratum, with balanced subpixel means.
+          // Change the lattice phase and handedness across neighbouring pixels.
+          const int step=spp==8?3:spp==12?5:spp==16?7:11;
+          x=(.5f+j)*inv;
+          y=(.5f+((step*j+int(phase*spp))%spp))*inv;
+          if(phase>.5f)y=1.f-y;
+        }
         float u=(col+x)/w,t=(row+y)/h;
         v c=trace(look(u,t),u,t,2*pi*(j*inv+phase));
         sum+=c*c;

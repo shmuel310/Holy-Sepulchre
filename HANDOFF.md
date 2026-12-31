@@ -1,18 +1,30 @@
 # Church of the Holy Sepulchre · Jerusalem
 
-**Fourth edition · 29 December 2026**
+**Edition 5.1 · 31 December 2026**
 
-[Open the tour](https://shmuel310.github.io/Holy-Sepulchre/) · [Inside the Edicule](https://shmuel310.github.io/Holy-Sepulchre/#edicule?tour=inside) · [Below the church](https://shmuel310.github.io/Holy-Sepulchre/#eastern-stair?tour=below) · [The two chambers in section](https://shmuel310.github.io/Holy-Sepulchre/#cutaway-lengthwise)
+[Open the tour](https://shmuel310.github.io/Holy-Sepulchre/) · [Inside the Edicule](https://shmuel310.github.io/Holy-Sepulchre/#edicule?tour=inside) · [Below the church](https://shmuel310.github.io/Holy-Sepulchre/#eastern-stair?tour=below) · [The two chambers in section](https://shmuel310.github.io/Holy-Sepulchre/#cutaway-lengthwise) · [Nine lighting comparisons](https://shmuel310.github.io/Holy-Sepulchre/#threert) · [The parvis at night](https://shmuel310.github.io/Holy-Sepulchre/#parvis-night)
 
-Run `node tour/serve.mjs` locally with Node.js 24. See [README.md](README.md) for setup and [the illustrated report](docs/progress.html) for comparisons.
+See [README.md](README.md) for local setup and rebuild instructions. The Pages edition includes the full geometry and gallery, with smaller panoramic images. The evidence atlas is still in development. Separate research archives and downloads are outside this repository.
 
-## What changed
+## Light in the 3D tour
 
-The Edicule has a revised Chapel of the Angel, central case, low passage, vaulted burial chamber, bench, window onto the rock and lamp assemblies. Fifteen lamps hang in the chapel and 43 in the chamber. An adjustable longitudinal cut runs through both rooms. Toggle furnishings to see the underlying surfaces. The gallery above the Rotunda, the south entrance, the route to St Helena and the lower stair have also been revised. The gallery and some stair links are virtual. The seated viewpoint changes eye height and makes no claim about physical access.
+Press **G** or choose **Light study** from the menu. Use **Daylight** to see the original model, **Low sun** for longer shadows or **Lamplight** for the nighttime interpretation. Adjust the exposure, then close the panel to walk through the church in the same light. A shared stop link and a saved place include these choices. Panoramas and photographs have their own lighting.
 
-The site has 86 viewpoints, including 80 for walking and six exterior views, seven floor plans, seven guided routes, 33 synthesised English recordings, 20 timed readings and 170 caption cues. The complete visit links all voiced stops. The other itineraries include readings such as the stone case. There are 564 photographic references. The full-detail browser mesh has 13,393,046 triangles. A lighter mesh is used for movement, and 11 detail packets load by area.
+Choose **Render with ThreeRT** to trace rays from your own viewpoint. Start with **CPU preview** without WebGPU, or **Quick preview** with hardware WebGPU. The CPU version runs on your device and can take several minutes and use significant battery power. The largest supported WebGPU desktop preset uses up to 3,840 pixels on the long edge, 64 passes and 720,000 selected triangles. Stop a render to keep the latest completed frame. **Inspect** enlarges either image. Drag the divider in **Compare**, or zoom and pan to compare details of the same stone. **Save PNG** includes the full frame, camera settings and credits.
 
-Press **P** for the plan, **V** for a panorama, **I** to inspect a detail, **T** to measure, **C** for captions and **H** for controls. On a small main-floor plan, zoom to reveal additional labels or use the complete stop list. Press **[** and **]** for the previous and next stops. Open the menu to change the eye height or use fixed views.
+**Refine the tour when I stop** uses the compact renderer while the camera is still. The separate Full ThreeRT option runs the upstream engine on a smaller portion of the model. It can be slow and memory intensive. These two options and the 4K export require hardware WebGPU over a secure connection or localhost. The [Nine lighting comparisons](https://shmuel310.github.io/Holy-Sepulchre/#threert) also work on devices without it. In the nine comparisons, use **Copy link** online or **Copy address** in the downloaded version to share the zoom level, framing and divider position. See `tour/rt/README.md` in the project archive for the [Meshy ThreeRT](https://github.com/meshy-dev/ThreeRT) integration, limits and source revision.
+
+The night entrance study aligns a 2006 photograph by Hynek Moravec to the entrance reconstruction. The fit retained 187 feature matches at 175 image locations and 173 distinct 3D points. The median residual on the fitted pairs was 0.844 pixels. That statistic measures image registration. The strength, colour and position of the lights are visual estimates. Reflections may omit distant objects and the finishes are approximate.
+
+## What changed in the fifth edition
+
+Enter at the courtyard and choose **All tours**. Four new walks explore the area below St Vartan, the Ethiopian passage, the roofs and the three Greek chapels west of the entrance. The roof route includes aerial movements. Below St Vartan the digital section opens the chapel floor to show several archaeological levels. In the western chapels look for the carved pulpit, hanging lamps, separate icon screens and exposed rock. The route changes with the floor level. Some links and the gallery walk are virtual. The seated eye height makes no claim about physical access.
+
+There are 134 camera stops, with 117 walking and 17 elevated views. The eleven tours share 102 of those positions. The **complete visit** includes every recording. The other routes mix spoken narration and time to read. There are 33 synthetic English recordings, 69 text readings, 317 timed captions across distinct stops, 301 detail markers and 689 photographic records. Each stop has a fixed image, an individual 360° view and a position in the 3D model.
+
+Press **P** for twelve plan views, **V** for a panorama, **I** to inspect a detail, **T** to measure, **C** for captions and **H** for controls. Press **[** and **]** for the previous and next stops. On a phone, zoom in to reveal more labels or search the full list of places. Use the menu to change the eye height, limit memory use or switch to fixed views.
+
+Eight drawings and sections from Vincent and Abel’s 1914 publication can be compared with the reconstruction. The viewer shows the registration, thirty local dimensions and how published, scaled and model values differ. The western chapel study exposes 42 registered photographs and 8,225 reconstructed points. Compare the historical and present views before interpreting irregularities in the stone.
 
 ## How much confidence to place in the measurements
 
@@ -25,20 +37,49 @@ The following results measure agreement with data used to build and align the mo
 | South façade | Absolute depth difference | 931,088 | 21.4 | 140.0 |
 | Edicule exterior, east face | Absolute depth difference | 64,458 | 25.0 | 139.1 |
 | Low passage surround | Absolute depth difference | 193,232 | 3.7 | 45.5 |
-| St Helena, photographic point cloud | Distance to surface | 2,711,072 | 23.4 | 223.9 |
-| St Helena, iPad LiDAR | Distance to surface | 3,000,000 | 86.7 | 318.9 |
+| St Helena, photographic point cloud | Distance to surface | 2,711,072 | 22.9 | 224.1 |
+| St Helena, iPad LiDAR | Distance to surface | 3,000,000 | 87.1 | 319.1 |
 
-At the outer Edicule entrance 254 samples had no matching intersection. At the low door the median was 2.9 mm for the 159,594 samples used to model the relief and 23.8 mm for the 33,638 excluded observations. Both groups share the same image alignment. At St Helena, the median for the lower stair section was 8.1 mm in the photographic record and 245.1 mm in the mobile scan. The mobile scan’s northern column section became less consistent after revision, with a median of 116.4 mm against 109.6 mm before.
+At the outer Edicule entrance 254 samples had no matching intersection. At the low door the median was 2.9 mm for the 159,594 samples used to model the relief and 23.8 mm for the 33,638 excluded observations. Both groups share the same image alignment. At St Helena the lower flight has a median distance of 7.1 mm in the photographic record and 245.1 mm in the mobile scan. The mobile scan contains two overlapping traces here. The median distance for the four column windows of the photographic record fell from 35.2 to 30.5 mm. The mobile median rose from 116.4 to 117.1 mm. Each unedited cloud remains available separately. Use the **Two scans of St Helena** panel to compare the traces and their coverage.
+
+### Reading the evidence atlas
+
+The following controls are planned for the separate evidence atlas. Each study uses the source dates and reconstruction frame shown in its notes. Choose **Model** to overlay the points, **3D points** to turn them, or **Plan** for the level drawings. Points show through the masonry. Colours distinguish sources or distances, depending on the selected layers. Blank areas can reflect a lack of observations, filtering, a cut, or a different floor. The full-study statistics remain visible when only a subset is drawn.
+
+The map carries 7,064,568 records from 16 studies. It starts with 528,116 records and can load every point. 7,064,314 have a model comparison. The three photographic depth checks, two registered 3D records and eleven sparse camera reconstructions have different coverage and different definitions of distance. The last eleven contain 164,464 positions, including 45 manually marked features, from 853 camera entries. There are 814,094 image observations and 809,303 distinct camera and point pairs. A photograph may contribute to several studies.
+
+The sparse checks find the closest triangle anywhere in the complete browser model, including furniture and the surroundings. The figures below use millimetres. Points outside a study’s main subject and repeated feature locations remain in the figures.
+
+| Camera group | Records | Median | 95th percentile |
+| --- | ---: | ---: | ---: |
+| Calvary | 37,912 | 14.2 | 138.4 |
+| Chapel of Adam | 11,220 | 8.5 | 54.5 |
+| South transept | 32,152 | 14.3 | 248.8 |
+| Holy Women and transept | 25,195 | 19.7 | 261.4 |
+| Catholicon | 17,926 | 41.7 | 316.2 |
+| Rotunda, 16 views | 2,960 | 366.6 | 772.0 |
+| Rotunda, 21 views | 3,330 | 149.7 | 396.8 |
+| St John | 5,935 | 13.1 | 143.3 |
+| St James | 2,290 | 21.6 | 129.2 |
+| Deir es-Sultan | 18,514 | 17.9 | 264.8 |
+| St Helena | 7,030 | 6.0 | 134.9 |
+
+**Rotunda correction.** The earlier optional `ringTrack.py` script in `arcade-research.zip` subtracted 0.79 m from camera centres already in church coordinates. Use the stored camera centres directly when repeating the fit. After correcting the duplicate shift, the median in the 16-view set increased from 339.8 to 366.6 mm. The 21-view set shares 13 photographs with it. Treat both results as provisional. A refit from the corrected starting point passed the existing tests for all seven published arcade camera frames and all four landmark groups. The existing published comparisons and geometry were retained.
 
 **No independent control survey establishes a tolerance for the church as a whole.** The ruler measures the reconstruction. Do not use these results for construction, conservation work, surveying or physical access decisions.
 
 ## Verification and follow-up
 
-- The standing and seated route tests sampled 212,424 positions on 106 links in both directions. All seven itineraries were exercised at desktop and phone sizes, including captions and changes of stop.
-- Comparing full-detail browser vertices with their floating-point source gave a 0.682 mm root mean square displacement and a 0.301 mm 95th percentile over 11,008,015 vertices. The maximum of 9.410 mm was in the surrounding city. These figures measure encoding changes only. All 13,393,046 triangles retained their winding and connectivity.
-- The GLB passed the Khronos validator without errors or warnings. The export excludes 25 duplicate triangles on the carved door and contains 13,393,021 triangles. The Blender 4.3.2 import was checked with the scripted camera movement in both directions.
-- Layout tests covered 11 plan sizes. Further checks covered horizontal and vertical measurements, both one-metre bars, keyboard navigation, focus restoration and automated accessibility checks. Real screen readers and sustained performance on a physical phone remain unverified.
-- In a clean Chromium profile with 20 Mbps download and 55 ms simulated latency, the opening image took 0.84 s at 390 × 844 and 1.96 s at 1440 × 900. The first guided stop appeared in 2.06 and 3.02 s respectively. Full 3D controls became available after 12.6 and 13.8 s. Direct links to the burial chamber and Edicule displayed their initial views in 1.66 and 1.45 s. These are single runs on a four-core cloud machine using software rendering. They cannot predict a particular visitor’s device.
-- Chromium 156, WebKit 26.5 and Firefox 153 each played and sought through all 33 tracks using a virtual audio output. Firefox and WebKit also completed desktop and phone-size walkthroughs from the south courtyard through the entrance, into the burial chamber and on to the cutaway. The 3D and 360° guides switched to timed text after a simulated output failure. The first panorama was checked on screen before and after turning the view.
-- The offline tests verified the embedded files, served one document to Chromium and then disconnected it. Direct file navigation was unavailable in the managed browser. Some mobile file previews disable scripts. In that case use the hosted tour or a local server.
+- The lighting check covers 13,189,409 packaged vertices. The camera selection test covered 147 records, and the nine 1,440 × 960 comparisons used 32 compact ThreeRT passes each. The regular views were recaptured from the build and matched all nine PNGs. The WebGPU tests used software rendering with laboratory settings and reduced browser frames. No physical GPU or phone performance is claimed.
+- Under matched camera, surface, material and lighting settings, the CPU and software WebGPU versions of a four-pass, 400,000-triangle courtyard view had a mean absolute colour difference of 0.00317 in 8-bit channels. The largest difference was 31. See `tour/rt/portable/README.md` for the two PNGs, records and comparison command.
+- The coverage study stores the triangle associated with each of the 164,464 sparse records. Rechecking each saved face in double precision changed the calculated distances by at most 0.0042 mm. A separate search over all 16,110,299 faces passed for 319 selected points. These small discrepancies check the arithmetic only.
+- The full and compact offline tours were served as single files, with subsequent network access blocked. Both completed checks for playback, walking, plans, photographs, studies and two CPU renders. In a simulated 20 Mbit/s test the courtyard opening appeared after about 3.3 seconds on the tested desktop layout and 2.0 seconds on the phone layout. First paint and readiness of the full model are separate milestones. Local opening of a very large HTML file depends on browser memory and system limits.
+- Checks sampled 282,564 positions including 141 ground-level links in both directions at both eye heights. Twelve aerial links were also tested for clearance. Desktop and phone layouts completed all 11 guided routes.
+- The browser model has 16,110,299 triangles. The moving mesh starts at 2,930,940, then gains finer surfaces as 14 detail packets arrive. The 95th percentile shift from packing vertex positions for the browser was 0.272 mm. This describes numerical encoding only.
+- The editable GLB stores 16,110,274 triangles, omitting 25 duplicate door faces. The glTF validator found no errors or warnings. Two whole-model imports and a smaller scene used for sequence checks were tested in Blender 4.3.2. Reload checks on three assembled films covered 13, 33 and 18 stops. The outside subtitle files were compared with both camera heights.
+- The studies compare 1,188,778 matched photograph depths with the browser geometry. The St Helena study repeated 17,133,216 distance calculations for three mesh versions. The research archives include local scripts and provenance.
+
+### Production notes
+
+Earlier previews share unchanged media on the development machine. Checksums for the previous releases stayed the same. A temporary texture-generation script for the western chapel of St John was overwritten during work on St James. I restored the script and retained the original finished materials. The regenerated icon files matched. Three intermediate maps varied slightly, so use the retained materials for a repeat export.
 

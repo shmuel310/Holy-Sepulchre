@@ -68,6 +68,7 @@ function apse(x,z){
  return .008
 }
 import {chapelY,caveY} from '../model/belowFrame.mjs'
+import {excavationFloor,trench,vy} from '../model/vartanFrame.mjs'
 import {helenaX,helenaZ} from '../model/ambulatoryFrame.mjs'
 import {stepX,stairEnd,bottomAt,inGrotto,apseToNorth,toAltar,glassPath} from '../model/grottoFrame.mjs'
 const posts=[[-3.59,-1.361],[-3.586,-.056],[-3.578,1.249],[-1.221,-2.864],[.068,-2.88],[1.599,-2.888],[-.14,3.516],[-1.227,3.319]]
@@ -101,6 +102,10 @@ function lowerFloor(X,Z){
  if(x>stepX[0]-.245&&z>4.032&&z<5.008)return bottomAt(x)
  if(x>stepX[0]-.245&&x<6.176&&z>=5.008&&z<5.212&&x>2.817)return bottomAt(x)
  if(x>stepX[0]-.245&&z>3.142)return null
+ // The paving rises beside the grille on the north wall. Stay on the
+ // narrow strip on the public side of the chancel’s iron return.
+ if(x>1.894&&x<=4.882&&z>=-6.155&&z<=-5.797)
+   return chapelY+.006+.141*between(2.139,2.536,x)
  if(x< -6.418||x>2.063||z< -6.16||z>6.074)return null
  if(x< -6.267&&abs(z-.221)>1.356)return null
  if(x< -5.982&&abs(abs(z)-2.75)<.926)return null
@@ -111,9 +116,11 @@ function lowerFloor(X,Z){
  if(z< -5.759&&x< -.171||z>5.628&&x< -1.13||z< -5.908&&abs(x)<.754)return null
  return chapelY+.006
 }
+import {westernFloor,westernName,westernHead,inWestern} from './western.mjs'
+import {passageFloor,passageName,passageHead,inPassage} from './passage.mjs'
 import {originX,originZ,yardLevel,courtLevel} from '../model/roofFrame.mjs'
 import terraceRows from './roofWalk.json' with {type:'json'}
-// The terrace is a second connected component above the chapel. The
+// The terrace is reached through the courtyard chapels. The
 // indexed spans follow the outline of walls and columns at 5 cm spacing.
 const aisle=[]
 for(let k=0;k<terraceRows.length-1;k++){
@@ -245,9 +252,18 @@ function galleryAt(x,z){
 }
 export function floorAt(x,z,hint=1.67){
  if(hint>8&&x<18)return galleryAt(x,z)
+ if(z>22.6&&z<49.14&&x<16.504){
+   const h=westernFloor(x,z)
+   if(h!==undefined)return h
+ }
+ if(z>15.36&&x>30.777){
+   const h=passageFloor(x,z,hint)
+   if(h!==undefined)return h
+ }
  if(x>54&&hint>3.5)return roofFloor(x-originX,z-originZ)
  const rect=(a,b,c,d)=>x>=a&&x<=b&&z>=c&&z<=d
  const circle=(a,b,r)=>(x-a)**2+(z-b)**2<r*r
+ if(trench(x,z))return excavationFloor(x,z,hint)
  if(x>=61.957)return lowerFloor(x,z)
  if(x>45.81&&x<62.093){
     let y=flightAt(x,z)
@@ -269,6 +285,8 @@ export function floorAt(x,z,hint=1.67){
  if(x>37.601)return null
  // Parvis, open portal and vestibule.
  if(z>=21.245){
+  // The low, stepped bench projects beyond the reveal at St Michael.
+  if(x>30.638&&z>28.358&&z<29.334)return null
   if(rect(14.735,31.143,29.693,47.794)&&(z<32.85||x>15.559-.048*(z-34.912))||rect(15.764,30.953,27.483,30.58)||rect(15.781,23.781,24.558,27.756))return .012
   if(rect(16.524,18.441,20.954,24.83))return .008
   // A folded door leaf projects into the vestibule on each side.
@@ -420,6 +438,8 @@ export function floorAt(x,z,hint=1.67){
  return null
 }
 export function headroom(x,z,eye){
+ if(x<14.32&&z>39.55&&z<43.16)return westernHead(x,z,eye)
+ if(x>31.66&&z>15.67&&z<30.06)return passageHead(x,z,eye)
  // The clear height diminishes partway up the steps, under the arch.
  if(z>20.09&&z<21.012&&x>22.19&&x<24.3){
    const bow=between(22.584,23.27,x)*(1-between(23.423,24.062,x))
@@ -475,8 +495,11 @@ export function moveFeet(pos,dx,dz,eye=1.67){
 }
 export function levelName(x,y,z){
  if(y>8&&x<18)return 'Rotunda gallery'
+ if(inWestern(x,y,z))return westernName(x,z)
+ if(inPassage(x,y,z))return passageName(x,z)
  if(x>54&&y>3.5)return z>15?'Monastery lane':'Deir es-Sultan'
  if(z>23.47)return 'Courtyard'
+ if(trench(x,z))return y<vy-.53?'Quarry floor':'St Vartan'
  if(y< -5.749)return 'Lower grotto'
  if(y<-.81)return 'Lower chapel'
  if(y>3.7&&x>19&&z>8)return 'Calvary'

@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "name": "holy-sepulchre-plates",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "webgpu": "0.6.2"
+  }
+}

@@ -29,7 +29,7 @@ function plant(p,dir,len,width){
    bead(stem,t=>pt(.5,t),t=>.00011+.00049*(1-t),6,4)
  })
 }
-function stalk(origin,end,r,count){
+export function stalk(origin,end,r,count){
  let p=interp(origin,end,.49),b=rand(-.019,.021),k=rand(-.022,.019)
  p=plus(p,[b,.009,k])
  const pos=t=>cat([origin,p,end],t)
@@ -40,7 +40,7 @@ function stalk(origin,end,r,count){
  }
  return pos
 }
-function daisy(point,N,r){
+export function daisy(point,N,r){
  const space=at(point,N)
  const v=rand(0,PI)
  for(let j=0;j<15;j++){
@@ -63,7 +63,7 @@ function daisy(point,N,r){
    ellipsoid('butter',...space(.236*r*sin(a),.236*r*cos(a),r*.312),r*.072,r*.066,r*.081,5,3)
  }
 }
-function rose(point,N,r,m){
+export function rose(point,N,r,m){
  const space=at(point,N)
  let angle=rand(0,tau)
  for(let j=0;j<16;j++){
@@ -106,7 +106,7 @@ function spray(origin,p,r,m){
     })
  }
 }
-function vase(){
+export function vase(){
  // Chased belly with eight raised panels, foot, scalloped rolled lip.
  turn(silver,[[0,49],[2,56],[5,57],[8,55],[9,49],[12,51],[14,49],[14,43],[21,38],[27,25],[31,20],
   [37,16],[43,14],[53,14],[58,19],[62,17],[66,14],[72,17],[79,23],[89,29],[116,44],[139,53],

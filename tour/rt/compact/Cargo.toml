@@ -1,0 +1,20 @@
+[package]
+name = "sepulchre-bvh"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+glam = "=0.30.10"
+bytemuck = {version = "=1.25.2", features = ["derive"]}
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+panic = "abort"
+codegen-units = 1
+strip = true

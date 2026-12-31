@@ -1,19 +1,28 @@
-import {spheres,areas,globePath,nearbyPanorama} from './sphereStops.mjs'
+import {spheres,areas,globePath,nearbyPanorama,cityCredit} from './sphereStops.mjs'
 import {aim,frame,locate,screen,limit,principal,focal,rad} from './latlong.js'
-import {byId} from './stops.mjs'
+import {byId,tours} from './stops.mjs'
 import {icon} from './icons.js'
 import {cues} from './cues.mjs'
 import notes from './details.json'
 import spoken from './durations.json'
 
+// The same itinerary and captions apply in the walk and in the 360° edition.
+const journeys=new Map(tours.map(t=>{
+ const keys=t.stops
+ return [t.id,{...t,keys,narration:keys.filter(k=>spoken[k]).length}]
+}))
+const directions={
+ guide:'Essential',architecture:'Architecture',chapels:'Chapels',north:'North side',inside:'Edicule',
+ below:'Below',excavations:'St Vartan',passage:'Ethiopian',sky:'Roofs',western:'Parvis',complete:'Complete'
+}
+
 const pad=i=>String(i).padStart(2,'0')
 const keyButton=(key,name,glyph,cls='')=>`<button data-pan="${key}" aria-label="${name}" title="${name}" class="${cls}">${icon(glyph)}</button>`
-const labels=new Set(['courtyard','portals','west-leaf','deir-es-sultan','bell','lead-roofs'])
 const getDetails=id=>notes[id]||[]
 const textFor=id=>byId[id].text
 const {atan,max,min,hypot}=Math
 const codeToKey={BracketLeft:'prev',BracketRight:'next',Equal:'plus',NumpadAdd:'plus',Minus:'minus',NumpadSubtract:'minus',KeyR:'reset',KeyG:'index',KeyI:'about',KeyV:'clean',Space:'listen'}
-const startScale={rotunda:1.02,'catholicon-dome':.86,calvary:1.02,courtyard:1.12,'chapel-of-the-angel':.94,tomb:.99,'holy-light':.9}
+const startScale={roofscape:1.88,ladder:1.66,'carved-doorway':1.85,'bronze-stations':1.43,'noli-me-tangere':1.31,'prison-grille':1.42,'basket-capital':1.56,'myrrh-bearers':1.22,rotunda:1.02,'catholicon-dome':.86,calvary:1.02,courtyard:1.12,'chapel-of-the-angel':.94,tomb:.99,'holy-light':.9}
 const crosshair='<svg height="48" width="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="15" stroke-width="1.5"/><path d="M24 3v10m0 22v10M3 24h10m22 0h10" stroke-width="1.5"/></svg>'
 
 export function spherePage(standalone=false){
@@ -55,7 +64,7 @@ export function spherePage(standalone=false){
 }
 // Keep the surrounding guide paused. The visitor can listen independently
 // here and return to the original time in the tour.
-export function preparePanorama(container,key,{active,asset,thumb,reduced=false,credits=null,change=null,quiet=false}){
+export function preparePanorama(container,key,{active,routeId,asset,thumb,reduced=false,credits=null,change=null,quiet=false}){
  const one=s=>container.querySelector(s)
  const root=one('.sphere'),holder=one('.pan-frame'),note=one('.pan-note'),caption=one('.pan-speech')
  const status=one('.pan-status'),index=one('.pan-index'),pin=one('.pan-pin')
@@ -63,6 +72,8 @@ export function preparePanorama(container,key,{active,asset,thumb,reduced=false,
  const controls=[one('.pan-top'),one('.pan-actions'),one('.pan-tools'),one('.pan-lower')]
  let id,view,ready=false,stamp=0,work=null,raf=0,settle=0,tween=0,closed=false
  let audio=null,audioToken=0,pausedAt=0,reading=false,playing=false,started=0,progress=0
+ let routeKey=journeys.get(routeId)?.keys.includes(key)?routeId:''
+ let following=false
  let lastTap=0,chosen=-1,lastFocus,guideFrame=0,tapTimer=0
  const listening=new AbortController()
  const on=(el,name,fn,opts={})=>el.addEventListener(name,fn,{...opts,signal:listening.signal})
@@ -173,13 +184,15 @@ export function preparePanorama(container,key,{active,asset,thumb,reduced=false,
    detail.setAttribute('aria-expanded','true')
  }
  function buttons(){
-   listen.innerHTML=icon(playing?'pause':'play')+'<span>'+(playing?'Pause':pausedAt?'Resume':reading?'Read':'Listen')+'</span>'
-   listen.setAttribute('aria-label',playing?'Pause guide':pausedAt?'Resume guide':reading?'Read guide':'Listen to guide')
+   const running=playing||following&&!ready
+   listen.innerHTML=icon(running?'pause':'play')+'<span>'+(running?'Pause':pausedAt?'Resume':routeKey?'Play tour':reading?'Read':'Listen')+'</span>'
+   listen.setAttribute('aria-label',running?'Pause guide':pausedAt?'Resume guide':routeKey?'Play tour':reading?'Read guide':'Listen to guide')
    listen.hidden=!spoken[id]&&!cues[id]
    listen.title=listen.getAttribute('aria-label')
    detail.querySelector('span').textContent=listen.hidden?'About this view':'Details'
  }
  function pauseAudio(){
+   following=false
    audioToken++
    cancelAnimationFrame(guideFrame)
    if(playing)pausedAt=reading?progress:audio?.currentTime||progress
@@ -194,6 +207,33 @@ export function preparePanorama(container,key,{active,asset,thumb,reduced=false,
    root.style.setProperty('--guide-progress','0%')
    buttons()
  }
+ function doneReading(){
+   const autoplay=following&&playing&&!document.hidden&&!closed
+   endAudio()
+   if(!autoplay)return
+   const route=journeys.get(routeKey)
+   if(!route)return
+   const i=route.keys.indexOf(id)
+   if(i>=0&&i+1<route.keys.length){
+     following=true
+     select(route.keys[i+1])
+   }else{
+     following=false
+     showUI(true)
+     const h=one('.pan-hint')
+     h.innerHTML=icon('route')+'Tour complete'
+     h.hidden=false
+   }
+ }
+ function step(dir){
+   hideHint()
+   const route=journeys.get(routeKey)
+   const keys=route?.keys||spheres
+   following=false
+   const dest=keys.indexOf(id)+dir
+   if(route&&(dest<0||dest>=keys.length)){browse();return}
+   select(keys[(dest+keys.length)%keys.length])
+ }
  function guideTick(){
    cancelAnimationFrame(guideFrame)
    if(!playing)return
@@ -203,12 +243,14 @@ export function preparePanorama(container,key,{active,asset,thumb,reduced=false,
    if(text&&caption.textContent!==text)caption.textContent=text
    caption.hidden=!text
    root.style.setProperty('--guide-progress',min(100,100*progress/duration)+'%')
-   if(progress>=duration&&reading){endAudio();return}
+   if(progress>=duration&&reading){doneReading();return}
    guideFrame=requestAnimationFrame(guideTick)
  }
  async function play(){
    if(listen.hidden){showNote();return}
-   if(playing){pauseAudio();return}
+   if(playing||following&&!ready){pauseAudio();return}
+   following=!!routeKey
+   if(!ready&&following){buttons();return}
    hideNote();hideHint();showUI(true)
    const gen=++audioToken
    playing=true;buttons()
@@ -219,7 +261,7 @@ export function preparePanorama(container,key,{active,asset,thumb,reduced=false,
          if(gen!==audioToken)return
          audio=new Audio(url)
          const clip=audio
-         clip.addEventListener('ended',()=>{if(audio===clip&&!reading&&!clip.error)endAudio()})
+         clip.addEventListener('ended',()=>{if(audio===clip&&!reading&&!clip.error)doneReading()})
          clip.addEventListener('error',()=>{
            if(audio!==clip||reading||!clip.error||!playing)return
            // A late decoder or output failure leaves play() resolved. Use
@@ -260,6 +302,7 @@ export function preparePanorama(container,key,{active,asset,thumb,reduced=false,
      root.classList.add('pan-ready')
      setStatus('')
      draw()
+     if(following&&!playing&&index.hidden&&!document.hidden)play()
      // WebKit may discard the first WebGL frame while attaching a
      // previously transparent canvas to the compositor. Repaint once
      // after it becomes visible, without running a continuous animation.
@@ -267,23 +310,33 @@ export function preparePanorama(container,key,{active,asset,thumb,reduced=false,
        if(stamp===current)draw()
      }))
    }catch(e){
-     if(current===stamp)setStatus('This panorama could not be loaded.',true)
+     if(current===stamp){pauseAudio();setStatus('This panorama could not be loaded.',true)}
    }
  }
  function select(next){
    if(!spheres.includes(next))next=nearbyPanorama(next)
    if(!index.hidden)exitIndex()
+   const advance=following
    if(id)endAudio()
+   following=advance;ready=false
    cancel();hands.clear();clearTimeout(tapTimer);lastTap=0
    id=next;chosen=-1;view=resetAngles()
    root.dataset.id=id
-   const i=spheres.indexOf(id),s=byId[id]
+   const keys=journeys.get(routeKey)?.keys||spheres
+   const i=keys.indexOf(id),s=byId[id]
+   root.dataset.route=routeKey
    reading=!spoken[id]||quiet
    hideNote();showUI(true);buttons()
-   one('.pan-top .eyebrow').textContent='360° reconstruction · '+pad(i+1)+' / '+spheres.length
+   one('.pan-top .eyebrow').textContent=(routeKey?'360° · '+directions[routeKey]:'360° reconstruction')+' · '+pad(i+1)+' / '+keys.length
+   one('.pan-grid span').textContent=routeKey?'Tour stops':'All views'
+   one('.pan-grid').setAttribute('aria-label',routeKey?'Browse tour stops and all panoramas':'Browse panoramas and tours')
+   for(const [action,limit,normal] of [['next',i===keys.length-1,'Next'],['prev',i===0,'Previous']]){
+     const name=routeKey&&limit?'Browse tours':normal+' panorama',b=one('[data-pan='+action+']')
+     b.innerHTML=icon(routeKey&&limit?'list':action);b.title=name;b.setAttribute('aria-label',name)
+   }
    one('#modal-title').textContent=s.title
    holder.setAttribute('aria-description',s.text)
-   one('.pan-osm').hidden=!labels.has(id)
+   one('.pan-osm').hidden=!cityCredit.has(id)
    const go=one('#pan-visit')
    if(go){
      const same=id===active
@@ -296,7 +349,7 @@ export function preparePanorama(container,key,{active,asset,thumb,reduced=false,
      if(same)go.dataset.go='close'
      else go.dataset.place=id
    }
-   change?.(id)
+   change?.(id,routeKey)
    load(id)
  }
  function closeDetails(){
@@ -310,27 +363,60 @@ export function preparePanorama(container,key,{active,asset,thumb,reduced=false,
    lastFocus?.focus?.({preventScroll:true})
    paint()
  }
+ function routeChoices(choice){
+   const chosen=journeys.get(choice)
+   const instruction=chosen?chosen.keys.length+' stops in 360° · '+(chosen.narration===0?'Read along':chosen.narration===chosen.keys.length?'Narrated':chosen.narration+' narrated'):''
+   const select=`<label class="pan-picker">${icon('route')}<select aria-label="Choose a 360° tour">
+     <option value="">All ${spheres.length} views</option>
+     <optgroup label="Guided tours">${Array.from(journeys,([key,t])=>`<option value="${key}"${key===choice?' selected':''}>${t.title}</option>`).join('')}</optgroup>
+   </select></label>`
+   return `<div class="pan-chooser">${select}
+    ${chosen?`<button class="pill gold pan-from-start" data-pan="begin">${icon('play')}Play tour</button><span role="status">${instruction}</span>`:'<span>Select a guided tour or explore by place.</span>'}
+   </div>`
+ }
+ function showGallery(choice='',focus=false){
+   const route=journeys.get(choice),grouped=route?[[route.title,route.keys]]:areas
+   index.dataset.route=choice
+   const cards=grouped.map(([area,keys])=>`<section><h3>${area}</h3><div class="pan-cards">${keys.map((k,n)=>{
+     const kind=spoken[k]?'Narration':cues[k]?'Reading':''
+     return `<button data-pan="select" data-id="${k}" aria-current="${k===id}">
+       ${thumb(k)}${kind?`<span class="pan-badge" title="${kind}">${icon(spoken[k]?'volume':'script')}<span class="sr-only">${kind}</span></span>`:''}
+       <strong>${route?`<span>${pad(n+1)}</span> `:''}${byId[k].title}</strong>
+     </button>`
+   }).join('')}</div></section>`).join('')
+   one('.pan-grid-slot').innerHTML=routeChoices(choice)+'<div class="pan-roll">'+cards+'</div>'
+   if(focus)one('.pan-picker select').focus({preventScroll:true})
+ }
  function browse(about=false){
    showUI(true);pauseAudio();hideHint();cancel();hands.clear()
    lastFocus=document.activeElement
    for(const c of [...controls,holder,reveal,one('.pan-osm')])c.inert=true
    index.hidden=false
    index.innerHTML=`<div class="pan-index-top"><div><div class="eyebrow">Church of the Holy Sepulchre</div><h2>${about?'Sources and credits':'360° views'}</h2></div>${keyButton('dismiss-index','Return to panorama','close','round glass')}</div>
-   <div class="pan-roll">${about?credits():areas.map(([area,keys])=>`<section><h3>${area}</h3><div class="pan-cards">${keys.map(k=>`<button data-pan="select" data-id="${k}" aria-current="${k===id}">${thumb(k)}<strong>${byId[k].title}</strong></button>`).join('')}</div></section>`).join('')}</div>`
+   ${about?'<div class="pan-roll">'+credits()+'</div>':'<div class="pan-grid-slot"></div>'}`
+   if(!about)showGallery(routeKey)
    const sel=index.querySelector('[aria-current=true]')||index.querySelector('button')
    sel.focus({preventScroll:true})
    if(!about)sel.scrollIntoView({block:'nearest'})
  }
+ on(index,'change',e=>{
+   if(e.target.matches('.pan-picker select'))showGallery(e.target.value,true)
+ })
  function command(action,el){
    if(!index.hidden){
-     if(action==='select')select(el.dataset.id)
+     if(action==='select'||action==='begin'){
+       routeKey=index.dataset.route||''
+       following=action==='begin'&&!!routeKey
+       hideHint()
+       select(following?journeys.get(routeKey).keys[0]:el.dataset.id)
+     }
      else if(action==='index'||action==='dismiss-index')exitIndex()
      return
    }
    clearTimeout(tapTimer)
    if(action!=='clean'&&root.dataset.ui==='false')showUI(true)
    switch(action){
-     case 'prev':case 'next':hideHint();select(spheres[(spheres.indexOf(id)+(action==='prev'?-1:1)+spheres.length)%spheres.length]);break
+     case 'prev':case 'next':step(action==='prev'?-1:1);break
      case 'index':browse();break
      case 'credits':browse(true);break
      case 'about':showNote();break
@@ -349,7 +435,7 @@ export function preparePanorama(container,key,{active,asset,thumb,reduced=false,
    if(b){e.preventDefault();command(b.dataset.pan,b)}
  })
  on(window,'keydown',e=>{
-   if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return
+   if(e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented||e.target?.matches?.('select')&&e.key!=='Escape')return
    if(e.key==='Escape'){
     if(!index.hidden){e.preventDefault();exitIndex()}
     else if(!note.hidden){e.preventDefault();closeDetails()}

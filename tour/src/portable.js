@@ -6,7 +6,7 @@ import {Matrix4,Frustum,InterleavedBuffer,InterleavedBufferAttribute,BufferAttri
 // and writable scratch buffers. No third-party rendering service is required.
 export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,glows,radiance,mobile=false){
  const {instance}=await WebAssembly.instantiate(await wasm)
- const {memory,setup,batch,bounds,hierarchy,sectionFaces,airPass,lamps,prepareTexture,__heap_base}=instance.exports
+ const {memory,setup,batch,bounds,hierarchy,finish,sectionFaces,airPass,lamps,prepareTexture,__heap_base}=instance.exports
  const sheet=document.createElement('canvas')
  const ctx=sheet.getContext('2d',{willReadFrequently:true}),out=canvas.getContext('2d',{alpha:true})
  const batches=new Map(),textures=new Map()
@@ -15,7 +15,7 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
  const initialBytes=mipSize(7,7),encode=(x,y)=>x+(y<<8)
  const limit=primary?2150000:1660000
  const atm=reserve(4096*360*4),sky=reserve(1024*512*4),axes=reserve(64)
- const clearLight=reserve(816*864*4),softLight=reserve(204*216*4)
+ const clearLight=reserve(1024*952*4),softLight=reserve(256*238*4)
  const lampSpace=reserve(8*4*glows.length)
  const rgba=reserve(limit*4),depth=reserve(limit*4),vp=reserve(64)
  for(let mesh of objects){
@@ -32,6 +32,7 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
    batches.set(mesh,{coarse,fine,mat,tex})
    maxVertex=Math.max(maxVertex,n);maxIndex=Math.max(maxIndex,mesh.entry.ic,mesh.entry.lc)
  }
+ const rows=reserve(8*12288),courtSpace=reserve(maxVertex*2)
  const capSpace=reserve(4*9*16384),capTexture=reserve((1024+256+64+16)*4)
  const clip=reserve(maxVertex*40),idx=reserve(maxIndex*4),tileZ=reserve((Math.ceil(limit/64)+32768)*8)
  const boxes=reserve(Math.ceil(maxIndex/144)*24),cache=new WeakMap()
@@ -40,7 +41,7 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
  let committed=top
  for(const m of objects)committed-=m.entry.count*28
  for(const t of textures.values())committed-=t.len-initialBytes
- const buffer=memory.buffer
+ const buffer=memory.buffer,courtField=new Uint8Array(buffer,courtSpace,maxVertex*2)
  const woodcut=new Uint32Array(buffer,capTexture,1360)
  woodcut.fill(0xff384965)
  for(let i=0;i<1024;i++)woodcut[i]=((i+(i>>5))%16)<2?0xff537093:0xff33445f
@@ -57,8 +58,8 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
  }
  copyAt(clouds,sky,1024,512)
  copyAt(ridge,atm,4096,360)
- copyAt(radiance,clearLight,816,864)
- copyAt(radiance,softLight,204,216)
+ copyAt(radiance,clearLight,1024,952)
+ copyAt(radiance,softLight,256,238)
  function paint(slot){
    const t=textures.get(slot)
    if(!t)return
@@ -131,7 +132,7 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
  const matrix=new Matrix4(),frustum=new Frustum(),vpArray=new Float32Array(buffer,vp,16),indices=new Uint32Array(buffer,idx,maxIndex)
  const checks={enabled:true}
  let frame
- function draw(camera,cut,walk,exposure,fast,scale=1,caps=null,atmosphere=false,crossCut=200){
+ function draw(camera,cut,walk,exposure,fast,scale=1,caps=null,atmosphere=false,crossCut=200,mood=0){
    let px=Math.min(limit,fast?Math.max(96000,Math.min(walk?255000:192000,innerWidth*innerHeight*(walk?.239:.19))):limit)
    let size=Math.min(1.54,Math.sqrt(px/(innerWidth*innerHeight)),fast?.94:1.54)*Math.min(1,scale)
    let width=Math.max(1,Math.floor(innerWidth*size)),height=Math.max(1,Math.floor(innerHeight*size))
@@ -151,7 +152,7 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
      dirs[9+j]=dirs[3+j]*P[8]+dirs[6+j]*P[9]-E[j+8]
    }
    dirs[12]=P[5]
-   setup(rgba,depth,width,height,vp,camera.near,cut,exposure,walk,clip,axes,fast?0:1,crossCut,clearLight,softLight)
+   setup(rgba,depth,width,height,vp,camera.near,cut,exposure,walk,clip,axes,fast?0:1,crossCut,clearLight,softLight,mood)
    let triangles=0,draws=0,submitted=0
    const zLimit=width>96&&height>96&&(!fast||width<890)
    const depthInterval=fast?39000:90000
@@ -188,10 +189,13 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
        background=context
     }
     submitted+=index.count/3
-    triangles+=batch(data,idx,index.count,mat,tex.at,checks.enabled?boxes:0,detail?m.entry.count:m.entry.initial)/3
+    const pools=mood===2&&m.geometry.userData.parvis
+    if(pools)courtField.set(pools)
+    triangles+=batch(data,idx,index.count,mat,tex.at,checks.enabled?boxes:0,detail?m.entry.count:m.entry.initial,pools?courtSpace:0)/3
     draws++
    }
    if(atmosphere)airPass(sky,atm)
+   if(!fast&&finish&&checks.finish!==false&&scale>=.91&&width<=12288)finish(rows)
    if(walk>.1&&cut>100)lamps(lampSpace,glows.length)
    out.putImageData(frame,0,0)
    return {triangles,draws,width,height,submitted}

@@ -356,7 +356,7 @@ function easternWall(){
 // Local u runs towards the tower, v towards the court. A least-squares
 // line through the lower courses gives the outward face at (15.295,35.164),
 // yawed 2.8° from the transept axis. Returns follow the outline of the chapel
-// group and the historic plan. The unobserved rooms remain closed.
+// group and the historic plan. The three inner rooms are in western.mjs.
 function westChapel(){
  group(15.295,0,35.164,PI/2-.048,()=>{
   const left=-11.415,right=.186,H=4.548

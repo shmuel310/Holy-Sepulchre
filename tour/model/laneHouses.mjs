@@ -110,30 +110,35 @@ function facade({courtPhoto}){
    for(let s of [-1,1])hammerStone(.103,.307,-.262+.505*s,.632,.119,.136)
  })
 }
-function darkDoor({courtPhoto}){
+function chapelDoor({courtPhoto}){
  let x=-11.951,z=zBack(x),a=PI-.07514
  const F=(u,t)=>{
-   let x=mix(-10.942,-14.481,u),y=mix(-.251,2.683+.035*cos(x*3),t)
+   let x=u,y=t
    let r=.169*smooth(max(abs(x+11.953)-.422,y-1.329),.024,-.052)
    return [x,y,zBack(x)+.021*sin(6*x-2.1*y)+r]
  }
- tint(1.188,()=>fabric('yardPortal',57,43,F,([x,y,z])=>{
+ // Expose the original stone reveals and leave the threshold open.
+ const patch=(right,left,lo,hi)=>tint(1.188,()=>fabric('yardPortal',ceil((right-left)*16),ceil((hi-lo)*15),(s,t)=>{
+   let q=mix(right,left,s)
+   return F(q,mix(lo,hi+(hi>2.66?.035*cos(q*3):0),t))
+ },([x,y,z])=>{
    if(x< -13.719)x=-13.719+(-13.719-x)*.58
    y=clamp(y,-.061,2.631)
    return courtPhoto('yardPortal',[x,y,zBack(x)])
  }))
+ patch(-10.942,-11.557,-.251,2.683)
+ patch(-11.557,-12.345,1.319,2.683)
+ patch(-12.345,-14.481,-.251,2.683)
  group(x,0,z,a,()=>{
     block('ancient',-1.111,2.547,-.469,2.658,-5.522,-.339,'FB')
     box('oldcut',.72,2.651,-2.621,3.679,.117,5.597)
-    panel('night',0,.533,-.139,.806,1.658)
-    block('rough',-.471,.467,-.164,-.088,-.413,.223)
     for(let s of [-1,1]){
        box('pitch',s*.408,.592,-.089,.062,1.527,.258,'BT')
        for(let j=0;j<4;j++)box('grout',s*.436,.079+j*.359,-.064,.071,.353,.18,'B')
     }
     box('oldcut',0,1.374,.021,1.003,.077,.137)
     box('grout',0,1.738,.116,1.397,.065,.363)
-    panel('yardPortal',-.011,1.851,.033,.347,.187,1,[.801,.305,.828,.321])
+    box('oldcut',-.018,1.855,.03,.343,.199,.047,'K')
  })
 }
 
@@ -294,7 +299,7 @@ function lowerLane(){
 export function houses(deps){
  withSeed(1541,()=>{
    facade(deps)
-   darkDoor(deps)
+   chapelDoor(deps)
    secondHouse(deps)
    lowerLane()
  })

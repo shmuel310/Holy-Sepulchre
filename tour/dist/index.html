@@ -4,9 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171b1b">
-<meta name="description" content="Walk through an interactive reconstruction of the Church of the Holy Sepulchre in Jerusalem. Visit both domes, the Tomb and the chapels below on seven guided tours with narration and timed text.">
-<link rel="preload" as="image" media="(min-aspect-ratio: 10001/10000)" fetchpriority="high" href="data/jerusalem.webp">
-<link rel="preload" as="image" media="(max-aspect-ratio: 1/1)" fetchpriority="high" href="data/vertical.webp">
+<meta name="description" content="Walk through an interactive reconstruction of the Church of the Holy Sepulchre in Jerusalem. Visit both domes, the Tomb and the chapels below on eleven guided tours with narration and timed text.">
+<script data-arrival>
+(()=>{
+ const id=location.hash.slice(1).split('?',1)[0]
+ // Preload exactly the frame a visitor opened. A stop link needs no
+ // introductory roof image. Keep the allowlist in sync with stops.mjs.
+ const stop=id&&["roofscape","courtyard","portals","ladder","stone-of-unction","calvary","nailing","chapel-of-adam","rotunda","edicule","chapel-of-the-angel","tomb","coptic-chapel","catholicon","catholicon-dome","apparition","eastern-stair","saint-helena","finding-of-the-cross","omphalos","iconostasis","icons","syriac-chapel","rock-tomb","panachranta","bell","derision","division","longinus","floor-mosaic","helena-dome","khachkar","three-nails","deir-es-sultan","roof-light","cloister","north-gate","cistern","monastery-bells","holy-women","winged-lamp","calvary-stairs","calvary-vault","prothesis","crucifix","silver-disc","exposed-rock","our-lady","rock-window","lead-roofs","cupola","north-roofs","magdalene","noli-me-tangere","pipe-organ","flagellation","bronze-stations","chapel-pavement","arches-of-the-virgin","basket-capital","north-aisle","north-portico","chapel-of-the-bonds","carved-doorway","eagle-inlay","prison-of-christ","prison-grille","holy-light","stone-case","chapel-lamps","myrrh-bearers","tomb-marble","three-images","tomb-lamps","surviving-rock","year-1810","arch-bays","pier-cross","leaf-capital","twin-shafts","above-edicule","gallery-vault","incised-crosses","north-altar","grotto-stair","west-leaf","vartan-gate","saint-vartan","vartan-altar","ship-stone","ship-inscription","cellar-stair","masons-marks","quarry-floor","wall-two","michael-door","saint-michael","screen-crosses","michael-vault","chapel-stair","cross-in-stone","four-creatures","queen-of-sheba","carved-chair","monastery-door","suspended-bells","west-bells","bell-loft","tower-flag","hatch","lead-seams","vent-ring","wheel-cross","east-crown","eastern-drum","roof-plan-view","greek-door","saint-john","forty-martyrs","forty-caskets","tower-stair","stone-basin","well","john-icons","john-lamp","john-vault","james-door","saint-james","james-lights","james-screen","james-chair","james-pulpit","james-back","james-cloth"].includes(id)
+ const name=stop?'views/'+id:innerWidth<=innerHeight?'arrival-vertical':'arrival-jerusalem'
+ const frame=document.createElement('link')
+ frame.rel='preload'
+ frame.as='image'
+ frame.href='data/'+name+'.webp'
+ frame.fetchPriority='high'
+ document.head.append(frame)
+})()
+</script>
 <title>Church of the Holy Sepulchre · Sacred Atlas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23191d20'/%3E%3Cpath stroke='%23edcb8c' fill='none' stroke-width='2' d='M12 6h8m-4-3v7M4 20h24M6 20a10 10 0 0120 0M7 21v5m6-5v5m6-5v5m6-5v5M5 27h22'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="tour.css">
@@ -17,6 +30,7 @@
 <div id="sky"></div>
 <canvas id="scene" tabindex="0" aria-label="3D view. Drag to rotate. Scroll to zoom. Press H for controls."></canvas>
 <div id="still" aria-hidden="true"><img id="rendered" fetchpriority="high" alt="" draggable="false"></div>
+<canvas id="ray-layer" hidden aria-hidden="true" width="1" height="1"></canvas>
 <div id="veil"></div>
 <div id="shade"></div>
 <div id="marks" aria-label="Points of interest"></div>
@@ -38,6 +52,7 @@
       <button data-go="section" aria-pressed="false"><i data-icon="layers"></i>Cutaway</button>
     </nav>
     <div id="tools">
+      <button class="round glass" data-go="lighting" aria-label="Light study" data-tip="Light study · G"><i data-icon="daylight"></i></button>
       <button class="round glass" data-go="sound" aria-label="Mute narration" data-tip="Mute narration"><i data-icon="volume"></i></button>
       <button class="round glass" data-go="fullscreen" aria-label="Full screen" data-tip="Full screen"><i data-icon="full"></i></button>
       <button class="round glass" data-go="menu" aria-label="Menu" data-tip="Menu"><i data-icon="menu"></i></button>

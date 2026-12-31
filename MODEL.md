@@ -1,0 +1,91 @@
+# Church of the Holy Sepulchre
+## Jerusalem • Fifth edition • Model, cameras and guided films
+
+Use **church.glb** for 3D editing. Use the separate HTML tour for the interactive visit, narration, photo comparisons, section planes and walking routes. The model combines contemporary photographs with earlier surveys and conservation records. It represents several dates. Measurements describe a reconstruction and cannot be used as field control.
+
+### Getting started
+
+1. Extract the whole folder and keep CREDITS.html with the GLB. The model is a large binary glTF 2.0 file. Use a current desktop version of Blender with its glTF importer enabled, or another viewer with EXT_texture_webp and KHR_materials_unlit support.
+2. In Blender, use **File → Import → glTF 2.0**. Keep separate vertices at texture seams. Choose a camera and set the render size to 1440 × 900. For example, choose **02 The south courtyard**, then use the menu View → Cameras → Set Active Object as Camera with the camera selected.
+3. Use Material Preview or Rendered view and Standard colour management. The angular pale background, atmospheric distance, directional reflections, depth adaptation, lamp halos and animated controls of the HTML tour are separate from this file. Solid view is useful for inspecting the masonry. Geometry is in architectural groups, subdivided by layer and surface. Hide a roof group to look inside.
+
+The model can take several minutes and many gigabytes of memory to load. On systems with limited memory use the HTML tour or rebuild a smaller model from the editable project, using the instructions below.
+
+### Optional camera setup in Blender
+
+The included Python script imports the file in a new background Blender instance. It needs no network access and only uses Blender's bundled Python. Run from the extracted directory, with Blender available on the command line. The output filename must be new.
+
+```sh
+blender --background --factory-startup --python-exit-code 1 --python prepare_blender.py -- --visit courtyard --save courtyard.blend
+```
+
+For a guided movement in a new file, supply a pair of stops listed in paths.json. The script creates a separate animated camera at 24 frames per second. It leaves the static cameras in place. Use the timeline's play button or scrub through the frames.
+
+```sh
+blender --background --factory-startup --python-exit-code 1 --python prepare_blender.py -- --visit chapel-of-the-angel --to tomb --save into-the-tomb.blend
+```
+
+For a single still, replace the save option with `--render courtyard.png --width 1440 --samples 4`. Rendering requires additional memory. The sky outside the church is a solid world colour in this setup. Use the complementary web tour for the complete treatment of light.
+
+### Render a guided film
+
+The two included scripts use the cameras and recordings from the visit. Run either command in the extracted folder. A guided film in Blender has a camera scene with movement and a second scene with sound, stop headings and captions in the video sequencer. Play it with the Timeline. Render a frame with **F12**. For a movie choose your output folder, select FFmpeg Video with an MPEG-4 container, H.264 video and AAC audio, then use **Render → Render Animation**. Allow for the memory cost of a detailed scene and the time to render thousands of frames. A finished movie is not included.
+
+```sh
+blender --background --factory-startup --python-exit-code 1 --python prepare_blender.py -- --tour guide --save introduction.blend
+blender --background --factory-startup --python-exit-code 1 --python prepare_blender.py -- --tour western --seated --save parvis.blend
+```
+
+The default eye level is standing. Use `--seated` for a lower walking view, `--silent` to omit available speech or `--no-captions` for a picture without lettering. The scripts preserve the shared mesh and original static cameras. On a saved tour they pack the supplied typefaces and selected recordings into the blend file. Narrated stops use synthetic speech. Other stops allow time to read. A cut marks a transfer between unconnected views. Only the sampled transitions indicate a continuous route.
+
+Each itinerary includes a matching SubRip file in **subtitles/**. Timings begin at frame 1 (zero seconds) and assume 24 frames per second. Keep cuts and pauses when editing, or retime the subtitles. The same timings apply at both eye heights. Generate a fresh file with `python tour_sequence.py --tour guide --srt introduction.srt` or check all itineraries with `python tour_sequence.py`. These two commands use Python 3.10 or later and the standard library. No running copy of Blender is needed for them.
+
+| Film | ID | Stops | Time | Voice clips | Captions | Cuts |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| The essential tour | `guide` | 13 | 4:31 | 13 | 47 | 4 |
+| Reading the architecture | `architecture` | 16 | 5:38 | 9 | 55 | 7 |
+| Chapels and communities | `chapels` | 8 | 2:21 | 8 | 27 | 5 |
+| The northern chapels | `north` | 12 | 4:08 | 12 | 36 | 0 |
+| Inside the Edicule | `inside` | 12 | 4:14 | 6 | 39 | 0 |
+| Below the church | `below` | 10 | 3:38 | 3 | 32 | 0 |
+| Under St Vartan | `excavations` | 9 | 3:29 | 0 | 27 | 3 |
+| Through the Ethiopian chapels | `passage` | 10 | 4:34 | 0 | 30 | 0 |
+| The bells and the two domes | `sky` | 13 | 6:32 | 1 | 40 | 0 |
+| Three chapels on the parvis | `western` | 18 | 8:55 | 0 | 54 | 0 |
+| The complete visit | `complete` | 33 | 10:57 | 33 | 109 | 9 |
+
+### What is in the model
+
+The full mesh has **16,110,274 triangles**, 2,322 draw groups, 1,121 materials and 372 embedded image maps. The file retains the float32 positions, normal directions and UV seams of the model before web compression. The exporter skips 25 duplicate triangles on the carved door, using double-sided materials. Some unreferenced vertices remain in the buffers. Blender imports 13,189,409 referenced vertices. It imports 135 perspective cameras, comprising one overview and 134 stops.
+
+The origin is the central axis of the Rotunda at the main pavement. One unit is one metre. In the glTF file X increases towards the sanctuary, Y points up and Z increases towards the entrance court. Blender converts (X, Y, Z) to (X, −Z, Y). A shifted local coordinate system is used for the Edicule in the modelling code. Its position is already accounted for in the GLB.
+
+The display export stores an approximation of the tour lighting in linear vertex colours. It includes the light from the sky, lamps and sun. The image maps and these colours multiply together. Roughness, optical effects and tone mapping are approximations. To change the lighting start with a PBR rebuild. The independently editable building generator is in the separate project ZIP. After rebuilding the geometry there, run these commands in its tour directory. They need Node.js, Python, NumPy and Pillow built with WebP support.
+
+```sh
+node bake/transfer.mjs
+python bake/transfer.py --out bake/export/church.glb
+python bake/transfer.py --relight --out bake/export/relight.glb
+python bake/transfer.py --draft --limit 768 --out bake/export/draft.glb
+python bake/transfer.py --area chamber edicule --out bake/export/shrine.glb
+```
+
+The optional relight version uses 783 local lights and one directional source, interpretive intensities and tangent-space normal maps. The consuming application generates tangents. Adjust the world light and exposure to suit the renderer. The optional draft uses the initial movement mesh. The default export includes all surfaces. When selecting an area the adjacent geometry is absent. Expect open boundaries, especially through doorways.
+
+### Camera and evidence files
+
+| File | Contents |
+| --- | --- |
+| visits.json | The eleven itineraries, stop IDs and descriptions, standing and seated camera positions, vertical fields of view, photo and source references |
+| paths.json | 153 guided links (141 floor-level and 12 aerial) sampled in seconds, including both endpoints. Columns are time, position XYZ, camera quaternion XYZW and vertical field of view in degrees. The optical axis points down local −Z. Each link may be reversed. |
+| voice/, subtitles/, display.woff2, sans.woff2 | 33 recorded stops, 11 timed subtitle files and fonts. The fonts' licences are supplied with the archive. |
+| references.json | Publication links and 52 notes on what is documented, reconstructed or uncertain |
+| accuracy.json | Local image-based comparison statistics for three entrances. They do not establish whole-building accuracy. |
+| carvings.json, helena-metrics.json | Source and registration data for the object studies and two point clouds from St Helena |
+| CREDITS.html, photos.json, maps.json, licenses.json | Sources, modifications, licences and author credits across the complete visit |
+| quarter.json | Local footprint database derived from OpenStreetMap |
+| SHA256SUMS | Integrity checks for this archive. On Linux run `sha256sum -c SHA256SUMS`. |
+
+### Attribution and use
+
+Retain the authors, source links, licence notices, modifications and attribution records in CREDITS.html with the model and any adaptations. Individual photographs, artworks, scans, maps and software have separate terms, including Creative Commons ShareAlike requirements. Moshe Caine's door scan, two stone studies and two St Helena point clouds are credited under CC BY 4.0. The model includes a registered part of the door scan. The other object studies can be viewed separately in the HTML tour. Map data © OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright. The context buildings are schematic. There is no blanket licence for all third-party materials. Many photographs in the register are for comparison only.

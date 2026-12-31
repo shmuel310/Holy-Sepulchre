@@ -2,7 +2,7 @@ import {PI,tau,rad,sin,cos,sqrt,atan2,hypot,abs,max,min,ceil,floor,pow,mix,clamp
 import {arc,archPt,archRise,archBand,archWall,tympanum,mould,scallop,frame,windowArch,column,baluster,parapet,railing,cruciform,lintel,barrel,groin,cornice} from './arch.mjs'
 
 import {withSeed} from './geom.mjs'
-import {reg,rows,westX,northZ,southZ} from './helenaFrame.mjs'
+import {reg,rows,shaftAt,westX,northZ,southZ} from './helenaFrame.mjs'
 // Positions fitted to pavement features in the 2024 view. Each sector
 // contains a black and a silver lozenge flanked by two ochre darts.
 function medallion(){
@@ -145,9 +145,20 @@ function velvet(){
  const posts=[[-3.59,-1.361],[-3.586,-.056],[-3.578,1.249],[-1.221,-2.864],[.068,-2.88],[1.599,-2.888],[-.14,3.516]]
  for(let [x,z] of posts)stanchion(x,z)
  const chain=pts=>pts.slice(1).forEach((b,i)=>cord(pts[i],b))
- chain([[-3.259,-2.653,.84],...posts.slice(0,3),[-3.263,2.632,.84]])
- chain([[-2.579,-2.814,.86],...posts.slice(3,6),[2.319,-2.922,.914]])
- chain([[-2.598,2.961,.9],[-1.227,3.319],[...posts[6]],[.887,3.632,.877]])
+ // Mount each eye through the edge of the actual shaft. A short flared
+ // ferrule carries the end of the velvet clear of the stone.
+ function ferrule(j,h,a){
+    const [x,z]=rows[0][j],[dx,dz,r]=shaftAt(j,h)
+    const p=L=>[x+dx+(r+L)*sin(a),h,z+dz+(r+L)*cos(a)]
+    rod('bronze',p(-.014),p(.009),.038,18,.034,true)
+    rod('polished',p(.009),p(.031),.022,12,.011,true)
+    rod('bronze',p(.031),p(.055),.011,12,.014,true)
+    const [u,,v]=p(.055)
+    return [u,v,h]
+ }
+ chain([ferrule(0,.818,-1.084),...posts.slice(0,3),ferrule(1,.835,-2.08)])
+ chain([ferrule(0,.779,1.591),...posts.slice(3,6),[2.319,-2.922,.914]])
+ chain([ferrule(1,.857,1.19),[-1.227,3.319],[...posts[6]],[.887,3.632,.877]])
  stanchion(-1.227,3.319)
 }
 export function helenaFloor(){

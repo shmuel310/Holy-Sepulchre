@@ -1,8 +1,8 @@
 # Church of the Holy Sepulchre · Sacred Atlas
 
-**Fourth edition · 29 December 2026 · Jerusalem**
+**Edition 5.1 · 31 December 2026 · Jerusalem**
 
-Walk through the south entrance, visit both chambers of the Edicule, look down from the Rotunda gallery and follow the stairways to St Helena. The tour includes 86 viewpoints, 33 full panoramas, seven guided routes, a floor plan with seven levels and 564 photographic references. [HANDOFF.md](HANDOFF.md) describes the evidence, measurements and known limitations.
+Walk through the south entrance, visit both chambers of the Edicule, look down from the Rotunda gallery and follow the stairways to St Helena. The tour includes 134 viewpoints with individual panoramas, eleven guided routes, twelve plan views and 689 photographic records. [HANDOFF.md](HANDOFF.md) describes the evidence, measurements and known limitations.
 
 ![The domes and surrounding buildings of the church in the model](tour/dist/data/views/roofscape.webp)
 
@@ -10,7 +10,7 @@ Walk through the south entrance, visit both chambers of the Edicule, look down f
 
 ## Start the tour
 
-Clone this repository or extract the archive. Open a terminal in the directory containing this README. With [Node.js 24](https://nodejs.org/) installed, run
+Clone the repository or extract the archive. Open a terminal in the directory containing this README. With [Node.js 24](https://nodejs.org/) installed, run
 
 ```sh
 node tour/serve.mjs
@@ -18,7 +18,7 @@ node tour/serve.mjs
 
 Open [the church](http://127.0.0.1:3000/), [the list of tours](http://127.0.0.1:3000/#tours) or [the 360° collection](http://127.0.0.1:3000/#panoramas). The server listens on this computer only. To change ports, set `PORT`. Stop it with Ctrl+C. All files needed for the visit are local. Only links to outside publications, credits and source photographs need internet access. A prebuilt copy is in `tour/dist`. The site does not require an npm installation to run.
 
-For a visit without a server, open a separately supplied single-file HTML in a current browser. The full and compact editions contain identical 3D surfaces. The latter uses smaller images in the photo gallery. The smaller 360° edition moves between fixed viewpoints. Choose the hosted version on a phone if the operating system treats downloaded HTML as a text file or disables scripts in its file preview.
+For a visit without a server, open a separately supplied single-file HTML in a current browser. The full and compact editions contain identical 3D surfaces. The compact edition uses smaller gallery images and 360° panoramas. The smaller 360° edition moves between fixed viewpoints. Choose the hosted version on a phone if the operating system treats downloaded HTML as a text file or disables scripts in its file preview.
 
 ## Choose a route
 
@@ -30,9 +30,15 @@ For a visit without a server, open a separately supplied single-file HTML in a c
 | The northern chapels | 12 | [Mary Magdalene](http://127.0.0.1:3000/#magdalene?tour=north) |
 | Inside the Edicule | 12 | [The shrine](http://127.0.0.1:3000/#edicule?tour=inside) |
 | Below the church | 10 | [Eastern stair](http://127.0.0.1:3000/#eastern-stair?tour=below) |
+| Under St Vartan | 9 | [St Vartan](http://127.0.0.1:3000/#vartan-gate?tour=excavations) |
+| Through the Ethiopian chapels | 10 | [Chapel of St Michael](http://127.0.0.1:3000/#michael-door?tour=passage) |
+| The bells and the two domes | 13 | [The two domes](http://127.0.0.1:3000/#roofscape?tour=sky) |
+| Three chapels on the parvis | 18 | [The Greek chapels](http://127.0.0.1:3000/#greek-door?tour=western) |
 | The complete visit | 33 | [The two domes](http://127.0.0.1:3000/#roofscape?tour=complete) |
 
-The last route connects the 33 voiced stops. Other routes include silent, timed readings. Press play on a direct link to start audio. The guide uses synthesised English narration. Select a transcript line to replay it. Click an image marker to learn about a detail.
+The last route connects the 33 voiced stops. Other routes include silent, timed readings. Press play on a direct link to start audio. The guide uses synthesised English narration. Select a line in the transcript to hear or read it from the timing of that line. Select an image marker for more detail.
+
+To pick up the same tour later, open the stop notes and choose **Save this place**. Use the main menu or Guided tours to return or remove it. One saved place stays on this device. Your browser may limit storage to the current visit. **Copy link** includes the stop, tour, elapsed time and any change in lighting or exposure. For example, [this link starts just over five seconds into the first stop](http://127.0.0.1:3000/#courtyard?tour=guide&at=5.159). In the offline HTML, copying returns a fragment for that local file. Nothing is sent to a server.
 
 Drag to look around. Use the walking controls or WASD to move. The route across the upper gallery and some stair connections are virtual. The accessible eye height is a viewing option and makes no claim about physical access to the church.
 
@@ -42,12 +48,23 @@ Drag to look around. Use the walking controls or WASD to move. The route across 
 | P | Open the plan | T | Measure on the model |
 | V | Look around in 360° | I | Inspect the current detail |
 | L | Toggle landmarks | C | Toggle captions |
+| G | Light study | + and − | Zoom |
 | M | Sound | H | Help |
 | R | Reset the view | F | Full screen |
 
 Compare the [entrance depths](http://127.0.0.1:3000/#facade), [low doorway](http://127.0.0.1:3000/#lowdoor), [marble and timber studies](http://127.0.0.1:3000/#carvings), [Rotunda arcade](http://127.0.0.1:3000/#arcade), [St Helena survey](http://127.0.0.1:3000/#helena), [floor and vault drawings](http://127.0.0.1:3000/#survey) and [dimension register](http://127.0.0.1:3000/#dimensions). Try a [longitudinal section through the Edicule](http://127.0.0.1:3000/#cutaway-lengthwise) or [stand in the burial chamber](http://127.0.0.1:3000/#panorama-tomb).
 
+Search [all 134 places](http://127.0.0.1:3000/#places) or [find Golgotha](http://127.0.0.1:3000/#places?q=Golgotha). Read the [1914 drawings](http://127.0.0.1:3000/#drawings), [look inside the excavations](http://127.0.0.1:3000/#excavation) or inspect [two overlapping scans](http://127.0.0.1:3000/#traces). The photo studies compare [the historic fabric](http://127.0.0.1:3000/#then-and-now), [the skyline](http://127.0.0.1:3000/#skyline) and [the western chapels](http://127.0.0.1:3000/#chapel-views). The [camera positions and reconstructed points](http://127.0.0.1:3000/#chapel-points) can be studied from different angles and downloaded.
+
 The opening and guided views work during the 3D download. Low power mode limits loaded detail. Browsers with hardware WebGL 2 can draw the fine geometry directly. On software graphics the viewer uses a WebAssembly renderer, with pre-rendered views at the stops. Fixed views, the plan and the gallery still work if a device cannot initialise the 3D scene. For large offline files use a 64-bit browser with ample memory.
+
+## Explore the light
+
+Try the [entrance by lamplight](http://127.0.0.1:3000/#courtyard?light=lamps), [St James at low sun](http://127.0.0.1:3000/#saint-james?light=sun) or [the Tomb at a lower exposure](http://127.0.0.1:3000/#tomb?tour=inside&light=lamps&ev=-0.4). In the interactive model, press **G** to change the light or save a PNG with its camera details and credits. Choose **Inspect** to zoom and pan. The lighting follows the camera through the exterior, interior and sections. Still photographs and the prerecorded 360° panoramas retain their original light.
+
+**Render with ThreeRT** traces rays through the current view. Start with **CPU preview** for a single image on a device without WebGPU. The processor uses extra battery power and memory. On a compatible WebGPU desktop try **Quick preview**. **Refine the tour when I stop** runs the compact renderer only when you pause at a view. The largest optional still uses a 3,840-pixel long side and up to 64 passes. The 4K still and automatic refinement require hardware WebGPU and a compatible browser on HTTPS or localhost. Rendering times and memory use vary widely. See the [graphics guide](tour/rt/README.md) for limits, software versions and reproduction steps.
+
+Open [nine finished comparisons](http://127.0.0.1:3000/#threert) on a device without WebGPU. Inspect the silver in [the burial chamber](http://127.0.0.1:3000/#threert-tomb) and the light at the top of [the Rotunda](http://127.0.0.1:3000/#threert-rotunda). Use **Copy link** to share the position of the divider and the magnified detail, as in this [close view of the domes](http://127.0.0.1:3000/#threert-roofscape?split=24&zoom=1.63&x=0.54908&y=0.57975). [The parvis at night](http://127.0.0.1:3000/#parvis-night) compares the model with a photograph and shows how individual points were aligned. The lighting is interpretive.
 
 ## What is in the archive
 
@@ -55,6 +72,7 @@ The opening and guided views work during the 3D download. Low power mode limits 
 - `tour/model` contains the editable architecture. The origin lies on the Rotunda axis. Units are metres. Positive Y is up. Positive X runs toward the sanctuary and positive Z toward the entrance court. See `measures.mjs` for the shrine frame and drawing registration.
 - `tour/src` contains the viewer, walking surfaces, camera paths, 360° controls, reference records and captions. Start with `stops.mjs`, `sphereStops.mjs`, `cues.mjs`, `navigation.mjs` and `studio.js`. Additional readings are in the guide modules. `details.json` contains the anchors used for close views.
 - `tour/bake` contains the lighting and geometry pipeline, offline packers, panorama renderer, WebAssembly source and export tools. The processed model is supplied. The large intermediate arrays can be regenerated.
+- `tour/rt` holds the pinned ThreeRT sources used here, bindings, licence notices, image checksums, camera fit and optional render tools. See [Lighting the church](tour/rt/README.md).
 - `tests` contains browser checks and the still-image renderer. `research` contains the extra camera inputs used to render comparison images. Larger point sets and scan verification files are separate companion archives.
 - `SHA256SUMS` lists every original file except the manifest. To check the extracted copy on Linux before making changes, run `sha256sum --check --quiet SHA256SUMS` from this directory.
 
@@ -68,24 +86,29 @@ node restore-assets.mjs
 npm ci
 npm run build
 node bake/integrity.mjs
+python3 rt/check.py
+node rt/cameras.mjs all
+node bake/comparisons.mjs ../threert.html
 node bake/standalone.mjs ../church.html ../site
 ```
 
 After adding or replacing photographs in the source register, run `node bake/thumbs.mjs` with ImageMagick 7 before rebuilding the site. The build checks for missing references and thumbnails.
 
+The published site uses 3,328 × 1,664 panoramas and occupies 900,871,988 bytes. The gallery and geometry retain their full detail. To regenerate the full panorama set, see the rendering instructions below.
+
 The packer writes the self-contained HTML and optionally writes the files needed for hosting into a new directory. Omit the final argument for HTML only. The site directory must not already exist. For compact downloads install ImageMagick 7 and run from `tour`
 
 ```sh
 node bake/gallery.mjs ../gallery-small
-GALLERY_DIR=../gallery-small node bake/standalone.mjs ../church-small.html
 node bake/pocket.mjs ../church-360.html ../panorama-cache
+GALLERY_DIR=../gallery-small PANORAMA_DIR=../panorama-cache node bake/standalone.mjs ../church-small.html
 ```
 
 ## Edit the building
 
 The following shell examples assume Linux, Node 24, npm 11, GCC with C++17 and OpenMP, Embree 4 headers and `libembree4.so.4`, `libwebp.so.7` and ImageMagick 7. Use a 64-bit system with at least 16 GB RAM and several GB free on disk. Set `EMBREE_INCLUDE` to the directory containing `embree4/rtcore.h`. A compiled WebAssembly renderer is included. To recompile it, install LLVM 19 with Clang and wasm-ld and run `LLVMROOT=/usr sh bake/wasm.sh`.
 
-Run the steps from `tour` after restoring assets and installing dependencies. These steps replace lighting, motion geometry, details and model packets. Lower the 182 lighting samples per point for an exploratory pass. Render the final lights before regenerating the panoramas.
+Run the steps from `tour` after restoring assets and installing dependencies. These steps replace lighting, motion geometry, details and model packets. Lower the 272 lighting samples per point for an exploratory pass. Render the final lights before regenerating the panoramas.
 
 ```sh
 set -e
@@ -93,63 +116,87 @@ export EMBREE_INCLUDE=/usr/include OMP_NUM_THREADS=3
 unset MOVEMENT ENRICHED BUILD_DIR
 sh bake/compile.sh
 npm run mesh
-./bake/visible 172
+./bake/visible 208
 node bake/sampling.mjs bake/guided
 ./bake/coverage bake/guided
 node bake/refine.mjs bake/guided bake/walk
 export MOVEMENT=bake/walk
 node bake/sampling.mjs bake/tuned
 ./bake/coverage bake/tuned
-./bake/light 182
+./bake/light 272
 node bake/surfaces.mjs bake/tuned bake/stroll
 export MOVEMENT=bake/stroll
-node bake/sampling.mjs bake/travel
+INTERVAL=336 node bake/sampling.mjs bake/travel
 ./bake/coverage bake/travel
 node bake/enrich.mjs bake/travel
+export ENRICHED=bake/stroll-rich
 node --max-old-space-size=8640 bake/pack.mjs
+./bake/daylight bake/daylight.raw
+./bake/parvis bake/parvis.raw
+node bake/daylight.mjs
 node bake/details.mjs
 npm run build
 node bake/integrity.mjs
-node bake/decode-check.mjs
+node bake/decode-check.mjs bake/browser5
 node bake/cameras.mjs
 node bake/capture.mjs
 ```
 
 Revisit `bake/details.txt` if an architectural edit moves an object or changes a sightline. Its anchor coordinates are measured in a 450 × 300 reference view. Regenerate the registration, overlays, floor plans and numerical studies separately if a surface, route, scale or calibration changes. Some auxiliary image-processing tools refer to the research workspace. The main build uses processed material inputs so those tools are optional.
 
+Review the [registered comparisons](tour/rt/plates/README.md) and [night-time camera](tour/rt/reference/README.md) after geometry edits. The release hashes describe the supplied build. Re-render affected views before packaging a revision.
+
 ### Stills and panoramas
 
-Use Python 3 with Playwright and Pillow, Chromium and ImageMagick. Set `CHROMIUM` if your executable is outside `/usr/bin/chromium`. Run these commands from `tour` after the previous block. The named output folder caches finished stills. Pick a fresh folder after changes. To update a single view, replace `--plates --tour` with its stop ID. The full pass is computationally intensive.
+The publication renderer uses the same camera matrices as the visit. It traces through the full scene, including geometry outside the camera frustum that can cast shadows. Run these commands from `tour` after the previous block. Render to a clean work directory and inspect the results before installing them. The full pass is computationally intensive. To generate a quick proof replace `--covers --tour` with a stop ID such as `saint-helena`, use one sample and add a final argument of 720 for the width. The installation step below expects all 136 frames and all 134 panoramas.
 
 ```sh
+mkdir -p bake/prints bake/spheres
+node bake/stills.mjs --covers --tour > bake/publication-new.plates
+Q=94 ./bake/plates bake/publication-new.plates bake/prints 12
 node bake/spherical.mjs
-Q=91 ./bake/spherical assets/panoramas 5120 4 $(node --input-type=module -e "import {spheres} from './src/sphereStops.mjs';console.log(spheres.join(' '))")
-cd ..
-INSTALL=1 OUT=tests/rendered python tests/plates4.py --plates --tour
-cd tour
-node bake/postcards.mjs assets
+Q=92 ./bake/spherical bake/spheres 5120 8 $(node --input-type=module -e "import {spheres} from './src/sphereStops.mjs';console.log(spheres.join(' '))")
+node bake/install-views.mjs bake/prints bake/spheres --install
+sh bake/opening.sh
 npm run build
 ```
 
+The small opening images are created with ImageMagick 7. The hosted viewer loads the first image for the current orientation, then replaces it with the larger one at the same angle. Stop links request their own picture immediately. Offline editions use the embedded full-size images.
+
+Use `node bake/install-views.mjs bake/prints bake/spheres` to check the inputs without changing assets. The files `bake/publication.plates`, `bake/finalstudy.plates` and `bake/survey.plates` preserve the original camera rows. The latter two sets use separate framing and some study graphics are made from multiple layers. Keep the shipped study graphics until their registration has been checked against any new model.
+
 ### Export to Blender or a glTF viewer
 
-The companion file `church-model.zip` contains the prepared GLB and cameras. To export a fresh copy after the mesh and lighting steps, use NumPy and Pillow. The following optional Blender command creates a new file with a camera moving through the low opening. Use an unused output name.
+The companion file `church-model.zip` contains the prepared GLB, cameras, scripts, speech, subtitles and the data for all eleven itineraries. To export a fresh copy after the mesh and lighting steps, use NumPy and Pillow. The following optional Blender command creates a new file with a camera moving through the low opening. Use an unused output name.
 
 ```sh
 node bake/transfer.mjs
 python bake/transfer.py
+python bake/tour_sequence.py --metadata bake/export
+python bake/tour_sequence.py --metadata bake/export --tour guide --srt ../guide.srt
 blender --background --factory-startup --python bake/prepare_blender.py -- --file bake/export/church.glb --metadata bake/export --visit chapel-of-the-angel --to tomb --save ../inside.blend
 ```
 
-The default export uses embedded textures and baked colours with `KHR_materials_unlit`. Use `python bake/transfer.py --relight --out bake/export/relight.glb` for an experimental version with editable illumination. See `bake/transfer.py --help` for zone and draft options. The GLB excludes the interactive HTML interface and recorded audio.
+The default export uses embedded textures and baked colours with `KHR_materials_unlit`. Use `python bake/transfer.py --relight --out bake/export/relight.glb` for an experimental version with editable illumination. See `bake/transfer.py --help` for zone and draft options. The GLB excludes the interactive HTML interface and recorded audio. Use `--tour guide` instead of the stop pair to assemble the 13-stop introduction with its sequencer audio, captions and cuts. Add `--seated` for the lower viewpoint. The camera script reads the MP3s and captions from the export folder. See [the Blender instructions](MODEL.md).
 
 ## Browser checks
 
-From the project root after installing the dependencies, the following commands exercise representative features. Each test either intercepts local file requests or starts a temporary loopback server. The offline example assumes the full HTML was generated at the path above.
+Use Python 3.11 or later, Playwright, Pillow, NumPy and a local Chromium executable. Set `CHROMIUM` if needed. Run the following checks from the project root after installing the dependencies and restoring assets. Each test either intercepts local file requests or starts a temporary loopback server. The offline example assumes the full HTML was generated at the path above.
 
 ```sh
 python tests/host4.py
+python tests/arrival51.py
+NO_GL=1 MBPS=20 python tests/entry4.py
 python tests/guide.py
+python tests/bookmarks5.py
+python tests/lightLinks51.py
+python tests/lightStudy5.py
+python tests/parvis5.py
+python tests/proofs51.py
+python tests/processor51.py
+python tests/studyCrop51.py
+python tour/rt/portable/compare.py --reference
+SOLO=threert.html python tests/proofs51.py
 python tests/noaudio4.py
 python tests/voicetest4.py chromium
 python tests/pixels4.py chromium
@@ -157,19 +204,32 @@ python tests/maptest.py
 python tests/compactPlan4.py
 python tests/keys4.py
 python tests/frames4.py
-for tour in guide architecture chapels north inside below complete
+for tour in guide architecture chapels north inside below excavations passage sky western complete
 do
   ROUTE="$tour" NO_SHOTS=1 python tests/route3.py
 done
 python tests/ruler4.py
 python tests/room4.py
 python tests/panCheck.py
+FINAL_CHECK=1 python tests/places5.py
+FINAL_CHECK=1 python tests/panTour5.py
+CHECK_EXIT=1 python tests/chapelViews5.py
+ALL_IMAGES=1 python tests/networks5.py
+python tests/traces5.py
+python tests/flight5.py
+python tests/skyline5.py
+python tests/excavation5.py
+python tests/western5.py
+python tests/epochs5.py
+python tests/drawings5.py
 PHONE=church-360.html python tests/panCheck.py
-EXTENDED=1 python tests/offline.py church.html
+EXTENDED=1 RT_CPU=1 python tests/offline.py church.html
 python tests/embedded4.py church.html
 python tests/embedded4.py church-small.html --compact gallery-small
 python tests/embedded4.py church-360.html --phone panorama-cache
 ```
+
+Use [local ray tracing](tour/rt/portable/README.md) to test the CPU renderer or compare a frame with WebGPU. On an eligible WebGPU workstation, `python tests/threeRT5.py` exercises the browser renderer. Two optional checks for a controlled test system use `LAB_GPU=1 python tests/threeRT5.py` and `LAB_GPU=1 python tests/refine5.py`. They simulate desktop eligibility and use very small test frames on software WebGPU. This setting belongs only to the automated tests. The tour checks actual adapter support.
 
 For the cross-browser tests, install the Playwright browsers and host libraries first. The audio tests need an available audio output. In a headless environment a private virtual output is sufficient.
 
@@ -184,11 +244,13 @@ The optional accessibility checks use axe-core. These checks cover a subset of k
 
 ```sh
 npm install --prefix tests --ignore-scripts --no-audit --no-fund axe-core@4.10.3
-STRICT=1 python tests/access4.py
-STRICT=1 SIZE=390x844 python tests/access4.py
+STRICT=1 python tests/access5.py
+STRICT=1 SIZE=390x844 python tests/access5.py
 ```
 
 ## Design references
+
+[Meshy’s ThreeRT](https://github.com/meshy-dev/ThreeRT) provides the optional WebGPU renderer, the compact triangle hierarchy and shader libraries used for stationary views. See the [graphics guide](tour/rt/README.md) and [licence notices](tour/rt/THIRD-PARTY-RT.txt).
 
 [Edinburgh Through the Lens](https://github.com/w1379/Edinburgh-Through-the-Lens) informed the photographic comparisons and source register. [Cinematic Deck](https://github.com/romanticamaj/cinematic-deck) informed the stop list, direct links and manual guide controls. The walking and detail settings draw on ideas from [Tokyo Platform](https://github.com/norio/tokyo-platform) and [H2O](https://github.com/t9t9/H2O). [Cinematic City](https://github.com/Prithvi-Web/cinematic-city-blender) and [nanolize](https://github.com/NVlabs/nanolize) were references for separate architectural components and repeated visual review. [Astra Games](https://astra-games.ycombinator.com/) supplied examples of browser navigation. [Google GNM](https://github.com/google/GNM) was reviewed and left out because it addresses human anatomy. The model’s dimensions come from the sources listed in the study panels.
 

@@ -17,6 +17,7 @@ import {caveAltar} from './grottoAltar.mjs'
 import {helenaX,helenaZ} from './ambulatoryFrame.mjs'
 import {chapelY,caveY} from './belowFrame.mjs'
 import {grottoX,grottoZ,skew,apseU,apseV,apseSkew} from './grottoFrame.mjs'
+import {vartan} from './vartan.mjs'
 import {terrace} from './cloister.mjs'
 function chapel(){
    helenaFloor()
@@ -45,6 +46,7 @@ function grotto(){
 export function lower(){
  withSeed(2476,()=>{
    zone('cloister',()=>group(helenaX,yardLevel-yard,helenaZ,0,()=>tag('cover',terrace)))
+   zone('vartan',vartan)
    zone('helena',()=>{
       descent()
       group(helenaX,chapelY,helenaZ,0,chapel)

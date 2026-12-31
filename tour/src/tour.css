@@ -317,3 +317,6 @@ body.raw{background:linear-gradient(#acc4d8,#e9ddca 55%,#f3e5cf)}
  .ru-data{gap:12px}
 }
 
+
+.static #tools [data-go=lighting],.measuring #tools [data-go=lighting]{display:none}
+@media(max-width:1150px){#tools [data-go=lighting]{display:none}}

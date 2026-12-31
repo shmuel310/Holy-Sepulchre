@@ -2,57 +2,18 @@ import {PI,tau,rad,sin,cos,sqrt,atan2,hypot,abs,max,min,ceil,floor,pow,mix,clamp
 import {arc,archPt,archRise,archBand,archWall,tympanum,mould,scallop,frame,windowArch,column,baluster,parapet,railing,cruciform,barrel,groin,cornice} from './arch.mjs'
 
 
-import {withSeed} from './geom.mjs'
+import {withSeed,keepGrid} from './geom.mjs'
 import {bed} from './helenaWalls.mjs'
 import {leafScroll,patera} from './ornament.mjs'
 import {vessel} from './helenaChandelier.mjs'
-import {stepX,stepLevel,stairInner as zi,stairOuter as zo,stairEnd as stop} from './grottoFrame.mjs'
+import {stairInner as zi,stairOuter as zo} from './grottoFrame.mjs'
 import {chapelY,caveY} from './belowFrame.mjs'
 const stone='coquina',face='dressed',trim='tufa',soft='shellstone',old='rubblebed',joint='bedjoint'
-const dark='blackiron',glint='chasedbrass',brass='bronze',handle='polished',glass='spot'
-const count=stepX.length,low=caveY-chapelY,half=PI*.5
+const dark='blackiron',glint='chasedbrass',brass='bronze',handle='antiqueSilver',glass='spot'
+const low=caveY-chapelY,half=PI*.5
 const x0=1.245,fh=1.227,xi=6.574
-// The first step starts before the parapet, with the right side
-// returning outward at the wider landing. The seam around a slab of
-// marble thins to an edge. The centre is worn more than its two ends.
-function stairs(){
- for(let i=0;i<count;i++){
-    const x=stepX[i],X=stepX[i+1]??stop+.273
-    const a=i<3?3.558:3.566,b=i<3?5.476:5.858
-    const y=stepLevel[i],H=y-stepLevel[i+1]
-    const edge=.008,dip=.0079
-    const m=pick(['honeyflag','sienna','crema','honeyflag','tufa'])
-    const wear=(t,s)=>-dip*(sin(PI*t)**2+.146*sin(PI*5*t))*((1-s)**1.113)
-    // A continuous core under the individual slabs joins the two landings.
-    block(joint,x-.058,X-.051,low-.211,y-H-.051,a-.056,b+.071,'B')
-    const rim=(u,t)=>[x-.0036-edge*(1-sin(half*u)),y-.014*(1-cos(half*u))+wear(t,0),mix(a,b,t)]
-    uv(rand(),rand(),()=>tint(rand(.914,1.046),()=>{
-       grid(m,4,19,(s,t)=>[rim(s,t),unit([sin(half*s),cos(half*s),.01*sin(PI*t)]),.02*s,t*(b-a)],true)
-       grid(m,19,2,(s,t)=>{
-         let p=rim(1,s)
-         return [[p[0]-.002*(1-t),mix(y-H-.04,p[1],t),p[2]],[1,0,0],-p[2],p[1]+H*t]
-       },true)
-    }))
-    if(i===count-1)break
-    const start=x-.0046,end=X-.0114,w=end-start
-    const joints=i===2?[a,4.48,b]:i===11?[a,4.339,5.112,b]:[a,b]
-    for(let j=1;j<joints.length;j++){
-      let l=joints[j-1]+.0006,r=joints[j]-.0006
-      uv(rand(),rand(),()=>tint(rand(.913,1.074),()=>grid(m,joints.length===2?19:9,5,(s,t)=>{
-         let z=mix(l,r,s),Y=y-H+wear((z-a)/(b-a),1-t),X=mix(start,end,t)
-         return [[X,Y,z],unit([dip*2/w,1,.008*sin(s*8)]),z,X]
-      })))
-    }
-    // Bedding behind the edge also closes the small joints at landings.
-    block(m,start-.014,end+.001,y-H-.052,y-H-.0114,a,b,'B')
- }
- // Fill the returns to the first landing and the long right side.
- block(soft,.878,1.271,-.273,-.002,3.228,3.644,'B')
- block('crema',.892,1.263,-.039,.0001,3.265,3.609,'B')
- block('honeyflag',.89,2.013,-.507,-.001,5.454,5.917,'B')
- block('honeyflag',.882,1.99,-.514,-.0014,5.901,6.716,'B')
- block('honeyflag',.872,.906,-.164,.0001,3.396,5.456,'B')
-}
+import {flightStone} from './grottoTreads.mjs'
+import {steppedCheek} from './grottoCheek.mjs'
 function pin(x,y,z){
    rod(handle,[x,y,z-.043],[x,y,z+.013],.012,9,.017,true)
    rod(dark,[x,y,z-.058],[x,y,z-.024],.022,8,.023)
@@ -62,9 +23,8 @@ function pin(x,y,z){
 function cheeks(){
     // Long north cheek with larger paving stones in its lower courses
     // and smaller dressed masonry above. A row of metal pegs survives.
-    block(joint,.857,6.688,low-.109,-.106,3.204,zi-.056,'B')
-    block(old,x0,6.699,-.242,fh-.071,3.335,zi-.052,'B')
-    bed(.866,6.684,-.089,zi-.059,low-.03)
+    withSeed(476112,steppedCheek)
+    block(old,x0,6.699,-.122,fh-.071,3.335,zi-.171,'B')
     let y=-.114
     const K=22,h=.073
     for(let [k,Y] of [[0,.291],[1,.625],[2,.924],[3,fh-h]]){
@@ -72,16 +32,16 @@ function cheeks(){
        for(let j=0;j<n;j++){
           let l=mix(x0,xi,j/n),r=mix(x0,xi,(j+1)/n)
           let m=pick(['mutedstone',face,trim,trim,'shellstone'])
-          let z=rand(3.703,3.714)
+          let z=rand(3.658,3.669)-.056*clamp((l-4.98)/1.59)
           uv(rand(),rand(),()=>tint(rand(.903,1.056),()=>block(m,l+.001,r-.001,y,Y-.003,3.328,z,'BT',.257)))
        }
        y=Y
     }
     for(let j=0;j<9;j++){
        let l=mix(x0-.021,xi+.036,j/9),r=mix(x0-.021,xi+.036,(j+1)/9)
-       uv(rand(),rand(),()=>tint(rand(.953,1.079),()=>block('carving',l,r-.0015,fh-h-.003,fh,3.309,3.764,'',.19)))
+       uv(rand(),rand(),()=>tint(rand(.953,1.079),()=>block('carving',l,r-.0015,fh-h-.003,fh,3.309,3.746-.043*clamp((l-4.994)/1.6),'',.19)))
     }
-    for(let j=0;j<K;j++)pin(mix(x0+.064,xi-.067,j/(K-1)),1.039,.002+zi)
+    for(let j=0;j<K;j++)pin(mix(x0+.064,xi-.067,j/(K-1)),1.039,3.679-.059*clamp((j-15)/6))
     // Short return at the start of the flight. Dark rectangular niche.
     const a=1.934,r=2.402
     block(old,1.779,7.775,low-.129,-.516,zo+.075,6.273,'B')
@@ -112,22 +72,41 @@ function cheeks(){
         let x=mix(2.392,6.633,(j+.5)/7)
         uv(rand(),rand(),()=>box('tufa',x,.814,6.106,.604,.085,.824,'B'))
     }
-    // Raking handrail, including the straight part on the landing.
-    let path=[[2.174,.451,5.427],[2.237,.451,5.346],[2.431,.423,5.345],[2.505,.354,5.62],
-    [5.211,-.968,5.661],[5.438,-1.012,5.647],[5.999,-1.012,5.638],
-    [6.268,-1.113,5.61],[6.438,-1.163,5.601],[6.458,-1.212,5.272],
-    [6.629,-1.214,5.252],[8.115,-2.083,5.281],[8.351,-2.109,5.321],[8.371,-2.109,5.817]]
-    for(const p of path)p[1]+=.39*clamp((p[0]-.91)/7.634)
-    for(let i=1;i<path.length;i++){
-       let p=path[i-1],q=path[i]
-       rod(handle,p,q,.0164,10,.0164,true)
-       sphere(handle,...p,.0166,8,6)
-       if([4,6,8,11].includes(i))for(let j=0;j<(i===4?5:i===11?3:1);j++){
-          let b=interp(p,q,i===4?(j+.5)/5:i===11?(j+.5)/3:.5)
-          const v=plus(b,[0,-.086,0]),z=i>=11?5.37:5.749,t=[b[0],v[1],z+.125]
-          rod(handle,b,v,.0086,6)
-          rod(handle,v,t,.0086,6)
-          rod('iron',[v[0],v[1],z-.009],t,.039,8,.039,true)
+    // The metal tube rounds two right-angle returns. Follow its recorded
+    // horizontal section from x=4.98 to the landing and then bring the
+    // tube around the projecting jamb. The wall plates and screws and
+    // lower extension are estimates from photographs from both directions.
+    const path=[[2.081,.456,5.423],[2.102,.456,5.318],[2.436,.447,5.318],[2.526,.422,5.666],
+    [3.512,-.043,5.684],[4.971,-.781,5.631],[5.063,-.794,5.63],[5.637,-.813,5.625],
+    [6.162,-1.064,5.61],[6.408,-1.154,5.59],[6.44,-1.164,5.251],
+    [6.738,-1.183,5.248],[7.567,-1.645,5.242],[7.679,-1.677,5.516],
+    [8.281,-1.984,5.522],[8.476,-2.023,5.52],[8.491,-2.045,5.765]]
+    const tubePath=[path[0]]
+    for(let i=1;i+1<path.length;i++){
+       const p=path[i-1],q=path[i],r=path[i+1]
+       let a=plus(q,mul(unit(minus(p,q)),.032)),b=plus(q,mul(unit(minus(r,q)),.032))
+       for(let k=0;k<=5;k++){
+         let t=k/5
+         tubePath.push(interp(interp(a,q,t),interp(q,b,t),t))
+       }
+    }
+    tubePath.push(path.at(-1))
+    keepGrid(5,1,()=>{for(let i=1;i<tubePath.length;i++){
+       const p=tubePath[i-1],q=tubePath[i]
+       rod(handle,p,q,.0188,14,.0188)
+       if(i>1)sphere(handle,...p,.01882,12,8)
+    }})
+    for(const [i,at,z] of [[1,.35,5.398],[3,.25,5.771],[3,.91,5.773],[4,.418,5.771],[4,.93,5.776],[6,.52,5.796],[8,.42,5.728],[11,.256,5.355],[11,.834,5.358],[13,.517,5.621],[14,.419,5.696]]){
+       const p=path[i],q=path[i+1],c=interp(p,q,at)
+       const foot=plus(c,[0,-.079,0]),Z=Math.max(z-.012,foot[2]+.028)
+       const a=[foot[0],foot[1],Z]
+       rod(handle,c,foot,.00885,9);sphere(handle,...foot,.0091,10,6)
+       rod(handle,foot,a,.00885,9)
+       rod('iron',a,plus(a,[0,0,.104]),.041,18,.041,true)
+       rod(handle,plus(a,[0,0,-.008]),a,.031,18,.037,true)
+       for(let k=0;k<3;k++){
+          const t=k*tau/3
+          sphere(dark,a[0]+.021*cos(t),a[1]+.021*sin(t),a[2]-.008,.00355,7,4)
        }
     }
 }
@@ -233,7 +212,8 @@ function neck(){
     // The southern jamb steps back below the shoulder of the descending
     // flight. The older line of the quarry is visible beyond this dressed arch.
     group(7.394,0,0,-half,()=>{
-       archWall(old,4.512,low-.121,.096,2.347,7.711,.383,.869,2.753-low+.121,.078,30,'B')
+       archWall(old,4.512,-.163,.096,2.347,7.711+low+.042,.383,.869,2.916,.078,30,'B')
+       block(old,5.412,5.685,low-.121,-.155,-.091,.278,'B')
        archBand(trim,4.512,2.753,-.114,.863,.228,.107,.078,30)
        for(let j=0;j<13;j++){
           uv(rand(),rand(),()=>tint(rand(.906,1.086),()=>archBand(pick([stone,'burn','mutedstone',soft]),4.512,2.753,-.119,.856,rand(.206,.252),.133,.078,2,(j+.007)/13,(j+.993)/13,'K')))
@@ -244,7 +224,7 @@ function neck(){
        bed(-7.688,-6.512,2.719,-.064,low-.038)
        bed(-8.677,-7.661,2.515,-.095,low-.098)
     })
-    block('shellstone',6.541,7.534,low-.064,4.092,5.378,6.187,'B')
+    block('shellstone',6.541,7.534,low-.064,4.092,5.41,6.187,'B')
     group(6.56,0,0,-half,()=>bed(5.366,6.048,1.021,.006,low-.075))
     group(0,0,5.693,PI,()=>{
        block(stone,-8.917,-7.549,-1.217,3.952,-1.212,.144)
@@ -254,13 +234,13 @@ function neck(){
     // The inner face, then the angular return going towards the niche.
     group(0,0,3.641,0,()=>{
        bed(6.651,7.429,2.735,-.031,.317)
-       block(old,6.664,7.565,low-.246,3.977,-.571,-.047,'B')
+       block(old,6.664,7.565,-.183,3.977,-.571,-.047,'B')
        block(stone,6.548,7.516,.359,2.734,-.091,.016,'BT')
     })
-    block('rubblebed',6.629,7.47,low-.224,.521,3.316,3.654,'B')
-    bed(6.564,7.53,2.746,3.646,low-.03)
-    poly('coquina',[[7.361,3.14],[7.394,3.653],[7.883,3.424],[7.89,3.017]],low-.091,3.641,'B')
-    poly(joint,[[7.438,2.763],[7.418,3.571],[7.981,3.382],[8.717,3.348],[8.762,2.662]],low-.08,.57,'B')
+    block('rubblebed',6.629,7.47,-.181,.521,3.316,3.654,'B')
+    bed(6.564,7.53,2.746,3.646,-.162)
+    poly('coquina',[[7.361,3.14],[7.394,3.653],[7.883,3.424],[7.89,3.017]],-.173,3.641,'B')
+    poly(joint,[[7.438,2.763],[7.418,3.303],[7.981,3.309],[8.717,3.315],[8.762,2.662]],low-.08,.57,'B')
     block('burn',8.645,8.829,low-.092,3.536,2.675,3.34,'B')
     // Deep wall under the chapel floor, between the cave and the north pier.
     block(old,6.497,8.762,low-.419,-.006,1.859,3.205,'B')
@@ -301,8 +281,8 @@ function neck(){
     })
 }
 export function grottoStair(){
- withSeed(347189,()=>{
-    stairs()
+ withSeed(575076309,()=>{
+    withSeed(471862,flightStone)
     cheeks()
     aperture()
     neck()

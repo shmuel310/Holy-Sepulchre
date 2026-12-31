@@ -16,6 +16,7 @@
     "@fontsource/libre-caslon-display": "^6.0.0",
     "esbuild": "^0.25.12",
     "meshoptimizer": "^0.25.0",
-    "three": "^0.180.0"
+    "three": "^0.180.0",
+    "three-rt": "npm:three@0.188.0"
   }
 }

@@ -36,7 +36,7 @@ groups=[g for g in data['groups'] if not args.area or g['area'] in args.area]
 if args.area and set(args.area)-set(g['area'] for g in groups):
     parser.error('Available areas: '+' '.join(sorted(set(g['area'] for g in data['groups']))))
 doc={
-    'asset':{'version':'2.0','generator':'Holy Sepulchre | Jerusalem, fourth edition',
+    'asset':{'version':'2.0','generator':'Holy Sepulchre | Jerusalem, fifth edition',
         'copyright':'See CREDITS.html and photos.json. Includes OpenStreetMap contributors (ODbL). Retain source and licence details.',
         'extras':{'frame':visits['axis'],'origin':visits['origin'],'metres':True,'lighting':'PBR' if args.relight else 'baked',
                   'geometry':'motion' if args.draft else 'full','note':'Interpretive reconstruction. Do not use for site work or navigation.'}},

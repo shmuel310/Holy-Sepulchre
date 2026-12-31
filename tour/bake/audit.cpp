@@ -9,6 +9,9 @@ int main(int argc,char**argv){
  auto faces=read<Tri>("bake/scene.tri");
  auto points=read<v>(seated?"bake/seated.p":"bake/route.p");
  RTCDevice device=rtcNewDevice("threads=4");world=rtcNewScene(device);
+ // An entire row of the walk grid coincides with a flagstone joint
+ // at z=20.758. Use watertight ray/triangle tests at shared edges.
+ rtcSetSceneFlags(world,RTC_SCENE_FLAG_ROBUST);
  RTCGeometry g=rtcNewGeometry(device,RTC_GEOMETRY_TYPE_TRIANGLE);
  rtcSetSharedGeometryBuffer(g,RTC_BUFFER_TYPE_VERTEX,0,RTC_FORMAT_FLOAT3,verts.data(),0,sizeof(Vertex),verts.size());
  rtcSetSharedGeometryBuffer(g,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,faces.data(),0,sizeof(Tri),faces.size());

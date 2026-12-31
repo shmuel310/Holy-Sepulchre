@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {build} from 'esbuild'
 import {spheres,globePath} from '../src/sphereStops.mjs'
-import {byId} from '../src/stops.mjs'
+import {byId,stops} from '../src/stops.mjs'
 import {archive} from './inline.mjs'
 
 const output=process.argv[2],cache=process.argv[3]
@@ -19,6 +19,7 @@ if((edge%2)||!(edge>=1536&&edge<=5120&&quality>=40&&quality<=100))throw Error('P
 fs.mkdirSync(cache,{recursive:true})
 const entries=[]
 const all=spheres.map(globePath)
+if(new Set(all).size!==all.length||all.length!==stops.length||stops.some(s=>!spheres.includes(s.id)))throw Error('Incomplete panoramic route index')
 const paths=new Map()
 const files=['data/postcards.webp','data/quarter.json',...spheres.filter(id=>audio[id]).map(id=>'data/voice/'+id+'.mp3'),...all]
 for(const id of spheres){

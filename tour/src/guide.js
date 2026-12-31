@@ -1,10 +1,6 @@
 import {cues} from './cues.mjs'
 import spokenTimes from './durations.json'
-import {readingTimes as chamberTimes} from './insideGuide.mjs'
-import {arcadeTimes} from './ringGuide.mjs'
-import {descentTimes} from './descentGuide.mjs'
-import {doorNote} from './timber.mjs'
-const readingTimes={[doorNote.id]:doorNote.length,...chamberTimes,...arcadeTimes,...descentTimes}
+import {readingTimes} from './stops.mjs'
 const durations={...spokenTimes,...readingTimes}
 import {resource,bytes} from './engine.js'
 import {clamp} from './navigation.mjs'

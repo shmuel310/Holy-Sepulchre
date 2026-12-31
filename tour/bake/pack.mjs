@@ -31,6 +31,9 @@ function book(area,part){
  ['edicule','coptic','chamber'].includes(area)?'shrine':
  ['south','calvary','stone'].includes(area)?'entrance':
  area==='helena'?'chapel':
+ area==='vartan'?'quarry':
+ area==='passage'?'passage':
+ area==='westgroup'?'western':
  area==='cloister'?'terrace':
  area==='iconostasis'?'choir':
  area==='cath'?'crossing':
@@ -68,6 +71,9 @@ function extra(zone,order,g,index){
    if(start===end)continue
    let id=vis[j]
    if(g.area==='chamber'&&/^(marguerite|orangeRose|goldBud|flowerStem|bouquetLeaf|chamberRose|votiveWax|flame|sprayPink|sprayIvory)$/.test(g.m))id|=1<<6
+   if(g.area==='vartan')id|=1<<16
+   if(g.area==='passage')id|=1<<17
+   if(g.area==='westgroup')id|=1<<18
    if(g.area==='cloister'&&(id&8192))id|=1
    if(g.m==='roll'&&g.part==='roof')id&=~1
    let a=lists.get(id)
@@ -87,7 +93,7 @@ function extra(zone,order,g,index){
  enhanced.bytes+=header.byteLength+body.byteLength
  return zone.size
 }
-const stats=new Float64Array(16)
+const stats=new Float64Array(19)
 if(!process.env.NO_CHARTS)layoutCharts(geo,vertices,indices,patch,build)
 if(masks.length*2!==patch.length)throw new Error('Run visibility pass before packing')
 for(const g of groups){
@@ -147,6 +153,9 @@ for(const g of groups){
     }
   }
   // The exterior orbit can approach any façade of the rooftop court.
+  if(area==='vartan')flag|=1<<16
+  if(area==='passage')flag|=1<<17
+  if(area==='westgroup')flag|=1<<18
   if(area==='cloister'&&(flag&8192))flag|=1
   if(m==='roll'&&part==='roof')flag&=~1
   if(!ranges.has(flag))ranges.set(flag,[])
@@ -193,7 +202,7 @@ console.log('Movement triangles',Array.from(stats))
 if(enhanced)console.log('In-room motion index',enhanced.total,'faces',enhanced.bytes,'bytes before gzip')
 const names=[...new Set(details.flatMap(({m})=>{
  const t=textures[m],k=t.chart||(t.texture==='plain'?'grain':t.texture)
- return [k,(t.art||t.plant?'grain':k)+'N']
+ return [k,(t.relief?k:t.art||t.plant?'grain':k)+'N']
 }))]
 const columns=Math.ceil(Math.sqrt(names.length)),tile=128
 const files=names.map(name=>(name.startsWith('surface/')?build+'/data/':'assets/')+name+'.webp')

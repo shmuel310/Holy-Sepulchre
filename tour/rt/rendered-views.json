@@ -1,0 +1,527 @@
+[
+  {
+    "id": "roofscape",
+    "motionTriangles": 1795943,
+    "worker": "3adffd2e401b59e76c621d9a11f44d1ef166b1c8acf2eb07fbceaf5fbbbb24dd",
+    "settings": {
+      "long": 1440,
+      "pixels": 1382400,
+      "count": 32,
+      "side": 1024,
+      "budget": 400000,
+      "lights": 66,
+      "texels": 12800000,
+      "extra": 320000,
+      "normals": true,
+      "skySize": 2048,
+      "packets": 2,
+      "aspect": 1.5,
+      "proof": true,
+      "id": "roofscape"
+    },
+    "camera": {
+      "id": "roofscape",
+      "eye": [
+        55,
+        53,
+        76
+      ],
+      "quat": [
+        -0.1877893873753476,
+        0.260853024618753,
+        0.05180796284199091,
+        0.9455193179002759
+      ],
+      "fov": 37,
+      "near": 0.086,
+      "walk": false,
+      "cut": 200,
+      "region": 0,
+      "ev": 1,
+      "context": true,
+      "onlyShrine": false,
+      "crossCut": 200,
+      "mood": 0,
+      "adjust": 0,
+      "aspect": 1.5
+    },
+    "render": {
+      "phase": "complete",
+      "frames": 32,
+      "faces": 400000,
+      "depth": 32
+    },
+    "assets": {
+      "roofscape-tour.webp": "47ac8e01d7ccb0fb01bf38118baf43af2059e9995370fa46731195fc18a5c14e",
+      "roofscape-rt.webp": "769a3d347011244fa80050684180f6258628f205c086a97523dca8cbe83a0c9e",
+      "roofscape-thumb.webp": "ab05e876a62964f7506a20420d5edc30caea741514846c849b7085b786a3efba"
+    }
+  },
+  {
+    "id": "tomb",
+    "motionTriangles": 1031268,
+    "worker": "048118821559f33ffe6cd603d87d16a9c05c68b031525af691b6a237795c0f57",
+    "settings": {
+      "long": 1440,
+      "pixels": 1382400,
+      "count": 32,
+      "side": 1024,
+      "budget": 400000,
+      "lights": 66,
+      "texels": 12800000,
+      "extra": 320000,
+      "normals": true,
+      "skySize": 2048,
+      "packets": 2,
+      "aspect": 1.5,
+      "proof": "metal",
+      "id": "tomb"
+    },
+    "camera": {
+      "id": "tomb",
+      "eye": [
+        -2.584,
+        1.602,
+        0.55
+      ],
+      "quat": [
+        -0.13193952619376673,
+        0.08808100318316239,
+        0.011771255140738589,
+        0.9872664968783372
+      ],
+      "fov": 83,
+      "near": 0.045,
+      "walk": true,
+      "cut": 200,
+      "region": 6,
+      "ev": 1.398,
+      "context": true,
+      "onlyShrine": false,
+      "crossCut": 200,
+      "mood": 0,
+      "adjust": 0,
+      "aspect": 1.5
+    },
+    "render": {
+      "phase": "complete",
+      "frames": 32,
+      "faces": 400000,
+      "depth": 36
+    },
+    "assets": {
+      "tomb-tour.webp": "69a3c792c6176e988acb6caa0aab0b770c1e72bfea2c2606c8dbdb2a2dcb27c1",
+      "tomb-rt.webp": "dd09af619fe0a19b89065e03255256174453f22220b71750ced933d890a73e26",
+      "tomb-thumb.webp": "9fd40e366162ddc18b88e501be80bcf30c6f02129b486cc882f9af8d68250a06"
+    }
+  },
+  {
+    "id": "courtyard",
+    "motionTriangles": 875083,
+    "worker": "048118821559f33ffe6cd603d87d16a9c05c68b031525af691b6a237795c0f57",
+    "settings": {
+      "long": 1440,
+      "pixels": 1382400,
+      "count": 32,
+      "side": 1024,
+      "budget": 400000,
+      "lights": 66,
+      "texels": 12800000,
+      "extra": 320000,
+      "normals": true,
+      "skySize": 2048,
+      "packets": 2,
+      "aspect": 1.5,
+      "proof": true,
+      "id": "courtyard",
+      "mood": 2
+    },
+    "camera": {
+      "id": "courtyard",
+      "eye": [
+        20.218,
+        1.682,
+        43.714
+      ],
+      "quat": [
+        0.16891714906417646,
+        0.005354887594896492,
+        -0.0009177336884525463,
+        0.9856152797596809
+      ],
+      "fov": 64,
+      "near": 0.045,
+      "walk": true,
+      "cut": 200,
+      "region": 1,
+      "ev": 1.03,
+      "context": true,
+      "onlyShrine": false,
+      "crossCut": 200,
+      "mood": 2,
+      "adjust": 0,
+      "aspect": 1.5
+    },
+    "render": {
+      "phase": "complete",
+      "frames": 32,
+      "faces": 400000,
+      "depth": 30
+    },
+    "assets": {
+      "courtyard-tour.webp": "95bbc37f52b28d5372e215faef71f675756750576c3232babf88210770175f9e",
+      "courtyard-rt.webp": "33fc6f9f6e1b27b8219a848440630285065a5bf5de7dc172d53551d5495956c5",
+      "courtyard-thumb.webp": "51f1832ffc121473c8d6dc8ff21f9f7188f583c27a4313331e65c838f12e1354"
+    }
+  },
+  {
+    "id": "saint-helena",
+    "motionTriangles": 733184,
+    "worker": "048118821559f33ffe6cd603d87d16a9c05c68b031525af691b6a237795c0f57",
+    "settings": {
+      "long": 1440,
+      "pixels": 1382400,
+      "count": 32,
+      "side": 1024,
+      "budget": 400000,
+      "lights": 66,
+      "texels": 12800000,
+      "extra": 320000,
+      "normals": true,
+      "skySize": 2048,
+      "packets": 2,
+      "aspect": 1.5,
+      "proof": true,
+      "id": "saint-helena"
+    },
+    "camera": {
+      "id": "saint-helena",
+      "eye": [
+        62.132,
+        -3.33,
+        5.761
+      ],
+      "quat": [
+        0.08319303047049675,
+        -0.6952722568347596,
+        0.08155439433939929,
+        0.7092420527020157
+      ],
+      "fov": 72,
+      "near": 0.045,
+      "walk": true,
+      "cut": 200,
+      "region": 11,
+      "ev": 1.48,
+      "context": true,
+      "onlyShrine": false,
+      "crossCut": 200,
+      "mood": 0,
+      "adjust": 0,
+      "aspect": 1.5
+    },
+    "render": {
+      "phase": "complete",
+      "frames": 32,
+      "faces": 399999,
+      "depth": 29
+    },
+    "assets": {
+      "saint-helena-tour.webp": "aac8c5847a49a504a1f3c673090765ab196a01d1d50e0d7d250d545f4febb424",
+      "saint-helena-rt.webp": "ced041005ba7b3b750c809ef00e94f44b816d05da2bccdb230962d263a76b192",
+      "saint-helena-thumb.webp": "247e37fa41ccdbafa0569dfbd90539e7782a7b36bb87ff0b4cbb9867c774394a"
+    }
+  },
+  {
+    "id": "rotunda",
+    "motionTriangles": 507702,
+    "worker": "048118821559f33ffe6cd603d87d16a9c05c68b031525af691b6a237795c0f57",
+    "settings": {
+      "long": 1440,
+      "pixels": 1382400,
+      "count": 32,
+      "side": 1024,
+      "budget": 400000,
+      "lights": 66,
+      "texels": 12800000,
+      "extra": 320000,
+      "normals": true,
+      "skySize": 2048,
+      "packets": 2,
+      "aspect": 1.5,
+      "proof": true,
+      "id": "rotunda"
+    },
+    "camera": {
+      "id": "rotunda",
+      "eye": [
+        3.805,
+        1.702,
+        6.583
+      ],
+      "quat": [
+        0.5472099451185699,
+        0.22359765934456619,
+        -0.15456088691052414,
+        0.7916288871285554
+      ],
+      "fov": 72,
+      "near": 0.045,
+      "walk": true,
+      "cut": 200,
+      "region": 5,
+      "ev": 1.334,
+      "context": true,
+      "onlyShrine": false,
+      "crossCut": 200,
+      "mood": 0,
+      "adjust": 0,
+      "aspect": 1.5
+    },
+    "render": {
+      "phase": "complete",
+      "frames": 32,
+      "faces": 400000,
+      "depth": 28
+    },
+    "assets": {
+      "rotunda-tour.webp": "d85184144a5be69568f91a90baf4bd0c18615361ad3d4ea2564bf8d73e9d4f20",
+      "rotunda-rt.webp": "0fea23534893836552f066e46d54072e261154c0667d6fcaf81a0333c2c3190a",
+      "rotunda-thumb.webp": "550ffee6c16630b5faa412a3e1f2d0450a0b8b9aa8c9badb6c942f4c59663d5e"
+    }
+  },
+  {
+    "id": "saint-james",
+    "motionTriangles": 362504,
+    "worker": "048118821559f33ffe6cd603d87d16a9c05c68b031525af691b6a237795c0f57",
+    "settings": {
+      "long": 1440,
+      "pixels": 1382400,
+      "count": 32,
+      "side": 1024,
+      "budget": 400000,
+      "lights": 66,
+      "texels": 12800000,
+      "extra": 320000,
+      "normals": true,
+      "skySize": 2048,
+      "packets": 2,
+      "aspect": 1.5,
+      "proof": true,
+      "id": "saint-james",
+      "mood": 1
+    },
+    "camera": {
+      "id": "saint-james",
+      "eye": [
+        4.7518965930901675,
+        1.773,
+        44.508267139584056
+      ],
+      "quat": [
+        0.05117703238919302,
+        -0.7474630078689924,
+        0.05797773141838224,
+        0.6597867427304461
+      ],
+      "fov": 67,
+      "near": 0.045,
+      "walk": true,
+      "cut": 200,
+      "region": 18,
+      "ev": 1.113,
+      "context": true,
+      "onlyShrine": false,
+      "crossCut": 200,
+      "mood": 1,
+      "adjust": 0,
+      "aspect": 1.5
+    },
+    "render": {
+      "phase": "complete",
+      "frames": 32,
+      "faces": 400000,
+      "depth": 35
+    },
+    "assets": {
+      "saint-james-tour.webp": "e0f458d53391536a9476ebf4f39494abb5897b0c1226ba927e30ee4a3e9a586e",
+      "saint-james-rt.webp": "61cc2966b7b74ec743c4e2d11e7645ed802ccb6009a9ccad75b26138e6f5fc57",
+      "saint-james-thumb.webp": "b075319a71780a0d9a08c749a4f632d512a6514f8ca3e3574bce7024df2ff59a"
+    }
+  },
+  {
+    "id": "edicule",
+    "motionTriangles": 1344583,
+    "worker": "048118821559f33ffe6cd603d87d16a9c05c68b031525af691b6a237795c0f57",
+    "settings": {
+      "long": 1440,
+      "pixels": 1382400,
+      "count": 32,
+      "side": 1024,
+      "budget": 400000,
+      "lights": 66,
+      "texels": 12800000,
+      "extra": 320000,
+      "normals": true,
+      "skySize": 2048,
+      "packets": 2,
+      "aspect": 1.5,
+      "proof": true,
+      "id": "edicule",
+      "mood": 2
+    },
+    "camera": {
+      "id": "edicule",
+      "eye": [
+        10.149999999999999,
+        1.909,
+        0.04
+      ],
+      "quat": [
+        0.07961568197087825,
+        0.7017484770085128,
+        -0.0794181892327684,
+        0.7034935461107891
+      ],
+      "fov": 68,
+      "near": 0.045,
+      "walk": true,
+      "cut": 200,
+      "region": 5,
+      "ev": 1.334,
+      "context": true,
+      "onlyShrine": false,
+      "crossCut": 200,
+      "mood": 2,
+      "adjust": 0,
+      "aspect": 1.5
+    },
+    "render": {
+      "phase": "complete",
+      "frames": 32,
+      "faces": 400000,
+      "depth": 30
+    },
+    "assets": {
+      "edicule-tour.webp": "d2393fb149278fa8de3244aa88512815fdd0ebf61af4e328c96745e0eeeeaf7b",
+      "edicule-rt.webp": "54db1b511365ff77b6eb7b49f6e68e432f7e0e091173f08e3e975a9dc9d75c85",
+      "edicule-thumb.webp": "fd2b2bd3d3be693265dd05a246ef5ebbebad478171ab602781520cdd86f55fd4"
+    }
+  },
+  {
+    "id": "cutaway-lengthwise",
+    "motionTriangles": 2834409,
+    "worker": "048118821559f33ffe6cd603d87d16a9c05c68b031525af691b6a237795c0f57",
+    "settings": {
+      "long": 1440,
+      "pixels": 1382400,
+      "count": 32,
+      "side": 1024,
+      "budget": 400000,
+      "lights": 66,
+      "texels": 12800000,
+      "extra": 320000,
+      "normals": true,
+      "skySize": 2048,
+      "packets": 2,
+      "aspect": 1.5,
+      "proof": true,
+      "id": "cutaway-lengthwise"
+    },
+    "camera": {
+      "id": "cutaway-lengthwise",
+      "eye": [
+        1.045607630815946,
+        4.639611449258075,
+        16.44995547914509
+      ],
+      "quat": [
+        -0.03792357693288126,
+        0.05085392161441781,
+        0.00193245855907668,
+        0.9979839410396181
+      ],
+      "fov": 34,
+      "near": 0.086,
+      "walk": false,
+      "cut": 50,
+      "region": -1,
+      "ev": 1.32,
+      "context": true,
+      "onlyShrine": true,
+      "crossCut": 0.25,
+      "mood": 0,
+      "adjust": 0,
+      "aspect": 1.5
+    },
+    "render": {
+      "phase": "complete",
+      "frames": 32,
+      "faces": 399211,
+      "depth": 30
+    },
+    "assets": {
+      "cutaway-lengthwise-tour.webp": "ab6303e222a74c8f6e04dbefb5ba40c88279d2c89bc6bc20f1c98d09cd6d9958",
+      "cutaway-lengthwise-rt.webp": "a75d8216ca1d3165c7f5c175417505d9773decb1f4171dc28788e1ccc9ca1c16",
+      "cutaway-lengthwise-thumb.webp": "e68d9ee5d51597d448786340057b75b119e1e48bcc84dcac63d304eed69ed946"
+    }
+  },
+  {
+    "id": "intro",
+    "motionTriangles": 1554141,
+    "worker": "048118821559f33ffe6cd603d87d16a9c05c68b031525af691b6a237795c0f57",
+    "settings": {
+      "long": 1440,
+      "pixels": 1382400,
+      "count": 32,
+      "side": 1024,
+      "budget": 400000,
+      "lights": 66,
+      "texels": 12800000,
+      "extra": 320000,
+      "normals": true,
+      "skySize": 2048,
+      "packets": 2,
+      "aspect": 1.5,
+      "proof": true,
+      "id": "intro"
+    },
+    "camera": {
+      "id": "intro",
+      "eye": [
+        38.988,
+        39.292,
+        120.058
+      ],
+      "quat": [
+        -0.09447290387809572,
+        0.18649262943938322,
+        0.01801966260250267,
+        0.977737521708826
+      ],
+      "fov": 31.375,
+      "near": 0.086,
+      "walk": false,
+      "cut": 200,
+      "region": 0,
+      "ev": 1,
+      "context": true,
+      "onlyShrine": false,
+      "crossCut": 200,
+      "mood": 0,
+      "adjust": 0,
+      "aspect": 1.5
+    },
+    "render": {
+      "phase": "complete",
+      "frames": 32,
+      "faces": 400000,
+      "depth": 31
+    },
+    "assets": {
+      "intro-tour.webp": "a4602327a4a10cc3758aa56e5270aa20ab08528edf87679c7cf342f0cacee0fc",
+      "intro-rt.webp": "93c3d706861fe6f784be6439b30597caba6a639348365be02cf092a15973e2b9",
+      "intro-thumb.webp": "7cf7798f91a04cb9ca5f3fa9759de21dce36053182a8cfb4700aa159854662a4"
+    }
+  }
+]

@@ -21,8 +21,59 @@ def primary(p,filename,flags=''):
  finally:server.shutdown();server.server_close()
  p.context.set_offline(True)
  return url
+def lighting_offline(p):
+ """Use a pair of real embedded CPU renders to catch detached book assets."""
+ import json
+ from io import BytesIO
+ from PIL import Image,ImageStat
+ def wait(expr):
+  p.wait_for_function('()=>'+expr,timeout=380000)
+ def click(sel):p.locator(sel).first.click()
+ p.evaluate("()=>atlas.handle('lighting')")
+ p.wait_for_selector('.light-print')
+ wait("!document.querySelector('.light-save').disabled&&!document.querySelector('#light-quality').disabled")
+ assert p.locator('#light-quality').input_value()=='local'
+ before=p.evaluate("async()=>{const out=[];for(const file of ['stone.bin','rt/tree.bin','rt/processor.bin','rt/still.bin','rt/lamps.bin'])out.push((await book.bytes('data/'+file)).byteLength);return out}")
+ prev=None
+ for mood in (0,2):
+  btn='[data-hour="'+str(mood)+'"]'
+  click(btn)
+  wait("document.querySelector('[data-hour=\\\""+str(mood)+"\\\"]').getAttribute('aria-pressed')==='true'&&!document.querySelector('.trace-go').disabled")
+  click('.trace-go')
+  wait("!document.querySelector('.light-progress').hidden||!document.querySelector('.light-traced').hidden")
+  wait("document.querySelector('.light-progress').hidden")
+  note=p.locator('.light-info').text_content()
+  assert '4 passes complete'in note,note
+  click('.trace-compare')
+  wait("!document.querySelector('.light-wipe').hidden")
+  with p.expect_download(timeout=66000)as job:click('.light-save')
+  with Image.open(BytesIO(Path(job.value.path()).read_bytes()))as im:
+   info=json.loads(im.info['Description'].split('reconstruction. ')[1])
+   assert info['renderer']=='ThreeRT compact · CPU'and info['mood']==mood and info['samples']==4
+   assert 'OpenStreetMap'in im.info['Source']and (info['width'],info['height'])==im.size
+   assert min(ImageStat.Stat(im.convert('RGB')).stddev)>4
+   assert im.tobytes()!=prev
+   prev=im.tobytes()
+   print('Embedded CPU',info['id'],mood,im.size,note,flush=True)
+ after=p.evaluate("async()=>{const out=[];for(const file of ['stone.bin','rt/tree.bin','rt/processor.bin','rt/still.bin','rt/lamps.bin'])out.push((await book.bytes('data/'+file)).byteLength);return out}")
+ assert before==after and min(before)>0,(before,after)
+ p.evaluate("()=>atlas.handle('close')")
+ wait("!document.querySelector('#modal').open")
+ print('Reopened the embedded assets after two transfers',before,flush=True)
 def run(b,filename,w,h):
  p=b.new_page(viewport={'width':w,'height':h});p.set_default_timeout(90000)
+ if os.getenv('RT_CPU'):
+  p.add_init_script("""(()=>{
+    Object.defineProperty(navigator,'gpu',{value:undefined})
+    Object.defineProperty(navigator,'deviceMemory',{value:8,configurable:true})
+    const send=Worker.prototype.postMessage
+    Worker.prototype.postMessage=function(msg,...args){
+     if(msg?.phase==='start'&&msg.level?.mode==='cpu'){
+        msg={...msg,level:{...msg.level,long:240,pixels:38652}}
+     }
+     return send.call(this,msg,...args)
+    }
+  })()""")
  errors=[];network=[]
  p.on('console',lambda m:errors.append(m.text[:170]) if m.type=='error' or 'The first detail level' in m.text else None)
  p.on('pageerror',lambda e:errors.append(str(e)))
@@ -83,7 +134,7 @@ def run(b,filename,w,h):
  p.screenshot(path='tests/offline-roof.png',timeout=30000)
  if os.getenv('EXTENDED'):
   p.evaluate("()=>atlas.handle('routes')")
-  assert p.locator('#modal .route-card').count()==7
+  assert p.locator('#modal .route-card').count()==11
   p.locator('[data-tour=north]').first.click()
   assert p.locator('button.itinerary').count()==12
   p.locator('[data-start=north]').click()
@@ -115,8 +166,8 @@ def run(b,filename,w,h):
   p.evaluate("()=>atlas.handle('close')")
   p.evaluate("()=>atlas.handle('gallery')")
   images=p.locator('.photoTile')
-  assert images.count()==564,images.count()
-  for j in [0,195,377,563]:
+  assert images.count()==681,images.count()
+  for j in [0,195,377,563,679]:
    images.nth(j).scroll_into_view_if_needed()
    images.nth(j).locator('img').evaluate('i=>i.decode()')
   print('Gallery passed',images.count(),flush=True)
@@ -124,6 +175,7 @@ def run(b,filename,w,h):
   p.wait_for_function('()=>document.querySelector(".imageWrap img")?.naturalWidth>0')
   print('reference image',p.locator('.imageWrap img').evaluate('im=>[im.alt,im.naturalWidth,im.naturalHeight]'),flush=True)
   p.evaluate("()=>atlas.handle('close')")
+ if os.getenv('RT_CPU'):lighting_offline(p)
  print('errors',errors,'network',network,flush=True)
  assert not network and not errors
  p.close()

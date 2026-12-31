@@ -35,13 +35,19 @@ for(const g of data.groups){
    // Restore the complete twelve sets and the curved folds of the rays.
    const lining=g.area==='rotunda'&&g.part==='roof'&&
        (g.m==='goldray'||g.m==='radiant'||g.m==='pearl'&&y>25.35)
+   const railing=g.area==='helena'&&/^(varIron|varWire|varBlack|varBronze|varSilver)$/.test(g.m)
+   const passage=g.area==='passage'&&/^(angel(Rail|Nickel|Glass|Bulb|Chain|Jewel|Lens|Lamp|Leaf|Mirror|Crystal|Roundel|Relief)|tetra.*|mikael.*)$/.test(g.m)
+   const west=g.area==='westgroup'&&/^(jordanScreen|wellRelief|johnVault|west.*|james(Icons|Carvings|Lamp|Wire|Fire|Opal)|martyrsScreen|mantleForty|ch(Rail|Iron|Steel)|towerMilk)$/.test(g.m)
+   if(west)mask[i]|=1<<18
+   if(passage)mask[i]|=1<<17
+   if(railing)mask[i]|=1<<11
    if(lining)mask[i]|=1<<5
    if(bearing)mask[i]|=1<<11
    const surface=(high<=1024&&peak>2&&extra<.154*(hits+6*peak))
    const overhang=(high<=880&&oc[r+2]>15&&extra<.31*(oc[r+1]+oc[r+2]*3))
    const edge=high<=192&&gap[r+2]>=6&&extra<.34*(gap[r+1]+gap[r+2]*5)
    pairs[2*i+1]=(n+list.length)/3
-   if(extra>0&&g.part!=='context'&&(bearing||lining||surface||overhang||edge)){
+   if(extra>0&&g.part!=='context'&&(bearing||railing||lining||passage||west||surface||overhang||edge)){
      mask[i]|=skin[r]|gap[r]|oc[r]
      for(let j=3*start;j<3*end;j++)list.push(tri[j]-g.v)
      changes++

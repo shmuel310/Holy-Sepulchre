@@ -151,8 +151,11 @@ function eastWall(){
   box('dressing',2.976,3.806,.085,1.026,.128,.329)
   painting(2.962,4.133,.064,.64,.344,'habside',[[994,76],[1071,76],[1065,114],[992,116]],1.084)
   // The southern bay leads down into the natural cavity. Its jambs
-  // enclose the lower vault. They reach below the present floor.
-  archWall(rock,4.507,-3.69,-.403,2.56,11.725,.855,.857,6.439,.089,28,'B')
+  // enclose the lower vault. On the north side, the battered retaining
+  // wall under the parapet continues below the left springing.
+  archWall(rock,4.507,-.166,-.403,2.56,8.201,.855,.857,2.915,.089,28,'B')
+  // Leave the dressed face and rolled edges in front of this backing.
+  block(rock,5.413,5.787,-3.69,-.165,-.828,.025,'B')
   archBand('dressed',4.507,2.749,.021,.854,.079,.134,.089,28)
   block(rock,5.759,7.164,-.54,8.032,-1.78,.018,'B')
   for(let [a,b] of [[3.489,3.651],[5.364,6.775]]){

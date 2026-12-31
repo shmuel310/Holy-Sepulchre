@@ -1,0 +1,69 @@
+{
+  "id": "roofscape",
+  "title": "The two domes",
+  "mode": "4k",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+    "id": "roofscape",
+    "eye": [
+      55,
+      53,
+      76
+    ],
+    "quat": [
+      -0.1877893873753476,
+      0.260853024618753,
+      0.05180796284199091,
+      0.9455193179002759
+    ],
+    "fov": 37,
+    "ev": 1,
+    "walk": false,
+    "near": 0.086,
+    "region": 0,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.5,
+    "mood": 0
+  },
+  "level": {
+    "long": 3840,
+    "pixels": 11059200,
+    "count": 64,
+    "side": 1024,
+    "budget": 720000,
+    "lights": 84,
+    "texels": 16900000,
+    "extra": 640000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 3,
+    "tilePixels": 2250000
+  },
+  "result": {
+    "phase": "complete",
+    "frames": 64,
+    "faces": 590862,
+    "depth": 34,
+    "bands": 5
+  },
+  "dimensions": [
+    3840,
+    2560
+  ],
+  "outputHash": "9198ac35e58e941ea3fedb739cf84ff94a802106e5edc5be1b2838c629e6afdd",
+  "assets": 41,
+  "bytes": 77960090,
+  "elapsedSeconds": 11891.313393789998,
+  "distributed": {
+    "name": "domes-4k.png",
+    "sha256": "f5b2b8b1dedf231506bb2a4009f3b604b14b569646b7ae496030f38a4804ee17",
+    "bytes": 17076955
+  },
+  "device": "Dawn WebGPU on Mesa llvmpipe over Vulkan. Software renderer.",
+  "recreate": "node tour/rt/plates/render.mjs --mode 4k --id roofscape --out domes"
+}

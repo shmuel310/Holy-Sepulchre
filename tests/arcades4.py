@@ -78,7 +78,7 @@ with sync_playwright() as pw:
   if not p.is_visible('.gallery-info'):click('.map-tabs [data-layer=balcony]')
   p.wait_for_selector('.map-crop img[src$="balcony.webp"]')
   p.wait_for_function("()=>document.querySelector('.map-crop img')?.naturalWidth>0")
-  assert p.locator('.map-tabs button').count()==7
+  assert p.locator('.map-tabs button').count()==12
   check_w();snap('map')
   click('.map-tabs [data-layer=main]')
   p.wait_for_selector('.connector[data-layer=balcony]')

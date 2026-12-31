@@ -24,7 +24,7 @@ for(let row of refs){
  const [config,name,text]=row.split(' | '),[num,X,Y,S,source]=config.split(' ')
  const line=Number(num)-1,x=+X,y=+Y,scale=+S
  if(!cues[id][line]||!name||!text||byStop[id].some(t=>t.line===line)||!(x>0&&x<450&&y>0&&y<300&&scale>=1))throw Error(row)
- if(!photos[source]&&!['@survey','@timber-door','@carvings','@lowdoor','@arcade','@stone-crosses','@helena'].includes(source))throw Error('No source '+source)
+ if(!photos[source]&&!['@survey','@timber-door','@carvings','@lowdoor','@arcade','@stone-crosses','@helena','@excavation','@ship'].includes(source))throw Error('No source '+source)
  const entry={line,x,y,scale,source,name,text}
  byStop[id].push(entry);entries.push({id,entry})
 }
@@ -35,6 +35,28 @@ const rays=[],requests=[]
 // First-hit materials for narrow features. Snap only within a small
 // radius of the hand-selected target. The neighbours may be metres away.
 const prefer={
+ 'saint-john#2':'chBrushed|chCarving|chDeepGilt|wellSilver|chBronze',
+ 'forty-martyrs#1':'towerMilk',
+ 'forty-caskets#1':'chBrushed|chDark',
+ 'forty-caskets#2':'mantleForty',
+ 'tower-stair#1':'jamesHewn','tower-stair#2':'towerBore|jamesHewn',
+ 'well#3':'wellLip',
+ 'john-vault#1':'chIron','john-vault#3':'chRail|chSheet',
+ 'james-door#2':'jamesBed|baptCurb',
+ 'james-pulpit#3':'jamesWire',
+ 'bell#2':'twrBand','bell#3':'twrBeam|twrAsh',
+ 'tower-flag#1':'brass','tower-flag#3':'roofGold',
+ 'lead-seams#1':'roll','lead-seams#2':'roll','lead-seams#3':'leadSheet',
+ 'vent-ring#1':'roll|lanternVent','vent-ring#2':'seam|lanternEdge',
+ 'bell-loft#3':'twrHook','bell-loft#2':'twrHook|twrFlange|bolt',
+ 'west-bells#1':'twrGrey|bellLip','west-bells#3':'twrFlange|twrBeam',
+ 'east-crown#1':'roofGold|crossEdge|crossFace|gilt',
+ 'michael-vault#1':'angelNickel|angelBronze|angelMirror',
+ 'michael-vault#3':'angelWear',
+ 'chapel-stair#1':'angelRib|angelPlaster',
+ 'carved-chair#3':'angelDay',
+ 'vartan-altar#3':'varBand','vartan-gate#2':'varIron|varBronze',
+ 'cellar-stair#2':'varBlack|varWire','masons-marks#2':'varMeleke',
  'ladder#1':'weathered','portals#1':'carvedarch','calvary#1':'plateGlass',
  'saint-helena#2':'chapelWindow','saint-helena#1':'carving|chisel',
  'catholicon#1':'eikonaS','magdalene#2':'latinBianco','helena-dome#3':'chapelWindow',

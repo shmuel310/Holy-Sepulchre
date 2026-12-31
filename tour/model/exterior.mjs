@@ -66,24 +66,41 @@ function towerFlag(){
   cyl('seam',0,0,0,.089,.185,9)
   profile('roofedge',0,.032,0,[[0,.209],[.073,.148],[.121,.078]],10)
   cruciform('brass',0,5.156,0,.654,.39,.024)
-  let flag=(s,t,o=0)=>[s*1.934-.021*sin(PI*t),3.076+1.502*t-.24*s+.189*sin(4.29*s+1.89*t)*s,.278*sin(10.128*s+.914*t)*s-.037*t+o]
-  const U=[0,.334,.535,1],V=[0,.373,.613,1]
+  let flag=(s,t,o=0)=>[s*2.173-.021*sin(PI*t)+.043*sin(3.865*s+1.49*t),3.087+1.42*t-.228*s+.156*sin(4.29*s+1.89*t)*s,
+  (.258*sin(9.413*s+.914*t)+.047*sin(18.21*s+3.06*t))*s-.037*t+o]
+  const U=[0,.328,.538,1],V=[0,.369,.632,1]
   for(let i=0;i<3;i++)for(let j=0;j<3;j++){
-    grid((i===1||j===1)?'flagred':'flagwhite',12,6,(u,v)=>{
+    grid((i===1||j===1)?'flagred':'flagwhite',18,10,(u,v)=>{
       let s=mix(U[i],U[i+1],u),t=mix(V[j],V[j+1],v),p=flag(s,t)
       let n=unit(crossP(minus(flag(s+.001,t),p),minus(flag(s,t+.001),p)))
       return [p,n,s,t]
     })
   }
-  // Fine gold device centred on the red arms.
-  for(let f of [-1,1]){
-    const A=(s,t)=>flag(s,t,f*.016)
-    for(let k=0;k<18;k++){
-      let F=a=>A(.434+.075*cos(a),.492+.095*sin(a))
-      rod('brass',F(k*PI/9),F((k+1)*PI/9),.011,4)
+  // Rope, cleats and hems.
+  for(let t of [.014,.986]){
+    let prev=flag(0,t)
+    for(let k=1;k<=38;k++){
+       let next=flag(k/38,t)
+       rod('flagwhite',prev,next,.006,5);prev=next
     }
-    rod('gold',A(.382,.517),A(.491,.517),.014,5)
-    rod('gold',A(.437,.408),A(.437,.574),.015,5)
+    rod('rail',[.01,flag(0,t)[1],0],[.081,flag(0,t)[1],-.036],.017,6)
+  }
+  rod('cordBrown',[.068,.241,.0],[.064,4.866,0],.0068,5)
+  // The Greek letters are worked into a single device in Djampa’s
+  // close photograph. Follow the folds of the cloth on both faces.
+  for(let f of [-1,1]){
+    const A=(s,t)=>flag(s,t,f*.009)
+    for(let k=0;k<32;k++){
+      let F=a=>A(.433+.054*cos(a),.504+.083*sin(a))
+      rod('roofGold',F(k*tau/32),F((k+1)*tau/32),.0123,5)
+    }
+    for(let j of [0,1]){
+      const y=j?.652:.354
+      const u=j?.053:.026
+      rod('roofGold',A(.433-u,y),A(.433+u,y),.012,5)
+      for(let k of [-1,1])rod('roofGold',A(.433+k*u,y),A(.433+k*u*1.113,y-(j?.033:-.019)),.01,5)
+    }
+    coil('roofGold',[A(.433,.354),A(.434,.408),A(.427,.521),A(.438,.654)],.0147,6)
   }
  })
 }
@@ -250,22 +267,7 @@ function eastArc(){
     }
  })
 }
-function hungBell(x,y,z,r){
- // Cast flank, bead at the lip, clapper, crown and yoke.
- group(x,y,z,0,()=>{
-  let H=r*1.928
-  profile('antique',0,0,0,[[0,r],[.08*r,.99*r],[.21*r,.858*r],[.42*r,.747*r],[.81*r,.609*r],[1.396*r,.546*r],[1.437*r,.566*r],[1.524*r,.546*r],[1.637*r,.466*r],[1.705*r,.273*r],[1.794*r,.266*r]],36)
-  profile('bronze',0,0,0,[[0,.938*r],[.19*r,.782*r],[.861*r,.521*r],[1.137*r,.393*r],[1.376*r,.158*r]],28,0,tau,true)
-  disk('bronze',0,0,0,r,28,false,r*.938)
-  for(let [Y,R] of [[.074,1],[.353,.793],[1.206,.577],[1.29,.567],[1.417,.563]])tube('brass',0,Y*r,0,R*r,R*r,.024,32)
-  rod('bronze',[0,-.13*r,0],[0,H,0],r*.053)
-  sphere('bronze',0,-.089*r,0,r*.164,10,6)
-  for(let j=-1;j<=1;j++)box('iron',j*r*.181,r*1.829,0,.089,.469,.186)
-  box('walnut',0,H+.064,0,2.127,.359,.349)
-  for(let f of [-1,1])box('iron',f*.349,H+.064,0,.098,.438,.417)
-  cruciform('bronze',0,.45*r,.643*r,.422*r,.304*r,.041)
- })
-}
+import {bay,belfrySupports,balcony} from './towerBells.mjs'
 function lowerTower(){
  // The west and north sides abut the convent and the Rotunda gallery.
  const w0=1.726,e0=12.872,s0=31.7,n0=21.957
@@ -277,8 +279,20 @@ function lowerTower(){
  for(let [x,z,a,W] of [[w0,26.707,-PI/2,9.514],[6.776,n0,PI,10.62]])group(x,0,z,a,()=>{
     ashlar(-W/2,W/2,15.826,19.987,.043,null,.451,.762)
     if(a<0){
-      archBand('dressing',0,16.351,.09,2.348,.277,.122,.253,32)
-      for(let j=-1;j<=1;j++)box('grout',j*.947,17.297-(j?.428:0),.076,.309,.64,.111)
+      // Narrow slots on the Patriarchate side. The high masonry
+      // slopes towards a ledge below them. Two different lens lengths
+      // from the same terrace put the slots about 2.7 metres apart.
+      ashlar(-W/2,W/2,12.976,15.842,.043,null,.446,.729)
+      for(let [h,H] of [[14.216,.536],[16.922,.577]]){
+        box('twrInner',.359,h,.076,.203,H,.037,'K')
+        box('dressing',.357,h-H*.5-.046,.087,.344,.091,.111,'K')
+      }
+      const ledge=(x,h,d)=>[x,h,d]
+      for(let j=0;j<14;j++){
+        let x=W*(j/14-.5),t=x+W/14-.008
+        quad('dressing',ledge(x,19.942,.244),ledge(t,19.942,.244),ledge(t,20.198,-.121),ledge(x,20.198,-.121))
+        box('ash',(x+t)*.5,19.871,.102,t-x,.162,.289)
+      }
     }else for(let y of [16.877,18.119])box('pitch',-.647,y,.067,.274,.514,.113)
  })
  southArc()
@@ -321,7 +335,7 @@ const section=[
 function pier(i,side,D){
  const {l,r,lip,L,R,wall}=D
  const x0=side===1?r:l,x1=side===1?R:-L,a=side*wall,depth=lip
- const pic=i<2?'twr':null
+ const pic=i===1?'twr':null
  const step=i%2===1?.038:.016
  const courses=[
   [19.983,x0,depth],[24.493,x0,depth],
@@ -366,7 +380,7 @@ function pier(i,side,D){
 }
 function paired(i,D){
  const {wall,post,span}=D
- const isEast=i===1||i===3,r=span,q=isEast?.16:.229
+ const isEast=i===1,r=span,q=isEast?.16:.229
  // Light passes through both orders of the opening. The space behind
  // the outer shafts contains the darker limestone order and belfry.
  for(let dir of [-1,1]){
@@ -381,7 +395,7 @@ function paired(i,D){
        if(range>w*.5)box('twrAsh',f*(range+w*.5)*.5,(sill+facade)*.5,z-.556,range-w*.5+.007,facade-sill,1.08,'BT')
        if(range>w*.5||!isEast){
          let l=min(f*r,f*range),h=max(f*r,f*range)
-         if(h-l>.06)ashlar(l,h,sill,spring-.021,z+.002,i===0?'twr':null,.414,.534)
+         if(h-l>.06)ashlar(l,h,sill,spring-.021,z+.002,null,.414,.534)
        }
      }
      relieving(0,spring,sill+.027,z+.023,r-.014,q,isEast?.245:.306,.416,14)
@@ -395,22 +409,7 @@ function paired(i,D){
        archBand('ash',0,spring,z+.075,r+.074,.242,.216,q,28,0,1,'K')
        mould('twrAsh',0,spring,z+.066,r+.471,q,.034)
      }
-     // Suspended bronze set behind an independent guard and further
-     // inboard than the second arch. Size varies between the faces.
-     let count=12
-     for(let j=0;j<=count;j++){
-       let x=inner*(2*j/count-1)
-       box('iron',x,sill+.688,z-.432,.019,1.37,.025)
-       rod('rail',[x,sill+1.371,z-.431],[x,sill+1.486,z-.431],.032,5,.004)
-     }
-     for(let h of [.107,1.272])box('twrBand',0,sill+h,z-.431,inner*2.134,.049,.04)
-     let R=i===0?dir>0?.648:.693:i===1?.584:i===2?.578:.623
-     hungBell(0,22.379+(isEast?.075:0),-1.59,R)
-     for(let k of [-1,1]){
-       let y=22.385+R*1.93+(isEast?.075:0)
-       box('twrBand',k*.86,y,-1.64,.141,.43,.289)
-       box('iron',k*.839,(y+25.581)*.5,-1.637,.081,25.581-y,.205)
-     }
+     bay(i,dir,sill,z,inner)
    })
  }
  if(isEast){
@@ -424,7 +423,7 @@ function paired(i,D){
    trim(0,spring-.032,.119,1.059,.149,.288)
    for(let f of [-1,1])trim(f*wall,spring-.029,.051,.437,.138,.341)
  }
- box('walnut',0,25.499,-1.596,6.357,.278,.316)
+ belfrySupports(i)
  // Vent band, a battered course and exposed steel supports at the eaves.
  const P=(u,y,z)=>[u,y,z]
  for(let [y0,d,y1,v] of [[26.676,-.004,27.129,-.295],[27.129,-.29,27.426,-.276]]){
@@ -443,7 +442,44 @@ function paired(i,D){
     }else for(let k=0;k<6;k++)box('rail',j*(.763+.164*k),27.733,-.394,.029,.639,.029)
  }
 }
+// Battered apron below the pair of arches. The old projected
+// photograph grazed this slope and repeated the grille on the stone.
+// Use three inclined and two vertical courses with recessed joints.
+function batter(w,west){
+ const stations=[[19.963,.862],[20.486,.853],[20.994,.845],[21.302,.617],[21.635,.373],[21.954,.115],[21.993,.11]]
+ const width=west?.594:.847
+ for(let j=1;j<stations.length;j++){
+   let [l,z]=stations[j-1],[u,d]=stations[j]
+   const rise=u-l,run=z-d,n=unit([0,run,rise]),U=[1,0,0],V=[0,n[2],-n[1]]
+   const a=[-w,l,z],b=[w,l,z],c=[w,u,d],e=[-w,u,d]
+   quad('grout',a,b,c,e,.491)
+   let x=-w
+   while(x<w-.001){
+     let W=min(w-x,width*rand(.813,1.284)*(j%2&&x===-w?.628:1))
+     if(w-x-W<.197)W=w-x
+     const f=rand(.011,.021)
+     tint(rand(.866,1.08),()=>grid(west&&j===3?'drumStone':'twrAsh',3,3,(s,t,h,k)=>{
+       const a=[.003,.022,W-.022,W-.003][h]
+       const b=[.004,.023,rise-.023,rise-.004][k]
+       const ang=h===0?-.551:h===3?.551:0,g=k===0?-.561:k===3?.561:0
+       const depth=ang||g?.002:f
+       const p=plus([x+a,l+b,z+(d-z)*b/rise],mul(n,depth))
+       return [p,unit(plus(n,plus(mul(U,ang),mul(V,g)))),p[0],p[1]-.24*p[2]]
+     },false,true))
+     x+=W
+   }
+ }
+ // Short returns where the slope dies into each pier
+ for(let f of [-1,1])for(let j=1;j<stations.length;j++){
+   const [l,z]=stations[j-1],[u,d]=stations[j]
+   const x=f*w
+   const D=[[x,l,-.03],[x,l,z],[x,u,d],[x,u,-.03]]
+   if(f>0)D.reverse()
+   quad('twrAsh',...D)
+ }
+}
 function upperTower(){
+ balcony()
  block('twrAsh',1.851,11.267,19.933,sill,22.432,31.204,'B')
  block('rough',2.355,10.852,19.856,21.713,23.425,30.486,'BT')
  for(let i=0;i<4;i++){
@@ -451,10 +487,9 @@ function upperTower(){
    group(x,0,z,i*PI/2,()=>{
       for(let f of [-1,1])pier(i,f,D)
       block('ash',-wall,wall,19.939,sill,-.975,-.147,'B')
-      if(i===1){
-        slabFace([-wall,19.966,.861],[wall,19.966,.861],[wall,20.989,.837],[-wall,20.989,.837],'twr',1.091)
-        slabFace([-wall,20.989,.837],[wall,20.989,.837],[wall,sill-.018,.067],[-wall,sill-.018,.067],'twr',1.097)
-      }else ashlar(-wall,wall,19.939,sill,.009,i===0?'twr':null,.414,.679)
+      if(i===1||i===3){
+        withSeed(7623+i,()=>batter(wall,i===3))
+      }else ashlar(-wall,wall,19.939,sill,.009,null,.414,.679)
       box('twrAsh',0,sill-.118,-.166,wall*2,.213,.433)
       paired(i,D)
       for(let y of [20.021,22.075,24.032]){
@@ -464,7 +499,7 @@ function upperTower(){
         const pts=[A(l-.031,lip),A(-wall-.025,lip),A(-wall+.095,lip-.047),A(-wall+.167,lip-.177),A(0,lip-.187),A(wall-.167,lip-.177),A(wall-.095,lip-.041),A(wall+.015,lip),A(r+.03,lip)]
         for(let j=1;j<pts.length;j++){
           let [u,h,v]=pts[j-1],[U,H,V]=pts[j]
-          link(u,v,U,V,w=>box('twrBand',0,h,0,w+.012,.085,.039))
+          link(u,v,U,V,w=>box('twrBand',0,h,0,w+.012,.077,.031))
         }
       }
    })

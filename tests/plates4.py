@@ -6,7 +6,7 @@ Set INSTALL=1 to update the site as each frame finishes.
 from views import *
 import json,base64,subprocess,shutil
 from PIL import Image,ImageStat
-out=Path(os.getenv('OUT','tests/church4b'));out.mkdir(exist_ok=True,parents=True)
+out=Path(os.getenv('OUT','tests/church5a'));out.mkdir(exist_ok=True,parents=True)
 deploy=os.getenv('INSTALL')=='1'
 quality=os.getenv('Q','93')
 angles=json.loads(Path('research/stoa/arcade.json').read_text())
@@ -25,7 +25,7 @@ def test(f,size):
 def publish(name,dest):
  if not deploy:return
  files=[]
- if name=='control':files.append(Path('tests/v4study'))
+ if name=='control':return # evidence report reads this view directly from OUT
  else:
   for d in (Path('tour/assets'),Path('tour/dist/data')):
    if name not in sizes:d=d/'views'

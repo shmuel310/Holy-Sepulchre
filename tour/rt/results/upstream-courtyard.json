@@ -1,0 +1,54 @@
+{
+  "script": "3adffd2e401b59e76c621d9a11f44d1ef166b1c8acf2eb07fbceaf5fbbbb24dd",
+  "camera": {
+    "id": "courtyard",
+    "eye": [
+      20.218,
+      1.682,
+      43.714
+    ],
+    "quat": [
+      0.16891714906417646,
+      0.005354887594896492,
+      -0.0009177336884525463,
+      0.9856152797596809
+    ],
+    "fov": 64,
+    "near": 0.045,
+    "walk": true,
+    "cut": 200,
+    "region": 1,
+    "ev": 1.03,
+    "context": true,
+    "onlyShrine": false,
+    "crossCut": 200,
+    "mood": 0,
+    "adjust": 0,
+    "aspect": 1.5
+  },
+  "level": {
+    "long": 384,
+    "pixels": 98304,
+    "count": 12,
+    "side": 768,
+    "budget": 128000,
+    "lights": 24,
+    "texels": 3500000,
+    "extra": 0,
+    "normals": true,
+    "skySize": 1024,
+    "mode": "full",
+    "id": "courtyard",
+    "proof": false
+  },
+  "result": {
+    "engine": "ThreeRT full",
+    "frames": 12,
+    "width": 384,
+    "height": 256,
+    "seconds": 1928.154,
+    "peakRSSMiB": 12412,
+    "device": "Dawn WebGPU over Vulkan · Mesa llvmpipe software renderer",
+    "png": "068e4b3fc44ab01b626894c19146bf0a42779b5a0524ae4c5ab222878ebbe225"
+  }
+}

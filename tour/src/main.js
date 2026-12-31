@@ -1,3 +1,4 @@
+import {bookmark,savePlace,stopFragment,timeAt,lightAt} from './visitMemory.js'
 import {paintIcons,icon} from './icons.js'
 import {resource,bytes} from './engine.js'
 import {createController} from './controller.js'
@@ -11,7 +12,7 @@ import {clamp} from './navigation.mjs'
 const $=s=>document.querySelector(s)
 const body=document.body
 const urlFlags=new URLSearchParams(location.search)
-const settings={reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
+const settings={trace:false,mood:0,adjust:0,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
 const context={tour:null,active:null,free:false,minimized:false,saved:null}
 let toastTimer=0,ctrl,panels,guide,returnToGuide=false
 function notify(message,delay=2350){
@@ -43,7 +44,7 @@ function sound(){
 }
 function saveTour(){
  if(context.tour&&context.active){
-   context.saved={tour:context.tour,id:context.active,time:guide.position,play:guide.playing||panels?.playing,ended:guide.ended}
+   context.saved={tour:context.tour,id:context.active,...ctrl.lightState,time:guide.position,play:guide.playing||panels?.playing,ended:guide.ended}
  }
  context.tour=null
 }
@@ -52,13 +53,23 @@ function leave(){
  context.active=null;context.free=true;context.minimized=false
  $('#captions').hidden=true
 }
-function setHash(id,tour=null){
- const str=id?'#'+id+(tour?'?tour='+tour:''):''
+function setHash(id,tour=null,time=0){
+ const str=id?stopFragment(id,tour,time,ctrl.lightState):''
  if(location.hash===str)return
  try{history.replaceState(null,'',location.pathname+location.search+str)}
  catch{if(location.protocol==='file:')try{history.replaceState(null,'',location.href.split('#')[0]+str)}catch{}}
 }
-function visit(k,tour=null,{travel=false,speak=false,time=0,initial=false,keep=false}={}){
+// Retain the original link time when changing a preset that came
+// with a view. A plain stop remains a plain stop until Copy Link.
+function lightingChanged(){
+ const [id,raw]=location.hash.slice(1).split('?')
+ if(!raw||!(Object.hasOwn(byId,id)||id==='exterior'||id.startsWith('cutaway-')))return
+ const args=new URLSearchParams(raw)
+ if(!args.has('light')&&!args.has('ev'))return
+ const route=args.get('tour')
+ setHash(id,route===context.tour?route:null,timeAt(id,args))
+}
+function visit(k,tour=null,{travel=false,speak=false,time=0,initial=false,keep=false,light=null}={}){
  const s=station(k)
  if(!s)return
  if(!tour&&context.tour&&!keep)saveTour()
@@ -68,7 +79,8 @@ function visit(k,tour=null,{travel=false,speak=false,time=0,initial=false,keep=f
  context.tour=byTour[tour]?.stops.includes(k)?tour:null
  context.active=k;context.free=false
  guide.prepare(k,time)
- setHash(k,context.tour)
+ if(light)ctrl.openLight(light)
+ setHash(k,context.tour,time)
  ctrl.showStop(k,{travel,instant:initial,onDone:()=>{
    if(speak&&!panels.isOpen&&context.active===k&&!guide.playing&&!document.hidden)guide.play()
    const route=byTour[context.tour]?.stops
@@ -78,7 +90,7 @@ function visit(k,tour=null,{travel=false,speak=false,time=0,initial=false,keep=f
 function resume(){
  let info=context.saved
  if(!info)return
- visit(info.id,info.tour,{time:info.ended?0:info.time,speak:info.play&&!info.ended,keep:true})
+ visit(info.id,info.tour,{light:{mood:info.mood,adjust:info.adjust},time:info.ended?0:info.time,speak:info.play&&!info.ended,keep:true})
 }
 function home(intro=true){
  leave();panels.close(false);setHash(intro?'':'exterior')
@@ -111,21 +123,37 @@ function start(tour){const t=byTour[tour];if(t)visit(t.stops[0],t.id,{speak:true
 function routeFromLink(first=false){
  ctrl.ruler.stop(false)
  const [id,query]=location.hash.slice(1).split('?')
- const tour=new URLSearchParams(query).get('tour')
- if(station(id))visit(id,tour,{initial:true})
+ const args=new URLSearchParams(query),tour=args.get('tour')
+ const target=Object.hasOwn(byId,id)||id==='exterior'||id.startsWith('cutaway-')
+ const light=target?lightAt(args):null
+ if(light&&!Object.hasOwn(byId,id))ctrl.openLight(light)
+ if(Object.hasOwn(byId,id))visit(id,tour,{initial:true,time:timeAt(id,args),light})
  else if(id==='exterior')home(false)
  else if(id==='cutaway-lengthwise')section('edicule',true)
- else if(id.startsWith('cutaway-'))section(id.slice(8) in cuts?id.slice(8):'main')
+ else if(id.startsWith('cutaway-'))section(Object.hasOwn(cuts,id.slice(8))?id.slice(8):'main')
+ else if(id==='roof-plan')panels.showPlan('roofs')
+ else if(id==='chapel-plan')panels.showPlan('western')
+ else if(id==='places')panels.viewList('browse',{query:new URLSearchParams(query).get('q')||''})
  else if(id==='tours')panels.routes()
- else if(id==='panoramas'||id.startsWith('panorama-'))panels.panoramas(id.slice(9))
+ else if(id==='panoramas'||id.startsWith('panorama-'))panels.panoramas(id.slice(9),tour)
  else if(id==='photos')panels.archive()
  else if(id==='studies')panels.studyIndex()
  else if(id==='dimensions')panels.dimensions()
  else if(id==='survey')panels.survey()
  else if(id==='vault')panels.vault()
  else if(id==='carvings'||id==='timber-door'||id==='stone-crosses'||id==='marble-relief')panels.carvings(({'timber-door':'door','stone-crosses':'crosses','marble-relief':'relief'})[id])
+ else if(id==='traces'||id==='shaft-traces')panels.traces(id==='shaft-traces'?'shaft':'flight')
  else if(id==='helena')panels.helena()
+ else if(['excavation','ship','drum','quarry-plan'].includes(id))panels.excavation(id)
+ else if(id==='drawings'||id.startsWith('drawing-'))panels.drawings(id.slice(8))
+ else if(id==='chapel-points'||id==='points-john'||id==='points-james')panels.network(id==='points-james'?'james':'john')
+ else if(id==='chapel-views'||id.startsWith('chapel-views-'))panels.epochs(id==='chapel-views'?'john-hall':id.slice(13),false,true)
+ else if(id==='skyline'||id.startsWith('skyline-'))panels.epochs(id==='skyline'?'ribs':id.slice(8),true)
+ else if(id==='then-and-now'||id.startsWith('archive-'))panels.epochs(id==='then-and-now'?'lintels':id.slice(8))
  else if(id==='arcade')panels.arcade()
+ else if(id==='parvis-night')panels.parvis()
+ else if(id==='lighting')panels.lighting()
+ else if(id==='threert'||id.startsWith('threert-'))panels.proofs(id.slice(8),args)
  else if(id==='facade'||id==='façade')panels.facade()
  else if(id==='shrine')panels.facade(true)
  else if(id==='lowdoor')panels.facade('lowdoor')
@@ -165,8 +193,39 @@ async function fullscreen(){
   notify(body.classList.contains('max-view')?'Focus view · Press Esc to return':'Controls restored')
  }finally{fullUI()}
 }
+function keepPlace(){
+ const {active:id,tour}=context
+ if(!id)return
+ const stored=savePlace({id,tour,time:guide.ended?0:guide.position,...ctrl.lightState})
+ const b=$('[data-go="bookmark-save"] span'),status=$('.bookmark-feedback')
+ if(b)b.textContent='Update saved place'
+ if(status)status.textContent=stored?'Saved on this device. Open the menu to return.':'Saved for this visit. This browser has disabled storage.'
+}
+function forgetPlace(){
+ const panel=panels.active
+ const cleared=savePlace(null)
+ if(panel==='menu')panels.menu()
+ else if(panel==='routes')panels.routes()
+ const focus=panel==='menu'?$('#modal [data-go="routes"]'):$('#modal .route-card')
+ focus?.focus({preventScroll:true})
+ if(!cleared)notify('Local storage is unavailable. Removed for this visit only.')
+}
+function openPlace(){
+ const place=bookmark()
+ if(place){
+   const light=place.mood!==undefined?{mood:place.mood,adjust:place.adjust}:null
+   visit(place.id,place.tour,{time:place.time,light})
+ }
+ else{
+   if(panels.active==='routes')panels.routes()
+   else if(panels.active==='menu')panels.menu()
+   notify('This saved place is no longer available.')
+ }
+}
 async function copyLink(){
- let s=location.protocol==='file:'?location.hash:location.href
+ const at=guide.ended||guide.position<=.25?0:guide.position
+ const hash=stopFragment(context.active,context.tour,at,ctrl.lightState)
+ const s=location.protocol==='file:'?hash:location.href.split('#')[0]+hash
  let ok=false
  try{await navigator.clipboard.writeText(s);ok=true}catch{
   let area=document.createElement('textarea');area.style.cssText='position:fixed;opacity:0;inset:0;width:1px;height:1px'
@@ -229,7 +288,21 @@ function handle(key){
   case 'timber-door':panels.carvings('door');break
   case 'stone-crosses':panels.carvings('crosses');break
   case 'helena':panels.helena();break
+  case 'traces':panels.traces();break
+  case 'shaft-traces':panels.traces('shaft');break
+  case 'dig-detail':panels.digDetail();break
+  case 'ship':case 'quarry-plan':case 'drum':case 'excavation':panels.excavation(key);break
+  case 'drawings':panels.drawings();break
+  case 'drawing-parvis':panels.drawings('parvis');break
+  case 'chapel-points':panels.network();break
+  case 'match-room':panels.matchRoom();break
+  case 'resume-room':panels.network('resume');break
+  case 'back-to-pair':panels.previousPair();break
+  case 'chapel-views':panels.epochs(undefined,false,true);break
+  case 'skyline':panels.epochs(undefined,true);break
+  case 'then-and-now':panels.epochs();break
   case 'arcade':panels.arcade();break
+  case 'parvis-night':panels.parvis();break
   case 'facade':panels.facade();break
   case 'shrine':panels.facade(true);break
   case 'lowdoor':panels.facade('lowdoor');break
@@ -261,14 +334,28 @@ function handle(key){
   case 'gallery':panels.archive();break
   case 'photo-next':panels.photoStep(1);break
   case 'photo-prev':panels.photoStep(-1);break
+  case 'proofs':panels.proofs();break
+  case 'lighting':ctrl.finishTravel();panels.lighting();break
   case 'settings':panels.settingsPanel();break
   case 'help':panels.help();break
   case 'copy':copyLink();break
+  case 'bookmark-save':keepPlace();break
+  case 'bookmark-open':openPlace();break
+  case 'bookmark-delete':forgetPlace();break
   case 'database':downloadDatabase();break
  }
 }
 function bind(){
  document.addEventListener('click',e=>{
+  const line=e.target.closest('.transcript a[data-line]')
+  if(line){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return
+    e.preventDefault()
+    panels.close(false)
+    guide.seek(Number(line.dataset.line))
+    guide.play()
+    return
+  }
   const el=e.target.closest('button')
   if(!el||el.disabled)return
   let {go,place,tour,start:chosen,visit:k,route,quality,toggle,layer,slice,image}=el.dataset
@@ -277,7 +364,8 @@ function bind(){
   if(place)choosePlace(place)
   if(tour)panels.viewList(tour)
   if(chosen)start(chosen)
-  if(k)visit(k,route,{speak:!!route})
+  if(el.dataset.sphereView)panels.panoramas(el.dataset.sphereView)
+  else if(k)visit(k,route,{speak:!!route})
   if(toggle)setting(toggle)
   if(quality){
     settings.quality=quality
@@ -287,7 +375,7 @@ function bind(){
   if(layer)panels.showPlan(layer)
   if(slice)section(slice,el.dataset.axis==='length',el.hasAttribute('data-clear'),+el.dataset.height||undefined)
   if(image)panels.photo(image)
-  if(el.dataset.detail!==undefined)panels.detail(+el.dataset.detail)
+  if(el.dataset.detail!==undefined&&!el.closest('.study-foci'))panels.detail(+el.dataset.detail)
   if(el.dataset.fromline!==undefined){panels.close(false);guide.seek(+el.dataset.fromline);guide.play()}
  })
  document.addEventListener('input',e=>{
@@ -330,9 +418,15 @@ function bind(){
     return
    }
    if(e.code==='Space'&&e.target.matches('button,a')&&e.target.matches(':focus-visible'))return
+   if(e.key==='/'&&!e.repeat){
+     e.preventDefault()
+     if(ctrl.locked)ctrl.finishTravel()
+     panels.viewList('browse',{focus:true})
+     return
+   }
    if(ctrl.keyDown(e)){e.preventDefault();return}
    if(e.repeat)return
-   const action={KeyV:'panoramas',KeyI:'detail',KeyT:'ruler',KeyM:'sound',KeyH:'help',KeyF:'fullscreen',KeyC:'cc',KeyP:'plan',KeyR:'reset',Equal:'plus',Minus:'minus',NumpadAdd:'plus',NumpadSubtract:'minus',KeyL:'labels',BracketLeft:'back',BracketRight:'next',Space:context.active?'play':context.saved?'resume':'begin'}[e.code]
+   const action={KeyG:'lighting',KeyV:'panoramas',KeyI:'detail',KeyT:'ruler',KeyM:'sound',KeyH:'help',KeyF:'fullscreen',KeyC:'cc',KeyP:'plan',KeyR:'reset',Equal:'plus',Minus:'minus',NumpadAdd:'plus',NumpadSubtract:'minus',KeyL:'labels',BracketLeft:'back',BracketRight:'next',Space:context.active?'play':context.saved?'resume':'begin'}[e.code]
    if(action){e.preventDefault();handle(action)}
  })
  document.addEventListener('visibilitychange',()=>{if(document.hidden){ctrl.freeze();if(guide.playing)guide.pause()}})
@@ -343,7 +437,7 @@ function main(){
  guide=createGuide(settings,{notify,highlight:(id,line)=>ctrl?.annotate(id,line),goNext(){if(context.tour&&!panels.isOpen)next(1,true)}})
  ctrl=createController(settings,{
    place(n){if($('#place')&&$('#place').textContent!==n)$('#place').textContent=n},
-   notify,arrived,update:refresh,
+   notify,arrived,lightingChanged,update:refresh,
    measured(restore){
      if(restore&&returnToGuide&&!document.hidden&&!guide.ended)guide.play()
      returnToGuide=false
@@ -352,7 +446,13 @@ function main(){
    moved(){if(context.active&&!context.free&&ctrl.state.mode==='interior'&&matchMedia('(max-width:760px)').matches&&!context.minimized){context.minimized=true;refresh()}},
    fallback(){notify('Fixed views · Choose a stop to continue',4200)}
  })
- panels=createPanels(settings,ctrl,guide,()=>context,k=>{if(k==='advance')next()})
+ panels=createPanels(settings,ctrl,guide,()=>context,(k,id,light)=>{
+   const apply=()=>{if(light)ctrl.openLight(light)}
+   if(k==='advance')next()
+   if(k==='visit'){visit(id,null,{light})}
+   if(k==='home'){home();apply()}
+   if(k==='cutaway'){apply();section('edicule',true)}
+ })
  bind()
  window.atlas={ctrl,panels,guide,context,settings,visit,section,start,handle}
  ctrl.boot()

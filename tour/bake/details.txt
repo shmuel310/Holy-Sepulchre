@@ -143,7 +143,7 @@ prison-of-christ
 prison-grille
 1 125 157 2.77 prison-middle | The left bird | Follow the long tail through the curling leaves. Below it a row of small hearts runs across the grille.
 2 312 156 2.67 prison-middle | Paired birds | The central join divides two leaves of the gate. The pattern is reversed on the other side.
-3 220 133 2.74 prison-throne | The book | A round panel of openwork partially covers the figure. The photograph gives a clearer view of the book behind it.
+3 241.4 175.6 2.74 prison-throne | The book | Look between the bars for a red edge and two open pages. The photograph shows the book in Christ’s left hand.
 holy-light
 1 200 150 2.74 light-opening | The marble rim | A dark ring marks the mouth of a short passage through the wall. The columns to each side help locate it.
 2 237 156 2.93 light-opening | An angled passage | Compare the near edge with the darker surface inside. The outer mouth of the passage lies farther east.
@@ -205,3 +205,205 @@ gallery-vault
 1 205 263 2.52 vault-west | Blind arches | A band of recessed arches runs above the gallery. Look for the stone backing each recess.
 2 208 223 2.31 vault-south | The windows | The next ring has actual openings. Thin dark bars stand out against the light.
 3 201 143 2.16 vault-eye | A circle of light | Follow one folded ray towards the centre of the dome. Its narrow end points to the glazed opening.
+
+vartan-gate
+1 217 264 2.55 vartan-gate | Beyond the marble screen | A shallow step runs around the screen. The little grille closes a separate passage near the smaller apse.
+2 229 107 3.67 vartan-gate | Iron and wire | A round wreath of scrolls interrupts the long oval straps. The finer mesh continues behind the centre.
+3 196 200 3.1 @excavation | A restricted entrance | The virtual visit moves straight to the other side. Passages behind and below the sanctuary have changed since the excavations.
+saint-vartan
+1 179 182 2.85 @excavation | The modern altar | The table stands over the lower eastern trench. On plan you can see how close it is to the face of wall 6.
+2 247 130 2.49 @excavation | Eleven courses | The eastern wall rises from a rock ledge below the chapel pavement. Its exposed face measures 6.40 m from base to top.
+3 212 43 2.45 @excavation | Stone left in place | A harder bed of limestone overhangs the east end of the chamber. The softer stone below was easier to quarry.
+vartan-altar
+1 209 156 2.64 @excavation | A helmet in profile | The crest runs from the forehead to the back of the helmet. Our relief is an interpretation from an oblique photograph.
+2 176 188 3.18 @excavation | The raised sword | A narrow blade rises on the left side of the medallion. Look for the fingers curled around its hilt.
+3 222 138 2.23 @excavation | The outer band | Letters follow two arcs around the portrait. The model abbreviates them. The dots mark places where we have not supplied the rest.
+ship-stone
+1 297 175 2.3 @excavation | A course of masonry | Follow the line of the joint below the silver frame. Blocks of very different colours and textures share this course.
+2 219 161 4.91 ship-stone | The protected stone | The frame sits a little forward of the polished face. The block extends some 42 cm back into the wall.
+3 248 168 7.62 @ship | The stern | Two long strokes extend below the right end of the hull. The darker areas are clearest in the original photograph.
+ship-inscription
+1 208 157 2.47 @ship | The line of text | Look for the row of dark strokes beneath the long, curved lines of the hull. The last strokes are much fainter.
+2 169 155 2.81 @ship | A possible reading | Some scholars have read the first word as a form of address. The second letter is uncertain.
+3 278 168 2.41 ship-stone | Stone and pigment | Reddish veins cross the old polished surface. The 2018 photograph shows the drawing after cleaning and framing.
+cellar-stair
+1 210 163 2.74 @excavation | Two rows of loops | Small circles run along the top of the iron barrier. Below them are long, pointed ovals.
+2 186 169 3.15 @excavation | The trap door | A separate iron stair descends between the masonry and the foundations. Its treads and exact pitch are inferred.
+3 178 57 3.12 @excavation | A reused column | The round face above the railing belongs to a lower course. The inscribed drum is farther up, above a change in the thickness of the wall.
+masons-marks
+1 146 195 2.54 @excavation | The round end | The shaft went into the wall on its side. Its round end is still visible.
+2 225 148 4.94 @excavation | Epsilon and three strokes | The curved letter measures about 7 cm from top to bottom. Each upright beside it is about 6 cm high.
+3 259 166 4.3 @excavation | The lighter scratch | A small slanting cross lies below and to the right. Its relationship to the deeper chisel cuts is uncertain.
+quarry-floor
+1 335 85 2.23 @excavation | Layers of building | The foundations descend past the broken edge of the older floor. Parts of the original earth fill were removed to build them.
+2 240 132 2.79 @excavation | The floor fragment | In the published section, the beaten surface survives on top of soil and limestone chips. The broken front edge is reconstructed.
+3 225 256 2.47 @excavation | The lowest rock | The report places the low points at 743.70 to 743.73 m on its survey datum. The model estimates smaller channels and loose stones.
+wall-two
+1 328 190 2.46 @excavation | The foot of wall 2 | The lower blocks rest on a packing of stones and soil. The eastern foot of the wall lies about 93 cm above bedrock.
+2 307 74 2.13 @excavation | Narrower at the top | The drawing records 2.41 m across the lower part of the wall, tapering to 1.60 m. These are overall widths across both faces.
+3 95 145 2.4 @excavation | The opposing wall | Across the trench, long dressed stones bear on a ledge of the quarry. The face that continues above the chapel pavement belongs to this wall.
+
+michael-door
+1 75 131 2.36 flanks | The corner | Look to the left of the opening. The little chapel of St Mary of Egypt occupies the lower part of the adjoining structure.
+2 213 109 2.73 michael-door | One leaf | Compare the open passage and the closed door in the photograph. A cross extends across the upper panels of the wood.
+3 236 205 3.66 michael-front | The red runner | The strip of red just beyond the threshold runs almost to the screen. Beyond it, a narrow band of green marks the altar.
+saint-michael
+1 421 171 2.24 michael-side | Side recesses | A second row of arches stands at right angles to the screen. Look into the shadows for the lamp under the middle arch.
+2 225 264 2.42 michael-rail | The central aisle | The red runner passes between two low railings. A photograph taken several years earlier shows how the furnishings have changed.
+3 228 198 3.28 michael-front | Green brocade | A repeating pattern of small gold shapes covers the cloth. Above it, the light catches an image behind the altar.
+screen-crosses
+1 128 173 2.73 michael-front | The archangel | Look for the wide span of the wings and the red mantle. The left wing reaches right to the edge of the picture.
+2 332 120 3.12 michael-rail | The inlay | Tiny lozenges fill the gaps between the arms of the larger crosses. The model repeats a pattern drawn from photographs.
+3 207 55 2.81 michael-vault | The long row | Narrow gilded uprights divide the pictures. A lamp and its suspension obscure part of the middle of the row.
+michael-vault
+1 234 163 2.28 michael-vault | The chandelier | A long chain separates the glass drops of the chandelier from the painted ceiling.
+2 224 78 3.74 blue-medallion | Blue paint | The photograph shows worn colour around the suspension. At the edge, a dark line marks the circumference of the disc.
+3 127 123 2.38 michael-drawing | The groin | At the junction of two curved surfaces a ridge runs diagonally from the centre to the corner.
+chapel-stair
+1 262 203 2.19 michael-drawing | The sloping parapet | Its top edge rises across the left end of the screen. It leaves the images in the upper row visible from the stairs.
+2 224 132 3.12 michael-drawing | A second arch | Near the top the masonry closes over the stair. The opening beyond leads to a short landing.
+3 225 244 2.12 landing-cross | The ascent | The treads are reconstructed. At the far end a small image indicates where to turn.
+cross-in-stone
+1 112 143 2.21 landing-cross | Reflected light | In the photograph the worn stone reflects the light from the end wall. The surface in this reconstruction is less polished.
+2 90 184 2.84 stair-roundel | Broad ends | The horizontal arms of the cross widen towards the rim. The depth of the hollow is estimated.
+3 290 104 2.54 stair-case | The painted vault | A gold pattern runs above the lamp. A dark bar runs across the protective grille beneath the blue half dome.
+four-creatures
+1 223 108 3.06 living-front | Three pictures | Above the little door the taller central image shows the Crucifixion. A hanging light partly covers it.
+2 299 168 2.96 coral-chair | The tall chair | On the right, pink ornament curves down to a little shelf. Look for the same detail in the drawing and photographs.
+3 193 180 3.1 living-screen | A second screen | Pale inlay appears again. Compare the pattern around this doorway with the crosses in St Michael.
+queen-of-sheba
+1 112 102 2.34 gifts | The procession | At the back of the crowd the musicians lift long trumpets above the heads in front of them.
+2 307 109 2.41 two-crowns | Solomon | At the king’s feet a long green garment falls to the floor. A red chair stands to the left of him.
+3 186 168 2.54 sheba-inscription | The gifts | Find the red chest beside the foot of the column. Beneath the figures, the lettering changes from one script to another.
+carved-chair
+1 215 237 2.57 coral-chair | The steps | The worn cover lies across the top step. See how it compares with the covering of the seat.
+2 229 121 3.27 canopy-cut | Under the canopy | Rows of pierced ornament project from the uprights. Here a framed picture fills the narrow back of the chair.
+3 156 94 2.32 living-capital | A slit of light | Locate the bracket under the arch, then follow the edge of the plaster down towards the narrow window.
+monastery-door
+1 225 66 3.12 low-warning | A warning | The sign includes English, French, Hebrew and Italian. It hangs just above the stone lintel.
+2 239 157 2.67 low-warning | Beyond the threshold | Looking back you can still see a red cloth and a small picture inside the passage.
+3 236 232 2.14 western-return | Onto the roof | Beyond this step the passage opens into a much wider space. Arches on the west wall survive from the cloister.
+
+bell
+1 196 116 2.72 belfry-arches | A pair on each face | Look between the arches. A slim pier carries the inner ends of both curves. At each corner the masonry is much thicker.
+2 251 158 3.24 bands | Around the corner | Unlike the stone courses, these thin strips project beyond the corner. Trace one along the face overlooking the entrance.
+3 208 83 2.78 era-tower | Where the tower ends | In the photograph from 1865, look for the small roof already in place above the surviving arches.
+suspended-bells
+1 134 126 3.26 suspended | A smaller bell | The dark mouth looks oval from below. Just beyond it, a second bell hangs on the same side of the tower.
+2 143 203 2.85 suspended | Behind the spikes | The grille and the bell overlap. The points of the grille reach almost to the head of the bell.
+3 228 85 2.34 belfry-arches | A common springing | Two curves rise from a single ledge, leaving a narrow wedge of stone between the arches.
+west-bells
+1 261 148 2.9 belfry-west | A view through | A strip of sky under the bell marks an opening on the opposite side. The width of the strip changes as you move along the terrace.
+2 166 156 3.64 western-bells | The larger western bell | Follow the widening lip to the dark oval below. Compare its width with the gap between the two jambs.
+3 167 201 2.61 western-bells | Through the arch | The passage below this bell takes us into the loft. The far grille is visible through the opening.
+bell-loft
+1 207 122 2.56 matson-bells | Three against the light | Two bells hang high up. A third hangs at the foot of the opening. Compare the overlapping silhouettes in the historic photograph.
+2 391 96 3.22 matson-slide | Hanging from a bar | The crown at the top of the bell is much narrower than the mouth. Look for the bar passing across the light behind it.
+3 239 163 3.95 matson-bells | At the end of the clapper | A small ring hangs beneath the bell. In the old photograph, follow the fine lines that run out of the frame.
+tower-flag
+1 133 165 3.28 tower-ridge | At the meeting of four slopes | The ridge tiles run up towards a small metal foot. The gilded ball sits a little higher.
+2 226 275 2.45 tower-flag | The flagstaff | The pole and the metal cross stand apart. From the courtyard their silhouettes can appear to touch.
+3 268 118 3.56 tower-flag | Two Greek letters | Trace the oval of phi and then the crossbar of tau. Together the letters form the monogram of the Holy Sepulchre.
+hatch
+1 206 207 2.15 southwest-dome | Up from the gallery | The stair rises across the face of the drum. Its pale treads stand out from the wall in the photograph taken from the southwest.
+2 264 109 3.1 lead-sheets | The upper landing | The final length of rail runs level to the doorway. At this height the first strips of lead meet the stone below.
+3 251 62 3.69 lead-ribs | A roof within a roof | Two short slopes shelter the opening. Follow the nearest raised seam down to the edge of the hood.
+lead-seams
+1 151 145 2.4 west-eaves | A vertical roll | The raised edge catches a thin line of light. The width of the strip beside it changes as the surface curves away.
+2 171 51 2.47 lead-ribs | Narrowing strips | Imagine two parallel strips laid out flat. On a dome one edge has to taper as the circle grows smaller.
+3 212 201 3 lead-sheets | Across the slope | Look between two raised seams. A shallower line runs across the strip and continues on the next sheet.
+vent-ring
+1 242 163 3.22 lead-ribs | Behind the uprights | Horizontal blades lie in deep shade. Count the fine lines between two of the upright frames.
+2 221 111 2.66 crosses-east | The shallow cap | The ribs are farther apart along the edge. Near the cross they disappear under a circular collar.
+3 221 80 2.05 lamp-oculus | Directly above the Tomb | Look back up at this point in the interior photograph. A fan of golden rays surrounds the light.
+wheel-cross
+1 243 141 3.47 crosses-east | An open wheel | The circle is thin enough to disappear against the distant hills. Find the gaps between the rim and the central boss.
+2 246 103 3.66 crosses-east | Between the arms | The diagonal ornament crosses the ring. Look on the other side of the shaft for its partner.
+3 224 215 2.51 lead-ribs | Rings along the stem | The stem widens in stages. Each change of section casts a small shadow on the metal underneath.
+east-crown
+1 294 126 3.3 cross-arms | At the end of the arm | The open circle sits between two projecting points. Finer bars divide the opening.
+2 222 156 3.15 roof-cross | A recessed strip | A darker band runs up the middle of the stem. Small bright studs interrupt it at intervals.
+3 223 255 2.16 crosses-east | The foot of the cross | The square foot spans several radiating ribs. Beyond it the larger dome has a much broader lantern.
+eastern-drum
+1 177 78 3.05 drum | Supporting the cornice | Short blocks carry a continuous ledge. The row breaks where the ledge steps out above a broad strip of masonry.
+2 263 160 2.23 lanterns | Flat beside curved | A sharp vertical edge marks the change from the curved wall around the window to the flat projecting face.
+3 201 141 2.5 pantocrator | Under the arch | Thin bars cross the light opening. From the opposite side they stand out against the sky above the mosaic.
+roof-plan-view
+1 156 171 2.88 roof-plan | Finding the entrance | Start at the red tiles. The open court and the entrance arches are just to the right of the tower.
+2 194 66 3.16 wiki-air-nw | The centre of the Rotunda | Follow the ribs to their meeting point. The Edicule stands below, surrounded by the circular aisle.
+3 270 107 3.06 wiki-air-north | Above the choir | The smaller roof is carried high on its own drum. The long, flat roof in front leads back towards the entrance.
+
+
+# West side of the parvis
+greek-door
+1 221 50 2.97 west-door | Between the apses | The short arch above the lintel is easiest to find in the photograph by following the shadow down the right edge of the rounded wall.
+2 265 154 3.11 west-door | Open for the tour | We have turned the metal leaves inwards along the reveals. The photograph records the entrance shut.
+3 219 232 2.83 john-hall | A narrow view | The floor continues into the old baptistery. From the entrance you can see only the short north aisle along the partition.
+saint-john
+1 164 155 2.45 john-screen | Painted screen | A hanging lamp obscures a little of the curtain. Both the curtain and the carved leaves belong to the central opening.
+2 235 223 2.9 john-screen | Candle stands | Each brass stem widens at the top to support a bowl. The stems sit just in front of a shallow step.
+3 326 166 3.01 john-hall | A way through | Behind the benches is the low door to St James. The door to the tower chapel is behind us, on the opposite side of St John.
+forty-martyrs
+1 368 194 2.58 forty-screen | The masonry around the screen | Look at the width of the reveal beside the arch. There is room for an apse behind the screen even within the massive base of the tower.
+2 190 82 4.35 forty-cross | Paired wings | The wings stand up against the white plaster. The green bodies below them turn in towards the centre.
+3 218 83 5.12 forty-cross | Two sets of numerals | The date appears twice on the tablet. Compare it with the close photograph of the cross. It dates a fitting, while the room itself is many centuries older.
+forty-caskets
+1 230.9 99.1 3.6 forty-casket | A second lid | A cross rises from the nearer lid. Follow the band round the end to see the curved outline of the other lid beyond it.
+2 267 170 3.52 forty-casket | Light inlay | Tiny repeating shapes continue round the side of the darker box, past the corners of the inscription panels.
+3 295 261 3.37 forty-casket | The marble base | A cross on the dark end panel faces out towards the seats. The chests and their base have been placed together in the northwest corner.
+tower-stair
+1 218 234 4.17 forty-ceiling | Steps in shadow | The staircase behind this wall is lit through a pair of narrow openings. Harvey’s figure 101 shows how the present blocked door and the two windows relate to one another.
+2 222 163 3.92 forty-ceiling | A narrower slit | The slot above the steps is closer to the curve of the ceiling. Follow the joint across the plaster to the edge of the vault.
+3 154 63 3.74 forty-ceiling | Dark openings | We picked out the edges of the openings in the photograph and cut recesses into the curved surface. Their direction beyond the plaster is uncertain.
+stone-basin
+1 300 52 3.02 john-rider | The horse and rider | In the picture the rider leans forward over the white horse. A long weapon points down towards the ground.
+2 198 221 2.76 john-basin | Basin and window | The rectangular trough sits below a short column drum. Compare its rough rim with the dressed masonry round the window.
+3 122 187 2.93 john-stand | The corner | The sloping surface to the left belongs to an icon stand. Vincent and Abel record an account of a basin moved into a corner of the building.
+well
+1 175 180 2.57 cistern-side | Four columns | The shafts look almost like one pair from here. Watch them separate as you move off the centre line.
+2 223 263 3.37 cistern-floor | The offering dish | The little round dish is set on the marble at the foot of the icon. A dark rim makes it stand out against the stone.
+3 271 190 3.15 john-axis | Beyond the column | Only the outer bays of the screen are visible from here. As you move, use the edge of the wellhead to follow the change in the view.
+john-icons
+1 258 226 3.24 john-leaves | Two leaves | Find the circular pictures in the lower half of each leaf. The upper edges rise towards the carved centre.
+2 189 146 3.16 john-mary | The Virgin and Child | The two halos overlap in the painting beside the doors. Look across the curtain for the figure of Christ with the book.
+3 428 166 3.58 john-case | A separate case | The small picture on the far right is set within a much deeper frame. Its projecting edge casts a dark line against the gilding.
+john-lamp
+1 222 164 2.95 john-lamp | A circle of branches | Look along the slender arms from the central body to the widening cups at the edge. The pale vault shows between them.
+2 327 216 2.93 john-vault | Changing courses | The joints change direction towards the lower edge of the vault. The photo preserves clusters of short, pale stones.
+3 264 62 3.12 john-vault | The relief | Shifts in small patches of light and dark across several views gave us an estimate of the height of individual stones.
+john-vault
+1 213 106.5 3.03 john-sky | Overhead mesh | The fine grid against the sky is distinct from the larger uprights of the handrail below.
+2 296 150 2.98 john-lunette | Arched opening | A smaller arch sits within a taller wall high over the court. This is a view of the building after the loss of its dome.
+3 100 233 2.64 john-gallery | Along the court | The gallery passes over the open court’s edge. Look for the line of its underside against the lighter masonry.
+james-door
+1 205 231 2.99 james-marble | Turning the corner | The dark border runs through the connecting passage and turns at a right angle just inside St James.
+2 211 272 3.11 james-reveal | A change of level | A pale strip across the passage marks the raised sill. The reconstruction lowers a standing visitor’s head on the way through.
+3 216 139 3.33 james-link | Through the second arch | We can see the side of St James already. The return view in the photograph shows the pulpit above this door.
+saint-james
+1 90 164 2.87 james-link | Along the north wall | The patterned strip above the arches follows the wall shared with the old baptistery. The doorway is immediately to the left.
+2 104 239 3.08 james-lights | The aisle | The ends of the benches and the dark inlay in the floor make two sets of parallel lines. Look towards their meeting point at the screen.
+3 358 52 3.49 james-windows | High windows | Daylight reaches the room from above the wall paintings. The deep window reveals remain visible against the light.
+james-lights
+1 282 193 3.36 james-glass | The pendant | The warm colour of the sphere distinguishes it from the pale metalwork high above it.
+2 221 189 3.02 james-nave | A basket of lamps | Fine curved ribs meet at the hanging point below the basket. There is a matching fitting behind us.
+3 124 205 2.74 james-crown | The upper paintings | A row of small paintings crosses the east wall at about the height of the lamps. The two fit together differently from each end of the aisle.
+james-screen
+1 179 162 3.02 james-virgin | A blue mantle | This is the larger image immediately to the left of the central curtain. The Child’s face appears beside a gilded column.
+2 158 232 3.43 james-panel | The smaller picture | The ledge comes forward from the larger panel. A small framed painting rests against its base.
+3 317 143 3.22 james-detail | Twisted shaft | A winding band climbs the shaft to a projecting capital. A second band of colour winds between the turns.
+james-chair
+1 230 196 2.95 james-seat | A framed icon | Red upholstery is just visible on either side of the small framed picture. The tall panel above it fills the space between the posts.
+2 233 44 3.03 james-case | The crest | Openings beneath the carved canopy reveal the darker background. The stone arches stop well below its top.
+3 352 143 2.81 james-bay | A pointed recess | Compare the little ledge in this opening with the surrounding piers. Together they give a sense of the depth available within the wall.
+james-pulpit
+1 235 255 2.84 james-link | The return door | Behind the open door is the wellhead of St John. The view under the low arch is almost at right angles to the central aisle.
+2 243 115 3.28 james-pulpit | A tapering base | Lines of gilding meet above a narrow pendant. On either side of the ribs are painted panels.
+3 189 52 3.54 james-pulpit | A raised approach | The rail turns just before it reaches the pulpit. The nearby chandelier cuts across the view.
+james-back
+1 103 229 2.52 james-rows | More benches | The gap between the two blocks of seats continues the axis of the larger room. The window is set low in the wall beside them.
+2 351 141 2.85 james-back | The springing | Follow the stone pier up to the first curve of the lower vault. A distinct joint runs along the arch.
+3 266 112 3.43 james-west | Two pictures | The outer corners of the two paintings follow the vault. Both are high above a single course of darker stone.
+james-cloth
+1 205 98 3.1 james-rows | Blue and gold | The blue strip frames the icon on three sides. It stands out against the warmer stone and the dark wood of the case.
+2 294 217 2.63 james-rows | A sloping desk | A broad wooden frame carries a glazed cover. The light on the glass changes as you pass the stand.
+3 73 220 2.76 james-rows | Beyond the benches | In the photograph a short row of benches ends beside the desk. We have estimated the amount of space left along the wall.

@@ -9,9 +9,10 @@ import {spheres,globePath} from '../src/sphereStops.mjs'
 import {narrated,stops} from '../src/stops.mjs'
 const root=process.env.BUILD_DIR||'dist'
 const types={'.bin':'application/octet-stream','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json','.woff2':'font/woff2','.wasm':'application/wasm'}
-// Optional compact photo plates. Only explicitly registered gallery
-// images can be substituted. All other bytes use the selected build.
-const compact=process.env.GALLERY_DIR
+// Optional smaller gallery and panoramic images. Require matching
+// source hashes and never change a file used as a model texture.
+const compact=process.env.GALLERY_DIR,smallerWorlds=process.env.PANORAMA_DIR
+const listOnly=process.argv[2]==='--list'
 const proxies=new Map()
 const filename=p=>proxies.get(p)||path.join(root,p)
 const read=p=>fs.readFileSync(filename(p))
@@ -23,7 +24,9 @@ const bytes=zlib.gunzipSync(read('data/stone.bin'))
 const meta=JSON.parse(bytes.toString('utf8',4,4+bytes.readUInt32LE(0)))
 const display=new Set(['data/jerusalem.webp','data/vertical.webp'])
 const init=new Set(['stone.bin','materials.webp','light.webp','motion.wasm','ridge.webp','sky.webp'].map(n=>'data/'+n))
-const misc=new Set(['data/postcards.webp','data/quarter.json','data/portalicon.webp','data/southface.webp'])
+const misc=new Set(['data/arrival-jerusalem.webp','data/arrival-vertical.webp','data/rt/lighting.bin','data/rt/lamps.bin','data/rt/path.bin','data/rt/tree.bin','data/rt/worker.bin','data/rt/processor.bin','data/rt/still.bin','data/rt/notices.json','data/postcards.webp','data/quarter.json','data/portalicon.webp','data/southface.webp'])
+const proofs=JSON.parse(fs.readFileSync('src/proofs.json','utf8'))
+for(const [id] of proofs)for(const kind of ['rt','tour','thumb'])misc.add('data/rt/views/'+id+'-'+kind+'.webp')
 const photos=JSON.parse(fs.readFileSync('src/photos.json','utf8'))
 const supports=new Set(),thumbs=new Set()
 for(const [key,p] of Object.entries(photos)){
@@ -48,12 +51,27 @@ if(compact){
    proxies.set(p,dest)
    size+=src.length
  }
- console.log(proxies.size,'compact plates',Math.round(size/104857.6)/10,'MiB')
+ if(!listOnly)console.log(proxies.size,'compact plates',Math.round(size/104857.6)/10,'MiB')
 }
 const packets=new Set(meta.details.map(d=>'data/zones/'+d.packet+'.bin'))
 for(const n of [...display,...init,...misc,...packets,...textures])if(!data.includes(n))throw Error('Missing '+n)
 const views=new Set(stops.map(t=>'data/views/'+t.id+'.webp'))
 const round=new Set(spheres.map(globePath))
+if(round.size!==spheres.length||round.size!==stops.length||stops.some(t=>!round.has(globePath(t.id))))throw Error('The panorama index must contain every stop exactly once.')
+if(smallerWorlds){
+ let size=0
+ for(const p of round){
+   const id=path.basename(p,'.webp')
+   const hash=createHash('sha256').update(read(p)).digest('hex').slice(0,16)
+   const file=path.join(smallerWorlds,id+'-3328-83-'+hash+'.webp')
+   if(textures.has(p)||!fs.existsSync(file))throw Error('Regenerate the phone panorama '+p)
+   const src=fs.readFileSync(file)
+   if(src.length<1000||src.toString('utf8',8,12)!=='WEBP')throw Error('Damaged panorama '+p)
+   size+=src.length
+   proxies.set(p,file)
+ }
+ if(!listOnly)console.log(round.size,'compact panoramas',Math.round(size/104857.6)/10,'MiB')
+}
 const spoken=new Set(narrated.map(t=>'data/voice/'+t.id+'.mp3'))
 const fonts=['data/display.woff2','data/sans.woff2']
 const ui=['index.html','tour.css','pages.css','viewer.js']
@@ -78,12 +96,14 @@ function weight(p){
 const priority=data.filter(p=>Number.isFinite(weight(p))).sort((a,b)=>weight(a)-weight(b))
 // A packaging check can examine the site manifest before creating a
 // large HTML document. Return only relative paths, without file bytes.
-if(process.argv[2]==='--list'){
+if(listOnly){
  process.stdout.write(JSON.stringify([...priority,...fonts,...ui]))
  process.exitCode=0
 }else{
 // Both editions share the same allowlist, including any photo used as
 // a projected surface. Exclude construction artefacts and test harnesses.
+const siteOnly=process.argv[2]==='--site'
+if(siteOnly&&!process.argv[3])throw Error('Supply an output folder after --site')
 if(process.argv[3]){
  const folder=process.argv[3]
  fs.mkdirSync(folder)
@@ -96,6 +116,7 @@ if(process.argv[3]){
  }
  console.log(folder,priority.length+fonts.length+ui.length,'files',Math.round(count/104857.6)/10,'MiB')
 }
+if(!siteOnly){
 const index=new Map()
 for(const k of priority){
  const t=types[path.extname(k)]
@@ -106,7 +127,7 @@ for(const k of priority){
 }
 const css=[text('tour.css'),text('pages.css')].join('\n').replaceAll(/url\('(.+?\.woff2)'\)/g,(_,url)=>'url("'+file(url)+'")')
 const js=text('viewer.js').replaceAll(/<\/script/gi,'<\\/script')
-const parts=text('index.html').replace(/<link rel="preload" as="image"[^>]+>\s*/g,'').replace(/<link rel="stylesheet" href="tour.css">[\s\S]*?<link rel="stylesheet" href="pages.css">/,()=>'<style>'+css+'</style>').split('<script src="viewer.js"></script>')
+const parts=text('index.html').replace(/<script data-arrival>[\s\S]*?<\/script>\s*/,'').replace(/<link rel="preload" as="image"[^>]+>\s*/g,'').replace(/<link rel="stylesheet" href="tour.css">[\s\S]*?<link rel="stylesheet" href="pages.css">/,()=>'<style>'+css+'</style>').split('<script src="viewer.js"></script>')
 if(parts.length!==2)throw Error('Missing document marker')
 const dest=process.argv[2]||'holy-sepulchre.html',temp=dest+'.part'
 const stream=fs.openSync(temp,'w'),write=s=>fs.writeFileSync(stream,s)
@@ -126,6 +147,8 @@ write(parts[1])
 fs.closeSync(stream)
 fs.renameSync(temp,dest)
 console.log(dest,n,'payloads for',priority.length,'resources',Math.round(fs.statSync(dest).size/104857.6)/10,'MiB')
+
+}
 
 }
 

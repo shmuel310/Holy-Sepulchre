@@ -9,8 +9,16 @@ p=argparse.ArgumentParser(description=__doc__)
 folder=Path(__file__).resolve().parent
 p.add_argument('--file',type=Path,default=folder/'church.glb')
 p.add_argument('--metadata',type=Path,default=folder)
-p.add_argument('--visit',default='courtyard')
+sys.path.insert(0,str(folder))
+import tour_sequence
+
+p.add_argument('--visit',help='Choose one stop ID. Default is courtyard.')
 p.add_argument('--to',help='Animate this link if present in paths.json, in either direction.')
+p.add_argument('--tour',help='Build a complete itinerary with captions and available narration.')
+p.add_argument('--seated',action='store_true',help='Use the 1.22 m eye for walking positions.')
+p.add_argument('--silent',action='store_true',help='Skip audio tracks when building a tour.')
+p.add_argument('--no-captions',action='store_true',help='Leave out subtitles and stop titles.')
+p.add_argument('--frame',type=int,default=1,help='Frame for a still or initial playback position.')
 p.add_argument('--render',type=Path,help='Optional single frame to save as a PNG.')
 p.add_argument('--save',type=Path,help='Optional new .blend file. Do not overwrite an existing file.')
 p.add_argument('--width',type=int,default=1440)
@@ -19,13 +27,25 @@ args=p.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
 if not bpy.app.background:raise RuntimeError('Start a fresh instance of Blender with --background. This file is intended for command line use.')
 if args.save and (args.save.suffix!='.blend' or args.save.exists()): p.error('Choose a new .blend file.')
 if args.render and (args.render.suffix!='.png' or args.render.exists()): p.error('Choose a new .png file.')
-lookup=json.loads((args.metadata/'visits.json').read_text())
+lookup=json.loads((args.metadata/'visits.json').read_text(encoding='utf-8'))
 views=[lookup['opening']]+lookup['views']
-if not any(x['id']==args.visit for x in views):p.error('Choose a visit ID from visits.json')
-if args.to:
-    tracks=json.loads((args.metadata/'paths.json').read_text())['tracks']
-    track=next((t for t in tracks if {t['from'],t['to']}=={args.visit,args.to}),None)
-    if not track:p.error('Choose a pair in paths.json')
+places={v['id']:v for v in views}
+tours={r['id']:r for r in lookup['tours']}
+if args.tour and (args.visit or args.to):
+    p.error('Choose a tour or a single visit with an optional destination.')
+if args.tour and args.tour not in tours:
+    p.error('Choose a tour ID from '+', '.join(tours))
+ids=tours[args.tour]['stops'] if args.tour else [args.visit or 'courtyard']+([args.to] if args.to else [])
+args.visit=ids[0]
+if any(k not in places for k in ids):p.error('Choose a visit ID from visits.json')
+if args.width<16:p.error('Image width must be at least 16 pixels')
+fps=24
+try:
+    timeline=tour_sequence.plan(args.metadata,ids,args.seated,fps,visits=bool(args.tour))
+except ValueError as e:
+    p.error(str(e))
+if not 1<=args.frame<=timeline['last']:
+    p.error('Choose a frame from 1 to '+str(timeline['last']))
 with args.file.open('rb') as file:
     header=struct.unpack('<4sIII4s',file.read(20))
     assert header[:2]==(b'glTF',2)
@@ -41,7 +61,7 @@ scene.unit_settings.scale_length=1.
 scene.render.resolution_x=args.width
 scene.render.resolution_y=round(args.width/1.6)
 scene.render.resolution_percentage=100
-scene.render.fps=24
+scene.render.fps=fps
 scene.render.film_transparent=False
 scene.world=bpy.data.worlds.new('Pale daylight')
 scene.world.color=(.47,.649,.816)
@@ -91,8 +111,10 @@ print('Imported',len(bpy.data.meshes),'meshes',nverts,'vertices',tris,'faces',le
 assert not missing,missing
 assert len(maps)>=len(meta['images']),(len(maps),len(meta['images']))
 assert tris==info['triangles'] and nverts<=info['vertices']
-if args.to:
-    ob=bpy.data.objects.new(args.visit+' to '+args.to,bpy.data.cameras.new('Guided visit'))
+if args.to or args.tour:
+    import textwrap
+    label=tours[args.tour]['title'] if args.tour else args.visit+' to '+args.to
+    ob=bpy.data.objects.new(label,bpy.data.cameras.new('Guided visit'))
     scene.collection.objects.link(ob)
     scene.camera=ob
     ob.data.sensor_fit='VERTICAL'
@@ -100,25 +122,102 @@ if args.to:
     ob.data.clip_start=.031
     ob.data.clip_end=2640
     ob.rotation_mode='QUATERNION'
-    reverse=track['to']==args.visit
-    frame=1
-    for row in reversed(track['samples']) if reverse else track['samples']:
-        second=track['seconds']-row[0] if reverse else row[0]
-        frame=1+scene.render.fps*second
-        ob.location=xyz(row[1:4])
-        ob.rotation_quaternion=rot(row[4:8])
-        ob.data.angle_y=math.radians(row[8])
-        ob.keyframe_insert('location',frame=frame)
-        ob.keyframe_insert('rotation_quaternion',frame=frame)
-        ob.data.keyframe_insert('lens',frame=frame)
+    original=bpy.context.preferences.edit.keyframe_new_interpolation_type
+    bpy.context.preferences.edit.keyframe_new_interpolation_type='LINEAR'
+    try:
+        for frame,row in timeline['keys']:
+            ob.location=xyz(row[:3])
+            ob.rotation_quaternion=rot(row[3:7])
+            ob.data.angle_y=math.radians(row[7])
+            ob.keyframe_insert('location',frame=frame)
+            ob.keyframe_insert('rotation_quaternion',frame=frame)
+            ob.data.keyframe_insert('lens',frame=frame)
+    finally:
+        bpy.context.preferences.edit.keyframe_new_interpolation_type=original
     scene.frame_start=1
-    scene.frame_end=round(frame)
+    scene.frame_end=timeline['last']
     scene.frame_set(1)
     print('Guided move',ob.name,scene.frame_end,'frames',flush=True)
-    assert (ob.location-cameras[args.visit].location).length<.025
-    scene.frame_set(scene.frame_end)
-    assert (ob.location-cameras[args.to].location).length<.12
+    for at,station_id in [(1,ids[0]),(scene.frame_end,ids[-1])]:
+        scene.frame_set(at)
+        end=tour_sequence.pose(places[station_id],args.seated)
+        assert (ob.location-xyz(end[:3])).length<.001
+        assert abs(ob.rotation_quaternion.dot(rot(end[3:7])))>.99999
+        assert abs(ob.data.angle_y-math.radians(end[7]))<.0001
     scene.frame_set(1)
+    if args.tour:
+        # Keep one shared set of meshes, materials, cameras and animations.
+        # A separate input scene avoids using a sequencer strip recursively.
+        scene.name='Tour · '+label
+        incoming=scene.copy()
+        incoming.name='Camera · '+label
+        incoming.camera=ob
+        incoming.render.use_sequencer=False
+        seq=scene.sequence_editor_create()
+        strips=seq.strips if hasattr(seq,'strips') else seq.sequences
+        main=strips.new_scene(name='Church model',scene=incoming,channel=1,frame_start=1)
+        main.scene_camera=ob
+        main.scene_input='CAMERA'
+        scene.render.use_sequencer=True
+        scene.sync_mode='AUDIO_SYNC'
+        n_voice=0
+        fonts={}
+        if not args.no_captions:
+            for channel,font in [(3,'display'),(4,'sans')]:
+                try:
+                    face=bpy.data.fonts.load(str((args.metadata/(font+'.woff2')).resolve()))
+                    if args.save:face.pack()
+                    fonts[channel]=face
+                except RuntimeError:
+                    print('Using the built-in font for',font)
+        def text_strip(channel,a,b,name,content,size,x,y,align):
+            t=strips.new_effect(name=name,type='TEXT',channel=channel,frame_start=a,frame_end=b)
+            if channel in fonts:t.font=fonts[channel]
+            t.text=content
+            t.font_size=max(8.,size*args.width)
+            t.location=(x,y)
+            t.align_x=align
+            t.align_y='CENTER'
+            t.blend_type='ALPHA_OVER'
+            t.color=(1,.974,.915,1)
+            t.use_box=True
+            t.box_color=(.019,.024,.027,.86)
+            t.box_margin=.009
+            t.use_shadow=True
+            t.wrap_width=.90
+            return t
+        for index,(a,b,v) in enumerate(timeline['stops']):
+            title=f"{index+1:02d}   {v['name']}"
+            for target in (scene,incoming):
+                target.timeline_markers.new(title,frame=a)
+            if not args.no_captions:
+                text_strip(3,a,b,'Stop '+str(index+1),title,.030,.055,.917,'LEFT')
+            if not args.silent and v.get('audio'):
+                file=(args.metadata/v['audio']).resolve()
+                # Generated itineraries only use the bundled speech folder.
+                if file.parent!=(args.metadata/'voice').resolve() or not file.is_file():
+                    p.error('Missing narration for '+v['id']+'. Use --silent to omit audio.')
+                snd=strips.new_sound(name=v['name'],filepath=str(file),channel=2,frame_start=a)
+                if snd.frame_final_end>b:snd.frame_final_end=b
+                assert snd.frame_final_start==a and abs(snd.frame_final_end-b)<=2,(title,snd.frame_final_end,b)
+                n_voice+=1
+        if not args.no_captions:
+            for i,(a,b,t) in enumerate(timeline['captions']):
+                text_strip(4,a,b,'Caption '+str(i+1),textwrap.fill(t,54,break_long_words=False,break_on_hyphens=False),.026,.50,.118,'CENTER')
+        if args.save and n_voice:
+            bpy.ops.file.pack_all()
+            assert all(sound.packed_file for sound in bpy.data.sounds if sound.users)
+        assert main.frame_final_duration==timeline['last']
+        assert len(bpy.data.meshes)==len(meta['meshes'])
+        print('Sequence',len(ids),'stops,',len(timeline['cuts']),'cuts,',n_voice,'recordings,',
+              sum(t.type=='TEXT' and t.channel==4 for t in strips),'captions',flush=True)
+    scene.frame_set(args.frame)
+elif args.seated:
+    pos=tour_sequence.pose(places[args.visit],True)
+    scene.camera.location=xyz(pos[:3])
+    scene.camera.rotation_mode='QUATERNION'
+    scene.camera.rotation_quaternion=rot(pos[3:7])
+    scene.camera.data.angle_y=math.radians(pos[7])
 for screen in bpy.data.screens:
     for area in screen.areas:
         if area.type=='VIEW_3D':

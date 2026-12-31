@@ -1,4 +1,5 @@
 import entrance from './portico.json'
+import fitPoints from './parvisMatches.json'
 import edicule from './eastface.json'
 import door from './lowdoor.json'
 import {photos,link,references} from './library.js'
@@ -72,6 +73,7 @@ export const facadePage=(east=false)=>{
     ${low?`<button data-place="chapel-of-the-angel">${icon('walk')}Chapel of the Angel${icon('next')}</button>
     <button data-go="survey">${icon('compare')}Survey plans${icon('next')}</button>`:east?`<button data-place="edicule">${icon('walk')}Visit the Edicule${icon('next')}</button>
     <button data-go="survey">${icon('compare')}Survey plans${icon('next')}</button>`:`<button data-place="portals">${icon('walk')}Visit the portals${icon('next')}</button>
+    <button data-go="parvis-night">${icon('lamplight')}The parvis at night${icon('next')}</button>
     <button data-place="ladder">${icon('zoom')}See the ladder${icon('next')}</button>`}
    </div>
    <details id="study-method">
@@ -160,4 +162,100 @@ export function prepareFacade(modal,east=false){
  }
  for(let b of $$('[data-mode-index]'))b.onclick=()=>activate(+b.dataset.modeIndex)
  return ()=>{dead=true;cleanupFit();camera?.dispose()}
+}
+
+const parvisName=['Daylight','Low sun','Lamplight']
+const parvisFocus=[['All',1,.5,.5],['Doors',1.72,.419,.974],['Ladder',3.27,.536,.408],['Lamp',3.1,0,.823]]
+const nightPhoto='https://commons.wikimedia.org/wiki/File:Holy_sepulchre_night_9092.jpg'
+// Image coordinates are in the original 1330 by 1800 pixel photograph.
+// The model carries the projection of the 3D point. The night image
+// carries the observed feature. A shared transform keeps both at the
+// same magnification while the vertical divider clips in screen space.
+function pointLayer(observed){
+ const i=observed?0:2
+ const paths=fitPoints.marks.map(m=>'M'+m[i]+' '+m[i+1]+(observed?'m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0':'m0 -11 11 11-11 11-11-11z')).join('')
+ return '<svg class="parvis-marks" aria-hidden="true" focusable="false" viewBox="0 0 1330 1800" preserveAspectRatio="none" fill="none"><path class="under" d="'+paths+'"/><path d="'+paths+'"/></svg>'
+}
+export function parvisPage(){
+ return `<div class="modal-scroll facade-body parvis-body">
+  <div class="facade-layout">
+   <div class="paired-pane">
+    <div class="study-tool" role="group" aria-label="Lighting on the model">
+     ${parvisName.map((name,i)=>`<button data-parvis="${i}" aria-pressed="${i===2}">${icon(['daylight','evening','lamplight'][i])}${name}</button>`).join('')}
+    </div>
+    <figure class="study-window paired">
+     <div class="study-clip">
+      <div class="render-pair">
+       ${parvisName.map((name,i)=>`<img data-sun="${i}" ${i!==2?'hidden':''} alt="The south entrance in the model. ${name}." src="${resource('data/plans/parvis-'+i+'.webp')}">`).join('')}
+       <div class="parvis-estimated"></div>
+       <div class="paired-over"><img alt="Hynek Moravec’s night photograph of the twin arches, ladder and closed door." src="${resource('data/plans/parvis-2006.webp')}"></div>
+      </div>
+      <div class="study-badges" aria-hidden="true"><span>Model</span><span>2006</span></div>
+     </div>
+     <div class="seam">${icon('split')}</div>
+     <input type="range" id="facade-divider" min="0" max="100" value="50" step="1" aria-label="Fraction of the model visible">
+     <div class="parvis-error" hidden role="status">An image could not be opened. Try this comparison again after the download finishes.</div>
+    </figure>
+    <div class="study-foci" role="group" aria-label="Focus on a feature">
+     ${parvisFocus.map(([name],i)=>`<button data-detail="${i}" aria-pressed="${!i}">${name}</button>`).join('')}
+    </div>
+   </div>
+   <div class="facade-side study-side">
+    <div class="subtext">The parvis · October 2006</div>
+    <h3>After the doors close</h3>
+    <p>Move the divider across the two arches. The photograph on the right stays fixed. On the left, change the light on the stone and look for the ladder beneath the upper window.</p>
+    <div class="study-tool" role="group" aria-label="Divider position">${['Model','Compare','Photo'].map((v,i)=>`<button data-amount="${100-i*50}">${v}</button>`).join('')}</div>
+    <p class="facade-byline">${link('Hynek Moravec · 2006 '+icon('leave'),nightPhoto)} &nbsp;·&nbsp; ${link('CC BY 2.5','https://creativecommons.org/licenses/by/2.5/')}</p>
+    <button class="parvis-show" type="button" aria-pressed="false" aria-controls="parvis-key">${icon('cloud')} Camera matches <span>${fitPoints.kept}</span></button>
+    <div id="parvis-key" hidden>
+     <div><i></i>Model projection <i></i>Photo feature</div>
+     <p>Most matches lie on the carved arches and window surrounds. The dark corners have little coverage. Choose a detail, then slide between the marks.</p>
+    </div>
+    <p>The light near the door is amber. The upper arch catches a paler yellow. Four virtual lights approximate this pattern. The model keeps the left door open for visitors. Look for the difference in the shadow under the lintel.</p>
+    <div class="study-links">
+     <button data-place="portals">${icon('walk')}Visit the portals${icon('next')}</button>
+     <button data-go="facade">${icon('cloud')}Entrance in 3D points${icon('next')}</button>
+    </div>
+    <details id="study-method">
+     <summary>How the views line up</summary>
+     <p>We used ${fitPoints.pairs} candidate matches to estimate the camera and lens. We retained ${fitPoints.kept} matches with an error under six pixels in the original photograph. Some features recur. The matches involve ${fitPoints.landmarks} distinct 3D points and ${fitPoints.positions} image positions.</p>
+     <p>Half the retained matches fell within ${fitPoints.median} pixels of their predicted positions and nine in ten within ${fitPoints.p90} pixels. These figures describe the camera fit. They cannot establish a tolerance for the building.</p>
+     <p>We adjusted the model views for the lens and kept the photograph at its original size. The lamp positions and colours are estimates. The photograph also shows a bright flare to the right of the window. Only the model changes when you switch the light here.</p>
+    </details>
+   </div>
+  </div>
+ </div>`
+}
+export function prepareParvis(modal){
+ const {$,$$,change,split,press}=pairTools(modal,parvisFocus)
+ const lamps=$$('[data-parvis]'),pictures=$$('[data-sun]'),photo=$('.paired-over img'),error=$('.parvis-error')
+ const toggle=$('.parvis-show'),key=$('#parvis-key'),stage=$('.render-pair')
+ toggle.onclick=()=>{
+   const on=key.hidden
+   if(on&&!stage.querySelector('.parvis-marks')){
+     $('.parvis-estimated').innerHTML=pointLayer(false)
+     $('.paired-over').insertAdjacentHTML('beforeend',pointLayer(true))
+   }
+   key.hidden=!on
+   toggle.setAttribute('aria-pressed',String(on))
+   stage.classList.toggle('marked',on)
+   if(on){
+     const clip=$('.parvis-body').getBoundingClientRect()
+     const box=stage.getBoundingClientRect()
+     if(box.bottom<clip.top+box.height*.55)stage.scrollIntoView({block:'center'})
+   }
+ }
+ let selected=2
+ function check(){
+   error.hidden=![pictures[selected],photo].some(p=>p.complete&&!p.naturalWidth)
+ }
+ for(const p of [...pictures,photo])p.onload=p.onerror=check
+ for(const lamp of lamps)lamp.onclick=()=>{
+   selected=+lamp.dataset.parvis
+   press(lamps,'parvis',selected)
+   for(const p of pictures)p.hidden=+p.dataset.sun!==selected
+   if(+split.value===0)change(50)
+   check()
+ }
+ check()
 }

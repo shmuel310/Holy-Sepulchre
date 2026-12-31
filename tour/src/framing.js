@@ -15,6 +15,12 @@ const offsets={
   'tomb-marble':[-.013,.048,1.16],'three-images':[-.007,-.019,.957],
   'tomb-lamps':[.019,.021,1.04],'surviving-rock':[-.018,.009,1.13],
   'year-1810':[.013,.013,1.17],
+  'michael-door':[0,.028],'saint-michael':[0,.042],'screen-crosses':[0,.021],'michael-vault':[0,.024],
+  'chapel-stair':[0,.042],'cross-in-stone':[-.038,.008],'four-creatures':[0,.036],
+  'queen-of-sheba':[0,.038],'carved-chair':[.045,.025],'monastery-door':[0,.028],
+  'saint-vartan':[0,.023],'vartan-altar':[0,.069],'vartan-gate':[0,.009],
+  'masons-marks':[0,.002,1.065],'ship-stone':[0,.043],'ship-inscription':[0,.046,1.17],
+  'quarry-floor':[0,.018],'wall-two':[0,.021],'cellar-stair':[0,.037],
   'saint-helena':[0,.032],'eastern-stair':[0,.055],roofscape:[-.017,-.046]
 }
 export function phoneLayout(){

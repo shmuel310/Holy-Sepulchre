@@ -5,6 +5,16 @@ import * as T from 'three'
 // Distance colour shared by the sky dome and the outlying buildings.
 export const horizon=`
 uniform sampler2D ridge;
+uniform float mood;
+vec3 tintAir(vec3 q,vec3 d){
+ if(mood<.5)return q;
+ float low=1.-smoothstep(-.046,.519,d.y);
+ if(mood>1.5)return q*(vec3(.112,.166,.304)+vec3(.148,.134,.134)*low);
+ float t=1.-clamp(dot(normalize(vec3(-.91,.31,.41)),d),0.,1.);
+ float f=1./(1.+t*19.);
+ float a=1./(1.+t*368.);
+ return q*(vec3(.884,.796,.923)+vec3(.212,-.042,-.325)*low)+f*vec3(.1255,.0745,.051)+a*vec3(.4235,.3333,.20);
+}
 vec3 horizonColor(vec3 d){
  float west=pow(max(dot(d,normalize(vec3(-.86,.23,.39))),0.),3.);
  return mix(vec3(.814,.839,.866),vec3(1.,.876,.719),min(1.,.219+west));
@@ -38,7 +48,7 @@ vec3 farField(vec3 col,vec3 dir,float r,float hz,float landmark){
    tint=mix(.473,.611,hz);
    far=.253;
  }
- return mix(col,mix(haze,rooftop(dir),far),tint);
+ return mix(col,tintAir(mix(haze,rooftop(dir),far),dir),tint);
 }`
 export const air=`
 float inscatter(vec3 d,float lengthD){
@@ -80,13 +90,13 @@ export function createSky(scene,panorama,ridge){
    c*=vec3(.947,1.03,1.084);
    c=mix(c,mix(vec3(.713,.823,.901),vec3(.296,.497,.762),sqrt(max(.0,q.y))),.389);
    vec3 blend=mix(rooftop(q),c,smoothstep(-.021,.107,q.y));
-   gl_FragColor=vec4(blend,1.);
-  }`,uniforms:{panorama:{value:panorama},ridge:{value:ridge}},depthWrite:false,side:T.BackSide})
+   gl_FragColor=vec4(tintAir(blend,q),1.);
+  }`,uniforms:{panorama:{value:panorama},ridge:{value:ridge},mood:{value:0}},depthWrite:false,side:T.BackSide})
  const sky=new T.Mesh(geometry,material)
  sky.renderOrder=30000;sky.frustumCulled=false;scene.add(sky)
  return sky
 }
-export function createGlows(scene,glows){
+export function createGlows(scene,glows,mood){
  const geo=new T.BufferGeometry(),p=[],c=[],s=[],u=[],idx=[]
  for(let [,x,y,z,r,R,G,B,a] of glows){
   let j=p.length/3
@@ -100,14 +110,17 @@ export function createGlows(scene,glows){
  geo.setAttribute('radius',new T.Float32BufferAttribute(s,1))
  geo.setAttribute('uv',new T.Float32BufferAttribute(u,2))
  geo.setIndex(idx)
- const mat=new T.ShaderMaterial({vertexShader:`
+ const mat=new T.ShaderMaterial({uniforms:{mood},vertexShader:`
+ uniform float mood;
  attribute float radius;attribute vec4 lampColor;
  varying vec2 U;varying vec4 L;
  void main(){
    vec4 p=viewMatrix*vec4(position,1.);
    p.xyz-=normalize(p.xyz)*min(.155,radius*.466);
-   p.xy+=uv*radius*1.319;
+   bool exterior=mood>1.5&&position.z>26.4&&position.z<26.5&&position.x>15.8&&position.x<15.9;
+   p.xy+=uv*radius*1.319*(exterior?2.55:1.);
    gl_Position=projectionMatrix*p; U=uv;L=lampColor;
+   if(exterior)L.a*=4.24;
  }`,fragmentShader:`
  varying vec2 U;varying vec4 L;
  void main(){

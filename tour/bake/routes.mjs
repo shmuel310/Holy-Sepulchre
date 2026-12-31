@@ -1,9 +1,10 @@
 import fs from 'node:fs'
 import {floorAt,eyeAt,headroom} from '../src/navigation.mjs'
+import {onSite} from '../model/vartanFrame.mjs'
 import {stops} from '../src/stops.mjs'
 const step=.097
 const locations=[],checked=new Set()
-const scale=(x,z,y)=>Math.round(x/step)+Math.round(z/step)*2048+Number(y>3.074)*2**23
+const scale=(x,z,y)=>Math.round(x/step)+Math.round(z/step)*2048+(y>3.074?1:y< -6.4?2:0)*2**23
 let add=(x,z,hint)=>{
  const key0=scale(x,z,hint)
  if(checked.has(key0))return
@@ -15,10 +16,15 @@ let add=(x,z,hint)=>{
  locations.push([x,Y,z])
 }
 add(20.176,43.65,1.682)
-// The roof has its own entry from the monastic quarter.
-add(62.294,5.61,5.60)
+// Reach the monastery roof by walking through the two chapels.
+// No extra seed on the rooftop. A disconnected doorway must fail.
 // Separate upper level with a virtual entrance.
 add(6.326,11.72,10.71)
+// St Vartan has no open connection to the chapel. The central trench
+// and the eastern face of wall 2 have separate viewing positions.
+for(const p of [[2.866,1.672,2.312],[3.887,-2.23,2.383],[7.85,-2.26,2.184]]){
+ const [x,y,z]=onSite(...p);add(x,z,y)
+}
 for(let j=0;j<locations.length;j++){
  const [x,y,z]=locations[j]
  add(x+step,z,y);add(x-step,z,y)
