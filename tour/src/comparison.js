@@ -44,6 +44,7 @@ export function comparisonPage(){
     <div class="proof-actions">
      <button class="proof-visit">Visit this view ${icon('arrow')}</button>
      <button class="proof-download" aria-label="Save ThreeRT image" title="Save ThreeRT image">${icon('save')} Save PNG</button>
+     <a class="proof-atlas" rel="noopener" target="_blank" hidden>${icon('cloud')} Inspect evidence</a>
      <button class="proof-copy">${icon('link')}<span>Copy link</span></button>
     </div>
     <div class="proof-feedback" role="status"></div>
@@ -141,6 +142,20 @@ export function startComparison(root,options){
  const measure=new ResizeObserver(requestSize)
  measure.observe(bench)
  window.addEventListener('resize',requestSize)
+ // Reuse the comparison's normalized crop and slider position in the atlas.
+ const study=$('.proof-atlas')
+ const updateAtlas=()=>{
+   if(!options.atlas||view<0||!fit||!ready)return
+   const id=plates[view][0]
+   const values=new URLSearchParams(fragment().split('?')[1])
+   const settings=new URLSearchParams({light:id})
+   if(id!=='tomb')settings.set('layer','near')
+   for(const [src,target]of [['split','wipe'],['zoom','mag'],['x','cx'],['y','cy']]){
+    if(values.has(src))settings.set(target,values.get(src))
+   }
+   study.href='atlas.html#atlas?'+settings
+   study.hidden=false
+ }
  function update(){
    if(!fit)return
    const value=Number(slider.value)
@@ -152,6 +167,7 @@ export function startComparison(root,options){
    b.style.clipPath='inset(0 0 0 '+(cut*100)+'%)'
    left.hidden=wipe<88
    right.hidden=span-wipe<103
+   updateAtlas()
    slider.setAttribute('aria-valuetext',value+'% tour, '+(100-value)+'% ThreeRT')
    const status=value===0||value===100?value:50
    for(const btn of $$('[data-fraction]'))btn.setAttribute('aria-pressed',String(+btn.dataset.fraction===status))
@@ -220,6 +236,7 @@ export function startComparison(root,options){
    if(body.scrollTop>12)body.scrollTop=0
    select.value=String(i)
    ready=false;share.disabled=copy.disabled=true
+   study.hidden=true;study.removeAttribute('href')
    address.hidden=true
    link.hidden=!visit||staticOnly&&(id.startsWith('cutaway-')||id==='intro')
    $('.proof-turn span').textContent=digits(i+1)+' / '+digits(n)
@@ -254,7 +271,7 @@ export function startComparison(root,options){
      mount.style.visibility=''
      share.disabled=!save
      copy.disabled=false
-     ready=true
+     ready=true;updateAtlas()
      if(restore){
        fit.resize()
        fit.center(restore.x,restore.y,restore.zoom)

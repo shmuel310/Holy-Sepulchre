@@ -1,0 +1,93 @@
+.workOptions{display:flex;align-items:center;gap:5px}
+#compactMore{display:none}
+body.full #compactMore{display:flex}
+#measuringLine{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;text-anchor:middle;overflow:hidden}
+#measuringLine .measureInk,#measuringLine .measureWhite{fill:none;stroke-linecap:round;stroke:#112f2a;stroke-width:2.4;stroke-dasharray:7 5}
+#measuringLine .measureWhite{stroke:white;stroke-width:4.8;stroke-dasharray:none}
+#measuringLine .pinHalo{fill:white;stroke:#18342d;stroke-width:1.6}
+#measuringLine .pinCore{fill:#912a21}
+#measuringLine .pinBadge{fill:#123e34;stroke:#fffffb;stroke-width:1.3}
+#measuringLine text{fill:white;font:650 12px DM,"Segoe UI",Arial,sans-serif}
+body.measuring #map{cursor:crosshair}
+body.measuring #map:active{cursor:grabbing}
+#aim{position:absolute;pointer-events:none;top:50%;left:50%;height:14px;width:14px;transform:translate(-50%,-50%);opacity:0}
+#map:focus-visible #aim{opacity:1}
+#aim:before,#aim:after{content:"";position:absolute;width:2px;height:14px;left:6px;top:0;background:#1d4039;box-shadow:0 0 0 1px white}
+#aim:after{transform:rotate(90deg)}
+#rulerStrip{display:flex;align-items:center;gap:4px;background:#fdfcf5e6;border:1px solid #939e8d;border-radius:12px;box-shadow:0 3px 7px #2a180a0a;padding:1px 5px;margin:5px auto 2px;width:fit-content;max-width:100%;color:#174c40}
+#rulerStrip button{background:none;border-color:transparent;min-height:36px}
+#rulerStrip button:hover:not(:disabled){background:#dce9dd}
+#rulerStrip .icon{width:36px;height:35px}
+#rulerStrip .readMeasure{font-variant-numeric:tabular-nums;line-height:1.3;padding:6px 5px 6px 10px;text-align:left;flex-shrink:1;min-width:0}
+#measureResult small{font-weight:510;font-size:12px;color:#425a50;margin-left:8px}
+#measureResult b{font-size:15px}
+#measureResult small:empty{display:none}
+#rulerStrip #undoPoint{border-left:1px solid var(--line);border-radius:0}
+#ruler[aria-pressed=true]{background:#124d40;color:white}
+.pointLinks{display:flex;gap:1px 14px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.pointLinks button svg{width:15px}
+.toursOfMarks,.endCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 16px}
+.toursOfMarks section,.endCard{padding:18px;border:1px solid var(--line);border-radius:12px;background:#fffefa;min-width:0}
+.toursOfMarks section h3{font-size:25px;margin-bottom:11px}
+.toursOfMarks .example{font-size:14px;color:var(--a);border:none;border-top:1px solid var(--line);border-radius:0;justify-content:space-between;width:100%;padding:12px 4px;text-align:left}
+.toursOfMarks .example:hover{color:#0a4839}
+.markHeader{font-weight:570;border-left:3px solid var(--a);color:#244e43;background:#e1ece4;padding:10px 12px;margin:17px 0 6px}
+.manualMarks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.manualMarks button{flex-direction:column;align-items:flex-start;text-align:left;gap:4px}
+.manualMarks .single{color:#913e26}
+.endCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.endCard>b{font-size:17px}
+.endCard .bar{margin:8px 0 0}
+.endCard p{font-variant-numeric:tabular-nums}
+.spans{margin:0 0 15px}
+.stats.spans b{font-size:clamp(25px,3vw,45px)}
+.spans .stat{min-width:0}
+.stats,.stat{min-width:0}
+@media(max-width:1100px){.toursOfMarks,.manualMarks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:730px){
+ .toursOfMarks,.endCards{grid-template-columns:1fr}
+ .toursOfMarks section,.endCard{padding:14px}
+ .toursOfMarks .example{padding:9px 4px}
+ .stats.spans{gap:8px}
+ #ruler span{display:none}
+ #ruler{width:38px;padding-inline:0;min-width:0}
+ #ruler svg{display:inline-block}
+ #rulerStrip{gap:1px;padding-inline:2px}
+ #rulerStrip .readMeasure{padding:4px 6px}
+ #rulerStrip .icon{width:32px}
+ #measureResult small{display:block;margin:1px 0;font-size:11.5px}
+ body.full #compactMore{display:none}
+}
+@media(max-width:520px){
+ .stats.spans{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats.spans .stat:first-child{grid-column:1/-1;margin-bottom:7px}
+ .stats.spans .stat:first-child b{font-size:36px}
+ .manualMarks{gap:6px}
+ .manualMarks button{padding:9px;font-size:12px}
+ .manualMarks small{font-size:11px}
+ .tools>div{gap:5px}
+ #ruler{width:34px}
+ #ruler svg{display:block!important}
+ #rulerStrip{width:100%}
+ #measures{flex:auto;justify-content:flex-start}
+ .global button{min-width:35px;padding:6px}
+ .stats .stat b{font-size:clamp(23px,6.8vw,34px)}
+}
+@media(max-width:410px){
+ .tools>div:first-child button:not(#ruler) svg{display:none}
+ .tools>div:first-child button:not(#ruler){padding-inline:8px}
+ #rulerStrip .icon{width:30px}
+ .mast{gap:9px}
+ #more{margin-left:0}
+ .mast .brand{font-size:15px;gap:7px}
+ .mast .brand svg{width:26px;height:27px}
+}
+@media(max-width:350px){
+ .mast .brand{font-size:14px}.global button{min-width:31px;width:31px}
+ .tools>div{gap:3px}
+ .tools>div:first-child button:not(#ruler){padding-inline:6px}
+ #ruler{width:30px}#rulerStrip .readMeasure{padding-left:3px}
+ #measureResult small{font-size:10.5px}
+}
+@media(max-height:555px) and (orientation:landscape) and (min-width:541px){#compactMore,body.full #compactMore{display:flex}}
+@media print{#rulerStrip{display:none}}

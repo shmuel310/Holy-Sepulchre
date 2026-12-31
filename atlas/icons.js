@@ -1,0 +1,30 @@
+const icons={
+ ruler:'M2 16 16 2l6 6L8 22zM6 12l3 3m1-7 2 2m2-6 3 3',undo:'M9 4 4 9l5 5M4 9h10a6 6 0 0 1 0 12h-4',
+ sun:'M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 7v10M14 8.5v7',
+ left:'M14.5 5 7.5 12l7 7',right:'M9.5 5l7 7-7 7',arrow:'M4 12h16m-7-7 7 7-7 7',more:'M4 11a1 1 0 1 0 .01 0M12 11a1 1 0 1 0 .01 0M20 11a1 1 0 1 0 .01 0',
+ leave:'M9 5H5q-2 0-2 2v12q0 2 2 2h12q2 0 2-2v-4M13 3h8v8M10 14 21 3',chart:'M4 3v18h17M9 16v-6m5 6V4m5 12V8',
+ camera:'M2 8h5l2-3h6l2 3h5v12H2ZM16 13.6a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ cloud:'M12 2.35a.8.8 0 1 0 .01 0M6.5 5.35a.8.8 0 1 0 .01 0m10.99 0a.8.8 0 1 0 .01 0M3 9a.8.8 0 1 0 .01 0M12 9a.8.8 0 1 0 .01 0M21 9a.8.8 0 1 0 .01 0M7.5 12.8a.8.8 0 1 0 .01 0M16.5 12.8a.8.8 0 1 0 .01 0M3 16.2a.8.8 0 1 0 .01 0M21 16.2a.8.8 0 1 0 .01 0M12 16a.8.8 0 1 0 .01 0M8 19.35a.8.8 0 1 0 .01 0M16 19.35a.8.8 0 1 0 .01 0M12 21.35a.6.6 0 1 0 .01 0',
+ cube:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',
+ plan:'M3 3h18v18H3V3zm8 0v7H3m8 4v7m4-11h6',
+ grid:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+ sidebar:'M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1Zm5 0v16',
+ layers:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
+ book:'M12 6c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Zm0 0v15',
+ sources:'M4 20V5m4 15V4m4 16V6m4-1 4 14',
+ sliders:'M3 5h6m4 0h8M3 12h10m4 0h4M3 19h3m4 0h11M13 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ eye:'M2 12c6-11 14-11 20 0-6 11-14 11-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ cut:'M4 10V7l8-5 8 5v3M4 14v3l8 5 8-5v-3M2 12h20M4 7l8 4 8-4m-8 8v7',
+ plus:'M4 12h16M12 4v16',minus:'M4 12h16',close:'M5 5 19 19m0-14L5 19',
+ expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',restore:'M9 4v5H4m11-5v5h5m0 6h-5v5M4 15h5v5',
+ reset:'M3.5 3.5V10H10M4 9a8.55 8.55 0 1 1 .6 7.5',
+ share:'M12 15V2m-5 5 5-5 5 5M4 10v10q0 1 1 1h14q1 0 1-1V10',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ pan:'M2 12h20M12 2v20M8.6 5.4 12 2l3.4 3.4m0 13.2L12 22l-3.4-3.4M5.4 8.6 2 12l3.4 3.4m13.2 0L22 12l-3.4-3.4',
+ pin:'M12 22C5 14 4.6 11 4.6 8.5a7.4 7.4 0 0 1 14.8 0C19.4 11 19 14 12 22ZM14.5 8.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+ print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zm11-3h1',
+ link:'M9 16l-1.8 1.8a3.54 3.54 0 0 1-5-5l4-4a3.54 3.54 0 0 1 5 0M15 8l1.8-1.8a3.54 3.54 0 0 1 5 5l-4 4a3.54 3.54 0 0 1-5 0M8 13.5l8-4',
+ check:'M4 13l5 5L20 6'
+}
+function icon(key){return '<svg class="i" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+icons[key]+'"/></svg>'}
+function drawIcons(root=document){for(const n of root.querySelectorAll('[data-i]')){if(!n.querySelector('svg'))n.insertAdjacentHTML('afterbegin',icon(n.dataset.i));if(!n.hasAttribute('aria-label')&&n.closest('.global'))n.setAttribute('aria-label',n.textContent.trim())}}

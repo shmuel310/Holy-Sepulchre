@@ -1,0 +1,188 @@
+{
+ "unction": [
+  [
+   32144,
+   "Finial · NW"
+  ],
+  [
+   32145,
+   "Finial · NE"
+  ],
+  [
+   32146,
+   "Finial · SW"
+  ],
+  [
+   32147,
+   "Finial · SE"
+  ],
+  [
+   32148,
+   "Foot · NW"
+  ],
+  [
+   32149,
+   "Foot · NE"
+  ],
+  [
+   32150,
+   "Foot · SW"
+  ],
+  [
+   32151,
+   "Foot · SE"
+  ]
+ ],
+ "adam": [
+  [
+   11199,
+   "Gate post 1 · head"
+  ],
+  [
+   11200,
+   "Gate post 2 · head"
+  ],
+  [
+   11201,
+   "Gate post 3 · head"
+  ],
+  [
+   11202,
+   "Gate post 4 · head"
+  ],
+  [
+   11203,
+   "Disk above the gate"
+  ],
+  [
+   11204,
+   "Icon above the window"
+  ],
+  [
+   11205,
+   "Window · upper left"
+  ],
+  [
+   11206,
+   "Window · upper right"
+  ],
+  [
+   11207,
+   "Window · lower left"
+  ],
+  [
+   11208,
+   "Window · lower right"
+  ],
+  [
+   11209,
+   "Altar · front north"
+  ],
+  [
+   11210,
+   "Altar · front south"
+  ],
+  [
+   11211,
+   "Altar · back north"
+  ],
+  [
+   11212,
+   "Altar · back south"
+  ],
+  [
+   11213,
+   "Gate post 1 · base"
+  ],
+  [
+   11214,
+   "Gate post 2 · base"
+  ],
+  [
+   11215,
+   "Gate post 3 · base"
+  ],
+  [
+   11216,
+   "Gate post 4 · base"
+  ],
+  [
+   11217,
+   "Gate threshold"
+  ],
+  [
+   11218,
+   "Gate cross · north"
+  ],
+  [
+   11219,
+   "Gate cross · south"
+  ]
+ ],
+ "women": [
+  [
+   25179,
+   "Shaft foot · NE"
+  ],
+  [
+   25180,
+   "Shaft foot · NW"
+  ],
+  [
+   25181,
+   "Shaft foot · SE"
+  ],
+  [
+   25182,
+   "Shaft foot · SW"
+  ],
+  [
+   25183,
+   "Scroll · NE"
+  ],
+  [
+   25184,
+   "Scroll · NW"
+  ],
+  [
+   25185,
+   "Scroll · SE"
+  ],
+  [
+   25186,
+   "Scroll · SW"
+  ],
+  [
+   25187,
+   "Lamp foot"
+  ],
+  [
+   25188,
+   "East crest"
+  ],
+  [
+   25189,
+   "North crest"
+  ],
+  [
+   25190,
+   "Crown"
+  ],
+  [
+   25191,
+   "Plinth · NE"
+  ],
+  [
+   25192,
+   "Plinth · NW"
+  ],
+  [
+   25193,
+   "Plinth · SE"
+  ],
+  [
+   25194,
+   "Plinth · SW"
+  ]
+ ]
+}

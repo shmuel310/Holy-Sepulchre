@@ -30,6 +30,13 @@ import {facadePage,prepareFacade,parvisPage,prepareParvis} from './facade.js'
 import licenses from './licenses.json'
 const $=s=>document.querySelector(s)
 const row=(k,t,svg,extra='')=>`<button class="row" data-go="${k}">${icon(svg)}<span>${t}</span>${extra}${icon('next')}</button>`
+// The downloadable tour and plate book have no neighbouring atlas files.
+const atlasHere=()=>!window.book&&!window.LOCAL&&/^https?:$/.test(location.protocol)
+const atlasRow=id=>{
+ if(!atlasHere())return ''
+ const link='atlas.html#atlas'+(id&&Object.hasOwn(byId,id)?'?at='+encodeURIComponent(id):'')
+ return `<a class="row atlas-entry" rel="noopener" target="_blank" href="${link}">${icon('cloud')}<span>Evidence atlas</span><small>16 studies</small>${icon('arrow')}</a>`
+}
 const photoSrc=key=>resource('data/'+(photos[key]?.asset||('photos/'+key))+'.webp')
 function thumbnail(id){
  const {columns,rows}=previewLayout,i=byId[id].index
@@ -131,6 +138,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    ${row('panoramas','360° views','panorama','<small>'+spheres.length+'</small>')}
    ${row('gallery','Photographs','photo','<small>'+gallery.length+'</small>')}
    ${row('studies','Architectural studies','compare','<small>'+studies.length+'</small>')}
+   ${atlasRow(active)}
    ${row('proofs','ThreeRT comparisons','rays','<small>'+plates.length+'</small>')}
    <hr>
    ${document.body.classList.contains('static')?'':row('lighting','Light study','daylight','<small>G</small>')}
@@ -152,7 +160,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
      ${icon('next')}
     </button>`).join('')
    display('studies',top('studies','Architectural studies','Menu','menu')+
-     '<div class="modal-scroll"><div class="study-index">'+cards+'</div></div>')
+     '<div class="modal-scroll"><div class="study-index">'+cards+'</div>'+atlasRow(getContext().active)+'</div>')
    if(focus){
     const b=modal.querySelector('.research-link[data-go="'+lastStudy+'"]')
     b?.focus({preventScroll:true})
@@ -466,6 +474,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
     <p><b>360° views</b> lets you look all around, including straight up at the domes. Each panorama is rendered from the model. Open Details and select a feature to face it. Use the arrows to change rooms, or All views to jump to another part of the church. Tap the image to hide the controls and double-tap it to reset the view. Close the panorama to return to your guide.</p>
     <p><b>ThreeRT comparisons</b> shows nine views with a movable divider. Magnify a detail and compare the lighting even without WebGPU.</p>
     <p><b>Light study</b> changes the lighting across the 3D tour. Render a still with your processor or with hardware WebGPU. On a compatible desktop you can also turn on <b>Refine the tour when I stop</b>. This uses extra data and battery. The renderer pauses as soon as you move. Reopen Light study to switch it off.</p>
+    ${atlasHere()?'<p><b>Evidence atlas</b> opens a separate tab at your current stop. Explore the point data, inspect a pair of landmarks or compare lighting at one of nine cameras.</p>':''}
     <p><b>Measure in 3D</b> in the menu lets you select two surfaces in the current view. Drag to turn between selections. With a keyboard, move the crosshair with the arrows, hold Shift for small adjustments and press Enter to place each point. Backspace removes the last point. Escape returns to the tour.</p>
     <p>The distance is a straight line, even through a wall. The two markers stay visible through other surfaces as you turn. In a cutaway, you can select the new face of a sliced wall. Transparent glass and foliage are ignored. Save records the model coordinates in metres from the centre of the Rotunda. Measurements are estimates. A preview mesh can omit small details.</p>
     <section class="keys">${shortcuts.map(([k,s])=>`<div><kbd>${k}</kbd><span>${s}</span></div>`).join('')}</section>
@@ -478,7 +487,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    const index=plates.findIndex(p=>p[0]===(id||ctrl.state.id))
    display('proofs',top('proofs','ThreeRT comparisons',from?'Light study':'Menu',from?'lighting':'menu')+comparisonPage())
    release=startComparison(modal,{
-    index:index<0?0:index,args,
+    index:index<0?0:index,args,atlas:atlasHere(),
     image:async (id,kind)=>{
       const path='data/rt/views/'+id+'-'+kind+'.webp'
       if(window.book)await window.book.wait(path)

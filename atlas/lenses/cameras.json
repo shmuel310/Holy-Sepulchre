@@ -1,0 +1,479 @@
+[
+ [
+  "roofscape",
+  0,
+  "The two domes",
+  "The Rotunda rises over the Tomb. The smaller dome covers the Catholicon. Follow the seams in the lead as they turn from the sun.",
+  {
+   "eye": [
+    55,
+    53,
+    76
+   ],
+   "quat": [
+    -0.1877893873753476,
+    0.260853024618753,
+    0.05180796284199091,
+    0.9455193179002759
+   ],
+   "fov": 37,
+   "ev": 1,
+   "walk": false,
+   "near": 0.086,
+   "region": 0,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5,
+   "axes": [
+    [
+     0.8585432690668222,
+     -1.3877787807814457e-17,
+     -0.5127411190260189
+    ],
+    [
+     -0.19594171875264832,
+     0.924102161950709,
+     -0.3280884593067601
+    ],
+    [
+     -0.4738251766129699,
+     -0.38214551453343726,
+     -0.7933816910728797
+    ]
+   ],
+   "focus": 717.2843910582944,
+   "unit": 0.008,
+   "bytes": 197493,
+   "plate": "exterior",
+   "hits": 329050
+  }
+ ],
+ [
+  "tomb",
+  0,
+  "The burial chamber",
+  "The marble bench lies beneath the reliefs on the right. At close range, the flame beside the roses sends a soft reflection across the wall.",
+  {
+   "eye": [
+    -2.584,
+    1.602,
+    0.55
+   ],
+   "quat": [
+    -0.13193952619376673,
+    0.08808100318316239,
+    0.011771255140738589,
+    0.9872664968783372
+   ],
+   "fov": 83,
+   "ev": 1.398,
+   "walk": true,
+   "near": 0.045,
+   "region": 6,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5,
+   "axes": [
+    [
+     0.9842063488613187,
+     0.0,
+     -0.17702503456029078
+    ],
+    [
+     -0.04648546330663242,
+     0.964906797960352,
+     -0.25844529972717295
+    ],
+    [
+     -0.17081265925639083,
+     -0.2625925955732578,
+     -0.9496673966120242
+    ]
+   ],
+   "focus": 271.2706527268207,
+   "unit": 0.001,
+   "bytes": 108457,
+   "plate": "inside",
+   "hits": 345600
+  }
+ ],
+ [
+  "courtyard",
+  2,
+  "The entrance at night",
+  "Two pools of light fall on different generations of stone. Look for the shadow inside the open western door. A photograph by Hynek Moravec informed these colours.",
+  {
+   "eye": [
+    20.218,
+    1.682,
+    43.714
+   ],
+   "quat": [
+    0.16891714906417646,
+    0.005354887594896492,
+    -0.0009177336884525463,
+    0.9856152797596809
+   ],
+   "fov": 64,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5,
+   "axes": [
+    [
+     0.9999409658874462,
+     -2.168404344971009e-19,
+     -0.010865759986358213
+    ],
+    [
+     0.003618129384356161,
+     0.9429323090338158,
+     0.33296481754070456
+    ],
+    [
+     -0.010245676153343992,
+     0.3329844749836794,
+     -0.9428766438617536
+    ]
+   ],
+   "focus": 384.0802869698521,
+   "unit": 0.001,
+   "bytes": 184783,
+   "plate": "south",
+   "hits": 308174
+  }
+ ],
+ [
+  "saint-helena",
+  0,
+  "The chapel of St Helena",
+  "Four ancient shafts support the dome of this sunken chapel. Look from the carvings in shadow beneath the arches to the bright windows above the altar.",
+  {
+   "eye": [
+    62.132,
+    -3.33,
+    5.761
+   ],
+   "quat": [
+    0.08319303047049675,
+    -0.6952722568347596,
+    0.08155439433939929,
+    0.7092420527020157
+   ],
+   "fov": 72,
+   "ev": 1.48,
+   "walk": true,
+   "near": 0.045,
+   "region": 11,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5,
+   "axes": [
+    [
+     0.01989073927966767,
+     0.0,
+     0.9998021596750569
+    ],
+    [
+     -0.2313672241925808,
+     0.9728556008901376,
+     0.004602975788500746
+    ],
+    [
+     0.9726631308219348,
+     0.2314130070170851,
+     -0.019350817114070162
+    ]
+   ],
+   "focus": 330.33166091308163,
+   "unit": 0.001,
+   "bytes": 213484,
+   "plate": "helena",
+   "hits": 345600
+  }
+ ],
+ [
+  "rotunda",
+  0,
+  "The Rotunda",
+  "Twelve bright rays spread from the opening of the dome. Look between the ribs for the changing depth of the shadow.",
+  {
+   "eye": [
+    3.805,
+    1.702,
+    6.583
+   ],
+   "quat": [
+    0.5472099451185699,
+    0.22359765934456619,
+    -0.15456088691052414,
+    0.7916288871285554
+   ],
+   "fov": 72,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5,
+   "axes": [
+    [
+     0.852230037946127,
+     2.7755575615628914e-17,
+     -0.5231672413505484
+    ],
+    [
+     0.489419451594323,
+     0.3533444164015278,
+     0.7972554946809559
+    ],
+    [
+     -0.18485822357540674,
+     0.9354933048386095,
+     -0.30113072539792607
+    ]
+   ],
+   "focus": 330.33166091308163,
+   "unit": 0.001,
+   "bytes": 233764,
+   "plate": "rotunda",
+   "hits": 345600
+  }
+ ],
+ [
+  "saint-james",
+  1,
+  "St James",
+  "Beyond the wooden benches, lamps hang between the columns and the painted icon screen. Look at the lower ledges to see how reflected light reaches the carvings.",
+  {
+   "eye": [
+    4.7518965930901675,
+    1.773,
+    44.508267139584056
+   ],
+   "quat": [
+    0.05117703238919302,
+    -0.7474630078689924,
+    0.05797773141838224,
+    0.6597867427304461
+   ],
+   "fov": 67,
+   "ev": 1.113,
+   "walk": true,
+   "near": 0.045,
+   "region": 18,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5,
+   "axes": [
+    [
+     -0.12412473094596699,
+     1.3877787807814457e-17,
+     0.9922666230240696
+    ],
+    [
+     -0.15301175425374025,
+     0.9880389880308268,
+     -0.019140564025456733
+    ],
+    [
+     0.9803981100694678,
+     0.15420427403616155,
+     0.12264007355345186
+    ]
+   ],
+   "focus": 362.60044646757626,
+   "unit": 0.001,
+   "bytes": 164006,
+   "plate": "west",
+   "hits": 345600
+  }
+ ],
+ [
+  "edicule",
+  2,
+  "The shrine by lamplight",
+  "The Edicule stands beneath the Rotunda dome. Behind its hanging lamps, the marble piers catch a warmer light than the stone arcade beyond.",
+  {
+   "eye": [
+    10.149999999999999,
+    1.909,
+    0.04
+   ],
+   "quat": [
+    0.07961568197087825,
+    0.7017484770085128,
+    -0.0794181892327684,
+    0.7034935461107891
+   ],
+   "fov": 68,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5,
+   "axes": [
+    [
+     0.0024836524704419105,
+     -1.3877787807814457e-17,
+     -0.9999969157304467
+    ],
+    [
+     0.22348073427623172,
+     0.9747081888066004,
+     0.0005550501897057109
+    ],
+    [
+     -0.9747051825438102,
+     0.22348142355318212,
+     -0.0024208364010894767
+    ]
+   ],
+   "focus": 355.8146324430576,
+   "unit": 0.001,
+   "bytes": 216166,
+   "plate": "face",
+   "hits": 345600
+  }
+ ],
+ [
+  "cutaway-lengthwise",
+  0,
+  "A section through the Edicule",
+  "The low opening at the centre connects the Chapel of the Angel on the right to the burial chamber on the left. Hatching shows where the model has been cut.",
+  {
+   "eye": [
+    1.045607630815946,
+    4.639611449258075,
+    16.44995547914509
+   ],
+   "quat": [
+    -0.03792357693288126,
+    0.05085392161441781,
+    0.00193245855907668,
+    0.9979839410396181
+   ],
+   "fov": 34,
+   "ev": 1.32,
+   "walk": false,
+   "near": 0.086,
+   "region": -1,
+   "context": true,
+   "onlyShrine": true,
+   "cut": 50,
+   "crossCut": 0.25,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5,
+   "axes": [
+    [
+     0.9948202885207043,
+     -4.336808689942018e-19,
+     -0.10164936570182251
+    ],
+    [
+     -0.007714250434732348,
+     0.9971161358330666,
+     -0.07549769533941918
+    ],
+    [
+     -0.10135622273848352,
+     -0.07589078772376477,
+     -0.991951361938101
+    ]
+   ],
+   "focus": 785.0046284361937,
+   "unit": 0.001,
+   "bytes": 96628,
+   "plate": "inside",
+   "hits": 130202
+  }
+ ],
+ [
+  "intro",
+  0,
+  "Jerusalem from the south",
+  "Look past the bell tower to the western drum. The model fades into a photographic skyline beyond the blocks of the Old City.",
+  {
+   "eye": [
+    38.988,
+    39.292,
+    120.058
+   ],
+   "quat": [
+    -0.09447290387809572,
+    0.18649262943938322,
+    0.01801966260250267,
+    0.977737521708826
+   ],
+   "fov": 31.375,
+   "ev": 1,
+   "walk": false,
+   "near": 0.086,
+   "region": 0,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5,
+   "axes": [
+    [
+     0.9297915818489537,
+     0.0,
+     -0.3680864223559739
+    ],
+    [
+     -0.0704740010200007,
+     0.9815003243850641,
+     -0.17801833729210842
+    ],
+    [
+     -0.36127694294412604,
+     -0.19146047433351338,
+     -0.9125907391952499
+    ]
+   ],
+   "focus": 854.5428067318207,
+   "unit": 0.009000000000000001,
+   "bytes": 149682,
+   "plate": "profile",
+   "hits": 257574
+  }
+ ]
+]

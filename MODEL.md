@@ -3,6 +3,10 @@
 
 Use **church.glb** for 3D editing. Use the separate HTML tour for the interactive visit, narration, photo comparisons, section planes and walking routes. The model combines contemporary photographs with earlier surveys and conservation records. It represents several dates. Measurements describe a reconstruction and cannot be used as field control.
 
+### Evidence atlas
+
+The [measurement companion](atlas/README.md) overlays retained observations on drawings, floor plans and registered camera views. These are model-frame comparisons. The imagery and constrained resection do not establish absolute accuracy. The 3D ruler snaps to stored samples and does not alter any geometry. The nine image masks were traced against the full bake geometry and use the same camera parameters as the ThreeRT comparison plates.
+
 ### Getting started
 
 1. Extract the whole folder and keep CREDITS.html with the GLB. The model is a large binary glTF 2.0 file. Use a current desktop version of Blender with its glTF importer enabled, or another viewer with EXT_texture_webp and KHR_materials_unlit support.

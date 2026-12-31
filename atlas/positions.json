@@ -1,0 +1,4215 @@
+{
+ "bounds": {
+  "main": [
+   -22,
+   -33,
+   55,
+   51
+  ],
+  "calvary": [
+   19,
+   8,
+   39,
+   25
+  ],
+  "terrace": [
+   51,
+   -10,
+   83,
+   35
+  ],
+  "helena": [
+   46,
+   -4,
+   78,
+   15
+  ],
+  "grotto": [
+   67,
+   3,
+   89,
+   19
+  ],
+  "vartan": [
+   77.4,
+   -4.8,
+   90.6,
+   6.2
+  ],
+  "quarry": [
+   79.4,
+   -2.8,
+   90.6,
+   5.6
+  ],
+  "passage": [
+   26,
+   12,
+   61,
+   33
+  ],
+  "western": [
+   -6,
+   21,
+   20,
+   50
+  ],
+  "balcony": [
+   -17,
+   -16,
+   17,
+   18
+  ],
+  "edicule": [
+   -6.01,
+   -3.6,
+   5.31,
+   3.6
+  ],
+  "roofs": [
+   -21,
+   -31,
+   75,
+   53
+  ]
+ },
+ "loc": {
+  "roofs": {
+   "roofscape": [
+    39.89027777777778,
+    50.7
+   ],
+   "bell": [
+    23.220793256820617,
+    50.7
+   ],
+   "suspended-bells": [
+    6.582,
+    37.024
+   ],
+   "west-bells": [
+    -10.688,
+    25.217
+   ],
+   "bell-loft": [
+    6.014,
+    26.466
+   ],
+   "tower-flag": [
+    7.451,
+    38.665
+   ],
+   "hatch": [
+    13.01,
+    15.336
+   ],
+   "lead-seams": [
+    -5.82,
+    16.445
+   ],
+   "vent-ring": [
+    7.366,
+    4.749
+   ],
+   "wheel-cross": [
+    6.851,
+    -1.349
+   ],
+   "east-crown": [
+    29.835,
+    -2.119
+   ],
+   "eastern-drum": [
+    34.225,
+    4.328
+   ],
+   "roof-plan-view": [
+    32.593,
+    45.07
+   ],
+   "ladder": [
+    19.677,
+    31.698
+   ],
+   "lead-roofs": [
+    16.853,
+    27.583
+   ],
+   "cupola": [
+    48.311,
+    32.916
+   ],
+   "north-roofs": [
+    19.199301664355062,
+    -28.7
+   ]
+  },
+  "main": {
+   "arch-bays": [
+    1.325,
+    9.877
+   ],
+   "pier-cross": [
+    -7.732,
+    -7.743
+   ],
+   "leaf-capital": [
+    -9.412,
+    -4.957
+   ],
+   "twin-shafts": [
+    5.939,
+    -8.477
+   ],
+   "courtyard": [
+    20.513,
+    39.323
+   ],
+   "portals": [
+    17.46,
+    26.18
+   ],
+   "west-leaf": [
+    16.243,
+    22.323
+   ],
+   "stone-of-unction": [
+    18.447,
+    11.889
+   ],
+   "holy-women": [
+    5.959,
+    13.563
+   ],
+   "winged-lamp": [
+    7.077,
+    13.418
+   ],
+   "chapel-of-adam": [
+    28.253,
+    14.217
+   ],
+   "calvary-stairs": [
+    21.703,
+    20.721
+   ],
+   "rock-window": [
+    35.085,
+    15.289
+   ],
+   "rotunda": [
+    -0.48,
+    -7.12
+   ],
+   "edicule": [
+    6.791,
+    2.481
+   ],
+   "chapel-of-the-angel": [
+    1.7000000000000002,
+    0.046
+   ],
+   "tomb": [
+    -2.933,
+    0.074
+   ],
+   "coptic-chapel": [
+    -8.216999999999999,
+    0.041
+   ],
+   "syriac-chapel": [
+    -16.264,
+    -1.819
+   ],
+   "rock-tomb": [
+    -17.783,
+    4.496
+   ],
+   "panachranta": [
+    8.457,
+    7.424
+   ],
+   "catholicon": [
+    15.138,
+    -0.531
+   ],
+   "omphalos": [
+    18.75,
+    -0.014
+   ],
+   "icons": [
+    20.965,
+    -6.165
+   ],
+   "iconostasis": [
+    31.944,
+    0.374
+   ],
+   "catholicon-dome": [
+    21.147,
+    0.032
+   ],
+   "apparition": [
+    7.839,
+    -26.428
+   ],
+   "magdalene": [
+    6.564,
+    -13.714
+   ],
+   "noli-me-tangere": [
+    10.341,
+    -14.883
+   ],
+   "pipe-organ": [
+    4.145,
+    -20.296
+   ],
+   "flagellation": [
+    9.453,
+    -23.986
+   ],
+   "bronze-stations": [
+    5.803,
+    -28.866
+   ],
+   "chapel-pavement": [
+    5.182,
+    -26.171
+   ],
+   "arches-of-the-virgin": [
+    21.438,
+    -12.846
+   ],
+   "basket-capital": [
+    22.244,
+    -16.392
+   ],
+   "north-portico": [
+    28.917,
+    -17.634
+   ],
+   "north-aisle": [
+    30.193,
+    -9.281
+   ],
+   "chapel-of-the-bonds": [
+    34.214,
+    -18.438
+   ],
+   "eagle-inlay": [
+    36.429,
+    -19.732
+   ],
+   "carved-doorway": [
+    38.483,
+    -17.312
+   ],
+   "prison-of-christ": [
+    41.447,
+    -18.976
+   ],
+   "prison-grille": [
+    43.513,
+    -17.253
+   ],
+   "eastern-stair": [
+    45.938,
+    4.116
+   ],
+   "derision": [
+    46.233,
+    9.391
+   ],
+   "division": [
+    50.482,
+    -0.031
+   ],
+   "longinus": [
+    46.218,
+    -9.592
+   ]
+  },
+  "edicule": {
+   "edicule": [
+    3.7299999999999995,
+    0.023
+   ],
+   "chapel-of-the-angel": [
+    1.8409999999999997,
+    0.142
+   ],
+   "holy-light": [
+    1.584,
+    -1.651
+   ],
+   "stone-case": [
+    0.575,
+    0.041
+   ],
+   "chapel-lamps": [
+    0.45100000000000007,
+    0.993
+   ],
+   "myrrh-bearers": [
+    -0.65,
+    0.51
+   ],
+   "tomb": [
+    -2.448,
+    0.246
+   ],
+   "tomb-marble": [
+    -2.831,
+    -0.438
+   ],
+   "three-images": [
+    -2.861,
+    -1.022
+   ],
+   "tomb-lamps": [
+    -3.403,
+    0.09
+   ],
+   "surviving-rock": [
+    -3.027,
+    0.979
+   ],
+   "year-1810": [
+    -1.698,
+    0.118
+   ]
+  },
+  "calvary": {
+   "calvary": [
+    32.824,
+    14.24
+   ],
+   "calvary-vault": [
+    29.486,
+    14.146
+   ],
+   "prothesis": [
+    36.29,
+    11.711
+   ],
+   "crucifix": [
+    37.38,
+    14.074
+   ],
+   "silver-disc": [
+    35.928,
+    13.711
+   ],
+   "our-lady": [
+    35.737,
+    17.083
+   ],
+   "exposed-rock": [
+    36.447,
+    15.23
+   ],
+   "nailing": [
+    32.949,
+    20.554
+   ]
+  },
+  "helena": {
+   "vartan-gate": [
+    73.307,
+    -0.936
+   ],
+   "incised-crosses": [
+    54.619,
+    5.089
+   ],
+   "north-altar": [
+    75.663,
+    0.413
+   ],
+   "grotto-stair": [
+    69.571,
+    10.112
+   ],
+   "saint-helena": [
+    62.226,
+    5.782
+   ],
+   "helena-dome": [
+    68.295,
+    2.476
+   ],
+   "khachkar": [
+    68.289,
+    -0.376
+   ],
+   "floor-mosaic": [
+    67.568,
+    5.619
+   ]
+  },
+  "balcony": {
+   "above-edicule": [
+    9.169,
+    6.765
+   ],
+   "gallery-vault": [
+    4.027,
+    10.58
+   ]
+  },
+  "western": {
+   "greek-door": [
+    17.27370407563314,
+    32.99582333428664
+   ],
+   "saint-john": [
+    6.951826241688671,
+    33.91261937546801
+   ],
+   "forty-martyrs": [
+    6.186385657920102,
+    27.23420027266232
+   ],
+   "forty-caskets": [
+    8.653636162532953,
+    25.41248461222361
+   ],
+   "tower-stair": [
+    8.972658218519927,
+    27.003624432539176
+   ],
+   "stone-basin": [
+    5.030269249449516,
+    33.73221226480769
+   ],
+   "well": [
+    2.63101840838804,
+    35.826504603920306
+   ],
+   "john-icons": [
+    7.011176415737957,
+    36.44938888743403
+   ],
+   "john-lamp": [
+    9.060519121837363,
+    37.366776195476376
+   ],
+   "john-vault": [
+    6.3857558458885055,
+    37.443525251726776
+   ],
+   "james-door": [
+    5.216878803148389,
+    38.496653666952156
+   ],
+   "saint-james": [
+    4.7518965930901675,
+    44.508267139584056
+   ],
+   "james-lights": [
+    5.684598453312385,
+    44.51602857875575
+   ],
+   "james-screen": [
+    8.686987654491656,
+    44.788401640276355
+   ],
+   "james-chair": [
+    7.342045210535184,
+    44.65071060046478
+   ],
+   "james-pulpit": [
+    5.953195022977534,
+    45.55210960008763
+   ],
+   "james-back": [
+    1.6952282117878381,
+    44.82396700772878
+   ],
+   "james-cloth": [
+    -1.8347680425091948,
+    40.820981691162046
+   ]
+  },
+  "passage": {
+   "michael-door": [
+    32.291,
+    27.808
+   ],
+   "saint-michael": [
+    34.833,
+    28.333
+   ],
+   "screen-crosses": [
+    38.762,
+    27.36
+   ],
+   "michael-vault": [
+    36.114,
+    26.51
+   ],
+   "chapel-stair": [
+    35.883,
+    24.048
+   ],
+   "cross-in-stone": [
+    41.36,
+    23.822
+   ],
+   "four-creatures": [
+    44.864,
+    19.839
+   ],
+   "queen-of-sheba": [
+    47.715,
+    21.119
+   ],
+   "carved-chair": [
+    51.301,
+    21.058
+   ],
+   "monastery-door": [
+    56.279,
+    16.731
+   ]
+  },
+  "terrace": {
+   "deir-es-sultan": [
+    75.364,
+    10.239
+   ],
+   "roof-light": [
+    68.294,
+    5.61
+   ],
+   "cloister": [
+    55.972,
+    5.162
+   ],
+   "north-gate": [
+    62.021,
+    -6.987
+   ],
+   "cistern": [
+    65.162,
+    19.362
+   ],
+   "monastery-bells": [
+    65.435,
+    32.464
+   ]
+  },
+  "vartan": {
+   "saint-vartan": [
+    82.246,
+    2.554
+   ],
+   "vartan-altar": [
+    87.331,
+    1.061
+   ],
+   "ship-stone": [
+    87.64,
+    4.156
+   ],
+   "ship-inscription": [
+    87.382,
+    3.117
+   ],
+   "cellar-stair": [
+    82.349,
+    -0.513
+   ],
+   "masons-marks": [
+    82.232,
+    -1.379
+   ]
+  },
+  "quarry": {
+   "quarry-floor": [
+    84.849,
+    2.262
+   ],
+   "wall-two": [
+    87.691,
+    2.166
+   ]
+  },
+  "grotto": {
+   "finding-of-the-cross": [
+    81.527,
+    9.237
+   ],
+   "three-nails": [
+    84.262,
+    11.754
+   ]
+  }
+ },
+ "places": [
+  {
+   "id": "roofscape",
+   "title": "The two domes",
+   "side": "Above the Old City",
+   "pos": [
+    55,
+    53,
+    76
+   ],
+   "look": [
+    12,
+    18.32,
+    4
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "bell",
+    "lead-roofs",
+    "north-roofs",
+    "cupola",
+    "deir-es-sultan"
+   ]
+  },
+  {
+   "id": "courtyard",
+   "title": "The south courtyard",
+   "side": "Entrance · Parvis",
+   "pos": [
+    20.218,
+    1.682,
+    43.714
+   ],
+   "look": [
+    19.994,
+    8.962,
+    23.1
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "portals",
+    "ladder",
+    "michael-door",
+    "greek-door"
+   ]
+  },
+  {
+   "id": "portals",
+   "title": "The twin portals",
+   "side": "South façade",
+   "pos": [
+    19.272,
+    1.682,
+    33.424
+   ],
+   "look": [
+    19.514,
+    4.534,
+    23.4
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "west-leaf",
+    "courtyard",
+    "ladder"
+   ]
+  },
+  {
+   "id": "ladder",
+   "title": "The Immovable Ladder",
+   "side": "South façade · Upper windows",
+   "pos": [
+    19.677,
+    12.536,
+    31.698
+   ],
+   "look": [
+    22.384,
+    11.913,
+    23.285
+   ],
+   "ref": "guide",
+   "reading": false
+  },
+  {
+   "id": "stone-of-unction",
+   "title": "Stone of Unction",
+   "side": "Entrance hall",
+   "pos": [
+    18.26,
+    1.655,
+    16.981
+   ],
+   "look": [
+    18.48,
+    1.524,
+    11.92
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "chapel-of-adam",
+    "calvary-stairs",
+    "holy-women",
+    "calvary"
+   ]
+  },
+  {
+   "id": "calvary",
+   "title": "Calvary",
+   "side": "Upper level · Golgotha",
+   "pos": [
+    32.824,
+    6.32,
+    14.241
+   ],
+   "look": [
+    36.644,
+    6.31,
+    14.22
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "crucifix",
+    "silver-disc",
+    "prothesis",
+    "calvary-vault",
+    "exposed-rock",
+    "our-lady",
+    "nailing",
+    "calvary-stairs",
+    "chapel-of-adam"
+   ]
+  },
+  {
+   "id": "nailing",
+   "title": "Chapel of the Nailing",
+   "side": "Upper level · Latin chapel",
+   "pos": [
+    30.647,
+    6.32,
+    19.911
+   ],
+   "look": [
+    37.118,
+    6.477,
+    19.217
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "our-lady",
+    "calvary",
+    "calvary-stairs"
+   ]
+  },
+  {
+   "id": "chapel-of-adam",
+   "title": "Chapel of Adam",
+   "side": "Below Calvary",
+   "pos": [
+    29.377,
+    1.678,
+    14.571
+   ],
+   "look": [
+    34.698,
+    1.921,
+    14.984
+   ],
+   "ref": "chapels",
+   "reading": false,
+   "nearby": [
+    "rock-window",
+    "calvary",
+    "stone-of-unction"
+   ]
+  },
+  {
+   "id": "rotunda",
+   "title": "The Rotunda",
+   "side": "Anastasis · West end",
+   "pos": [
+    3.805,
+    1.702,
+    6.583
+   ],
+   "look": [
+    -0.37,
+    22.83,
+    -0.218
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "arch-bays",
+    "above-edicule",
+    "panachranta",
+    "syriac-chapel",
+    "holy-women",
+    "magdalene"
+   ]
+  },
+  {
+   "id": "edicule",
+   "title": "The Edicule",
+   "side": "Rotunda · East entrance",
+   "pos": [
+    10.149999999999999,
+    1.909,
+    0.04
+   ],
+   "look": [
+    2.5,
+    3.663,
+    0.021
+   ],
+   "ref": "ntua",
+   "reading": false,
+   "nearby": [
+    "rotunda",
+    "chapel-of-the-angel"
+   ]
+  },
+  {
+   "id": "chapel-of-the-angel",
+   "title": "Chapel of the Angel",
+   "side": "Edicule · Outer chamber",
+   "pos": [
+    2.559,
+    1.676,
+    0.013
+   ],
+   "look": [
+    -0.48000000000000004,
+    1.302,
+    0
+   ],
+   "ref": "shrine",
+   "reading": false,
+   "nearby": [
+    "edicule",
+    "holy-light"
+   ]
+  },
+  {
+   "id": "tomb",
+   "title": "The burial chamber",
+   "side": "Edicule · Inner chamber",
+   "pos": [
+    -2.584,
+    1.602,
+    0.55
+   ],
+   "look": [
+    -2.852,
+    1.19,
+    -0.94
+   ],
+   "ref": "shrine",
+   "reading": false,
+   "nearby": [
+    "myrrh-bearers",
+    "tomb-marble",
+    "chapel-of-the-angel"
+   ]
+  },
+  {
+   "id": "coptic-chapel",
+   "title": "The Coptic chapel",
+   "side": "Rotunda · West end",
+   "pos": [
+    -10.771999999999998,
+    1.751,
+    0.087
+   ],
+   "look": [
+    -6.216,
+    2.195,
+    0.02
+   ],
+   "ref": "comparison",
+   "reading": false,
+   "nearby": [
+    "syriac-chapel",
+    "rock-tomb"
+   ]
+  },
+  {
+   "id": "catholicon",
+   "title": "The Catholicon",
+   "side": "Greek Orthodox choir",
+   "pos": [
+    15.219,
+    2.345,
+    -0.726
+   ],
+   "look": [
+    29.52,
+    4.205,
+    0.197
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "omphalos",
+    "iconostasis",
+    "catholicon-dome"
+   ]
+  },
+  {
+   "id": "catholicon-dome",
+   "title": "Beneath the smaller dome",
+   "side": "Catholicon · Crossing",
+   "pos": [
+    20.554,
+    2.345,
+    0.032
+   ],
+   "look": [
+    21.56,
+    28.729,
+    0.032
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "catholicon",
+    "icons",
+    "iconostasis"
+   ]
+  },
+  {
+   "id": "apparition",
+   "title": "Chapel of the Apparition",
+   "side": "North aisle · Franciscan chapel",
+   "pos": [
+    5.954,
+    2.032,
+    -26.503
+   ],
+   "look": [
+    9.661,
+    2.405,
+    -26.211
+   ],
+   "ref": "chapels",
+   "reading": false,
+   "nearby": [
+    "flagellation",
+    "bronze-stations",
+    "chapel-pavement",
+    "pipe-organ",
+    "magdalene"
+   ]
+  },
+  {
+   "id": "eastern-stair",
+   "title": "The eastern stair",
+   "side": "Ambulatory",
+   "pos": [
+    45.301,
+    1.678,
+    3.504
+   ],
+   "look": [
+    51.694,
+    -0.286,
+    5.593
+   ],
+   "ref": "chapels",
+   "reading": false,
+   "nearby": [
+    "incised-crosses",
+    "derision",
+    "division",
+    "longinus"
+   ]
+  },
+  {
+   "id": "saint-helena",
+   "title": "Chapel of St Helena",
+   "side": "Lower level · Armenian chapel",
+   "pos": [
+    62.132,
+    -3.33,
+    5.761
+   ],
+   "look": [
+    70.677,
+    -1.297,
+    5.591
+   ],
+   "ref": "chapels",
+   "reading": false,
+   "nearby": [
+    "incised-crosses",
+    "floor-mosaic",
+    "helena-dome",
+    "khachkar",
+    "finding-of-the-cross",
+    "deir-es-sultan"
+   ]
+  },
+  {
+   "id": "finding-of-the-cross",
+   "title": "Finding of the Cross",
+   "side": "Lowest level · Grotto",
+   "pos": [
+    78.798,
+    -6.548,
+    11.173
+   ],
+   "look": [
+    82.412,
+    -5.617,
+    8.085
+   ],
+   "ref": "chapels",
+   "reading": false,
+   "nearby": [
+    "grotto-stair",
+    "three-nails",
+    "saint-helena"
+   ]
+  },
+  {
+   "id": "omphalos",
+   "title": "The omphalos",
+   "side": "Catholicon · Inlaid pavement",
+   "pos": [
+    18.197,
+    2.345,
+    1.018
+   ],
+   "look": [
+    18.708,
+    1.002,
+    -0.029
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "catholicon",
+    "iconostasis",
+    "icons"
+   ]
+  },
+  {
+   "id": "iconostasis",
+   "title": "The iconostasis",
+   "side": "Catholicon · The Royal Doors",
+   "pos": [
+    24.237,
+    2.345,
+    -0.016
+   ],
+   "look": [
+    32.678,
+    4.175,
+    0.039
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "omphalos",
+    "icons",
+    "catholicon-dome"
+   ]
+  },
+  {
+   "id": "icons",
+   "title": "The icons of the choir",
+   "side": "Catholicon · North wall",
+   "pos": [
+    20.115,
+    2.345,
+    -0.827
+   ],
+   "look": [
+    20.523,
+    3.224,
+    -6.522
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "omphalos",
+    "iconostasis",
+    "catholicon-dome"
+   ]
+  },
+  {
+   "id": "syriac-chapel",
+   "title": "The Syriac Chapel",
+   "side": "West apse · Beyond the Rotunda",
+   "pos": [
+    -18.97,
+    1.75,
+    -1.322
+   ],
+   "look": [
+    -13.45,
+    1.911,
+    -0.004
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "rock-tomb",
+    "coptic-chapel"
+   ]
+  },
+  {
+   "id": "rock-tomb",
+   "title": "The rock-cut tomb",
+   "side": "Beside the Syriac Chapel",
+   "pos": [
+    -17.487,
+    1.154,
+    3.597
+   ],
+   "look": [
+    -17.978,
+    0.617,
+    4.481
+   ],
+   "ref": "west",
+   "reading": false,
+   "nearby": [
+    "syriac-chapel",
+    "coptic-chapel"
+   ]
+  },
+  {
+   "id": "panachranta",
+   "title": "The Panachranta icon",
+   "side": "Rotunda · South-east arcade",
+   "pos": [
+    4.666,
+    1.702,
+    5.753
+   ],
+   "look": [
+    9.742,
+    2.613,
+    7.232
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "rotunda",
+    "edicule"
+   ]
+  },
+  {
+   "id": "bell",
+   "title": "The bell tower",
+   "side": "South façade · Virtual viewpoint",
+   "pos": [
+    24.331,
+    26.984,
+    52.304
+   ],
+   "look": [
+    6.902,
+    21.792,
+    27.123
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "roofscape",
+    "suspended-bells",
+    "courtyard",
+    "ladder",
+    "cupola",
+    "lead-roofs"
+   ]
+  },
+  {
+   "id": "derision",
+   "title": "Chapel of the Derision",
+   "side": "South-east apse · Greek Orthodox",
+   "pos": [
+    43.502,
+    1.678,
+    5.7
+   ],
+   "look": [
+    46.854,
+    2.631,
+    9.768
+   ],
+   "ref": "chapels",
+   "reading": false,
+   "nearby": [
+    "eastern-stair",
+    "division",
+    "longinus"
+   ]
+  },
+  {
+   "id": "division",
+   "title": "Division of the Garments",
+   "side": "Central apse · Armenian Apostolic",
+   "pos": [
+    46.695,
+    1.678,
+    0.133
+   ],
+   "look": [
+    51.66,
+    2.631,
+    -0.042
+   ],
+   "ref": "chapels",
+   "reading": false,
+   "nearby": [
+    "longinus",
+    "derision",
+    "eastern-stair"
+   ]
+  },
+  {
+   "id": "longinus",
+   "title": "Chapel of St Longinus",
+   "side": "North-east apse · Greek Orthodox",
+   "pos": [
+    43.502,
+    1.678,
+    -5.779
+   ],
+   "look": [
+    47.114,
+    2.691,
+    -10.281
+   ],
+   "ref": "chapels",
+   "reading": false,
+   "nearby": [
+    "division",
+    "derision",
+    "eastern-stair"
+   ]
+  },
+  {
+   "id": "floor-mosaic",
+   "title": "The mosaic pavement",
+   "side": "St Helena · West aisle",
+   "pos": [
+    64.398,
+    -3.33,
+    5.213
+   ],
+   "look": [
+    67.061,
+    -4.855,
+    5.492
+   ],
+   "ref": "gibson",
+   "reading": true,
+   "nearby": [
+    "saint-helena",
+    "khachkar",
+    "helena-dome"
+   ]
+  },
+  {
+   "id": "helena-dome",
+   "title": "The little dome",
+   "side": "St Helena · North aisle",
+   "pos": [
+    67.899,
+    -3.33,
+    2.036
+   ],
+   "look": [
+    68.369,
+    2.54,
+    5.587
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "north-altar",
+    "grotto-stair",
+    "roof-light",
+    "khachkar",
+    "floor-mosaic",
+    "saint-helena"
+   ]
+  },
+  {
+   "id": "khachkar",
+   "title": "The Armenian cross stone",
+   "side": "St Helena · North wall",
+   "pos": [
+    68.154,
+    -3.33,
+    1.468
+   ],
+   "look": [
+    68.282,
+    -3.534,
+    -0.729
+   ],
+   "ref": "khachkar",
+   "reading": true,
+   "nearby": [
+    "floor-mosaic",
+    "north-altar",
+    "helena-dome",
+    "saint-helena"
+   ]
+  },
+  {
+   "id": "three-nails",
+   "title": "The cross and three nails",
+   "side": "Grotto · Beside the altar",
+   "pos": [
+    82.5179,
+    -6.548,
+    12.6994
+   ],
+   "look": [
+    84.2618,
+    -8.094,
+    11.7544
+   ],
+   "ref": "gibson",
+   "reading": true,
+   "nearby": [
+    "finding-of-the-cross",
+    "saint-helena"
+   ]
+  },
+  {
+   "id": "deir-es-sultan",
+   "title": "Deir es-Sultan",
+   "side": "Rooftop · Monastery court",
+   "pos": [
+    76.128,
+    5.681,
+    11.381
+   ],
+   "look": [
+    68.393,
+    6.675,
+    5.732
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "roof-light",
+    "cloister",
+    "north-gate",
+    "saint-helena",
+    "monastery-door"
+   ]
+  },
+  {
+   "id": "roof-light",
+   "title": "The cupola windows",
+   "side": "Rooftop · West of the dome",
+   "pos": [
+    58.934,
+    5.556,
+    5.21
+   ],
+   "look": [
+    68.301,
+    6.212,
+    5.612
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "helena-dome",
+    "cloister",
+    "deir-es-sultan",
+    "north-gate"
+   ]
+  },
+  {
+   "id": "cloister",
+   "title": "The old cloister",
+   "side": "Rooftop · West wall",
+   "pos": [
+    64.118,
+    5.623,
+    9.747
+   ],
+   "look": [
+    55.247,
+    6.867,
+    8.097
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "north-gate",
+    "roof-light",
+    "cistern",
+    "deir-es-sultan",
+    "monastery-door"
+   ]
+  },
+  {
+   "id": "north-gate",
+   "title": "The north gate",
+   "side": "Rooftop · Monastery entrance",
+   "pos": [
+    65.22,
+    5.464,
+    2.83
+   ],
+   "look": [
+    60.91,
+    6.341,
+    -5.951
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "cloister",
+    "deir-es-sultan",
+    "roof-light"
+   ]
+  },
+  {
+   "id": "cistern",
+   "title": "The hand pump",
+   "side": "Monastery lane · Water basin",
+   "pos": [
+    62.844,
+    5.419,
+    14.823
+   ],
+   "look": [
+    64.891,
+    4.986,
+    19.845
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "monastery-bells",
+    "cloister",
+    "deir-es-sultan"
+   ]
+  },
+  {
+   "id": "monastery-bells",
+   "title": "Four small bells",
+   "side": "Monastery lane · South end",
+   "pos": [
+    64.769,
+    5.547,
+    25.06
+   ],
+   "look": [
+    64.964,
+    8.745,
+    35.095
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "cistern",
+    "deir-es-sultan",
+    "bell"
+   ]
+  },
+  {
+   "id": "holy-women",
+   "title": "Station of the Holy Women",
+   "side": "Armenian chapel · West of the entrance",
+   "pos": [
+    10.801,
+    1.678,
+    10.526
+   ],
+   "look": [
+    5.951,
+    2.426,
+    13.872
+   ],
+   "ref": "station",
+   "reading": false,
+   "nearby": [
+    "winged-lamp",
+    "rotunda",
+    "stone-of-unction"
+   ]
+  },
+  {
+   "id": "winged-lamp",
+   "title": "The winged lamp",
+   "side": "Station of the Holy Women",
+   "pos": [
+    7.077,
+    1.688,
+    13.418
+   ],
+   "look": [
+    5.982,
+    0.527,
+    13.544
+   ],
+   "ref": "station",
+   "reading": false,
+   "nearby": [
+    "holy-women",
+    "stone-of-unction"
+   ]
+  },
+  {
+   "id": "calvary-stairs",
+   "title": "The stairs to Calvary",
+   "side": "Entrance hall · South stair",
+   "pos": [
+    18.959,
+    1.67,
+    19.376
+   ],
+   "look": [
+    23.442,
+    2.086,
+    20.533
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "calvary",
+    "stone-of-unction",
+    "chapel-of-adam"
+   ]
+  },
+  {
+   "id": "calvary-vault",
+   "title": "The painted vault",
+   "side": "Calvary · Western bay",
+   "pos": [
+    28.572,
+    6.319,
+    14.808
+   ],
+   "look": [
+    30.113,
+    8.271,
+    14.028
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "calvary",
+    "prothesis",
+    "crucifix",
+    "nailing"
+   ]
+  },
+  {
+   "id": "prothesis",
+   "title": "The side altar",
+   "side": "Calvary · North wall",
+   "pos": [
+    34.511,
+    6.301,
+    13.628
+   ],
+   "look": [
+    36.426,
+    6.399,
+    11.73
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "calvary",
+    "crucifix",
+    "silver-disc",
+    "exposed-rock",
+    "calvary-vault"
+   ]
+  },
+  {
+   "id": "crucifix",
+   "title": "The crucifix",
+   "side": "Calvary · The silver screen",
+   "pos": [
+    34.472,
+    6.318,
+    14.963
+   ],
+   "look": [
+    37.263,
+    7.493,
+    14.276
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "calvary",
+    "silver-disc",
+    "prothesis",
+    "exposed-rock",
+    "our-lady",
+    "calvary-vault"
+   ]
+  },
+  {
+   "id": "silver-disc",
+   "title": "Beneath the altar",
+   "side": "Greek chapel · Twelfth Station",
+   "pos": [
+    35.781,
+    5.532,
+    14.213
+   ],
+   "look": [
+    36.432,
+    5.221,
+    14.213
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "calvary",
+    "crucifix",
+    "exposed-rock",
+    "our-lady"
+   ]
+  },
+  {
+   "id": "exposed-rock",
+   "title": "The rock of Calvary",
+   "side": "Greek chapel · South window",
+   "pos": [
+    34.988,
+    6.32,
+    15.975
+   ],
+   "look": [
+    36.317,
+    4.886,
+    15.516
+   ],
+   "ref": "gibson",
+   "reading": false,
+   "nearby": [
+    "silver-disc",
+    "crucifix",
+    "calvary",
+    "rock-window",
+    "our-lady"
+   ]
+  },
+  {
+   "id": "our-lady",
+   "title": "Our Lady of Sorrows",
+   "side": "Calvary · Between the two chapels",
+   "pos": [
+    34.33,
+    6.32,
+    17.159
+   ],
+   "look": [
+    36.569,
+    5.999,
+    17.073
+   ],
+   "ref": "guide",
+   "reading": false,
+   "nearby": [
+    "calvary",
+    "nailing",
+    "calvary-stairs"
+   ]
+  },
+  {
+   "id": "rock-window",
+   "title": "The fissure in the rock",
+   "side": "Chapel of Adam · Behind the altar",
+   "pos": [
+    32.584,
+    1.678,
+    14.473
+   ],
+   "look": [
+    36.137,
+    1.613,
+    15.263
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "chapel-of-adam",
+    "calvary-stairs",
+    "holy-women",
+    "calvary"
+   ]
+  },
+  {
+   "id": "lead-roofs",
+   "title": "The lead roofs",
+   "side": "Above the Rotunda · Virtual viewpoint",
+   "pos": [
+    16.853,
+    34.028,
+    27.583
+   ],
+   "look": [
+    6.499,
+    25.791,
+    8.328
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "roofscape",
+    "rotunda",
+    "bell",
+    "cupola"
+   ]
+  },
+  {
+   "id": "cupola",
+   "title": "The striped cupola",
+   "side": "Above Calvary · Virtual viewpoint",
+   "pos": [
+    48.311,
+    20.935,
+    32.916
+   ],
+   "look": [
+    40.194,
+    16.973,
+    20.871
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "lead-roofs",
+    "bell",
+    "calvary",
+    "deir-es-sultan"
+   ]
+  },
+  {
+   "id": "north-roofs",
+   "title": "The northern galleries",
+   "side": "North transept · Virtual viewpoint",
+   "pos": [
+    33.164,
+    51.421,
+    -76.56
+   ],
+   "look": [
+    12.968,
+    21.191,
+    -7.344
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "roofscape",
+    "arches-of-the-virgin",
+    "apparition",
+    "lead-roofs"
+   ]
+  },
+  {
+   "id": "magdalene",
+   "title": "Mary Magdalene",
+   "side": "North of the Rotunda · Franciscan chapel",
+   "pos": [
+    4.533,
+    1.692,
+    -12.561
+   ],
+   "look": [
+    8.239,
+    2.35,
+    -16.808
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "noli-me-tangere",
+    "pipe-organ",
+    "apparition",
+    "arches-of-the-virgin",
+    "rotunda"
+   ]
+  },
+  {
+   "id": "noli-me-tangere",
+   "title": "Noli me tangere",
+   "side": "Mary Magdalene · Bronze relief",
+   "pos": [
+    7.218,
+    1.692,
+    -14.357
+   ],
+   "look": [
+    10.415,
+    2.573,
+    -14.871
+   ],
+   "ref": "chapels",
+   "reading": false,
+   "nearby": [
+    "magdalene",
+    "pipe-organ",
+    "apparition"
+   ]
+  },
+  {
+   "id": "pipe-organ",
+   "title": "The organ and bronze doors",
+   "side": "Mary Magdalene · North-west corner",
+   "pos": [
+    8.281,
+    1.692,
+    -16.956
+   ],
+   "look": [
+    4.621,
+    3.287,
+    -20.886
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "apparition",
+    "magdalene",
+    "noli-me-tangere"
+   ]
+  },
+  {
+   "id": "flagellation",
+   "title": "Column of the Flagellation",
+   "side": "Chapel of the Apparition · South niche",
+   "pos": [
+    8.155,
+    2.181,
+    -24.126
+   ],
+   "look": [
+    9.567,
+    2.307,
+    -23.982
+   ],
+   "ref": "chapels",
+   "reading": false,
+   "nearby": [
+    "apparition",
+    "bronze-stations",
+    "chapel-pavement"
+   ]
+  },
+  {
+   "id": "bronze-stations",
+   "title": "The bronze Stations",
+   "side": "Chapel of the Apparition · North wall",
+   "pos": [
+    6.14,
+    2.032,
+    -27.456
+   ],
+   "look": [
+    6.881,
+    2.924,
+    -28.854
+   ],
+   "ref": "stations",
+   "reading": false,
+   "nearby": [
+    "chapel-pavement",
+    "flagellation",
+    "apparition"
+   ]
+  },
+  {
+   "id": "chapel-pavement",
+   "title": "The inlaid pavement",
+   "side": "Chapel of the Apparition · Centre aisle",
+   "pos": [
+    7.429,
+    2.041,
+    -24.901
+   ],
+   "look": [
+    6.42,
+    0.463,
+    -26.211
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "apparition",
+    "bronze-stations",
+    "magdalene"
+   ]
+  },
+  {
+   "id": "arches-of-the-virgin",
+   "title": "Arches of the Virgin",
+   "side": "North transept · Two building phases",
+   "pos": [
+    24.27,
+    1.679,
+    -9.27
+   ],
+   "look": [
+    21.89,
+    4.283,
+    -14.873
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "basket-capital",
+    "north-aisle",
+    "north-portico",
+    "magdalene"
+   ]
+  },
+  {
+   "id": "basket-capital",
+   "title": "The basket capital",
+   "side": "Arches of the Virgin · Rear colonnade",
+   "pos": [
+    21.464,
+    1.679,
+    -16.993
+   ],
+   "look": [
+    21.984,
+    4.891,
+    -15.039
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "arches-of-the-virgin",
+    "north-portico",
+    "magdalene"
+   ]
+  },
+  {
+   "id": "north-aisle",
+   "title": "The north aisle",
+   "side": "Beside the Catholicon · East end",
+   "pos": [
+    25.871,
+    1.679,
+    -11.901
+   ],
+   "look": [
+    31.519,
+    2.319,
+    -8.461
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "arches-of-the-virgin",
+    "north-portico",
+    "longinus"
+   ]
+  },
+  {
+   "id": "north-portico",
+   "title": "Under the low vaults",
+   "side": "North arcade · Looking west",
+   "pos": [
+    31.346,
+    1.679,
+    -17.298
+   ],
+   "look": [
+    17.347,
+    3.777,
+    -17.623
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "basket-capital",
+    "chapel-of-the-bonds",
+    "north-aisle",
+    "magdalene"
+   ]
+  },
+  {
+   "id": "chapel-of-the-bonds",
+   "title": "Chapel of the Bonds",
+   "side": "North arcade · Eastern end",
+   "pos": [
+    34.531,
+    1.681,
+    -18.455
+   ],
+   "look": [
+    38.639,
+    1.671,
+    -18.361
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "north-portico",
+    "eagle-inlay",
+    "carved-doorway",
+    "prison-of-christ"
+   ]
+  },
+  {
+   "id": "carved-doorway",
+   "title": "The carved doorway",
+   "side": "Chapel of the Bonds · North capital",
+   "pos": [
+    37.226,
+    1.679,
+    -18.74
+   ],
+   "look": [
+    38.279,
+    1.677,
+    -19.121
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "chapel-of-the-bonds",
+    "eagle-inlay",
+    "prison-of-christ"
+   ]
+  },
+  {
+   "id": "eagle-inlay",
+   "title": "The double-headed eagle",
+   "side": "Chapel of the Bonds · Pavement",
+   "pos": [
+    34.805,
+    1.681,
+    -18.416
+   ],
+   "look": [
+    36.06,
+    0.011,
+    -18.353
+   ],
+   "ref": "harvey",
+   "reading": false,
+   "nearby": [
+    "chapel-of-the-bonds",
+    "carved-doorway",
+    "prison-of-christ"
+   ]
+  },
+  {
+   "id": "prison-of-christ",
+   "title": "Prison of Christ",
+   "side": "Chapel of the Bonds · Inner room",
+   "pos": [
+    40.487,
+    1.342,
+    -18.406
+   ],
+   "look": [
+    43.303,
+    0.729,
+    -18.367
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "chapel-of-the-bonds",
+    "carved-doorway",
+    "prison-grille"
+   ]
+  },
+  {
+   "id": "prison-grille",
+   "title": "Birds in the grille",
+   "side": "Prison of Christ · Central altar",
+   "pos": [
+    41.854,
+    1.342,
+    -18.494
+   ],
+   "look": [
+    43.333,
+    1.053,
+    -18.351
+   ],
+   "ref": "couasnon",
+   "reading": false,
+   "nearby": [
+    "prison-of-christ",
+    "chapel-of-the-bonds",
+    "eagle-inlay"
+   ]
+  },
+  {
+   "id": "holy-light",
+   "title": "The Holy Light",
+   "side": "Chapel of the Angel · North wall",
+   "pos": [
+    1.528,
+    1.686,
+    -0.293
+   ],
+   "look": [
+    1.5819999999999999,
+    1.334,
+    -1.643
+   ],
+   "ref": "patriarchate",
+   "reading": false,
+   "nearby": [
+    "chapel-of-the-angel",
+    "stone-case"
+   ]
+  },
+  {
+   "id": "stone-case",
+   "title": "The marble case",
+   "side": "Chapel of the Angel · The holy stone",
+   "pos": [
+    1.278,
+    1.686,
+    0.493
+   ],
+   "look": [
+    0.558,
+    0.832,
+    0.045
+   ],
+   "ref": "patriarchate",
+   "reading": true,
+   "nearby": [
+    "holy-light",
+    "chapel-lamps"
+   ]
+  },
+  {
+   "id": "chapel-lamps",
+   "title": "The little dome",
+   "side": "Chapel of the Angel · Chapel ceiling",
+   "pos": [
+    1.207,
+    1.686,
+    0.718
+   ],
+   "look": [
+    0.48099999999999987,
+    2.943,
+    -0.089
+   ],
+   "ref": "patriarchate",
+   "reading": false,
+   "nearby": [
+    "stone-case",
+    "myrrh-bearers"
+   ]
+  },
+  {
+   "id": "myrrh-bearers",
+   "title": "The three women",
+   "side": "Chapel of the Angel · The low doorway",
+   "pos": [
+    0.42999999999999994,
+    1.686,
+    0.621
+   ],
+   "look": [
+    -0.659,
+    1.507,
+    0.129
+   ],
+   "ref": "patriarchate",
+   "reading": false,
+   "nearby": [
+    "chapel-lamps",
+    "tomb"
+   ]
+  },
+  {
+   "id": "tomb-marble",
+   "title": "The marble seam",
+   "side": "Burial chamber · Burial bench",
+   "pos": [
+    -2.2249,
+    1.55,
+    0.4542
+   ],
+   "look": [
+    -2.7619,
+    0.67,
+    -0.2731
+   ],
+   "ref": "marbles",
+   "reading": true,
+   "nearby": [
+    "tomb",
+    "three-images"
+   ]
+  },
+  {
+   "id": "three-images",
+   "title": "Three images",
+   "side": "Burial chamber · North wall",
+   "pos": [
+    -2.6102,
+    1.602,
+    0.5737
+   ],
+   "look": [
+    -2.8592,
+    1.91,
+    -1.0109
+   ],
+   "ref": "patriarchate",
+   "reading": true,
+   "nearby": [
+    "tomb-marble",
+    "tomb-lamps"
+   ]
+  },
+  {
+   "id": "tomb-lamps",
+   "title": "Above the bench",
+   "side": "Burial chamber · Lamps and dome",
+   "pos": [
+    -2.9275,
+    1.602,
+    0.5308
+   ],
+   "look": [
+    -2.9836,
+    2.868,
+    -0.2741
+   ],
+   "ref": "patriarchate",
+   "reading": true,
+   "nearby": [
+    "three-images",
+    "surviving-rock"
+   ]
+  },
+  {
+   "id": "surviving-rock",
+   "title": "The rock window",
+   "side": "Burial chamber · South wall",
+   "pos": [
+    -2.9116,
+    1.602,
+    0.1701
+   ],
+   "look": [
+    -3.0748,
+    1.286,
+    0.9706
+   ],
+   "ref": "rockPane",
+   "reading": true,
+   "nearby": [
+    "tomb-lamps",
+    "year-1810"
+   ]
+  },
+  {
+   "id": "year-1810",
+   "title": "The date above the door",
+   "side": "Burial chamber · East wall",
+   "pos": [
+    -3.2812,
+    1.602,
+    0.3257
+   ],
+   "look": [
+    -1.6760000000000002,
+    1.704,
+    0.1048
+   ],
+   "ref": "patriarchate",
+   "reading": true,
+   "nearby": [
+    "surviving-rock",
+    "tomb",
+    "chapel-of-the-angel"
+   ]
+  },
+  {
+   "id": "arch-bays",
+   "title": "Beneath the arcade",
+   "side": "Rotunda · South-east",
+   "pos": [
+    -3.169,
+    1.702,
+    4.502
+   ],
+   "look": [
+    6.519,
+    3.572,
+    8.829
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "panachranta",
+    "pier-cross",
+    "above-edicule",
+    "rotunda"
+   ]
+  },
+  {
+   "id": "pier-cross",
+   "title": "A cross on the base",
+   "side": "Rotunda · North-west",
+   "pos": [
+    -4.941,
+    1.702,
+    -4.105
+   ],
+   "look": [
+    -7.813,
+    0.988,
+    -7.491
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "leaf-capital",
+    "arch-bays",
+    "syriac-chapel"
+   ]
+  },
+  {
+   "id": "leaf-capital",
+   "title": "Leaves in stone",
+   "side": "Rotunda · Capital detail",
+   "pos": [
+    -7.642,
+    1.702,
+    -5.502
+   ],
+   "look": [
+    -7.659,
+    5.916,
+    -7.756
+   ],
+   "ref": "couasnon",
+   "reading": true,
+   "nearby": [
+    "pier-cross",
+    "twin-shafts",
+    "rotunda"
+   ]
+  },
+  {
+   "id": "twin-shafts",
+   "title": "One shaft or two?",
+   "side": "Rotunda · North-east",
+   "pos": [
+    3.416,
+    1.702,
+    -4.673
+   ],
+   "look": [
+    6.211,
+    3.056,
+    -8.442
+   ],
+   "ref": "couasnon",
+   "reading": true,
+   "nearby": [
+    "leaf-capital",
+    "magdalene",
+    "above-edicule"
+   ]
+  },
+  {
+   "id": "above-edicule",
+   "title": "Above the Edicule",
+   "side": "South-east gallery · Virtual access",
+   "pos": [
+    9.196,
+    10.708,
+    6.787
+   ],
+   "look": [
+    -0.923,
+    7.345,
+    -0.121
+   ],
+   "ref": "ntua",
+   "reading": true,
+   "nearby": [
+    "gallery-vault",
+    "arch-bays",
+    "edicule"
+   ]
+  },
+  {
+   "id": "gallery-vault",
+   "title": "Facing the dome",
+   "side": "South-east gallery · Virtual access",
+   "pos": [
+    3.859,
+    10.708,
+    10.629
+   ],
+   "look": [
+    -1.693,
+    27.071,
+    -2.326
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "above-edicule",
+    "rotunda",
+    "edicule"
+   ]
+  },
+  {
+   "id": "incised-crosses",
+   "title": "Crosses in the wall",
+   "side": "Eastern stair · Below the turn",
+   "pos": [
+    54.26,
+    -0.13278,
+    6.621
+   ],
+   "look": [
+    55.22,
+    -0.841,
+    4.964
+   ],
+   "ref": "photostudy",
+   "reading": true,
+   "nearby": [
+    "eastern-stair",
+    "saint-helena"
+   ]
+  },
+  {
+   "id": "north-altar",
+   "title": "The smaller altar",
+   "side": "St Helena · North aisle",
+   "pos": [
+    69.541,
+    -3.33,
+    1.346
+   ],
+   "look": [
+    75.689,
+    -2.725,
+    0.589
+   ],
+   "ref": "gibson",
+   "reading": true,
+   "nearby": [
+    "khachkar",
+    "helena-dome",
+    "vartan-gate"
+   ]
+  },
+  {
+   "id": "grotto-stair",
+   "title": "The second descent",
+   "side": "St Helena · South aisle",
+   "pos": [
+    68.204,
+    -3.33,
+    10.162
+   ],
+   "look": [
+    74.584,
+    -5.854,
+    10.124
+   ],
+   "ref": "gibson",
+   "reading": true,
+   "nearby": [
+    "helena-dome",
+    "finding-of-the-cross"
+   ]
+  },
+  {
+   "id": "west-leaf",
+   "title": "Marks in the door",
+   "side": "South entrance · West leaf",
+   "pos": [
+    17.831,
+    1.678,
+    22.598
+   ],
+   "look": [
+    16.203,
+    1.131,
+    22.294
+   ],
+   "ref": "doorstudy",
+   "reading": true,
+   "nearby": [
+    "portals",
+    "stone-of-unction",
+    "courtyard"
+   ]
+  },
+  {
+   "id": "vartan-gate",
+   "title": "The iron grille",
+   "side": "St Helena · North wall",
+   "pos": [
+    72.047,
+    -3.189,
+    -0.213
+   ],
+   "look": [
+    73.279,
+    -3.727,
+    -0.964
+   ],
+   "ref": "vartan",
+   "reading": true,
+   "nearby": [
+    "saint-vartan",
+    "north-altar",
+    "saint-helena"
+   ]
+  },
+  {
+   "id": "saint-vartan",
+   "title": "St Vartan and the Martyrs",
+   "side": "St Vartan · Virtual visit",
+   "pos": [
+    82.24642,
+    -4.198,
+    2.55432
+   ],
+   "look": [
+    88.07812,
+    -4.258,
+    1.49342
+   ],
+   "ref": "vartan",
+   "reading": true,
+   "nearby": [
+    "vartan-gate",
+    "vartan-altar",
+    "quarry-floor",
+    "cellar-stair",
+    "ship-stone"
+   ]
+  },
+  {
+   "id": "vartan-altar",
+   "title": "The helmeted figure",
+   "side": "St Vartan · East end",
+   "pos": [
+    85.69167,
+    -4.198,
+    1.24342
+   ],
+   "look": [
+    87.39542,
+    -5.074,
+    1.05926
+   ],
+   "ref": "vartan",
+   "reading": true,
+   "nearby": [
+    "saint-vartan",
+    "ship-stone"
+   ]
+  },
+  {
+   "id": "ship-stone",
+   "title": "A ship on the wall",
+   "side": "St Vartan · Wall 1",
+   "pos": [
+    86.24343,
+    -4.198,
+    1.8363
+   ],
+   "look": [
+    87.54184,
+    -4.87,
+    4.16761
+   ],
+   "ref": "gibson",
+   "reading": true,
+   "nearby": [
+    "vartan-altar",
+    "ship-inscription"
+   ]
+  },
+  {
+   "id": "ship-inscription",
+   "title": "The letters below the hull",
+   "side": "St Vartan · Ship stone",
+   "pos": [
+    87.43502,
+    -4.198,
+    3.18192
+   ],
+   "look": [
+    87.70353,
+    -5.061,
+    4.14251
+   ],
+   "ref": "gibson",
+   "reading": true,
+   "nearby": [
+    "ship-stone",
+    "cellar-stair"
+   ]
+  },
+  {
+   "id": "cellar-stair",
+   "title": "The opening in the floor",
+   "side": "St Vartan · North-west corner",
+   "pos": [
+    84.0713,
+    -4.198,
+    1.99455
+   ],
+   "look": [
+    82.34946,
+    -5.417,
+    -0.59729
+   ],
+   "ref": "gibson",
+   "reading": true,
+   "nearby": [
+    "ship-inscription",
+    "masons-marks",
+    "quarry-floor"
+   ]
+  },
+  {
+   "id": "masons-marks",
+   "title": "A mason’s marks",
+   "side": "St Vartan · Wall 4",
+   "pos": [
+    82.66848,
+    -4.198,
+    0.55566
+   ],
+   "look": [
+    82.25151,
+    -1.702,
+    -1.36208
+   ],
+   "ref": "gibson",
+   "reading": true,
+   "nearby": [
+    "cellar-stair",
+    "quarry-floor",
+    "saint-vartan"
+   ]
+  },
+  {
+   "id": "quarry-floor",
+   "title": "A floor of beaten earth",
+   "side": "Below St Vartan · Central trench",
+   "pos": [
+    84.21409,
+    -8.1,
+    0.82359
+   ],
+   "look": [
+    84.83032,
+    -9.05,
+    2.37571
+   ],
+   "ref": "gibson",
+   "reading": true,
+   "nearby": [
+    "masons-marks",
+    "wall-two",
+    "ship-stone",
+    "cellar-stair"
+   ]
+  },
+  {
+   "id": "wall-two",
+   "title": "Two foundations",
+   "side": "Below St Vartan · East trench",
+   "pos": [
+    88.30938,
+    -8.13,
+    -0.10372
+   ],
+   "look": [
+    88.21056,
+    -8.352,
+    2.14175
+   ],
+   "ref": "gibson",
+   "reading": true,
+   "nearby": [
+    "quarry-floor",
+    "saint-vartan",
+    "vartan-gate"
+   ]
+  },
+  {
+   "id": "michael-door",
+   "title": "A door off the courtyard",
+   "side": "Parvis · East side",
+   "pos": [
+    28.596,
+    1.682,
+    28.288
+   ],
+   "look": [
+    32.634,
+    1.536,
+    27.765
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "saint-michael",
+    "courtyard",
+    "portals"
+   ]
+  },
+  {
+   "id": "saint-michael",
+   "title": "St Michael the Archangel",
+   "side": "St Michael · West door",
+   "pos": [
+    34.233,
+    1.813,
+    27.74
+   ],
+   "look": [
+    39.597,
+    1.947,
+    27.285
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "michael-door",
+    "screen-crosses"
+   ]
+  },
+  {
+   "id": "screen-crosses",
+   "title": "Crosses in the wood",
+   "side": "St Michael · Sanctuary screen",
+   "pos": [
+    36.14,
+    1.813,
+    27.327
+   ],
+   "look": [
+    39.325,
+    2.028,
+    27.32
+   ],
+   "ref": "michael",
+   "reading": true,
+   "nearby": [
+    "saint-michael",
+    "michael-vault"
+   ]
+  },
+  {
+   "id": "michael-vault",
+   "title": "A circle of blue",
+   "side": "St Michael · Vault",
+   "pos": [
+    34.306,
+    1.813,
+    25.842
+   ],
+   "look": [
+    36.81,
+    5.14,
+    26.763
+   ],
+   "ref": "michael",
+   "reading": true,
+   "nearby": [
+    "screen-crosses",
+    "chapel-stair"
+   ]
+  },
+  {
+   "id": "chapel-stair",
+   "title": "The flight beside the wall",
+   "side": "St Michael · North side",
+   "pos": [
+    33.973,
+    1.813,
+    24.034
+   ],
+   "look": [
+    39.121,
+    3.967,
+    24.05
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "michael-vault",
+    "cross-in-stone"
+   ]
+  },
+  {
+   "id": "cross-in-stone",
+   "title": "The cross at the turn",
+   "side": "Chapel stair · Landing",
+   "pos": [
+    40.82,
+    5.111,
+    24.178
+   ],
+   "look": [
+    42.012,
+    4.968,
+    23.765
+   ],
+   "ref": "creatures",
+   "reading": true,
+   "nearby": [
+    "chapel-stair",
+    "four-creatures"
+   ]
+  },
+  {
+   "id": "four-creatures",
+   "title": "The Four Living Creatures",
+   "side": "Upper chapel · Nave",
+   "pos": [
+    45.106,
+    5.111,
+    19.431
+   ],
+   "look": [
+    53.074,
+    5.783,
+    19.875
+   ],
+   "ref": "creatures",
+   "reading": true,
+   "nearby": [
+    "cross-in-stone",
+    "queen-of-sheba"
+   ]
+  },
+  {
+   "id": "queen-of-sheba",
+   "title": "The Queen of Sheba",
+   "side": "Upper chapel · South wall",
+   "pos": [
+    47.772,
+    5.111,
+    18.029
+   ],
+   "look": [
+    47.805,
+    5.416,
+    21.658
+   ],
+   "ref": "creatures",
+   "reading": true,
+   "nearby": [
+    "four-creatures",
+    "carved-chair"
+   ]
+  },
+  {
+   "id": "carved-chair",
+   "title": "The chair under a canopy",
+   "side": "Upper chapel · Sanctuary",
+   "pos": [
+    50.811,
+    5.111,
+    18.174
+   ],
+   "look": [
+    51.261,
+    4.974,
+    21.144
+   ],
+   "ref": "creatures",
+   "reading": true,
+   "nearby": [
+    "queen-of-sheba",
+    "monastery-door"
+   ]
+  },
+  {
+   "id": "monastery-door",
+   "title": "Watch your head",
+   "side": "Deir es-Sultan · Threshold",
+   "pos": [
+    56.211,
+    5.52358,
+    15.048
+   ],
+   "look": [
+    56.368,
+    4.774,
+    16.789
+   ],
+   "ref": "deir",
+   "reading": true,
+   "nearby": [
+    "carved-chair",
+    "cloister",
+    "roof-light",
+    "deir-es-sultan"
+   ]
+  },
+  {
+   "id": "suspended-bells",
+   "title": "Two tiers of bells",
+   "side": "Belfry · South face",
+   "pos": [
+    6.582,
+    21.283,
+    37.024
+   ],
+   "look": [
+    6.582,
+    23.71,
+    30.34
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "bell",
+    "west-bells"
+   ]
+  },
+  {
+   "id": "west-bells",
+   "title": "Over the long terrace",
+   "side": "Belfry · West face",
+   "pos": [
+    -10.688,
+    21.686,
+    25.217
+   ],
+   "look": [
+    2.603,
+    23.537,
+    26.992
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "suspended-bells",
+    "bell-loft"
+   ]
+  },
+  {
+   "id": "bell-loft",
+   "title": "Inside the belfry",
+   "side": "Bell tower · Virtual interior",
+   "pos": [
+    6.014,
+    23.261,
+    26.466
+   ],
+   "look": [
+    10.151,
+    23.756,
+    25.738
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "west-bells",
+    "tower-flag"
+   ]
+  },
+  {
+   "id": "tower-flag",
+   "title": "A cross above the tiles",
+   "side": "South slope · Bell tower",
+   "pos": [
+    7.451,
+    32.327,
+    38.665
+   ],
+   "look": [
+    9.038,
+    31.527,
+    30.604
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "bell-loft",
+    "hatch"
+   ]
+  },
+  {
+   "id": "hatch",
+   "title": "The door in the lead",
+   "side": "Rotunda · Southeast stair",
+   "pos": [
+    13.01,
+    20.377,
+    15.336
+   ],
+   "look": [
+    6.584,
+    21.492,
+    11.239
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "tower-flag",
+    "lead-seams",
+    "lead-roofs"
+   ]
+  },
+  {
+   "id": "lead-seams",
+   "title": "How the sheets meet",
+   "side": "Rotunda · Leadwork",
+   "pos": [
+    -5.82,
+    26.273,
+    16.445
+   ],
+   "look": [
+    -0.492,
+    26.224,
+    10.65
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "hatch",
+    "vent-ring",
+    "lead-roofs"
+   ]
+  },
+  {
+   "id": "vent-ring",
+   "title": "The ring of louvres",
+   "side": "Rotunda · Lantern",
+   "pos": [
+    7.366,
+    36.471,
+    4.749
+   ],
+   "look": [
+    0,
+    35.122,
+    0
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "lead-seams",
+    "wheel-cross",
+    "rotunda",
+    "gallery-vault"
+   ]
+  },
+  {
+   "id": "wheel-cross",
+   "title": "A wheel around the cross",
+   "side": "Rotunda · Western crown",
+   "pos": [
+    6.851,
+    38.028,
+    -1.349
+   ],
+   "look": [
+    0,
+    38.951,
+    0
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "vent-ring",
+    "east-crown",
+    "rotunda",
+    "edicule"
+   ]
+  },
+  {
+   "id": "east-crown",
+   "title": "The cross over the choir",
+   "side": "Catholicon · Eastern crown",
+   "pos": [
+    29.835,
+    37.084,
+    -2.119
+   ],
+   "look": [
+    21.1466,
+    37.29,
+    0.0316
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "wheel-cross",
+    "eastern-drum",
+    "catholicon-dome"
+   ]
+  },
+  {
+   "id": "eastern-drum",
+   "title": "Windows high above the choir",
+   "side": "Catholicon · Eastern drum",
+   "pos": [
+    34.225,
+    24.617,
+    4.328
+   ],
+   "look": [
+    21.1466,
+    25.417,
+    0.0316
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "east-crown",
+    "roof-plan-view",
+    "catholicon-dome",
+    "catholicon"
+   ]
+  },
+  {
+   "id": "roof-plan-view",
+   "title": "Reading the church from above",
+   "side": "Aerial view · South",
+   "pos": [
+    32.593,
+    77.584,
+    45.07
+   ],
+   "look": [
+    12.813,
+    17.362,
+    8.181
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "eastern-drum",
+    "roofscape",
+    "north-roofs",
+    "cupola",
+    "portals",
+    "rotunda"
+   ]
+  },
+  {
+   "id": "greek-door",
+   "title": "Beside the bell tower",
+   "side": "Parvis · West side",
+   "pos": [
+    17.27370407563314,
+    1.682,
+    32.99582333428664
+   ],
+   "look": [
+    12.704226743334495,
+    1.651,
+    32.6251456985857
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "saint-john",
+    "courtyard",
+    "bell"
+   ]
+  },
+  {
+   "id": "saint-john",
+   "title": "The old baptistery",
+   "side": "St John · North aisle",
+   "pos": [
+    6.951826241688671,
+    1.773,
+    33.91261937546801
+   ],
+   "look": [
+    9.883707481664867,
+    2.373,
+    36.27802005921605
+   ],
+   "ref": "vincent",
+   "reading": true,
+   "nearby": [
+    "greek-door",
+    "forty-martyrs"
+   ]
+  },
+  {
+   "id": "forty-martyrs",
+   "title": "Chapel of the Forty Martyrs",
+   "side": "Forty Martyrs · East screen",
+   "pos": [
+    6.186385657920102,
+    1.809,
+    27.23420027266232
+   ],
+   "look": [
+    10.722757952460642,
+    2.969,
+    27.147762981375504
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "saint-john",
+    "forty-caskets"
+   ]
+  },
+  {
+   "id": "forty-caskets",
+   "title": "Two small crosses",
+   "side": "Forty Martyrs · North wall",
+   "pos": [
+    8.653636162532953,
+    1.809,
+    25.41248461222361
+   ],
+   "look": [
+    6.8089230600646085,
+    1.383,
+    24.028378196668214
+   ],
+   "ref": "vincent",
+   "reading": true,
+   "nearby": [
+    "forty-martyrs",
+    "tower-stair"
+   ]
+  },
+  {
+   "id": "tower-stair",
+   "title": "The stair inside the wall",
+   "side": "Forty Martyrs · West wall",
+   "pos": [
+    8.972658218519927,
+    1.809,
+    27.003624432539176
+   ],
+   "look": [
+    6.166392062244693,
+    5.611,
+    26.816760149851913
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "forty-caskets",
+    "stone-basin",
+    "bell"
+   ]
+  },
+  {
+   "id": "stone-basin",
+   "title": "A basin in the corner",
+   "side": "St John · Northwest corner",
+   "pos": [
+    5.030269249449516,
+    1.773,
+    33.73221226480769
+   ],
+   "look": [
+    3.857651325056802,
+    1.121,
+    31.77869819949029
+   ],
+   "ref": "vincent",
+   "reading": true,
+   "nearby": [
+    "tower-stair",
+    "well"
+   ]
+  },
+  {
+   "id": "well",
+   "title": "The wellhead",
+   "side": "St John · Cistern",
+   "pos": [
+    2.63101840838804,
+    1.773,
+    35.826504603920306
+   ],
+   "look": [
+    4.744524498055897,
+    2.093,
+    35.9500562487369
+   ],
+   "ref": "vincent",
+   "reading": true,
+   "nearby": [
+    "stone-basin",
+    "john-icons"
+   ]
+  },
+  {
+   "id": "john-icons",
+   "title": "The royal doors",
+   "side": "St John · Iconostasis",
+   "pos": [
+    7.011176415737957,
+    1.773,
+    36.44938888743403
+   ],
+   "look": [
+    11.18848699011671,
+    2.121,
+    36.23057077761803
+   ],
+   "ref": "vincent",
+   "reading": true,
+   "nearby": [
+    "well",
+    "john-lamp"
+   ]
+  },
+  {
+   "id": "john-lamp",
+   "title": "Above the chandelier",
+   "side": "St John · Eastern vault",
+   "pos": [
+    9.060519121837363,
+    1.773,
+    37.366776195476376
+   ],
+   "look": [
+    8.36511399887411,
+    3.765,
+    36.00383976447291
+   ],
+   "ref": "vincent",
+   "reading": true,
+   "nearby": [
+    "john-icons",
+    "john-vault"
+   ]
+  },
+  {
+   "id": "john-vault",
+   "title": "The missing dome",
+   "side": "St John · Open court",
+   "pos": [
+    6.3857558458885055,
+    1.773,
+    37.443525251726776
+   ],
+   "look": [
+    4.95136867128789,
+    6.345,
+    36.104158448591335
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "john-lamp",
+    "james-door"
+   ]
+  },
+  {
+   "id": "james-door",
+   "title": "A low door to St James",
+   "side": "St John · South wall",
+   "pos": [
+    5.216878803148389,
+    1.773,
+    38.496653666952156
+   ],
+   "look": [
+    5.188352919301609,
+    1.542,
+    40.63274525533286
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "john-vault",
+    "saint-james"
+   ]
+  },
+  {
+   "id": "saint-james",
+   "title": "Chapel of St James",
+   "side": "St James · Central aisle",
+   "pos": [
+    4.7518965930901675,
+    1.773,
+    44.508267139584056
+   ],
+   "look": [
+    10.117869813161803,
+    2.617,
+    45.1795080810306
+   ],
+   "ref": "vincent",
+   "reading": true,
+   "nearby": [
+    "james-door",
+    "james-lights"
+   ]
+  },
+  {
+   "id": "james-lights",
+   "title": "Three hanging lights",
+   "side": "St James · Above the aisle",
+   "pos": [
+    5.684598453312385,
+    1.773,
+    44.51602857875575
+   ],
+   "look": [
+    7.996181011444118,
+    3.794,
+    45.05956797653769
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "saint-james",
+    "james-screen"
+   ]
+  },
+  {
+   "id": "james-screen",
+   "title": "Pictures within pictures",
+   "side": "St James · Royal doors",
+   "pos": [
+    8.686987654491656,
+    1.773,
+    44.788401640276355
+   ],
+   "look": [
+    10.735009911319633,
+    2.104,
+    45.108037113178284
+   ],
+   "ref": "vincent",
+   "reading": true,
+   "nearby": [
+    "james-lights",
+    "james-chair"
+   ]
+  },
+  {
+   "id": "james-chair",
+   "title": "A seat between arches",
+   "side": "St James · South wall",
+   "pos": [
+    7.342045210535184,
+    1.773,
+    44.65071060046478
+   ],
+   "look": [
+    6.515612198252063,
+    1.926,
+    47.70357326953599
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "james-screen",
+    "james-pulpit"
+   ]
+  },
+  {
+   "id": "james-pulpit",
+   "title": "The hanging pulpit",
+   "side": "St James · North wall",
+   "pos": [
+    5.953195022977534,
+    1.773,
+    45.55210960008763
+   ],
+   "look": [
+    5.33753156087149,
+    3.036,
+    42.195703262734
+   ],
+   "ref": "harvey",
+   "reading": true,
+   "nearby": [
+    "james-chair",
+    "james-back"
+   ]
+  },
+  {
+   "id": "james-back",
+   "title": "Under a lower vault",
+   "side": "St James · West arch",
+   "pos": [
+    1.6952282117878381,
+    1.773,
+    44.82396700772878
+   ],
+   "look": [
+    -3.835237521539109,
+    1.92,
+    44.638392837930205
+   ],
+   "ref": "vincent",
+   "reading": true,
+   "nearby": [
+    "james-pulpit",
+    "james-cloth"
+   ]
+  },
+  {
+   "id": "james-cloth",
+   "title": "A last turn north",
+   "side": "St James · West bay",
+   "pos": [
+    -1.8347680425091948,
+    1.773,
+    40.820981691162046
+   ],
+   "look": [
+    -0.023400001334107356,
+    1.316,
+    39.58547093871611
+   ],
+   "ref": "vincent",
+   "reading": true,
+   "nearby": [
+    "james-back",
+    "well",
+    "greek-door"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "guide",
+   "title": "The essential tour",
+   "stops": [
+    "courtyard",
+    "portals",
+    "stone-of-unction",
+    "calvary",
+    "chapel-of-adam",
+    "rotunda",
+    "edicule",
+    "chapel-of-the-angel",
+    "tomb",
+    "catholicon",
+    "eastern-stair",
+    "saint-helena",
+    "finding-of-the-cross"
+   ]
+  },
+  {
+   "id": "architecture",
+   "title": "Reading the architecture",
+   "stops": [
+    "roofscape",
+    "ladder",
+    "courtyard",
+    "portals",
+    "west-leaf",
+    "rotunda",
+    "arch-bays",
+    "pier-cross",
+    "leaf-capital",
+    "twin-shafts",
+    "above-edicule",
+    "gallery-vault",
+    "edicule",
+    "catholicon",
+    "catholicon-dome",
+    "saint-helena"
+   ]
+  },
+  {
+   "id": "chapels",
+   "title": "Chapels and communities",
+   "stops": [
+    "calvary",
+    "nailing",
+    "chapel-of-adam",
+    "coptic-chapel",
+    "apparition",
+    "catholicon",
+    "saint-helena",
+    "finding-of-the-cross"
+   ]
+  },
+  {
+   "id": "north",
+   "title": "The northern chapels",
+   "stops": [
+    "magdalene",
+    "noli-me-tangere",
+    "pipe-organ",
+    "apparition",
+    "bronze-stations",
+    "arches-of-the-virgin",
+    "basket-capital",
+    "north-portico",
+    "chapel-of-the-bonds",
+    "carved-doorway",
+    "prison-of-christ",
+    "prison-grille"
+   ]
+  },
+  {
+   "id": "inside",
+   "title": "Inside the Edicule",
+   "stops": [
+    "edicule",
+    "chapel-of-the-angel",
+    "holy-light",
+    "stone-case",
+    "chapel-lamps",
+    "myrrh-bearers",
+    "tomb",
+    "tomb-marble",
+    "three-images",
+    "tomb-lamps",
+    "surviving-rock",
+    "year-1810"
+   ]
+  },
+  {
+   "id": "below",
+   "title": "Below the church",
+   "stops": [
+    "eastern-stair",
+    "incised-crosses",
+    "saint-helena",
+    "floor-mosaic",
+    "khachkar",
+    "north-altar",
+    "helena-dome",
+    "grotto-stair",
+    "finding-of-the-cross",
+    "three-nails"
+   ]
+  },
+  {
+   "id": "excavations",
+   "title": "Under St Vartan",
+   "stops": [
+    "vartan-gate",
+    "saint-vartan",
+    "vartan-altar",
+    "ship-stone",
+    "ship-inscription",
+    "cellar-stair",
+    "masons-marks",
+    "quarry-floor",
+    "wall-two"
+   ]
+  },
+  {
+   "id": "passage",
+   "title": "Through the Ethiopian chapels",
+   "stops": [
+    "michael-door",
+    "saint-michael",
+    "screen-crosses",
+    "michael-vault",
+    "chapel-stair",
+    "cross-in-stone",
+    "four-creatures",
+    "queen-of-sheba",
+    "carved-chair",
+    "monastery-door"
+   ]
+  },
+  {
+   "id": "sky",
+   "title": "The bells and the two domes",
+   "stops": [
+    "roofscape",
+    "bell",
+    "suspended-bells",
+    "west-bells",
+    "bell-loft",
+    "tower-flag",
+    "hatch",
+    "lead-seams",
+    "vent-ring",
+    "wheel-cross",
+    "east-crown",
+    "eastern-drum",
+    "roof-plan-view"
+   ]
+  },
+  {
+   "id": "western",
+   "title": "Three chapels on the parvis",
+   "stops": [
+    "greek-door",
+    "saint-john",
+    "forty-martyrs",
+    "forty-caskets",
+    "tower-stair",
+    "stone-basin",
+    "well",
+    "john-icons",
+    "john-lamp",
+    "john-vault",
+    "james-door",
+    "saint-james",
+    "james-lights",
+    "james-screen",
+    "james-chair",
+    "james-pulpit",
+    "james-back",
+    "james-cloth"
+   ]
+  },
+  {
+   "id": "complete",
+   "title": "The complete visit",
+   "stops": [
+    "roofscape",
+    "courtyard",
+    "portals",
+    "ladder",
+    "stone-of-unction",
+    "calvary",
+    "nailing",
+    "chapel-of-adam",
+    "rotunda",
+    "edicule",
+    "chapel-of-the-angel",
+    "holy-light",
+    "chapel-lamps",
+    "myrrh-bearers",
+    "tomb",
+    "coptic-chapel",
+    "catholicon",
+    "catholicon-dome",
+    "magdalene",
+    "noli-me-tangere",
+    "pipe-organ",
+    "apparition",
+    "bronze-stations",
+    "arches-of-the-virgin",
+    "basket-capital",
+    "north-portico",
+    "chapel-of-the-bonds",
+    "carved-doorway",
+    "prison-of-christ",
+    "prison-grille",
+    "eastern-stair",
+    "saint-helena",
+    "finding-of-the-cross"
+   ]
+  }
+ ],
+ "references": {
+  "patriarchate": [
+   "Jerusalem Patriarchate",
+   "The Holy Edicule",
+   "A description of the rooms, their use, the community lamps and the inscriptions. We have paraphrased the translations and identified the figures in the carvings from this account.",
+   "https://en.jerusalem-patriarchate.info/the-holy-sepulchre/the-holy-edicule/"
+  ],
+  "sections": [
+   "A. Papadopoulou, D. Kontos and A. Georgopoulos · 2022",
+   "Developing a VR Tool for 3D Architectural Measurements",
+   "Figure 5 shows two sections of a textured model made at the National Technical University of Athens. The cleared floor plan helps locate the tomb, its angled bench and the paving around the pedestal. The section helps estimate the roof heights.",
+   "https://doi.org/10.5194/isprs-archives-XLVI-2-W1-2022-421-2022"
+  ],
+  "marbles": [
+   "A. Moropoulou and colleagues · 2019",
+   "The White Marbles of the Tomb of Christ in Jerusalem",
+   "Six marble samples, their locations and the evidence for an origin on Marmara Island. Table 2 and figures 5 to 9 also document the covering stones during conservation.",
+   "https://doi.org/10.3390/su11092495"
+  ],
+  "rockPane": [
+   "Custodia Terrae Sanctae · See the Holy Land",
+   "The window onto the rock",
+   "The restoration photograph shows the narrow pane in the wall opposite the burial bench. Used for visual reference only.",
+   "https://www.seetheholyland.net/church-of-the-holy-sepulchre/#attachment_6572"
+  ],
+  "stations": [
+   "Andrea Martini OFM · Photographs by Fallaner",
+   "Stations of the Cross in the Franciscan chapel",
+   "Fifteen photographs of the sculptural groups along the north wall, from the sentencing of Jesus through the Resurrection.",
+   "https://commons.wikimedia.org/wiki/Category:Stations_of_the_Cross_in_Franciscan_Chapel_of_the_Apparition,_Holy_Sepulchre"
+  ],
+  "vincent": [
+   "H. Vincent and F.-M. Abel · 1914",
+   "Jérusalem nouvelle",
+   "Tome II, fascicules I–II. Figures 54, 59, 64, 67, 84, 85, 87 and 93 show the church, its chapels and their levels before later restoration work.",
+   "https://archive.org/details/p1jrusalemrecher02vinc/page/n155/mode/1up"
+  ],
+  "harvey": [
+   "W. Harvey · 1935",
+   "Church of the Holy Sepulchre, Jerusalem",
+   "Structural Survey, Final Report. Plates I–V supply the ground and roof plans, sections and south elevation. Figures 59–63, 101–102 and 115–116 record the old baptistery, the chapel of St James and the tower stair.",
+   "https://archive.org/details/churchofholysepu0000harv"
+  ],
+  "couasnon": [
+   "C. Coüasnon · 1974",
+   "The Church of the Holy Sepulchre in Jerusalem",
+   "The Schweich Lectures of 1972, translated by J.-P. B. and Claude Ross. The history of the building and forecourt. Pages 28–31 and plates XI and XIX document the supports, the two unequal shafts and the arrangement in the Rotunda. Pages 61–62 describe the former cloister above St Helena.",
+   "https://archive.org/details/charlescouasnonthechurchoftheholysepulchreinjerusalem"
+  ],
+  "ntua": [
+   "A. Georgopoulos and colleagues · 2017",
+   "Geometric documentation of the Holy Aedicule",
+   "National Technical University of Athens. See page 488 for approximate dimensions, and figure 3 for the interior section. The research includes scanning and photogrammetry.",
+   "https://doi.org/10.5194/isprs-archives-XLII-5-W1-487-2017"
+  ],
+  "shrine": [
+   "K. C. Lampropoulos and colleagues · 2022",
+   "The grouting process and the Holy Aedicule",
+   "Figure 2 gives a scaled plan of the shrine. Used for the chamber outlines, angled burial bench and connection between chambers.",
+   "https://doi.org/10.3390/heritage5010004"
+  ],
+  "comparison": [
+   "N. Tentoma, A. Georgopoulos and G. Tucci · 2021",
+   "Comparing 3D representations of the Holy Aedicule",
+   "The researchers compare Italian and Greek survey data from 2007 and 2015. The horizontal section in figure 7 and the view through the Coptic chapel in figure 9 informed its footprint and curved canopy.",
+   "https://doi.org/10.4995/Arqueologica9.2021.12153"
+  ],
+  "radar": [
+   "P. Agrafiotis and colleagues · 2017",
+   "3D modelling the invisible using ground penetrating radar",
+   "How radar observations were combined with photographic and laser surveys to study the shape of the surviving rock.",
+   "https://doi.org/10.5194/isprs-archives-XLII-2-W3-33-2017"
+  ],
+  "doorstudy": [
+   "Moshe Caine · Sketchfab",
+   "Church entrance in 3D",
+   "A textured scan of the lower three rows of the west leaf. The interactive model places a lighter copy at the threshold.",
+   "https://sketchfab.com/3d-models/none-7fcd78ffc4974f6597bb56c772794df3"
+  ],
+  "columnstudy": [
+   "Moshe Caine · Sketchfab",
+   "The entrance column in 3D",
+   "Close study of a shaft to the left of the open door.",
+   "https://sketchfab.com/3d-models/none-d4ea4662ccaf41b38598410643255e4e"
+  ],
+  "helenastudy": [
+   "Moshe Caine · 2021 · CC BY 4.0",
+   "Saint Helena Chapel Jerusalem - Lidar iPad",
+   "A mobile laser scan with three million points. We aligned the floor and four supports to the plan. Overlapping traces disagree along the staircase.",
+   "https://doi.org/10.5281/zenodo.10368580"
+  ],
+  "photostudy": [
+   "Moshe Caine · 2022 · CC BY 4.0",
+   "Saint Helena Chapel - Photogrammetry Point cloud",
+   "A reconstruction from photographs. We scaled it to the four supports on the plan and used it to revise the stair flights and shafts.",
+   "https://doi.org/10.5281/zenodo.10308131"
+  ],
+  "khachkar": [
+   "UNESCO · Intangible Cultural Heritage",
+   "Armenian cross-stones art",
+   "Symbolism and craftsmanship of khachkars. An introduction to the carved stone, its central cross and the craftspeople who make it.",
+   "https://ich.unesco.org/en/RL/armenian-cross-stones-art-symbolism-and-craftsmanship-of-khachkars-00434"
+  ],
+  "crosses": [
+   "Moshe Caine · Sketchfab",
+   "Crosses in stone",
+   "Detail of the carved stone at St Helena, seen in three dimensions.",
+   "https://sketchfab.com/3d-models/none-ed438f5d8f254184a17e8a7a5c9ea6fc"
+  ],
+  "station": [
+   "Madain Project · 2020",
+   "Armenian Station of the Holy Women",
+   "The marble canopy and the tradition it commemorates between Calvary and the Tomb.",
+   "https://madainproject.com/armenian_chapel_%28holy_sepulchre%29"
+  ],
+  "guide": [
+   "See the Holy Land",
+   "Church of the Holy Sepulchre",
+   "Visitor account and photographs, including the ladder, the Stone of Unction and the restoration of the Edicule.",
+   "https://www.seetheholyland.net/church-of-the-holy-sepulchre/"
+  ],
+  "chapels": [
+   "Sacred Destinations",
+   "Holy Sepulchre in Jerusalem",
+   "Site overview and annotated floor plan. References include chapel locations and an estimated diameter of 20.5 m and height of 34 m for the Rotunda dome.",
+   "https://www.sacred-destinations.com/israel/jerusalem-church-of-holy-sepulchre"
+  ],
+  "west": [
+   "C. Clermont-Ganneau · 1884",
+   "The Survey of Western Palestine, Jerusalem",
+   "Pages 319–327, with notes by Wilson and Conder on pages 327–331. The plan and sections record two open burial niches, other closed openings and the oblique wall of the church.",
+   "https://archive.org/details/surveyofwesternp00warruoft/page/320/mode/2up"
+  ],
+  "deir": [
+   "Madain Project",
+   "Deir as-Sultan",
+   "An account of the monastery, the two chapels and the dispute between the Coptic and Ethiopian Orthodox communities. The names used in picture captions vary.",
+   "https://madainproject.com/deir_as_sultan"
+  ],
+  "michael": [
+   "Wikimedia Commons · Photographs and drawings",
+   "Chapel of Saint Michael",
+   "Compare the curtains, vault and screen of the lower chapel with Alx. Morozov’s drawing. Materials and fittings have changed between photographs.",
+   "https://commons.wikimedia.org/wiki/Category:Chapel_of_Saint_Michael_(Holy_Sepulchre,_Jerusalem)"
+  ],
+  "creatures": [
+   "Wikimedia Commons · Photographs and drawings",
+   "Chapel of the Four Living Creatures",
+   "Views from the upper room and the stairs. On Harvey’s plan the upper room is marked “Chapel of the Angels”.",
+   "https://commons.wikimedia.org/wiki/Category:Chapel_of_the_Four_Living_Creatures_(Jerusalem)"
+  ],
+  "vartan": [
+   "Madain Project",
+   "Chapel of Saint Vartan",
+   "The portrait, altar, iron stair guard and the exposed masonry under the floor. We used the photographs for visual reference.",
+   "https://madainproject.com/chapel_of_saint_vartan"
+  ],
+  "gibson": [
+   "S. Gibson and J. E. Taylor · 1994",
+   "Beneath the Church of the Holy Sepulchre, Jerusalem",
+   "Figures 41 and 42 record the rock of Calvary. Figures 2, 3 and 14 show the lower chapel, steps and cave. Figures 3, 6, 8 and 9 place the walls, ship stone and quarry floors at St Vartan. Pages 7–8 and 13 describe the bedding beneath the pavement. Figure 36, no. 22, and the discussion on page 63 locate the rock-cut tomb in relation to the surrounding quarry.",
+   "https://archive.org/details/gibson-taylor-beneath-the-church-of-the-holy-sepulchre"
+  ],
+  "terrain": [
+   "U.S. Geological Survey",
+   "Old City terrain",
+   "A smoothed SRTM elevation grid gives the general fall from west to east. Radar samples spaced about 30 m apart can include buildings and trees. We adapted the slopes outside the precinct and kept them separate from the church floor levels.",
+   "https://registry.opendata.aws/terrain-tiles/"
+  ],
+  "context": [
+   "OpenStreetMap contributors",
+   "Surrounding buildings",
+   "Building outlines around the church were rotated 7.36° into the model’s frame. The compass follows approximate map north. Individual façades, planting, colours and heights are illustrative.",
+   "https://www.openstreetmap.org/copyright"
+  ]
+ },
+ "register": [
+  [
+   "South façade",
+   "The portal centres are about 5 m apart on Harvey’s elevation. The model places them 5.02 m apart and leaves a masonry opening about 3 m wide. A reconstruction from 32 photographs informs the depths of the windows, mouldings, shafts and infill. The folded doors, missing carving and obscured surfaces are interpreted."
+  ],
+  [
+   "West chapels",
+   "Figure 93 in Vincent and Abel, with the dimensions on the facing page, gives St James as 9.20 by 5.63 m. We fitted 25 cameras independently of the 17 used for St John. Their relative scales come from the plan. The label gives St John as 9.15 by 9.20 m. We used 9.20 m across and 9.15 m along the hall. The plan shows the room below the bell tower as 6.88 by 5.50 m. Its axis turns about 2°10′ towards the north. The model joins these plans to the modern doors. The steps, ceiling heights and concealed returns are estimates."
+  ],
+  [
+   "Timber door",
+   "The lower three rows on the west side use a scan by Moshe Caine. We matched it to the closed leaf in Djampa’s photograph using the two round fittings, the split and other marks. We scaled it uniformly to the width of the leaf and three panels in height, about 1.4 by 2.1 m. The precise position of the open leaves is inferred."
+  ],
+  [
+   "Bell tower",
+   "The sills below the paired arches sit about 22 m above the courtyard in this model. The tiled eaves reach about 28 m. We compared three ground views from the entrance study with Ilan Arad’s aerial photograph and elevated views by Gerd Eichmann and Deror Avi. Two west views by Deror Avi and the south view by Guillaume Paumier help place the bells, bars and outer arches. Their relative sizes vary by viewpoint. The dark silhouette in the Matson photographs informs the profiles of the bells, their clappers and suspension. The inner frame, distribution of bells on the hidden sides, thickness of the walls and transitions between buttresses are estimates. Harvey describes the earlier tower, its lost upper storeys and the three iron bands in his report on the tower and chapels to the south."
+  ],
+  [
+   "Stone of Unction",
+   "The proportions of the base, lamp stand and galleries come from 151 registered photographs of the south transept. The model’s base is about 2.90 × 1.41 m. The exposed pink slab is about 2.04 × 0.67 m. Camera alignment and scale both introduce uncertainty. The gallery projects about 1.4 m from the mosaic. Some carvings and painted vault patterns repeat from adjacent bays. Lamps and loose furnishings reflect the older views."
+  ],
+  [
+   "Rotunda and Catholicon",
+   "The model uses outer roof diameters of about 24 m and 13 m. The main floor and roof drawings do not align perfectly. The two domes are 21.15 m apart, centre to centre, in the model. At the Catholicon, a fit to modern photographs puts the crown of the mosaic about 32.4 m above the main floor. The section on Plate IV suggests about 33.4 m. At the Rotunda the reconstruction of the inner vault draws on a separate comparison of 21 photographs. The springing spans approximately 21 m. The skylight opens about 34 m above the pavement. The profile, gilding and glazing are estimates."
+  ],
+  [
+   "The lead roofs",
+   "Plate II places four shallow projections around the Rotunda drum. On Plate III, the roof line marked “Dome over” is about 22 m above the floor. We traced 216 points on the lead in eight photographs. Six views helped us fit the profiles. We set aside the outlines in the other two to check them. The outer radius of the Rotunda drum is 11.76 m. The model uses radii of 11.73 m and 5.83 m for the lead at its base, with about 124 rolled joints on the larger dome and 72 on the smaller one. Measuring between the centres on Plate II gives about 21.3 m. The 1914 section suggests about 21.8 m. We kept the spacing of 21.15 m from the interior model. The joints on the Catholicon alternate. The seam count, heights of the crosses, lantern profiles and access stairs are estimates."
+  ],
+  [
+   "Monastery of Abraham",
+   "We compared Wknight94’s photograph of the shutters and balcony with Ilan Arad’s aerial photograph and Berthold Werner’s view over the tiled ridges. The photo alignments give different estimates for the eaves. We modelled them about 14 m above the court. The service rooms, the covered passages and the walls turned away from the church are approximate."
+  ],
+  [
+   "Across the courtyard",
+   "The Mosque of Omar rises beyond the south wall. We aligned the stepped bands on its minaret in courtyard photographs by Radosław Botev and Chris Yunker. A rooftop view by Bukvoed helped place the dome and tiled buildings nearby. The minaret, neighboring roofs, planting and shop fronts are estimates."
+  ],
+  [
+   "North terraces",
+   "Harvey’s Plate II names the Latin Galleries, Latin Store and Coptic Convent. We adjusted their outline to the positions of the two domes. Aerial photographs by Ilan Arad in 2012 and Neukoln in 2013 look across the roofs from opposite sides. The position of the water heaters helped us check the height of the adjoining building. Levels between the published sections, roof access and the smaller fittings are estimates."
+  ],
+  [
+   "Southeast roofs",
+   "Harvey’s Plate II marks the Treasury, the Chapel of Melchizedek and the room to its east. On page 25 he lists proposed work beneath the Byzantine octagonal cupola. In photographs by Chris Yunker and Kyle Taylor, each visible screen has two rows of four round openings. In a view by Berthold Werner dated September 2010 the openings appear empty. The model uses the screened version and repeats it around the unseen faces. The private rooms are closed. Roof heights, stairways, metalwork and masonry are estimates."
+  ],
+  [
+   "Columns of the Rotunda",
+   "The positions of the ten columns and six square piers follow the centres drawn on Harvey’s first plate. Coüasnon records two double columns flanking the arch. In the north-east bay he measured one shaft at 3.600 m and the next at 3.545 m. Their base diameters are 1.106 and 1.170 m. Their exact inclination, present capitals, intervening arcs and surrounding furnishings are estimates."
+  ],
+  [
+   "Matching the arcade",
+   "A small group of overlapping photographs yielded 2,960 points visible in 16 views. Four views by Fallaner show the lower arcade especially well. We fitted a common lens and the positions of the four cameras to 138 landmarks. The median fitting difference by view ranged from 3.7 to 6.2 pixels in copies 1,280 pixels wide. The largest discrepancies occur near the arch heads. These figures describe the camera study. They do not measure the accuracy of the building."
+  ],
+  [
+   "View from the gallery",
+   "The rail and parapet are visible above the columns. We set the walk about 9 m above the church floor, using the height of the arcade and the relative levels in photographs. The bays, door, floor, wall beyond the rail and the backs of the piers are inferred. The virtual route opens here directly. It gives no directions for access on site."
+  ],
+  [
+   "Anastasis vault",
+   "The 1997 decoration has twelve groups of gold rays. Photographs from below show twenty arched openings in the lower part of the dome. A pattern of five, three and two stars repeats beneath each of the twelve rays, giving 120 stars in the model."
+  ],
+  [
+   "Where the Edicule stands",
+   "On the 1935 ground plan, the main supports form a ring with a radius of about 11 m. The midpoint of the Edicule lies roughly 0.8 m west of its centre. The model preserves that offset. The short walls and doors around the outer bays are interpreted from photographs."
+  ],
+  [
+   "Edicule and Tomb",
+   "The Athens team reports an approximate 8.3 × 5.5 m envelope, 6.7 m to the upper stage and a further 6 m for the dome. The model follows the published plan and section. The east doorway follows 18 sections across the entrance on the plan. Its height, the marble profiles and the lamps are estimated from photographs. The side walls show paired circles. The plan and exposed masonry in figures 2 and 6 of the 2022 study inform one angled passage on each side. The second circle is shown as a recess of unknown depth."
+  ],
+  [
+   "Chapel of the Angel",
+   "The pedestal, its glazed top and the twelve supports follow the 1.20 m plan. Photographs help place their visible marble faces. A fit to four views suggested that the shaft beside the three women projects about 9 cm beyond its apparent axis in the drawing. The opposite return is inferred. The two oval openings pass through the side walls at different angles."
+  ],
+  [
+   "Doorway into the Tomb",
+   "The carved arch reaches about 1.25 m above the chapel floor in the model. A 1.20 m cut passes through it. A 1.30 m cut closes it, though the published drawing at that height shows the rooms connected. Five photographs cover much of the carving. Gabriel on the right and portions of the upper relief are interpreted. The depth check includes the edges and the less reliable samples."
+  ],
+  [
+   "The burial chamber",
+   "The room turns about nine degrees from the main axis of the shrine. We read the wall offsets and outlines of the ledge from the published plans. We used the cleared interior in the NTUA section as a further check. The main walking space is only about half a metre wide in the model. The marble lies about 56 cm above the floor. The lamp heights, carved returns, flowers, candle positions and the small rock exposure are estimates."
+  ],
+  [
+   "Inside the two vaults",
+   "The burial chamber opens out overhead into a drum about 3 m across in the model. We estimated its profile from the Athens team’s transverse section and their oblique view with the lamps removed. A narrow neck appears at the crown. A photograph from the gallery shows an opening beneath the lantern. The passage we drew between them is conjectural. The exact form of the painted recesses, the underside of the outer dome and the roof lining is uncertain."
+  ],
+  [
+   "Upper lantern",
+   "The Athens survey shows circular sections at 6, 8, 8.8 and 12 m above the floor. Their positions in figure 8 set an approximate scale for the curved roof. The model uses the arched openings in figure 6 and Gary Todd’s 2018 photograph of the painted metal bands."
+  ],
+  [
+   "Coptic chapel",
+   "The low section in the 2021 comparison helps locate the chapel’s stepped base. The ironwork and the canopy are interpreted from photographs. The 2019 screen and the 2026 curtain represent different visits. Icons and fabrics change."
+  ],
+  [
+   "Syriac Chapel",
+   "The taper and semicircular apse follow plates I and III of Harvey’s survey. Three overlapping photographs by Bahnfrend help to estimate the size and position of the altar and lamps. The reconstructed dimensions of the furniture are approximate. The two side doors are closed in this visit."
+  ],
+  [
+   "Rock-cut chamber",
+   "Clermont-Ganneau describes an arch about 4 ft high and two niches each about 5 ft deep. We model the surviving depth at about 1.5 m and show a covered floor. Stone contours, the throat of the passage and the lighting are interpretations. The camera lowers automatically as you enter."
+  ],
+  [
+   "Chapel of Mary Magdalene",
+   "We used the footprint of the pier and two Rotunda supports in Plate I to align views across the pavement. Two of the views show the same 24 pale rays. The organ curves in two directions above the woodwork. We estimated the height of its pipes from the photographs."
+  ],
+  [
+   "Arches of the Virgin",
+   "Coüasnon gives shaft lengths between 3.75 and 3.90 m and a diameter of about 0.57 m on pp. 43–44. The model gives the shaft under the carved basket a length of 3.86 m. The widths and alignment of the arches vary. Harvey’s plans and section IV set their approximate positions. We used two views taken a few steps apart to refine the spacing across the join between plan sheets."
+  ],
+  [
+   "Leaves and basket work",
+   "Shared points in two photographs helped us estimate the ridges on one side of the leaf capital. At the corners and in shadow we interpolated the depth and repeated the visible side around the shaft. The neighbouring basket uses interwoven curves fitted to the photographs. Its hidden side and parts of its upper edge are estimates."
+  ],
+  [
+   "North aisle",
+   "We used the arch to the ambulatory as a scale reference for the two doors, benches and grilles. The height and width of the large painting are especially uncertain because it is seen at an angle. The four openings of the upper gallery follow Coüasnon’s description on page 60."
+  ],
+  [
+   "Chapel of the Bonds",
+   "We aligned a view along the portico with the two archways on Harvey’s plan. Paired views of the door helped us estimate the proportions of its small pillars. The relief on both capitals is interpreted from their visible faces. We chose the flat eagle in the photographs of 2021. Earlier views show a different panel and different floor levels around it."
+  ],
+  [
+   "Prison of Christ",
+   "The model descends about 33 cm through the doorway. We inferred the drop and the low arches from six views. The background rock and masonry behind the grilles are approximate. The screen repeats one traced leaf, reversed in pairs, on all three altars. Its outline follows the 2019 photographs. The painted figures behind it draw on unobstructed views from 2018."
+  ],
+  [
+   "The bronze relief",
+   "The Noli me tangere panel is about 1.10 m wide and 2.19 m high in this model. We matched small areas of the two figures in overlapping photographs. Where bright reflections interrupted the matches, we estimated the surface from adjacent areas and the figures’ outlines. The back of the panel is hidden."
+  ],
+  [
+   "Chapel of the Apparition",
+   "The 1935 plan sets the deep recess at the eastern end of the chapel. The model gives the opening a width of about 2.7 m and estimates the vault height from three views. The east end follows the arrangement photographed in 2021. The mount and stone in the niche follow an earlier close view. The positions of benches and the small figures along the north wall are approximate."
+  ],
+  [
+   "Pavement in the Franciscan chapel",
+   "We aligned the repeating units in figure 80 of Harvey’s report, a black and white photograph of a panel that had been removed. Its six by seven pattern of interlocking stars has a large central disk with four smaller ones. A later view shows a similar panel beneath the benches. The repeats to the west and the colours of the stone are inferred."
+  ],
+  [
+   "Station of the Holy Women",
+   "We used seven photographs to estimate the canopy’s proportions. The four marble shafts stand about 1.16 m apart, centre to centre. The sides furthest from the entrance repeat the visible carving. The lamp hides a few letters on the marble disc. We left that part of the inscription blank. The Crucifixion mosaic combines several photographs. We used neighbouring areas to estimate details hidden in every view."
+  ],
+  [
+   "Chapel of Adam",
+   "We registered 29 photographs against one another and used the apse on Harvey’s plan to estimate their scale. The model shows the low gate seen in recent views. Behind it, the window is roughly 0.90 m wide by 0.86 m high. We estimated the visible shape of the fissure by matching small patches of rock across eight views. We inferred the margins hidden by the frame. Neither the depth behind the visible rock nor the path of the fracture through Calvary can be determined from these images."
+  ],
+  [
+   "The rock of Calvary",
+   "Gibson and Taylor measured an exposure of about 1.7 m by 3.5 m between the altar and screen after the marble covering was lifted. We estimated the visible faces through two glass cases. Matches between photographs were strongest on the southern ridge. Hidden depths, the space between the openings and surfaces under the masonry are inferred."
+  ],
+  [
+   "Our Lady of Sorrows",
+   "For the shrine between the chapels we followed two photographs taken minutes apart in November 2018. Other views show the same altar with different candlesticks and an open space beneath. We estimated the relief of the face, hands and drapery from matching points in several views. The recess, much of the halo and the hidden surfaces are interpretive."
+  ],
+  [
+   "The inlaid floor",
+   "In the model the sun in front of the altar spans about 1.75 m, including the pale rim. We estimated its diameter by aligning photographs with the plane of the floor. The pattern continues beneath the furniture by inference."
+  ],
+  [
+   "Greek chapel on Calvary",
+   "The mensa stands roughly 1.2 m above the chapel floor. The camera lowers in front of the narrow opening to show the disc and its recess. The extent of the rock inside the opening is unknown. We modelled the two red lamps and the case visible in 2018 and 2023. Earlier images also show a large branching candelabrum. The photographs place the crucifix about 70 cm in front of the central icon. We fitted separate planes through the painted figure, Mary and John. Their outlines follow rectified photographs. The least visible folds, rear faces, supports and decoration on the outermost panels are estimates."
+  ],
+  [
+   "The painted vault",
+   "At the crown of the western bay the suspension ring is about 4.6 m above the upper floor in the model. The north arch opens into the raised gallery. We followed the line of the pulpit stairs and the three visible icon panels in photographs. The back of the gallery, the upper ceiling, small figures hidden by the chandelier and the turn of the stair are estimated. We used sixteen blue glass cups on the lower ring and eight above. Some are hidden from view, and other photographs show red glass."
+  ],
+  [
+   "Latin chapel on Calvary",
+   "A reconstruction of 247 photographs located approximately 38,000 points across the upper chapels. We aligned them with historical plans. The two bays over the Chapel of the Nailing are similar in width, but the crown over the altar is about a quarter of a metre lower. At the dividing wall we modelled one arch with 1.9 m of rise and the next with about 1.35 m. We chose the six candlesticks and red book from a modern view, leaving the inlay visible as in earlier photographs. The patterns under the carpets are inferred. The measurements are estimates from photographs."
+  ],
+  [
+   "Changes of level",
+   "Calvary is about 4.7 m above the main floor in the model. From the ambulatory the staircase drops about 5 m in 28 steps to St Helena. A further 22 steps lead to the grotto, about 8.2 m below the main floor. The steps in the walking surface are smoothed for comfort."
+  ],
+  [
+   "St Helena",
+   "A reconstruction from 69 photographs located 7,030 points around the chapel. The floor, capitals and marble screen helped set the scale. The model uses the pale openwork screen seen in the recent views. In earlier views an iron grille runs across the full width. The altar fronts are shown without textiles. The painted drum has a modelled inside diameter of about 4.8 m. It rises through the courtyard of the monastery. Measurements away from the photographed surfaces are less certain."
+  ],
+  [
+   "St Vartan",
+   "The plan, section profiles and several course heights follow the excavations published by Gibson and Taylor. We aligned two drawings at the north-west corner. At the outer walls their scales differ by several tenths of a metre. We placed the modern floor at an estimated 747.65 m on the published datum, 20 cm above the surviving tops of two early walls. The northern extension and the route through the locked grille are incomplete. No scan of this room was available for comparison."
+  ],
+  [
+   "The ship and the altar",
+   "The block measures 82.5 × 46.5 × 42 cm in the report. The ship and letters use a photograph of its smooth face. The ironwork, altar portrait, abbreviated Armenian lettering, neighbouring stones and tool marks are interpretations. The icon above the altar uses the Virgin of Vladimir as a stand-in."
+  ],
+  [
+   "The grotto",
+   "A separate set of 15 photographs yielded 2,165 points around the altar. The width of the curved apse comes from figure 3 of Gibson and Taylor. The inner radius is about 1.5 m. Fitting the 15 views to Caine’s photographic points moves the altar recess about 74 cm towards the stair compared with our reading of the plan. That difference remains unresolved. A nine-view fit of the cross puts its span near 84 cm. The robe and face are modelled from a frontal photograph by Bahnfrend. The northern half-vault and the sockets for the three ventilation shafts follow the section in figure 14 and views from the stair. Folds, hidden surfaces and the irregular rock walls are partly interpretive."
+  ],
+  [
+   "St Michael",
+   "Harvey’s Plate I gives an inner width of about 6.6 m. The model gives 6.61 m, with 6.25 m from the west wall to the screen. Vincent and Abel’s figure 67 marks 6.10 m to a partition. Seven photographs help locate the lower screen, rail and stair opening. The height of the vault and the hidden altar recess are estimates."
+  ],
+  [
+   "The upper chapel",
+   "The long room is about 4.4 m wide on Plate I. The model gives 4.42 m. The passage behind the screen, the 18 rises from St Michael and the change of level at the outer door are estimates. The photographs of the upper room show too little from the sides for a reliable depth measurement."
+  ],
+  [
+   "Monastery court",
+   "The cupola over St Helena lights the chapel from above. Its six window bays establish a local scale for the courtyard. Registered views inform the irregular west wall, the outdoor stair and gates, cistern and four bells. The rooms behind the walls are closed, and roof backs, shade structures and tree crowns are approximate. The distant Redeemer tower follows the bearing seen in photographs. Its exact position and height remain uncertain."
+  ],
+  [
+   "The lower floors",
+   "Gibson and Taylor give 748.70 m for a levelled rock surface. The depth of today’s mosaic below the church is less certain. We traced the two flights in Moshe Caine’s point clouds, using the larger landings as landmarks. The total descent follows figure 14 of Gibson and Taylor. The historical section shows a different drop."
+  ],
+  [
+   "Limits of the visit",
+   "The route covers the public core and selected chapels. Access to the south-east gallery and the rooftop court is virtual. Other galleries, closed rooms, service areas and archaeological trenches remain outside the walking route. Some background spaces are simplified shells."
+  ]
+ ]
+}

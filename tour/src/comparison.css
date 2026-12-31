@@ -208,3 +208,11 @@
 @media(max-width:930px) and (min-width:740px) and (min-height:550px){.proof-actions .proof-visit{flex-basis:auto}}
 @media(max-width:580px){.proof-actions .proof-copy,.proof-actions .proof-download{padding-inline:6px;min-width:91px;gap:4px}}
 @media(max-width:354px){.proof-actions .proof-copy .ico,.proof-actions .proof-download .ico{display:none}}
+
+/* Separate research page. Launching it leaves the visitor in the tour. */
+#modal a.atlas-entry{color:#40372c;text-decoration:none}
+#modal .study-index+a.atlas-entry{border-top:1px solid var(--sep);margin-top:14px}
+#modal a.atlas-entry:hover{background:#e7e2d7}
+#modal a.proof-atlas{width:100%;display:flex;gap:8px;align-items:center;justify-content:center;min-height:42px;border:1px solid #bfaf95;border-radius:11px;padding:9px 11px;font-size:13px;font-weight:600;color:#61431e;text-decoration:none}
+#modal a.proof-atlas:hover{background:#ebe1cd}
+#modal a.proof-atlas[hidden]{display:none}

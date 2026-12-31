@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-kind="{{kind}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ed">
+<meta name="description" content="Explore the architectural evidence for the Church of the Holy Sepulchre in Jerusalem. Compare the model and registered photographs on architectural sections, plans and a 3D point cloud.">
+<title>Church of the Holy Sepulchre · Evidence atlas</title>
+<style>@font-face{font-family:DM;src:url(data:font/woff2;base64,{{sans}}) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Caslon;src:url(data:font/woff2;base64,{{display}}) format("woff2");font-display:swap}
+{{css}}</style>
+</head>
+<body>
+<a class="skip" href="#map">Skip to the figure</a>
+<header class="mast">
+ <button class="brand bare" id="home" aria-label="Sacred Atlas, return to the church overview">{{mark}}<span>Sacred Atlas</span></button>
+ <div class="identity"><span>Jerusalem</span><i></i><strong>Church of the Holy Sepulchre</strong></div>
+ <div class="global">
+  <button data-i="sun" id="light" title="Compare lighting and point coverage"><span>Light study</span></button>
+  <button data-i="book" id="guide"><span>How to read</span></button>
+  <button data-i="chart" id="report"><span>Findings</span></button>
+  <button data-i="more" title="More options" aria-label="More options" id="more"></button>
+ </div>
+</header>
+<main>
+ <aside class="sidebar" id="shelf" aria-label="Photographs and scans">
+  <div class="shelfhead">
+    <div class="eyebrow"><b>Field notes</b> / 05</div>
+    <div class="h2">Evidence atlas</div>
+    <p>16 studies &nbsp;·&nbsp; 7,064,568 points</p>
+    <button data-i="close" id="shelfClose" class="icon mobile" aria-label="Close studies"></button>
+  </div>
+  <div class="studyList" id="sourceList"></div>
+  <button id="references" class="shelfFoot" data-i="layers">Architectural register <small>52</small></button>
+ </aside>
+ <div class="stage" id="stage">
+  <section class="workspace" id="work" aria-label="Architectural view">
+   <div class="worktop">
+    <button class="mobile" id="shelfOpen" data-i="layers" aria-controls="shelf">Studies</button>
+    <button class="desktop icon bare" id="shelfToggle" data-i="sidebar" aria-label="Toggle studies" aria-controls="shelf"></button>
+    <div role="group" class="tabs" aria-label="View mode" id="tabs">
+     <button data-tab="model" data-i="cube" aria-pressed="true">Model</button>
+     <button data-tab="cloud" data-i="cloud" aria-pressed="false">3D points</button>
+     <button data-tab="plan" data-i="plan" aria-pressed="false">Plan</button>
+    </div>
+    <div class="workOptions"><button class="icon bare" data-do="more" data-i="more" id="compactMore" aria-label="More options"></button>
+    <button data-i="expand" class="icon bare" id="expand" title="Expand figure" aria-label="Expand figure" aria-pressed="false"></button></div>
+   </div>
+   <div class="frame">
+    <div class="viewhead">
+     <div>
+      <div class="eyebrow" id="caption">Church of the Holy Sepulchre</div>
+      <h1 id="title">The church opened</h1>
+     </div>
+     <div class="frameSelector">
+      <button id="prev" data-i="left" class="icon bare" aria-label="Previous figure"></button>
+      <button id="views" data-i="grid" title="Choose a figure"><span id="figNo">01 / 44</span></button>
+      <button id="next" data-i="right" class="icon bare" aria-label="Next figure"></button>
+     </div>
+    </div>
+    <div id="rulerStrip" role="group" aria-label="Point measurement" hidden>
+     <button class="readMeasure" id="measures" aria-label="Read measurement or choose a landmark"><span id="measureResult" aria-live="polite"></span></button>
+     <button class="icon bare" id="rulerNext" data-i="right" title="Read measurement or choose a landmark" aria-label="Measurement details and landmarks"></button>
+     <button class="icon bare" id="undoPoint" data-i="undo" title="Undo last selection" aria-label="Undo last selection"></button>
+     <button class="icon bare" id="endRuler" data-i="close" title="End measurement" aria-label="End measurement"></button>
+    </div>
+    <div class="paper" id="paper">
+     <div id="map" tabindex="0" aria-label="Church drawing. Drag to move. Use plus and minus to zoom. Press Home to reset. Choose 3D points to orbit." role="group">
+      <img id="surface" draggable="false" alt="Architectural cutaway of the church">
+      <canvas id="plot" aria-hidden="true"></canvas>
+      <div id="markers" aria-hidden="true"></div>
+      <svg id="measuringLine" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+      <i id="aim" hidden aria-hidden="true"></i>
+     </div>
+     <div class="orientation" id="north"></div>
+     <div class="scalebox" aria-label="Horizontal scale"><span id="scaleval"></span><i id="scale"></i></div>
+     <div class="floatTools">
+      <button id="plus" class="icon" data-i="plus" aria-label="Zoom in" title="Zoom in"></button>
+      <button id="minus" class="icon" data-i="minus" aria-label="Zoom out" title="Zoom out"></button>
+      <button id="reset" class="icon" data-i="reset" title="Reset this figure" aria-label="Reset this figure"></button>
+      <button id="pan" class="icon" data-i="pan" title="Pan or rotate the cloud" aria-label="Pan the cloud" aria-pressed="false" hidden></button>
+     </div>
+     <div id="busy" role="status"><span class="spinner"></span><span id="loading">Opening the atlas…</span></div>
+     <div id="probe" hidden>
+      <button id="unpin" data-i="close" aria-label="Dismiss point information" class="icon bare"></button>
+      <div id="readout"></div>
+     </div>
+     <div id="toast" hidden role="status"></div>
+    </div>
+    <div id="legend"></div>
+    <div class="captionRow">
+     <span id="projection"></span>
+     <button class="text" id="viewList" hidden>List of places</button>
+     <button class="text" id="count" title="Choose how many points to draw"></button>
+    </div>
+    <div class="tools">
+     <div>
+      <button data-i="eye" id="points" aria-pressed="true">Points</button>
+      <button data-i="sliders" id="settings">Layers</button>
+      <button data-i="cut" id="slice">Slice</button>
+      <button data-i="ruler" id="ruler" aria-label="Measure points" aria-pressed="false" title="Measure points"><span>Measure</span></button>
+     </div>
+     <div>
+      <button data-i="camera" title="Show camera positions" aria-label="Show camera positions" id="cameras" aria-pressed="false" class="icon"></button>
+      <button data-i="share" class="icon" id="share" title="Save a view or copy its link" aria-label="Save a view or copy its link"></button>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="details" aria-label="Interpretation and measurement">
+   <div id="detail"></div>
+   <div class="continuation">
+    <button class="text inline" data-do="landmarks" data-i="ruler">Measured landmarks</button>
+    <button class="text inline" id="read" data-i="book">Read the evidence</button>
+    <button class="text inline" data-do="light" data-i="sun">Compare lighting</button>
+    <button class="text inline" id="citations" data-i="sources">Sources</button>
+    <button class="text inline" id="visit" data-i="arrow">Visit this place in 3D</button>
+   </div>
+  </section>
+  <footer><span>Sacred Atlas · Jerusalem · Edition 5.1</span><span>Local comparisons only. No independent control survey.</span></footer>
+ </div>
+</main>
+<div id="screen" hidden></div>
+<dialog aria-labelledby="paneTitle" id="pane">
+ <div class="dialog-head">
+  <div><div class="eyebrow" id="paneTop">Sacred Atlas</div><h2 id="paneTitle">Layers</h2></div>
+  <button class="icon" data-i="close" id="closePane" aria-label="Close dialog"></button>
+ </div>
+ <div class="dialog-body" id="paneBody" tabindex="-1"></div>
+</dialog>
+<div aria-live="polite" class="sr" id="announce"></div>
+<noscript>Enable JavaScript to open the atlas. The separate measurement report has static tables.</noscript>
+<script type="application/json" id="controlData">{{marks}}</script>
+<script type="application/json" id="lightdata">{{lights}}</script>
+<script type="application/json" id="data">{{meta}}</script>
+<script type="application/json" id="plates">{{plates}}</script>
+<script type="application/json" id="locations">{{pos}}</script>
+<script type="application/json" id="credits">{{credits}}</script>
+{{assets}}
+<script>
+'use strict';
+{{catalog}}
+{{icons}}
+{{render}}
+{{main}}
+</script>
+</body>
+</html>

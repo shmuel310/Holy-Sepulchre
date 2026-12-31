@@ -20,6 +20,10 @@ Open [the church](http://127.0.0.1:3000/), [the list of tours](http://127.0.0.1:
 
 For a visit without a server, open a separately supplied single-file HTML in a current browser. The full and compact editions contain identical 3D surfaces. The compact edition uses smaller gallery images and 360° panoramas. The smaller 360° edition moves between fixed viewpoints. Choose the hosted version on a phone if the operating system treats downloaded HTML as a text file or disables scripts in its file preview.
 
+## Examine the evidence
+
+The development edition adds an [interactive evidence atlas](http://127.0.0.1:3000/atlas.html). Choose **Evidence atlas** in the menu for the current stop or open it from a ThreeRT comparison to keep your camera framing. Inspect 16 studies, 44 architectural drawings, 12 levels and plans, 45 hand-marked landmarks and up to 7,064,568 sample records. Compare observations with visible model surfaces and export measured spans. [Build and interpretation notes](atlas/README.md) explain coverage and limitations.
+
 ## Choose a route
 
 | Guided route | Stops | Start |

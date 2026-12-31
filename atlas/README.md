@@ -1,0 +1,43 @@
+# Evidence atlas
+
+Start the tour with `node tour/serve.mjs` at the repository root. Visit [the atlas](http://127.0.0.1:3000/atlas.html) directly or open **Evidence atlas** from the tour menu. The tour passes the current stop or the matching ThreeRT camera. Returning to the original tab preserves a tour in progress.
+
+## What the drawings show
+
+Choose one of 44 architectural drawings, rotate the samples in 3D or follow markers on the 12 plans. Switch between sample categories, camera support and model separation. The on-demand viewer starts with 528,116 records and can show all 7,064,568. Markers identify 134 tour viewpoints. Empty space means the selected sources provide no samples there. It does not establish that masonry is absent.
+
+Use the ruler to choose two observed points. Check both endpoints in 3D before interpreting the straight-line length, plan distance, rise and signed components. A click on a flat image cannot resolve hidden surfaces. Eight examples use some of the 45 manually placed marks. Three marks have only one source camera. The 11 sparse studies retain links from each point to the contributing photographs, including 809,303 distinct point and camera pairs.
+
+**Light study** compares nine pairs of images under identical camera poses. The surface filter compares each projected point with the first visible surface from the full model at 720 × 480. The tolerance is measured along the camera axis. It can include a different object near the projected point, especially at silhouettes. The burial chamber camera has no observations in frame. The layer is omitted there.
+
+Use view links to preserve a selection or measurement. CSV reports give coordinates in the model frame in metres. Precision of storage is not a survey confidence interval. Photography, depth maps, reconstruction constraints, scan registration and checks against the same model have correlated errors. Some offsets are substantial. Read [the model notes](../MODEL.md), [handoff](../HANDOFF.md), [test record](QA.md) and the source details inside the viewer. Original credits and licences apply to all reused material.
+
+## Rebuild
+
+In this directory, install Python 3.11 or later, NumPy and Pillow with WebP support. The release build used Pillow 13. The two commands below build the standalone atlas and the on-demand site respectively.
+
+```sh
+python build_map.py --tour ../tour --out coverage-map.html
+python build_map.py --tour ../tour --hosted --out ../tour/dist/atlas.html
+```
+
+The compact repository reads the registered inputs from `../tour/dist/atlas`. Preserve that folder when rebuilding the tour. The separate research ZIP supplies full inputs under `packed`, `renders`, `tracks` and `lenses`. It also contains the intermediate measurements and figures. Set `--tour` to a local checkout of the tour for plans, comparison images, fonts, branding and notices. Neither build needs a network connection or rerunning the reconstruction.
+
+Open coverage-map.html locally in a recent Chromium, Firefox or WebKit browser. All point packets, images, study information and code are embedded. Links to the public tour and original photographs require an internet connection. The tour's independent single-file edition does not embed this additional 107 MB companion.
+
+## Checks
+
+Install Playwright for Python and browser engines for interaction checks. Run these commands from this directory after building the standalone file. Set ATLAS_PATH for a different location. AXE_PATH can point to a local axe-core distribution.
+
+```sh
+python raycheck.py
+python allviews.py chromium
+python tests_ruler.py firefox
+python tests_light.py webkit
+python test_layout.py
+python audit.py
+```
+
+From the repository root run `python tests/evidence.py` with an optional engine name. The test starts the tour server on a local random port. Set CHROMIUM or PLAYWRIGHT_WEBKIT for nonstandard executables. Browser tests do not require external services. The research ZIP contains the NPZ files used for the independent ruler checks. The compact version includes the original coordinates for the 45 manual marks in tracks/checks.json.
+
+See `perspective.cpp` for full-geometry camera masks and `raycheck.py` for an independent projection check. Regenerating camera masks requires the original baking geometry, Embree 4 and the camera parameters derived by `lens.py`. Regenerating point tracks with `ties.py` needs the supporting research archives. Neither step is required for ordinary development.

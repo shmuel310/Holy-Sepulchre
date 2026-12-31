@@ -6,6 +6,12 @@
 
 See [README.md](README.md) for local setup and rebuild instructions. The Pages edition includes the full geometry and gallery, with smaller panoramic images. The evidence atlas is still in development. Separate research archives and downloads are outside this repository.
 
+## Development checkpoint after Version 5.1
+
+Start with [the evidence atlas notes](atlas/README.md). The hosted tour and atlas share the existing study images and plans. Menu links carry the current stop, and the ThreeRT comparison link also preserves the crop and divider. The atlas is available separately as a standalone HTML document. The geometry and existing standalone tour stay at the verified 5.1 baseline.
+
+The point ruler, eight example measurements, 45 hand-marked positions, 11 camera-track indexes and nine projected surface masks are implemented. The next architectural priority is to investigate discrepancies in the Rotunda and to document distinguishable structural features with independent scale constraints. Preserve the corrected alignment in the supporting studies. Avoid changing a dimension based solely on a nearest-surface reading. For rendering work, check the CPU, WebGPU and existing precomputed fallback paths.
+
 ## Light in the 3D tour
 
 Press **G** or choose **Light study** from the menu. Use **Daylight** to see the original model, **Low sun** for longer shadows or **Lamplight** for the nighttime interpretation. Adjust the exposure, then close the panel to walk through the church in the same light. A shared stop link and a saved place include these choices. Panoramas and photographs have their own lighting.
