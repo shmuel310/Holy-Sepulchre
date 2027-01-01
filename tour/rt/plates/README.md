@@ -6,7 +6,7 @@
 
 ## Prepare local tools
 
-Start with the extracted project, Node.js 24, Python 3.11 or later and a suitable graphics driver for GPU tests. The three CPU modes run without a GPU driver. Run the following from the top of the project, alongside the `tour` and `tests` directories. The second package install is only for this optional rendering utility. The tour itself does not use native Node graphics bindings.
+Start with the extracted project, Node.js 24, Python 3.11 or later and a suitable graphics driver for GPU tests. The CPU modes run without a GPU driver. Run the following from the top of the project, alongside the `tour` and `tests` directories. The second package install is only for this optional rendering utility. The tour itself does not use native Node graphics bindings.
 
 ```sh
 npm ci --prefix tour
@@ -29,6 +29,9 @@ node tour/rt/plates/render.mjs --id roofscape --mode 4k --out print-domes
 | cpu | 480 × 320 | 4 | CPU preview |
 | cpu-match | 450 × 300 | 4 | CPU with WebGPU preview settings |
 | cpu-fine | 1,600 × 1,067 | 24 | CPU fine detail |
+| cpu-study | Up to 2,048 px on the long side | 24 | CPU, matched photograph |
+| cpu-4k | 3,840 × 2,560 | 16 | CPU, eight strips |
+| study | Up to 2,198 px on the long side | 24 | Current compact, matched photograph |
 | plate | 1,440 × 960 | 32 | Archived compact |
 | 4k | 3,840 × 2,560 | 64 | Current compact, five bands |
 | full | 384 × 256 | 12 | Upstream renderer, experimental |
@@ -79,3 +82,17 @@ python3 rt/check.py --roofs /path/to/domes-4k.png
 
 The check validates the camera against the tour, the delivered PNG and the original image stream before the insertion of four text chunks. The archive includes the settings and hash. The full-size PNG is a separate download. New renders may vary between graphics implementations.
 
+
+## CPU prints with reflected light
+
+The exterior print uses the same lens as the domes comparison. The 16 passes include a second diffuse reflection. The CPU print uses a different triangle and sample budget from the 64-pass WebGPU print. Keep the complete render report with each print so those differences can be checked.
+
+```sh
+node tour/rt/plates/render.mjs --id roofscape --mode cpu-4k --reflected --out roofs
+python3 tour/rt/plates/print_label.py roofs domes-4k.png prints
+python3 tour/rt/check.py --prints prints
+```
+
+The label tool accepts the original credited 5.1 PNG or another tour PNG with the same project credits. It checks the camera, source list, workers, preset and completed render. It inserts those credits and the camera record without decoding or re-encoding the pixels. It writes a new PNG and JSON file. Removing the four new chunks recovers the renderer file exactly.
+
+The final command checks the **published print** against the report in [reflected/results](../reflected/results/). Run it with the folder containing that print. Local reproductions can differ across systems. The label tool checks each new run against its own report.

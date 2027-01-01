@@ -204,5 +204,8 @@ if __name__=='__main__':
  a.add_argument('--site',type=Path,default=project/'dist')
  a.add_argument('--base-only',action='store_true',help='During development, before compositing the final pairs')
  a.add_argument('--roofs',type=Path,help='Check the separately supplied domes-4k.png')
+ a.add_argument('--prints',type=Path,help='Also check the separate CPU 4K PNG files in this directory')
  opt=a.parse_args()
  audit(opt.site/'data',opt.base_only,opt.roofs)
+ from plates.print_label import verify_prints
+ verify_prints(opt.site/'data',opt.prints)

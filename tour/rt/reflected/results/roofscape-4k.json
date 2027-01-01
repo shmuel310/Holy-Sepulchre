@@ -1,0 +1,73 @@
+{
+  "id": "roofscape",
+  "title": "The two domes",
+  "mode": "cpu-4k",
+  "script": "f1de0e14036c5e78c8b7abf2783ab0147dfa50568f2e50991662b2f4db80fc18",
+  "camera": {
+    "id": "roofscape",
+    "eye": [
+      55,
+      53,
+      76
+    ],
+    "quat": [
+      -0.1877893873753476,
+      0.260853024618753,
+      0.05180796284199091,
+      0.9455193179002759
+    ],
+    "fov": 37,
+    "ev": 1,
+    "walk": false,
+    "near": 0.086,
+    "region": 0,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.5,
+    "mood": 0
+  },
+  "level": {
+    "mode": "cpu",
+    "strips": true,
+    "long": 3840,
+    "pixels": 11059200,
+    "tilePixels": 1250000,
+    "count": 16,
+    "side": 1024,
+    "budget": 460000,
+    "extra": 385000,
+    "packets": 3,
+    "lights": 72,
+    "texels": 12800000,
+    "normals": true,
+    "skySize": 2048,
+    "reflected": true
+  },
+  "portable": "08e89e7e5777a7152ac955b3cc1ecfadae36a248c2499810de0c23d6fceab71c",
+  "result": {
+    "phase": "complete",
+    "frames": 16,
+    "faces": 460000,
+    "depth": 32,
+    "bytes": 166723584,
+    "bands": 8,
+    "capacity": 1244160,
+    "rows": 2588
+  },
+  "dimensions": [
+    3840,
+    2560
+  ],
+  "outputHash": "33563e548305e44eb65b03ca5cb5d1e9fe7584c1e19e9b59896a8589a988d171",
+  "assets": 34,
+  "bytes": 76578530,
+  "elapsedSeconds": 1997.085483265,
+  "distributed": {
+    "bytes": 17245801,
+    "sha256": "1e9f1488ccec625835149d58e0da0c6d73390df4d82c23f04965d32b89b1dc85"
+  }
+}
