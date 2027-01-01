@@ -81,6 +81,7 @@ async function unpack(k,block){
  if(pending.has(name))return pending.get(name)
  const task=(async()=>{
    if(typeof DecompressionStream==='undefined')throw Error('Opening this atlas requires a browser with gzip support.')
+   if(hosted&&large&&meta[k].shared)return sharedScan(k,name)
    const b=await bytes('b_'+name)
    if(size!==b.length)throw Error('Incomplete data for '+theme[k][0])
    const data=await ungzip(b)

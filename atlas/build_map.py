@@ -14,6 +14,12 @@ def bundle(tour,folder,output,hosted=False):
             raise FileNotFoundError(f'Missing study input. Expected {original} or {data}')
         return data
     msg=parse(export/'register.json')
+    shared={}
+    if hosted:
+        from shared_scans import generate
+        for k,record,index in generate(tour,msg):
+            shared[k]=index
+            msg[k]['shared']=record
     geos=parse(root/'cameras.json')
     pos=parse(root/'positions.json')
     allSources=(root/'CREDITS.txt').read_text(encoding='utf8')
@@ -43,6 +49,7 @@ def bundle(tour,folder,output,hosted=False):
     for name in ['sans','display']: content[name]=load64((tour/'dist/data'/(name+'.woff2')).read_bytes())
     for key in ['catalog','icons']:content[key]=read(key+'.js')
     content['render']='\n'.join(read(k+'.js')for k in ['engine','project','render'])
+    if hosted:content['render']+='\n'+read('scan_reader.js')
     content['main']='\n'.join(read(k+'.js')for k in ['action','chapters','light','ruler','controls','state'])
     for k in ['catalog','icons','render','main']:
         assert '</script'not in content[k].lower()
@@ -100,7 +107,11 @@ def bundle(tour,folder,output,hosted=False):
         for rec,item in msg.items():
             if rec.startswith('_'):continue
             if item['kind']=='sparse':blob('t_'+rec,asset(folder/'tracks'/(rec+'.bin'),'t_'+rec).read_bytes())
+            if rec in shared:blob('skip_'+rec,shared[rec])
             for name,n,rest,size_bytes in item['blocks']:
+                if rec in shared and rest:
+                    count+=n
+                    continue
                 data=asset(export/(name+'.bin'),'b_'+name).read_bytes()
                 assert len(data)==size_bytes
                 blob('b_'+name,data);count+=n

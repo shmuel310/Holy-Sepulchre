@@ -39,3 +39,9 @@ The standalone rebuild from committed geometry and photographs matched the worki
 ## Links between studies, 1 January 2027
 
 The local site test `python tests/evidence.py` follows the southern dome photo into the 13-camera viewer, then into the first photo of bay 11. It checks the source camera and the two return destinations. It also checks the Rotunda atlas, dimension table and arcade links. The camera tests covered all 11 matched photographs and two general links in Chromium, WebKit and Firefox. The arcade tests covered 16 supports in the same engines. The standalone atlas passed the Chromium width sweep. The live bay test in Chromium checked links, arch profile and fallback when the optional geometry was absent or corrupt. The offline edition test checks that a separate HTML tour omits sibling-only links.
+
+## Reusing the St Helena observations, 1 January 2027
+
+Verified all 5,711,072 records with their original coordinates, distance and colour. The hosted atlas reads the original quick blocks, then on demand loads the photographic and LiDAR files already used in the 3D tour. The reader restores the full blocks in the same order after skipping the preview samples. The two new compressed skip tables occupy 151,001 bytes. The 25 duplicate full blocks removed from the hosted directory occupy 30,239,563 bytes. The original blocks remain under packed for the standalone edition and independent verification.
+
+Chromium and WebKit recovered from a truncated photographic transfer and confirmed the checksums for every typed channel in all 27 preview and full blocks. Concurrent measurements shared one request per source file. The production build displayed all 7,064,568 atlas entries. The menu links, 134 positions, source lists, lighting links and support studies passed the Chromium integration test.
