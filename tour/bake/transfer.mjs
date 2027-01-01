@@ -2,6 +2,7 @@
 // Run from tour. No network access is needed. See bake/transfer.py.
 import {mkdirSync,writeFileSync,readFileSync,copyFileSync} from 'node:fs'
 import {join} from 'node:path'
+import {staticCredits} from '../src/staticCredits.mjs'
 import {build} from 'esbuild'
 import {PerspectiveCamera} from 'three'
 import {def} from '../src/engine.js'
@@ -62,7 +63,10 @@ json('references.json',{references,register})
 for(const key of ['photos','licenses','maps','carvings','helena-metrics','helena-fourth','helena-traces','accuracy','drawings'])copyFileSync('src/'+key+'.json',join(root,key+'.json'))
 copyFileSync('assets/quarter.json',join(root,'quarter.json'))
 for(const family of ['sans','display'])copyFileSync('assets/'+family+'.woff2',join(root,family+'.woff2'))
-const content=credits().replace(/<button class="survey-link"[^>]*>[\s\S]*?<\/button>/g,'').replace(/<button\b[^>]*data-go="database"[\s\S]*?<\/button>/g,'<a href="quarter.json">Download the footprint data</a>').replace(/<button\b[^>]*data-go="licenses"[\s\S]*?<\/button>/g,'<a href="licenses.json">Read the licence texts</a>')
+const content=staticCredits(credits(),{
+ database:'<a href="quarter.json">Download the footprint data</a>',
+ licenses:'<a href="licenses.json">Read the licence texts</a>'
+})
 write('CREDITS.html',`<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sources · Holy Sepulchre</title>
 <style>body{background:#f7f4ed;color:#302821;margin:0;font:16px/1.6 system-ui}main{max-width:52rem;margin:auto;padding:4rem 6%}h1,h2,h3{font:normal clamp(26px,4vw,39px)/1.07 Georgia,serif;margin:1.7em 0 .55em}h1{font-size:clamp(38px,6vw,60px);margin:0 0 .6em}a{color:#864322;text-underline-offset:.18em}small{display:block}p{overflow-wrap:anywhere}svg{width:1em}img{max-width:100%}article{padding:1rem 0;border-bottom:1px solid #bda988}article b{display:block}button{display:none}section>div{margin:.65em 0}details{margin-top:2rem}summary{cursor:pointer}</style>
 <main><h1>Church of the Holy Sepulchre</h1><p>Jerusalem · Fifth edition · Sources and acknowledgements</p>

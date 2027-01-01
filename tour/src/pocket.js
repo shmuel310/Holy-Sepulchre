@@ -2,6 +2,7 @@
 // until the visitor follows a source link.
 import {preparePanorama,spherePage} from './sphere.js'
 import {spheres,nearbyPanorama} from './sphereStops.mjs'
+import {staticCredits} from './staticCredits.mjs'
 import {byId,previewLayout} from './stops.mjs'
 import {credits,references,reference} from './library.js'
 import licences from './licenses.json'
@@ -15,10 +16,9 @@ function thumb(id){
 }
 const collapse=(title,body)=>`<details><summary>${title}</summary><div>${body}</div></details>`
 function about(){
- const general=credits()
-  .replace(/<button class="survey-link"[^>]*>[\s\S]*?<\/button>/g,'')
-  .replace(/<button data-go="database"[\s\S]*?<\/button>/,'<button type="button" class="database">Save footprint data</button>')
-  .replace(/<button class="inline-action" data-go="licenses"[\s\S]*?<\/button>/,'')
+ const general=staticCredits(credits(),{
+  database:'<button type="button" class="database">Save footprint data</button>'
+ })
  return `<section class="phone-about"><p class="big">Explore the Church of the Holy Sepulchre in Jerusalem, from the south courtyard to the chapels below the eastern stair.</p>
  <p>These ${spheres.length} panoramic views were rendered from our 3D reconstruction. They illustrate the layout and include some virtual viewpoints above the floors and roofs. They do not show access conditions at the church. Some traditions in the guide are matters of faith. The English narration uses a synthesised voice.</p>
  <p>Dimensions come from historical surveys, conservation drawings, overlapping photographs and local point clouds, including Moshe Caine’s laser scan at St Helena. The position of individual objects, ornament and lighting involves interpretation. The whole building has yet to be checked against an independent survey.</p>

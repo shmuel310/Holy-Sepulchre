@@ -94,6 +94,9 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         if engine=='chromium':
             assert media[4]>0 and media[5]>=2 and not media[6],media
         if os.getenv('AUDIO'):
+            # Decoding the other 32 stops may outlast the first recording.
+            # Keep the starting position stable until the resume test begins.
+            E('()=>atlas.guide.pause()')
             lengths=json.loads((Path(__file__).resolve().parents[1]/'tour/src/durations.json').read_text())
             stats=E("""async durations=>{
               const ctx=new OfflineAudioContext(1,1,24000)
@@ -110,7 +113,10 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
             }""",lengths)
             print('decoded narration',stats,flush=True)
             assert stats['quiet']>.04 and stats['delta']<.16 and stats['n']==len(lengths),stats
-        E("()=>{atlas.guide.seek(6.5);atlas.handle('explore');atlas.handle('resume')}")
+        E("()=>{atlas.guide.seek(6.5);if(!atlas.guide.playing)atlas.guide.play()}")
+        p.wait_for_function('()=>atlas.guide.time>6.55&&atlas.guide.playing')
+        E("()=>{atlas.handle('explore');atlas.handle('resume')}")
+        assert E('()=>atlas.context.active==="courtyard"&&atlas.guide.position>=6.5')
         p.wait_for_function('()=>atlas.guide.time>6.55&&atlas.guide.playing')
         E("()=>{atlas.settings.reduced=true;atlas.handle('next');atlas.handle('next')}")
         p.wait_for_function('()=>atlas.context.active==="stone-of-unction"&&!atlas.ctrl.locked')
@@ -184,6 +190,27 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         p.wait_for_selector('#modal img')
         p.wait_for_function('()=>[...document.querySelectorAll("#modal img")].filter(im=>im.naturalWidth>1).length>3')
         shot('gallery')
+        p.keyboard.press('Escape')
+        p.wait_for_selector('#modal',state='hidden')
+        E("()=>atlas.visit('cupola','terraces',{time:7.5})")
+        p.wait_for_function('()=>atlas.context.active==="cupola"&&!atlas.ctrl.locked')
+        assert E('atlas.guide.reading&&!atlas.guide.playing')
+        assert '#cupola?tour=terraces&at=7.5' in p.url
+        assert '2007' in p.inner_text('#captions')
+        click('#inspect')
+        click('.detail-source[data-image="cupola-screen"]')
+        p.wait_for_function('()=>document.querySelector(".lightbox img")?.naturalWidth>100')
+        click('.photo-bar [data-detail="1"]')
+        click('.detail-pagination [data-detail="2"]')
+        click('.detail-source[data-image="cupola-open"]')
+        p.wait_for_function('()=>document.querySelector(".lightbox img")?.naturalWidth>100')
+        assert '2010' in p.locator('.lightbox img').first.get_attribute('alt')
+        p.keyboard.press('Escape')
+        p.wait_for_selector('#modal',state='hidden')
+        p.keyboard.press('v')
+        p.wait_for_selector('.sphere.pan-ready[data-route=terraces][data-id=cupola]')
+        assert 'Terraces' in p.text_content('.pan-top .eyebrow')
+        print('field guide, credited photographs and panoramic route passed',flush=True)
         check('complete')
         assert not failures,failures
     except Exception:

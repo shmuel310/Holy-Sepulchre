@@ -6,6 +6,10 @@ Open the separate **visit.html** in a current desktop browser. Choose the origin
 
 **Save HTML** assembles a Blob using slices of the original and the new viewer. This preserves the original photographs, model, voices, plans and panoramas, including their image dimensions. The new HTML can be renamed. The study HTML files are separate optional downloads.
 
+## A panoramic visit on its own
+
+For a smaller file that opens directly, build the separate 360° edition with `node bake/pocket.mjs ../church-360.html ../panorama-cache`. Visitors can follow all 16 tours from 134 positions. Each viewpoint has its own 360° image, timed narration or text, and close-ups. The 3D file also supports free movement and the lighting, plan, section and measurement tools.
+
 ## Reproduce
 
 From the repository's `tour` folder, with Node.js 24 and the committed site, put both original 5.1 offline downloads into an input directory. This tool checks their size and SHA-256 digest against the releases. It writes the output through a temporary file.
