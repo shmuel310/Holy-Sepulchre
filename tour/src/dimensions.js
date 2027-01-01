@@ -119,6 +119,7 @@ function body(i){
     </table>
     <p class="dm-note">${s.note}</p>
     <div class="dm-citations">${cite(s.ref,s.pages)}${s.ref2?cite(s.ref2,s.pages2):''}</div>
+    ${i===0&&!window.book&&!window.LOCAL&&/^https?:$/.test(location.protocol)?'<div class="dm-study"><a class="dm-supports" href="supports.html" target="_blank" rel="noopener"><span><b>Inspect the Rotunda arcade</b><i>Turn and measure 10 columns and 6 piers</i></span>'+icon('leave')+'</a></div>':''}
     <button class="dm-visit" data-place="${s.stop}">${icon('orbit')} Visit this stop ${icon('arrow')}</button>
    </div>
   </div>`

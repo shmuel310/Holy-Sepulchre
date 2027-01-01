@@ -118,6 +118,21 @@ with production()as url, sync_playwright()as pw:
  q.wait_for_function('()=>!!window.imageFit&&loaded&&v.key==="onion18"')
  assert q.evaluate('names.length===13 && camera.matches.length>0')
  print('Rotunda',q.evaluate('[v.key, camera.matches.length]'),flush=True)
+ assert q.locator('.links .arcade').get_attribute('href')=='supports.html'
+ q.close()
+ assert p.locator('.arcade-study').get_attribute('href')=='supports.html'
+ p.goto(url+'?stills&reduced#dimensions')
+ link=p.locator('.dm-supports')
+ link.wait_for()
+ assert link.get_attribute('href')=='supports.html'
+ with p.expect_popup()as new:link.click()
+ q=new.value;configure(q)
+ q.wait_for_function('()=>!!window.drawIcons && !!active && !busy && v.key==="pair"')
+ assert q.evaluate('active.nt===116096 && !local')
+ q.click('[data-part="c2"]')
+ q.wait_for_function('()=>!!active && !busy && v.key==="c2"')
+ assert q.locator('#visit').get_attribute('href')=='./#twin-shafts'
+ print('Arcade',q.evaluate('[v.key,active.nt]'),flush=True)
  q.close()
  print('errors',errors,flush=True)
  assert not errors

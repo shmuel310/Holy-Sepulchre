@@ -38,6 +38,7 @@ export const vaultPage=()=>`
     <p class="facade-byline">${link('Bahnfrend · 2019 '+icon('leave'),photos[names[0]].href)} &nbsp;·&nbsp; ${link('CC BY-SA 4.0',photos[names[0]].terms)}</p>
     <div class="study-links">
      ${registered()?'<a class="vault-register" href="rotunda.html#view?camera='+shots[0]+'" target="_blank" rel="noopener">'+icon('cloud')+'Compare 13 photographs '+icon('leave')+'</a>':''}
+     ${registered()?'<a class="arcade-study" href="supports.html" target="_blank" rel="noopener">'+icon('ruler')+'Measure the arcade '+icon('leave')+'</a>':''}
      <button data-place="rotunda">${icon('walk')}Visit the Rotunda${icon('next')}</button>
      <button data-image="vault-eye">${icon('photo')}Look at the skylight${icon('next')}</button>
     </div>

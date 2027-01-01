@@ -205,5 +205,212 @@
    1280,
    1917
   ]
+ },
+ "onion19": {
+  "id": "onion19",
+  "title": "Anastasis · onion19",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion19",
+   "eye": [
+    2.074173,
+    1.8059698,
+    9.145383
+   ],
+   "quat": [
+    0.4315456484887293,
+    0.28819889136781335,
+    -0.18863020856284932,
+    0.8337436036950098
+   ],
+   "fov": 55.11839358859137,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.4988290398126465,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 31,
+   "bands": 2
+  },
+  "dimensions": [
+   2198,
+   1466
+  ],
+  "outputHash": "3680f441ad85aee53937d20e6fc8010e0d682a729decc9521fcb97c4b8d5f582",
+  "assets": 37,
+  "bytes": 131347389,
+  "elapsedSeconds": 736.6572243059999,
+  "margin": 6.502055974465293,
+  "maxError": 1.706321698830103e-13,
+  "output": "d5507b8d145e834c3e7d1cced5d13aa795adf74b933b250b47142b87cb13c550",
+  "outputDimensions": [
+   1280,
+   854
+  ]
+ },
+ "edc10": {
+  "id": "edc10",
+  "title": "Anastasis · edc10",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "edc10",
+   "eye": [
+    4.5228715,
+    1.4571528,
+    6.818582
+   ],
+   "quat": [
+    0.2536593185955827,
+    0.30129488572822966,
+    -0.04032537581391246,
+    0.9182876488274817
+   ],
+   "fov": 56.500858288001865,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5005861664712778,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 37,
+   "bands": 2
+  },
+  "dimensions": [
+   2198,
+   1465
+  ],
+  "outputHash": "9811b308bdf163889958f083b48d31ed7c8b352bd2c541cf7b50aec967853557",
+  "assets": 59,
+  "bytes": 134933137,
+  "elapsedSeconds": 676.957954974,
+  "margin": 6.518610033074083,
+  "maxError": 1.703476848010972e-13,
+  "output": "d1df8fe919a98cd9c731594bd91080188b522aade10dfebb821e8552da048756",
+  "outputDimensions": [
+   1280,
+   853
+  ]
+ },
+ "fac31": {
+  "id": "fac31",
+  "title": "Anastasis · fac31",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "fac31",
+   "eye": [
+    7.6897197,
+    1.994031,
+    -0.3280944
+   ],
+   "quat": [
+    0.22685039773195562,
+    0.6575732626420357,
+    -0.22869573245998778,
+    0.6810540090637097
+   ],
+   "fov": 76.76363871756928,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6677099634846114,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 35,
+   "bands": 2
+  },
+  "dimensions": [
+   1467,
+   2198
+  ],
+  "outputHash": "0c3e7a04d7d1d28ba9a048ad947ef722aca3ebe85ee24c51841d46778286e7a6",
+  "assets": 33,
+  "bytes": 122758521,
+  "elapsedSeconds": 782.0790727390001,
+  "margin": 6.214721033201386,
+  "maxError": 2.5569269075885693e-13,
+  "output": "ad106578639afe87f88766d84cca51e4770c586a4be9c614eb6b21b2ba9af8ec",
+  "outputDimensions": [
+   1280,
+   1917
+  ]
  }
 }

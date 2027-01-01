@@ -9,6 +9,8 @@ The [measurement companion](atlas/README.md) overlays retained observations on d
 
 The [Rotunda registration study](atlas/rotunda/README.md) compares the same features in two camera networks using the original image positions. The 513 mm median difference between reconstructed positions falls to about 25 mm on withheld pairs after a diagnostic similarity fit. Shared cameras limit this check. No diagnostic transform has been applied to the model. The direct camera renders use the existing mesh and 21-view lens solution.
 
+The [arcade study](atlas/supports/README.md) extracts 16 supports from the fine web mesh. It measures 205 horizontal sections and compares the shapes of two shafts with the eight dimensions used to reconstruct them. The second reading of Harvey's Plate I leaves the horizontal scale and support centres unchanged. Angles and coordinates in this study refer to drawing axes.
+
 ### Getting started
 
 1. Extract the whole folder and keep CREDITS.html with the GLB. The model is a large binary glTF 2.0 file. Use a current desktop version of Blender with its glTF importer enabled, or another viewer with EXT_texture_webp and KHR_materials_unlit support.
