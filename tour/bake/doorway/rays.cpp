@@ -44,7 +44,7 @@ static RTCScene scene(RTCDevice device,const string& dir){
 }
 static float check(const Ray& r,RTCScene world){
  const bool grid=r.cut<0;
- const float low[3]={grid?-.863f:-1.03f,.112f,-.72f};
+ const float low[3]={grid?-.863f:r.cut>0?-1.91f:-1.03f,r.cut>0?.102f:.112f,-.72f};
  const float high[3]={grid?-.465f:-.463f,r.cut>0?r.cut:2.349f,.80f};
  // Enter from the camera side of the box, so that the front of the
  // chamber and newly exposed section plane have the same clear bounds.
@@ -59,7 +59,9 @@ static float check(const Ray& r,RTCScene world){
  h.ray.org_y=r.p[1]-r.d[1]*before;
  h.ray.org_z=r.p[2]-r.d[2]*before;
  h.ray.dir_x=r.d[0];h.ray.dir_y=r.d[1];h.ray.dir_z=r.d[2];
- h.ray.tnear=0.f;h.ray.tfar=max(0.f,before+after);
+ // A walkable slab is exactly on the floor clip. Allow two
+ // micrometres past the box for the final float32 intersection.
+ h.ray.tnear=0.f;h.ray.tfar=max(0.f,before+after)+.000002f;
  h.ray.mask=0xffffffffu;h.hit.geomID=RTC_INVALID_GEOMETRY_ID;
  rtcIntersect1(world,&h);
  return h.hit.geomID==RTC_INVALID_GEOMETRY_ID?9999.f:1000.f*abs(h.ray.tfar-before);
@@ -80,7 +82,7 @@ int main(int argc,char** argv){
  int fail=0;
  for(int i:{0,1}){
   auto& v=err[i];
-  if(v.size()!=(i?304987:249523))throw runtime_error("Missing witness points");
+  if(v.size()!=(i?304987:249769))throw runtime_error("Missing witness points");
   sort(v.begin(),v.end());
   size_t off=v.end()-upper_bound(v.begin(),v.end(),.1f);
   size_t missing=v.end()-lower_bound(v.begin(),v.end(),9999.f);

@@ -71,7 +71,7 @@ void transform(const Packed *buffer,int count,const float *f,int shadow){
   v.q=q;
   const V p=camera.apply(q-origin);
   if(shadow){
-   v.p=projectLight(camera.apply(q-V{-.04f,1.23f,.045f}));
+   v.p=projectLight(camera.apply(q-(crop?V{-.04f,.77f,-.38f}:V{-.04f,1.23f,.045f})));
    continue;
   }
   v.p={cx+p.x*scale,cy-p.y*scale,p.z};
@@ -100,7 +100,7 @@ inline V sample(const U* data,float x,float y,int w,int h,bool art){
 }
 inline float visible(V local,float n){
  if(!size)return 1;
- V s=projectLight(camera.apply(local-V{-.04f,1.23f,.045f}));
+ V s=projectLight(camera.apply(local-(crop?V{-.04f,.77f,-.38f}:V{-.04f,1.23f,.045f})));
  int ix=floori(s.x),iy=floori(s.y);
  if(ix<1||iy<1||ix>=size-2||iy>=size-2)return 1;
  float bias=.72f+minf(2.8f,.8f/(absf(n)+.13f));
@@ -156,7 +156,7 @@ template<bool project> inline void draw(const Vertex& a,const Vertex& b,const Ve
    float z=a.p.z+B.z*q+C.z*r;
    if(z<=(project?shadows[i]:depth[i]))continue;
    const V local=a.q*t+b.q*q+c.q*r;
-   if(local.x<-.8f||local.x>.72f||local.y<.112f||local.y>2.349f||local.z<-.24f||local.z>.327f)continue;
+   if(local.x<-.8f||local.x>.72f||local.y<(crop?.102f:.112f)||local.y>2.349f||local.z<(crop?-1.12f:-.24f)||local.z>.327f)continue;
    if(crop&&local.y>clip)continue;
    if(project){
     shadows[i]=z;

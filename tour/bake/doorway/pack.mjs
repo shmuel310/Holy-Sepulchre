@@ -6,6 +6,7 @@ import {join,resolve} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 import {detailPacket,workerSource,textures} from '../../src/doorway/packets.mjs'
+import {sectionsOf} from '../../src/doorway/cutaway.mjs'
 import {unpackSupport} from '../../src/doorway/marble.mjs'
 export const dir=fileURLToPath(new URL('./',import.meta.url)),tour=resolve(dir,'../..')
 export const data=join(tour,'dist/data'),published=join(data,'doorway')
@@ -38,21 +39,27 @@ async function detail(){
    format:'iife',minify:true,platform:'browser',target:'es2020'})
  const source=result.outputFiles[0].contents
  const read=name=>readFileSync(join(work,name))
- let info,geometry,support,wasm,summary,worker
+ let info,geometry,support,wasm,summary,worker,sections
  if(check){
-   ;({info,geometry,support,wasm,worker}=detailPacket(readFileSync(target)))
+   ;({info,geometry,support,wasm,worker,sections}=detailPacket(readFileSync(target)))
    summary=json(join(dir,'detail.json')).statistics
    assert.equal(sha(new Uint8Array(await (await workerSource(worker)).arrayBuffer())),sha(source),'Rebuild the worker')
  }else{
    info=JSON.parse(read('detail.json'))
    geometry=read('detail.bin')
    support=read('support.bin')
+   sections=read('sections.bin')
    wasm=read('marble.wasm')
    summary=JSON.parse(read('support.json'))
    worker=gzipSync(source,{level:9})
  }
  const head=JSON.stringify(info)
- const bytes=packet('DOR1',Buffer.from(head),geometry,support,wasm,worker)
+ const bytes=packet('DOR2',Buffer.from(head),geometry,support,wasm,worker,sections)
+ const section=await sectionsOf(sections)
+ const mask=new Uint8Array(1520*1448),proof=createHash('sha256')
+ for(let mm=960;mm<=1310;mm+=5)proof.update(section(mm,mask))
+ const fills=proof.digest('hex')
+ if(!check)assert.equal(fills,read('sections.sha').toString().trim())
  detailPacket(bytes)
  assert.equal(sha(support),summary.sha256)
  assert.deepEqual(info.sources,summary.mesh)
@@ -60,8 +67,8 @@ async function detail(){
  for(const [file,digest] of Object.entries(summary.mesh))assert.equal(hash(file+'.bin'),digest,file)
  for(const [id,digest] of Object.entries(summary.clouds))
    assert.equal(sha(readFileSync(join(tour,'../studies/edicule/inner/lens'+id+'/cloud.npz'))),digest)
- assert.equal(info.groups.reduce((s,g)=>s+g.count,0),175122)
- assert.equal(info.groups.reduce((s,g)=>s+g.faces,0),307269)
+ assert.equal(info.groups.reduce((s,g)=>s+g.count,0),190699)
+ assert.equal(info.groups.reduce((s,g)=>s+g.faces,0),332534)
  const layers=await unpackSupport(support)
  const samples=[0,0,0,0],counts=[0,0,0,0,0],delta=[]
  for(const [i,b]of layers.kind.entries()){
@@ -80,7 +87,7 @@ async function detail(){
    const value=delta[f]+(delta[f+1]-delta[f])*(i-f)
    assert.ok(Math.abs(value-summary.residuals.front[key])<.101)
  }
- const report={version:1,bytes:bytes.length,sha256:sha(bytes),model:sha(geometry),
+ const report={version:2,fills,bytes:bytes.length,sha256:sha(bytes),model:sha(geometry),
    wasm:sha(wasm),javascript:sha(source),images:Object.fromEntries(textures.map(k=>[k,hash(k+'.webp')])),
    layers:Object.fromEntries(Object.entries(layers).map(([name,b])=>[name,sha(b)])),statistics:summary}
  publish(target,bytes,check)

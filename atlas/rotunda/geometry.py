@@ -58,9 +58,10 @@ def pack(depth,edges):
     b,c=unpack(payload)
     assert np.array_equal(b,depth) and np.array_equal(c,edges)
     return payload
-def main(args):
-    camera=load_cameras(here/'cameras.txt')
-    assert len(camera)==13
+def main(args,camera=None):
+    if camera is None:
+        camera=load_cameras(here/'cameras.txt')
+        assert len(camera)==13
     manifest={}
     checks={}
     folder=args.source

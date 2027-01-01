@@ -3,8 +3,8 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 import math,json,sys
-def cameras():
- for line in Path('cameras.txt').read_text().splitlines():
+def cameras(file=Path('cameras.txt')):
+ for line in file.read_text().splitlines():
   name,*values=line.split()
   u=np.array([float(x)for x in values]);w,h=u[:2].astype(int)
   centre=u[2:5]

@@ -18,13 +18,13 @@ function split(bytes,code,count){
  check(p===bytes.length)
  return parts
 }
-export const textures=['marble','bronzed','metal','surface/angelDoor','trumpets']
+export const textures=['marble','bronzed','metal','surface/angelDoor','trumpets','benchStone','grain','benchTrim','eastLip','komnenos']
 export function detailPacket(bytes){
- const [head,geometry,support,wasm,worker]=split(bytes,0x444f5231,5) // DOR1
+ const [head,geometry,support,wasm,worker,sections]=split(bytes,0x444f5232,6) // DOR2
  const info=JSON.parse(new TextDecoder().decode(head))
  check(info.bytes===geometry.length&&info.maps.join('|')===textures.join('|')&&
     wasm[0]===0&&wasm[1]===97&&wasm[2]===115&&wasm[3]===109&&worker[0]===31&&worker[1]===139)
- return {info,geometry,support,wasm,worker}
+ return {info,geometry,support,wasm,worker,sections}
 }
 export function photoPacket(bytes){
  const [photo,surface,light]=split(bytes,0x43414d31,3) // CAM1

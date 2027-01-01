@@ -2,6 +2,7 @@
 // inside this module are in metres north, up and east. Position data in a
 // saved reading or sent to the church is always in the main church frame.
 import {MeshoptDecoder as D} from 'meshoptimizer'
+import {sectionsOf,hatch} from './cutaway.mjs'
 import {chapelDatum,shrineWest} from '../../model/measures.mjs'
 const {max,ceil,round,sin,cos,abs,min}=Math
 const valid=(value,message='Invalid doorway model')=>{if(!value)throw Error(message)}
@@ -67,6 +68,7 @@ export function unproject(x,y,d,view){
 }
 // Shared decoded colours use sRGB as in the door photograph. Preserve the
 // fine photographic maps. Tiled stone maps are adjusted for their mean.
+const rear=new Set(['benchStone','grain','benchTrim','eastLip','komnenos'])
 const averages={marble:[198,178,154],bronzed:[132,84,20],metal:[84,73,62]}
 export async function openTexture(image,key){
  const blob=new Blob([image],{type:'image/webp'})
@@ -78,10 +80,12 @@ export async function openTexture(image,key){
      source=new Image();source.src=url
      await source.decode()
    }
-   const {width:w,height:h}=source
+   const factor=rear.has(key)?.5:1
+   const w=Math.ceil(source.width*factor),h=Math.ceil(source.height*factor)
    valid(w>1&&h>1&&w*h<=6500000,'Incomplete marble image')
-   const canvas=document.createElement('canvas')
-   canvas.width=w;canvas.height=h
+   const canvas=typeof document==='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas')
+   if(canvas.width!==w)canvas.width=w
+   if(canvas.height!==h)canvas.height=h
    const ctx=canvas.getContext('2d',{willReadFrequently:true})
    ctx.drawImage(source,0,0,w,h)
    const data=ctx.getImageData(0,0,w,h).data
@@ -92,11 +96,13 @@ export async function openTexture(image,key){
    if(url)URL.revokeObjectURL(url)
  }
 }
-export async function createMarble({info,geometry,wasm,support,image,decode=openTexture,grid:inputGrid}){
- const [{instance},layer]=await Promise.all([WebAssembly.instantiate(wasm),inputGrid||unpackSupport(support),D.ready])
+export async function createMarble({info,geometry,wasm,support,image,sections,decode=openTexture,grid:inputGrid}){
+ const [{instance},layer,section]=await Promise.all([WebAssembly.instantiate(wasm),inputGrid||unpackSupport(support),sectionsOf(sections),D.ready])
+ const mask=new Uint8Array(1448*1520)
+ let prior
  valid(info.shrineWest===shrineWest&&info.chapelDatum===chapelDatum)
  const {memory,__heap_base,begin,transform,triangles}=instance.exports
- valid(geometry.byteLength===info.bytes&&info.vertices===175122&&info.triangles===307269&&info.groups.length===17)
+ valid(geometry.byteLength===info.bytes&&info.vertices===190699&&info.triangles===332534&&info.groups.length===37)
  const maxPixels=2457600,maxShadow=1900
  let end=__heap_base.value
  const alloc=n=>{const at=end;end+=ceil(n/16)*16;return at}
@@ -106,7 +112,8 @@ export async function createMarble({info,geometry,wasm,support,image,decode=open
  const flags=alloc(mapArea),front=alloc(2*mapArea),observed=alloc(2*mapArea)
  const groups=[]
  const maps=new Map()
- const sources=Object.freeze({marble:1024*1024,bronzed:768*768,metal:768*768,trumpets:1254*565,'surface/angelDoor':2002*3036})
+ const sources=Object.freeze({marble:1024*1024,bronzed:768*768,metal:768*768,trumpets:1254*565,'surface/angelDoor':2002*3036,
+   benchStone:1360*680,grain:384*384,benchTrim:864*780,eastLip:466*71,komnenos:926*931})
  for(const k of info.maps){
    valid(Object.hasOwn(sources,k)&&!maps.has(k))
    maps.set(k,{at:alloc(4*sources[k])})
@@ -152,7 +159,7 @@ export async function createMarble({info,geometry,wasm,support,image,decode=open
      Number.isInteger(shadowSize)&&shadowSize>=0&&shadowSize<=maxShadow&&arrays(center,3)&&
      [az,tilt,angle,incidence,scale,height].every(Number.isFinite),'Invalid relief view')
    const rows=basis(az,tilt)
-   view={...input,rows}
+   view={...input,rows,height}
    const edge=max(.001,1.9/scale)
    vp.set([w/2,h/2,scale,...center,...rows.flat(),cos(angle),sin(angle),incidence,height,edge,edge*3,Number(cut),Number(line)])
    begin(dest,depth,shadow,scratch,w,h,shadowSize,params,mode,flags,front,observed)
@@ -160,7 +167,13 @@ export async function createMarble({info,geometry,wasm,support,image,decode=open
       transform(g.vertices,g.g.count,g.params,pass)
       triangles(g.indices,3*g.g.faces,maps.get(g.g.map).at,g.params,pass)
    }
-   return new Uint8ClampedArray(buffer,dest,w*h*4)
+   const pixels=new Uint8ClampedArray(buffer,dest,w*h*4)
+   if(cut&&input.hatch!==false){
+     const mm=round((height-chapelDatum)*1000)
+     if(prior!==mm){section(mm,mask);prior=mm}
+     hatch(view,pixels,zbuffer,mask)
+   }
+   return pixels
  }
  return {
    draw,grid,bytes:bytes.length,

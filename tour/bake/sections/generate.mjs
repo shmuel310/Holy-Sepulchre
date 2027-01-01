@@ -119,6 +119,21 @@ const chunks=[],cuts=sections.map(({cm,y,lines,shafts})=>{
  return {cm,y:r(y),lines:lines.length,axes:shafts.map(centre),lip,through,middle,
    chapel:chord(lines,1.39,-2,2),tomb:chord(lines,-2,-1.5,1.5)}
 })
+// Optional unrounded lines for the independent doorway cutaway overlay.
+// Keep the two published plans and their compact SEC1 payload unchanged.
+const output=process.argv.indexOf('--doorway')
+if(output>=0){
+ const file=process.argv[output+1]
+ if(!file||!file.endsWith('.raw'))throw Error('Specify a .raw path after --doorway')
+ const bytes=[]
+ for(const {lines}of spans){
+   const filtered=lines.filter(([a,b,c,d])=>Math.max(a,c)>=-1.12&&Math.min(a,c)<=.34&&Math.min(b,d)<=.81&&Math.max(b,d)>=-.73)
+   const n=Buffer.alloc(4)
+   n.writeUInt32LE(filtered.length)
+   bytes.push(n,Buffer.from(Float64Array.from(filtered.flat()).buffer))
+ }
+ fs.writeFileSync(file,Buffer.concat(bytes))
+}
 const header={version:1,precision,triangles,groups,cuts,profile}
 const info=Buffer.from(JSON.stringify(header))
 const size=Buffer.alloc(4)

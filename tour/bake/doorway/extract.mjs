@@ -32,25 +32,28 @@ function add(array){
  bytes+=array.byteLength
  return [offset,bytes]
 }
-const bound=[[-.8,.72],[chapelDatum,2.349],[-.24,.327]]
+// Include the shallow paving joints in the slightly lower tomb floor.
+const bound=[[-.8,.72],[chapelDatum-.01,2.349],[-1.12,.327]]
 for(const e of model.details){
  if(e.packet!=='shrine'||e.area!=='chamber'||model.textures[e.m].clear||e.part!=='furnish')continue
  const low=firstLevel(e,model.body)
  const detail=fineLevel(e,packet,low.packed)
  const {center:c,scale:s}=e
  const remap=new Int32Array(e.count)
- const flags=new Uint8Array(e.count)
+ const flags=new Uint8Array(e.count),outside=new Uint8Array(e.count)
  const data=new Int16Array(detail.packed.buffer)
  for(let i=0;i<e.count;i++){
   const x=-c[2]-s[2]*data[i*8+2],y=c[1]+s[1]*data[i*8+1],z=c[0]+s[0]*data[i*8]+shrineWest
   let f=(x<bound[0][0]?1:0)|(x>bound[0][1]?2:0)|(y<bound[1][0]?4:0)|(y>bound[1][1]?8:0)|
       (z<bound[2][0]?16:0)|(z>bound[2][1]?32:0)
   flags[i]=f
+  outside[i]=Number(z<-.24&&y>1.43)
  }
  const take=[]
  for(let j=0;j<detail.index.length;j+=3){
    const a=detail.index[j],b=detail.index[j+1],d=detail.index[j+2]
    if(flags[a]&flags[b]&flags[d])continue
+   if(outside[a]&outside[b]&outside[d])continue
    take.push(a,b,d)
    remap[a]=remap[b]=remap[d]=1
  }

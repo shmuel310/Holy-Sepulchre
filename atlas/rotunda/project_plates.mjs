@@ -9,7 +9,7 @@ import {parseArgs} from 'node:util'
 import assert from 'node:assert/strict'
 
 const {values:args,positionals:keys}=parseArgs({options:{
- tour:{type:'string',default:'../../tour'},
+ tour:{type:'string',default:'../../tour'},architecture:{type:'boolean',default:false},
  input:{type:'string',default:'rt'},out:{type:'string',default:'assets'},record:{type:'string',default:'rt.json'}
 },allowPositionals:true})
 if(!keys.length)throw Error('Provide at least one camera name')
@@ -26,7 +26,8 @@ const poses=read('rt-cameras.json')
 const lens=read('rt-radial.json')
 const record=fs.existsSync(args.record)?read(args.record):{}
 fs.mkdirSync(args.out,{recursive:true})
-const worker=digest(gunzipSync(fs.readFileSync(path.join(tour,'dist/data/rt/worker.bin'))))
+const workerName=args.architecture?'architecture':'worker'
+const worker=digest(gunzipSync(fs.readFileSync(path.join(tour,'dist/data/rt',workerName+'.bin'))))
 const linear=Float64Array.from({length:256},(_,i)=>i<11?i/(255*12.92):((i/255+.055)/1.055)**2.4)
 function sRGB(n){return Math.round(255*(n<=.0031308?12.92*n:1.055*Math.pow(n,1/2.4)-.055))}
 // Resolve subpixel samples in linear light. Optical centres use pixel edges.
@@ -37,7 +38,8 @@ async function project(key){
  const root=path.join(args.input,key)
  const report=read(path.join(root,'report.json'))
  assert.equal(report.id,key)
- assert.equal(report.mode,'study')
+ assert.equal(report.mode,args.architecture?'4k':'study')
+ if(args.architecture)assert.ok(report.level.architecture&&report.level.reflected)
  assert.equal(report.script,worker)
  assert.deepEqual(report.camera,{...pose[4],id:key,mood:pose[1]})
  assert.equal(report.result.phase,'complete')

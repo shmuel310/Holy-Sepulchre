@@ -5,6 +5,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {published,sha,dir,json} from './pack.mjs'
+import {hatched} from '../../src/doorway/cutaway.mjs'
 import {detailPacket} from '../../src/doorway/packets.mjs'
 import {createMarble,localFromWorld,unproject,worldFromLocal,basis,inspectSurface,pick} from '../../src/doorway/marble.mjs'
 
@@ -19,7 +20,7 @@ const api=await createMarble({...input,image:async()=>null,decode:stub})
 const {grid}=api
 const command=process.argv[2]
 const rays=new Float32Array((304987+8*41000)*8)
-let offset=0,seen=0,measured=0,edges=0,relief=0
+let offset=0,seen=0,measured=0,edges=0,relief=0,fills=0
 function witness(target,direction,cut){
  rays.set([...target,...direction,cut,0],offset)
  offset+=8
@@ -38,8 +39,8 @@ const cases=[
  [4,0,0,false,2.28],[1,-.28,1.04,true,2.1],[1,0,.04,false,.34],[1,.02,0,false,2.7]
 ]
 for(const [i,[mode,az,tilt,cut,angle]]of cases.entries()){
- const view={w:820,h:792,az,tilt,scale:i===7?1264:505,mode,angle,incidence:.571,
-   center:i===7?[-.233,1.519,.187]:i===5?[-.039,.94,.045]:[-.039,1.544,.043],
+ const view={w:820,h:792,az,tilt,scale:i===7?1264:cut?408:505,mode,angle,incidence:.571,
+   center:i===7?[-.233,1.519,.187]:i===5?[-.039,1,-.34]:[-.039,1.544,.043],
    height:1.312,line:i===5||i===6,cut,shadowSize:i%2?1090:0}
  const frame=api.draw(view),depth=api.depth(),[x,y,z]=basis(az,tilt)[2]
  const look=[-z,-y,x]
@@ -49,6 +50,11 @@ for(const [i,[mode,az,tilt,cut,angle]]of cases.entries()){
  assert.equal(depth.length,view.w*view.h)
  for(let y=0;y<view.h;y+=4)for(let x=0;x<view.w;x+=4){
    const hit=api.pick(x,y)
+   if(depth[y*view.w+x]===hatched){
+     assert.ok(cut&&!hit&&frame[4*(y*view.w+x)+3])
+     fills++
+     continue
+   }
    assert.equal(!!hit,!!frame[4*(y*view.w+x)+3])
    if(!hit)continue
    seen++
@@ -68,8 +74,8 @@ for(const [i,[mode,az,tilt,cut,angle]]of cases.entries()){
    }
  }
 }
-assert.ok(seen>220000&&measured>84000&&edges>6000)
-console.log({seen,measured,edges,readbacks:relief,rays:offset/8})
+assert.ok(seen>210000&&measured>84000&&edges>6000&&fills>5000)
+console.log({seen,measured,edges,fills,readbacks:relief,rays:offset/8})
 if(command){
  const groups=json(join(command,'groups.json')),keep=groups.map(([area,part,k,zone])=>
    Number(area==='chamber'&&part==='furnish'&&zone==='shrine'))
