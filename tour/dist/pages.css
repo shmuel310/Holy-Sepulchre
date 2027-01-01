@@ -35,6 +35,10 @@ body:not(.intro) #meta{visibility:hidden}
 .card-nav,.solo-actions{border-top:1px solid #fffefa26;padding-top:9px;margin:0 0 -3px}
 .card-nav button{gap:5px}
 .card-nav button:first-child{margin-left:-5px}
+.card-nav .arrive{display:none;position:relative;justify-content:center;isolation:isolate;min-width:55px;overflow:hidden;border-radius:25px;background:#fbd9981a;color:#ffe2aa;border:1px solid #ffe3ac54;font-weight:550}
+.in-transit .card-nav .arrive{display:inline-flex}
+.card-nav .arrive:after{content:"";position:absolute;inset:0;background:#ffcf7840;z-index:-1;transform-origin:left;animation:arrive-progress var(--journey-duration) linear both}
+@keyframes arrive-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .card-nav button.next{color:#f9dba4;margin-right:-4px}
 .card-nav .ico,.solo-actions .ico{width:16px;height:16px}
 .card .next:focus-visible,.step-pill:focus-visible{outline-offset:1px}
@@ -131,6 +135,9 @@ hr{border:0;border-top:1px solid var(--sep);margin:10px 0}
 .route-note{display:flex;align-items:center;gap:7px;margin-top:13px}
 .route-note .ico{width:17px}
 .startline{display:flex;align-items:center;justify-content:space-between;color:#6b604f;padding:0 0 18px;border-bottom:1px solid var(--sep)}
+.travel-summary .setting,.travel-time{font-size:14px;line-height:1.35}
+.travel-time{color:#685b49;margin:12px 0}
+.travel-summary .setting small{font-variant-numeric:tabular-nums}
 .startline>.pill{height:42px;padding:0 17px}
 .startline .ico{width:17px}
 .itinerary{gap:14px;min-height:77px}

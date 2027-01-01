@@ -37,7 +37,37 @@ blender --background --factory-startup --python-exit-code 1 --python prepare_ble
 
 For a single still, replace the save option with `--render courtyard.png --width 1440 --samples 4`. Rendering requires additional memory. The sky outside the church is a solid world colour in this setup. Use the complementary web tour for the complete treatment of light.
 
-### Render a guided film
+### Additional guided camera tracks
+
+Use **guided-cameras.zip** alongside the original **church-model.zip** for the 16-tour edition. The original archive remains usable on its own. Keep both extracted folders side by side and run commands from **Guided-cameras**. Detailed [checks and build instructions](tour/bake/CONNECTIONS.md) are included with the source.
+
+```sh
+python tour_sequence.py
+blender --background --factory-startup --python-exit-code 1 --python prepare_blender.py -- --file ../Holy-Sepulchre/church.glb --tour terraces --seated --save above-the-chapels.blend
+```
+
+The following timings use the extended paths at 24 fps. The package contains 161 walks and 20 flights. Five of the flights connect ground and rooftop viewpoints. All five have standing and seated variants, as do all walking tracks. Each SRT file matches its tour at either height.
+
+| Tour | ID | Stops | Time | Voice clips | Captions | Cuts |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| The essential tour | `guide` | 13 | 6:07 | 13 | 47 | 0 |
+| Reading the architecture | `architecture` | 16 | 7:18 | 9 | 55 | 2 |
+| Chapels and communities | `chapels` | 8 | 4:48 | 8 | 27 | 0 |
+| The northern chapels | `north` | 12 | 4:08 | 12 | 36 | 0 |
+| Inside the Edicule | `inside` | 12 | 4:14 | 6 | 39 | 0 |
+| Below the church | `below` | 10 | 3:38 | 3 | 32 | 0 |
+| Under St Vartan | `excavations` | 9 | 3:29 | 0 | 27 | 3 |
+| Through the Ethiopian chapels | `passage` | 10 | 4:34 | 0 | 30 | 0 |
+| The bells and the two domes | `sky` | 13 | 6:32 | 1 | 40 | 0 |
+| Three chapels on the parvis | `western` | 18 | 8:55 | 0 | 54 | 0 |
+| The rock of Calvary | `golgotha` | 11 | 4:43 | 3 | 33 | 0 |
+| Around the Rotunda | `witnesses` | 5 | 2:28 | 0 | 15 | 0 |
+| The choir and three chapels | `choir` | 6 | 3:01 | 0 | 18 | 0 |
+| Along the north aisle | `inlays` | 9 | 3:31 | 5 | 27 | 0 |
+| Above the chapels | `terraces` | 9 | 4:28 | 0 | 27 | 0 |
+| The complete visit | `complete` | 33 | 13:47 | 33 | 109 | 0 |
+
+### Render a guided film with the original model archive
 
 The two included scripts use the cameras and recordings from the visit. Run either command in the extracted folder. A guided film in Blender has a camera scene with movement and a second scene with sound, stop headings and captions in the video sequencer. Play it with the Timeline. Render a frame with **F12**. For a movie choose your output folder, select FFmpeg Video with an MPEG-4 container, H.264 video and AAC audio, then use **Render → Render Animation**. Allow for the memory cost of a detailed scene and the time to render thousands of frames. A finished movie is not included.
 
@@ -82,7 +112,7 @@ python bake/transfer.py --area chamber edicule --out bake/export/shrine.glb
 
 The optional relight version uses 783 local lights and one directional source, interpretive intensities and tangent-space normal maps. The consuming application generates tangents. Adjust the world light and exposure to suit the renderer. The optional draft uses the initial movement mesh. The default export includes all surfaces. When selecting an area the adjacent geometry is absent. Expect open boundaries, especially through doorways.
 
-### Camera and evidence files
+### Camera and evidence files in the original model archive
 
 | File | Contents |
 | --- | --- |

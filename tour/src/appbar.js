@@ -79,6 +79,7 @@ export function paintCard(ctrl,guide,{active,tour,saved,minimized,free},settings
     ${guide.markup(s.id)}
     <div class="card-nav">
      <button data-go="back" ${i===0?'disabled':''}>${icon('prev')}Previous</button>
+     <button class="arrive" data-go="arrive" aria-label="Skip movement and arrive at this stop" title="Skip movement">Skip</button>
      <button class="next" data-go="next">${last?'Finish tour':'Next stop'}${icon('next')}</button>
     </div>`
  }else if(!intro&&section.hidden){

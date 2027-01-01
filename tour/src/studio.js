@@ -350,7 +350,22 @@ paths.push(
  ['helena-dome','grotto-stair',7430,[[66.597,1.457],[65.243,1.321],[64.238,1.502],[63.915,2.526],[63.935,5.206],[63.881,8.743],[64.315,9.707],[65.508,10.081],[66.821,10.163]]],
  ['grotto-stair','finding-of-the-cross',5900,[[69.241,10.115],[72.733,10.117],[74.842,10.122],[76.718,10.14],[77.655,10.628]]]
 )
-paths.push(...vartanPaths,...passagePaths,...westernPaths)
+import {approaches,approachesByAir} from './approaches.mjs'
+paths.push(...vartanPaths,...passagePaths,...westernPaths,...approaches,
+ ['catholicon','saint-helena',52500,[],null,[['eastern-stair',38500]]],
+ ['catholicon-dome','saint-helena',59200,[],null,[['catholicon',6700],['eastern-stair',38500]]])
+export function travelTime(stops,journeys=true){
+ let ms=0,extended=false
+ for(let j=1;j<stops.length;j++){
+   const a=stops[j-1],b=stops[j]
+   const match=e=>e[0]===a&&e[1]===b||e[0]===b&&e[1]===a
+   const walk=paths.find(match),edge=walk||flights.find(match)
+   const extra=walk?!!(walk[4]||walk[5]):approachesByAir.includes(edge)
+   extended||=extra
+   ms+=!edge||extra&&!journeys?420:edge[2]
+ }
+ return {ms,extended}
+}
 // Preserve the speed through intermediate key frames of a pan. A
 // weighted harmonic mean gives zero tangent when the pan changes
 // direction. Unwrap short yaw differences before finding the slopes.
@@ -368,9 +383,33 @@ function panValue(nodes,i,axis,t){
  return nodes[i-1][axis]+delta(i)*ease(t)+(nodes[i][0]-nodes[i-1][0])*t*(1-t)*((1-t)*slope(i-1)-t*slope(i))
 }
 export function guidedPath(a,b,v,dest,height){
- if(byId[a]?.type&&byId[b]?.type)return flightPath(a,b,v,dest,pose)
+ if(byId[a]?.type||byId[b]?.type)return flightPath(a,b,v,dest,pose)
  let edge=paths.find(r=>r[0]===a&&r[1]===b||r[0]===b&&r[1]===a)
  if(!edge)return
+ if(edge[5]){
+   // Follow the same measured aisle and staircase without interrupting
+   // the narration sequence. Slow briefly at each change of direction.
+   const reverse=a!==edge[0],ms=edge[2],legs=[]
+   let id=edge[0],start=reverse?dest:v,remaining=ms
+   for(const [next,time] of [...edge[5],[edge[1]]]){
+     const end=time?stopView(next,height):reverse?v:dest
+     legs.push([guidedPath(id,next,start,end,height),time??remaining])
+     remaining-=time??remaining
+     start=end;id=next
+   }
+   return {ms,approach:true,at(t){
+     let at=(reverse?1-t:t)*ms
+     for(const [leg,duration] of legs){
+       if(at<=duration){
+         const u=clamp(at/duration),w=min(u,1-u),r=.13
+         const f=(w<r?w*w/(2*r):w-r/2)/(1-r)
+         return leg.at(u>.5?1-f:f)
+       }
+       at-=duration
+     }
+     return start
+   }}
+ }
  let mid=edge[0]===a?edge[3]:edge[3].slice().reverse()
  let p=[[v.eye.x,v.eye.z],...mid,[dest.eye.x,dest.eye.z]]
  let dist=[0]
@@ -389,31 +428,59 @@ export function guidedPath(a,b,v,dest,height){
  }
  // Sample distance in the stairwell including the rise of the eye.
  // This avoids rushing through the turn as the camera clears the arch.
- const calRoute=edge[1]==='calvary'||edge[1]==='silver-disc'
+ const directed=edge[4],forward=edge[0]===a
+ const descent=!!directed&&edge[1]==='chapel-of-adam'
+ const departure=!!directed&&edge[0]==='tomb'
+ const full=dist.at(-1)
+ const first=forward?v:dest,last=forward?dest:v
+ const keys=directed&&[[0,first.yaw,first.pitch],...directed,[full,last.yaw,last.pitch]]
+ const calRoute=descent||edge[1]==='calvary'||edge[1]==='silver-disc'
  function travelEye(x,z,t){
-    const level=calRoute&&x>23.868&&z<20.096?5.87:lerp(v.eye.y,dest.eye.y,t)
-    return eyeAt(x,z,level,height)
+    const level=descent?((edge[0]===a?t:1-t)<.52||z<12.6?6.319:1.67):
+      calRoute&&x>23.868&&z<20.096?5.87:lerp(v.eye.y,dest.eye.y,t)
+    const h=eyeAt(x,z,level,height)
+    if(departure&&h!==null&&x<.184&&abs(z)<1.32){
+      // Clear the low ivory trim as we leave the burial chamber.
+      return h-.139*ease(clamp((x+1.464)/.612))*ease(clamp((.184-x)/.625))
+    }
+    if(directed&&h!==null&&x>=9.125&&x<10.636&&abs(z)>2.096&&abs(z)<3.536){
+      // Smooth the rise at the threshold of the sanctuary.
+      return height+.032+.207*ease(clamp((x-9.471)/.341))
+    }
+    return h
  }
- const n=440
+ function direction(d){
+   const i=keys.findIndex(k=>k[0]>=d&&k[0]>0)
+   const t=clamp((d-keys[i-1][0])/(keys[i][0]-keys[i-1][0]))
+   return [panValue(keys,i,1,t),panValue(keys,i,2,t)]
+ }
+ const n=directed?880:440
  const travel=[0]
- if(calRoute){
-   let prev=v.eye.y
+ if(calRoute||directed){
+   let prev=directed?travelEye(v.eye.x,v.eye.z,0)??v.eye.y:v.eye.y
+   let yaw=v.yaw,pitch=v.pitch
    for(let i=1;i<=n;i++){
       const t=i/n,[x,z]=along(t)
       let y=travelEye(x,z,t)??prev
-      travel.push(travel.at(-1)+hypot(dist.at(-1)/n,1.587*(y-prev)))
+      let turn=0
+      if(directed){
+        const [a,b]=direction((forward?t:1-t)*full)
+        turn=2.698*hypot(wrap(a-yaw)*cos((b+pitch)/2),b-pitch)
+        yaw=a;pitch=b
+      }
+      travel.push(travel.at(-1)+(directed?hypot(full/n,1.587*(y-prev),turn):hypot(full/n,1.587*(y-prev))))
       prev=y
    }
  }
- let tour={ms:edge[2],at(t){
-  if(calRoute&&t>0&&t<1){
+ let tour={ms:edge[2],approach:!!directed,at(t){
+  if((calRoute||directed)&&t>0&&t<1){
     let u=t*travel[n],a=0,b=n
     while(a+1<b){let m=(a+b)>>1;if(travel[m]<u)a=m;else b=m}
     t=(a+(u-travel[a])/(travel[b]-travel[a]))/n
   }
   const [x,z]=along(t)
   let h=travelEye(x,z,t)
-  if(edge[0]==='edicule'&&x+shrineWest<6.39&&x+shrineWest>3.5){
+  if((edge[0]==='edicule'||departure)&&x+shrineWest<6.39&&x+shrineWest>3.5){
    let hd=0,w=0
    for(let j=-3;j<=3;j++){
     let q=eyeAt(x+j*.068,z,v.eye.y,height)
@@ -423,7 +490,15 @@ export function guidedPath(a,b,v,dest,height){
   }
   let cur=interpolate(v,dest,t,true)
   const turns=westernTurns[edge[1]]
-  if(turns||edge[0]==='cross-in-stone'||edge[0]==='carved-chair'||edge[0]==='chapel-stair'||edge[0]==='monastery-door'){
+  if(directed){
+    const d=(forward?t:1-t)*full
+    const [yaw,pitch]=direction(d)
+    cur.yaw=yaw
+    cur.pitch=pitch
+    const width=min(3.114,full*.32)
+    const wide=ease(clamp(d/width))*ease(clamp((full-d)/width))
+    cur.fov=lerp(cur.fov,max(cur.fov,departure?81:73),wide)
+  }else if(turns||edge[0]==='cross-in-stone'||edge[0]==='carved-chair'||edge[0]==='chapel-stair'||edge[0]==='monastery-door'){
     // Look along both legs of the stair landing and into daylight
     // before looking back at the lintel. Run the same pans in reverse.
     const q=edge[0]===a?t:1-t

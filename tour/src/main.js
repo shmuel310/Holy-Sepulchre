@@ -12,7 +12,7 @@ import {clamp} from './navigation.mjs'
 const $=s=>document.querySelector(s)
 const body=document.body
 const urlFlags=new URLSearchParams(location.search)
-const settings={drum:urlFlags.get('drum')==='1',trace:false,reflected:false,mood:0,adjust:0,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
+const settings={journeys:urlFlags.get('journeys')!=='0',drum:urlFlags.get('drum')==='1',trace:false,reflected:false,mood:0,adjust:0,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
 const context={tour:null,active:null,free:false,minimized:false,saved:null}
 let toastTimer=0,ctrl,panels,guide,returnToGuide=false
 function notify(message,delay=2350){
@@ -210,6 +210,11 @@ function setting(k){
     break
   }
   case 'context':settings.context=!settings.context;ctrl.draw(false,true);break
+  case 'journeys':{
+    settings.journeys=!settings.journeys
+    if(panels.refreshTravel())return
+    break
+  }
   case 'reduced':settings.reduced=!settings.reduced;body.classList.toggle('reduce',settings.reduced);break
   case 'cc':guide.caption();break
   case 'auto':guide.auto();break
@@ -285,6 +290,7 @@ async function downloadDatabase(){
 }
 function handle(key){
  switch(key){
+  case 'arrive':ctrl.finishTravel();break
   case 'arch-study':inspectArch();break
   case 'arch-return':if(context.saved)resume();else visit('rotunda');break
   case 'arch-prev':case 'arch-next':
@@ -408,7 +414,7 @@ function bind(){
   const el=e.target.closest('button')
   if(!el||el.disabled)return
   let {go,place,tour,start:chosen,visit:k,route,quality,toggle,layer,slice,image}=el.dataset
-  if(ctrl.locked&&!panels.isOpen&&!['sound','auto','cc','fullscreen','next','back','home','exterior','interior','rooftop'].includes(go)&&!place)ctrl.finishTravel()
+  if(ctrl.locked&&!panels.isOpen&&!['sound','auto','cc','fullscreen','arrive','next','back','home','exterior','interior','rooftop'].includes(go)&&!place)ctrl.finishTravel()
   if(go)handle(go)
   if(place)choosePlace(place)
   if(tour)panels.viewList(tour)

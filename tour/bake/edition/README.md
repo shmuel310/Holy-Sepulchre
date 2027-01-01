@@ -35,7 +35,7 @@ The test rejects an unrelated HTML, cancels a real file check and rejects a spar
 
 ## Open a smaller download with internet
 
-Open **church-3d.html** in a current browser with internet access. The 14.4 MB file includes the updated interface, both opening images, the courtyard, its recording, the texture atlas and the local rendering tools. The first 3D view downloads a further 24.8 MB for the mesh. Other rooms, high-resolution surfaces, panoramas, reference photographs and recordings load as you explore. The low-power setting keeps the first mesh and requests fewer textures. To compare the bay with matched photographs, open **drum.html** separately and select the same bay number.
+Open **church-3d.html** in a current browser with internet access. The 14.5 MB file includes the updated interface, both opening images, the courtyard, its recording, the texture atlas and the local rendering tools. The first 3D view downloads a further 24.8 MB for the mesh. Other rooms, high-resolution surfaces, panoramas, reference photographs and recordings load as you explore. The low-power setting keeps the first mesh and requests fewer textures. To compare the bay with matched photographs, open **drum.html** separately and select the same bay number.
 
 The file reads from the project's public GitHub Pages site. It checks the size and SHA-256 of model, lighting, audio, panorama and texture downloads before use. Display-only images such as gallery thumbnails load through the browser's image loader. The Pages site must remain reachable and its files must match the export. A broken or incomplete mesh download triggers a retry, then offers a reload. Use the full or compact offline edition above to avoid this dependency.
 

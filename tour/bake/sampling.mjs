@@ -13,17 +13,24 @@ function add(u,id,walk){
  const values=[...u.eye.toArray(),-sin(a)*cos(p),-sin(p),-cos(a)*cos(p),cos(a)*k,0,-sin(a)*k,-sin(a)*sin(p)*k,cos(p)*k,-cos(a)*sin(p)*k]
  out.push([id,z,...values.map(x=>x.toFixed(6))].join(' '))
 }
+const approaches=!!process.env.APPROACHES
 const apart=Number(process.env.INTERVAL||420)
 for(let height of [1.67,1.22]){
- if(!process.env.IN_BETWEEN)for(let s of stops)if(!s.type||height===1.67)add(stopView(s.id,height),s.id+'@'+height,!s.type)
- if(height===1.67)for(const [a,b] of flights){
-   const p=guidedPath(a,b,stopView(a),stopView(b),height)
+ if(!approaches&&!process.env.IN_BETWEEN)for(let s of stops)if(!s.type||height===1.67)add(stopView(s.id,height),s.id+'@'+height,!s.type)
+ for(const [a,b,,,landing] of flights){
+   if(!landing&&height!==1.67)continue
+   const p=guidedPath(a,b,stopView(a,height),stopView(b,height),height)
+   if(approaches&&!p.approach)continue
    const steps=ceil(p.ms/apart)
    const offset=process.env.IN_BETWEEN?.5:1
-   for(let j=offset;j<steps;j++)add(p.at(j/steps),a+'>'+b+'@sky/'+j+'-'+steps,false)
+   for(let j=offset;j<steps;j++){
+     const v=p.at(j/steps)
+     add(v,a+'>'+b+'@sky'+(landing?height:'')+'/'+j+'-'+steps,v.walk??false)
+   }
  }
  for(let [a,b] of paths){
     const p=guidedPath(a,b,stopView(a,height),stopView(b,height),height)
+    if(approaches&&!p?.approach)continue
     if(!p)throw Error('Missing guided path '+a+' '+b)
     const steps=ceil(p.ms/apart)
     if(process.env.IN_BETWEEN){

@@ -59,6 +59,8 @@ The development edition adds an [interactive evidence atlas](http://127.0.0.1:30
 | Above the chapels | 9 | [The northern roofs](http://127.0.0.1:3000/#north-roofs?tour=terraces) |
 | The complete visit | 33 | [The two domes](http://127.0.0.1:3000/#roofscape?tour=complete) |
 
+On the 3D tour, open an itinerary to see its travel time. **Skip** takes you straight to the selected stop and starts the guide. Turn off **Extended routes** for shorter visits or choose **Reduce motion** to jump between stops. Fourteen itineraries now have continuous camera paths. The two exceptions use fades at the gallery and excavations. See [guided movement and Blender cameras](tour/bake/CONNECTIONS.md) for checks and export instructions.
+
 All 134 stops now belong to a route. The five additional tours bring 96 close-ups to the 32 places previously available only as individual stops. Try [the striped cupola](http://127.0.0.1:3000/#cupola?tour=terraces&at=7.5). Press **I** to compare the 2007 photograph with the model. Choose the next detail and open the 2010 photograph to see the difference.
 
 The last route connects the 33 voiced stops. Other routes include silent, timed readings. Press play on a direct link to start audio. The guide uses synthesised English narration. Select a line in the transcript to hear or read it from the timing of that line. Select an image marker for more detail.

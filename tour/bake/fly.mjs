@@ -5,11 +5,14 @@ import {flights,guidedPath,stopView} from '../src/studio.js'
 import {flightRoute} from '../src/flightGuide.mjs'
 import {strict as assert} from 'node:assert'
 import fs from 'node:fs'
-assert.equal(flights.length,flightRoute.length-1)
+// Extra flights connect other routes, including five landings. Test
+// those at both heights in connections.mjs.
+const circuit=flights.slice(0,flightRoute.length-1)
+assert.equal(circuit.length,flightRoute.length-1)
 let frame=[],ranges=[],max=0
 for(const [w,h] of [[1366,862],[390,844],[1024,1024]]){
  globalThis.innerWidth=w;globalThis.innerHeight=h
- for(const [edge,[a,b]] of flights.entries()){
+ for(const [edge,[a,b]] of circuit.entries()){
    assert.equal(flightRoute[edge],a);assert.equal(flightRoute[edge+1],b)
    const start=stopView(a),end=stopView(b),flight=guidedPath(a,b,start,end),back=guidedPath(b,a,end,start)
    let prev=start,dir=prev.focus.clone().sub(prev.eye).normalize(),fastest=0,spin=0,dF=0,walk=0

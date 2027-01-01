@@ -8,6 +8,8 @@ See [README.md](README.md) for local setup and rebuild instructions. The Pages e
 
 ## Development checkpoint after Version 5.1
 
+The [guided route update](tour/bake/CONNECTIONS.md) connects 173 of 178 transitions. Twenty additional walks and eight new flights include five connections between the ground and an aerial view. Check the **Skip** control and **Extended routes** setting with `python tests/approaches.py`. Use `?journeys=0` to start with the longer routes disabled. The compact **guided-cameras.zip** companion works alongside the original **church-model.zip**. The checksum and geometry of the original GLB are unchanged.
+
 To try the revised viewer without first downloading 5.1, open **church-3d.html** with internet access. The [build and browser checks](tour/bake/edition/README.md#open-a-smaller-download-with-internet) use the checked-in assets. The standalone viewer fetches its original model from the published site. Keep a self-contained edition available for visits without a reliable connection.
 
 The local tour and offline updater add five [guided routes](README.md#choose-a-route) to reach every viewpoint. There are 16 routes, 33 recorded stops, 101 timed readings, 413 captions and 397 close-ups. **The complete visit** still follows just the 33 recordings. The 32 new readings add 11 minutes 35 seconds of text. Open a reading to see all three details and the longer historical note. **V** follows the same sequence in a panorama.

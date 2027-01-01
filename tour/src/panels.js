@@ -11,7 +11,7 @@ import {paper,controls} from './paper.js'
 import {albumOrder as gallery,links,indexPage,prepareAlbum} from './photographs.js'
 import {byId,byTour,stops,tours,previewLayout} from './stops.mjs'
 import {button,total,durations,padded,clock,toggle} from './guide.js'
-import {cuts,levelFor,sectionLevel,station} from './studio.js'
+import {cuts,levelFor,sectionLevel,station,travelTime} from './studio.js'
 import {about,credits,sources,reference,link,photos,photoInfo} from './library.js'
 import {activeLevel,plan,preparePlan,maps} from './plan.js'
 import {comparison,prepareStudy} from './survey.js'
@@ -186,6 +186,20 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
     <div class="route-note">${icon('headphones')}English narration with captions. “Read” marks stops with timed text.</div>
    </div>`)
  }
+ function travelSummary(itinerary){
+   if(settings.reduced||document.body.classList.contains('static'))return ''
+   const {ms,extended}=travelTime(itinerary.stops,settings.journeys)
+   const time=clock(Math.round(ms/1000))+' travel · '+clock(Math.round(total(itinerary)+ms/1000))+' total'
+   if(!extended)return '<p class="travel-time">'+time+'</p>'
+   return option('journeys','Extended routes',settings.journeys,time)
+ }
+ function refreshTravel(){
+   const box=modal.querySelector('[data-travel]')
+   if(!box)return false
+   box.innerHTML=travelSummary(byTour[box.dataset.travel])
+   box.querySelector('button')?.focus({preventScroll:true})
+   return true
+ }
  function viewList(key='browse',options={}){
   const {active,tour}=getContext(),itinerary=byTour[key],current=itinerary?.stops||stops.map(s=>s.id)
   const html=current.map((id,i)=>{
@@ -200,6 +214,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    ${itinerary?'':placeSearch()}
    <div class="modal-scroll">
     ${itinerary?`<div class="startline"><span>${itinerary.stops.length} stops · ${itinerary.textOnly?clock(Math.round(total(itinerary)))+' reading':itinerary.readings?'Audio and text':clock(Math.round(total(itinerary)))+' audio'}</span><button class="pill gold" data-start="${itinerary.id}">${icon('play')}${tour===key?'Restart':'Start tour'}</button></div>`:''}
+    ${itinerary?`<div class="travel-summary" data-travel="${key}">${travelSummary(itinerary)}</div>`:''}
     <div class="itinerary-list" ${itinerary?'':'id="all-places"'}>${html}</div>
     ${itinerary?'':'<p class="empty-places" hidden>No matching viewpoints. Try a shorter name or clear the filters.</p>'}
    </div>`)
@@ -518,6 +533,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
     <div class="subtext">Navigation</div>
     ${option('labels','Landmarks',settings.labels,'Show interactive markers in the model.')}
     ${option('details','Guide markers',settings.details,'With landmarks on, point out details as the guide describes them.')}
+    ${option('journeys','Extended routes',settings.journeys,'Follow longer walks and rooftop flights. Select Skip to arrive at any stop.')}
     ${option('reduced','Reduce motion',settings.reduced,'Jump directly between fixed views.')}
     ${option('seated','Seated view',settings.height<1.5,'Lower the camera to about 1.2 m above the floor.')}
     <div class="subtext">Rendering</div>
@@ -553,7 +569,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
  }
  modal.addEventListener('cancel',e=>{e.preventDefault();close()})
  modal.addEventListener('click',e=>{if(e.target===modal)close()})
- return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,showPlan,dimensions,survey,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
+ return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,survey,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
   get active(){return selected},get isOpen(){return modal.open},get level(){return level},get back(){return lastPage},
   get playing(){return playing}}
 }

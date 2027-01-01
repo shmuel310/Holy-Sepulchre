@@ -10,10 +10,11 @@ for(let [a,b] of paths){
   let from=stopView(first,height),to=stopView(last,height)
   const path=guidedPath(first,last,from,to,height)
   let prev=from.eye.clone(),yaw=from.yaw,pitch=from.pitch
-  for(let j=0;j<=500;j++){
-    const view=path.at(j/500),p=view.eye
+  const samples=path.approach?Math.max(500,Math.ceil(path.ms*.08)):500
+  for(let j=0;j<=samples;j++){
+    const view=path.at(j/samples),p=view.eye
     const delta=Math.abs(Math.atan2(Math.sin(yaw-view.yaw),Math.cos(yaw-view.yaw)))
-    if(delta>maxYaw){maxYaw=delta;edge=reverse?500-j:j}
+    if(delta>maxYaw){maxYaw=delta;edge=reverse?samples-j:j}
     maxPitch=Math.max(maxPitch,Math.abs(pitch-view.pitch))
     yaw=view.yaw;pitch=view.pitch
     count++

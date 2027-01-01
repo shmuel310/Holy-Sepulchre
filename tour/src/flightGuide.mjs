@@ -200,18 +200,23 @@ export const flights=[
    [41.981,59.199,38.919,16.601,20.439,6.341,51],
    [36.551,70.688,44.091,14.361,18.714,7.548,54]]]
 ].map(([ms,mid],i)=>[flightRoute[i],flightRoute[i+1],ms,mid])
+import {approachesByAir} from './approaches.mjs'
+flights.push(...approachesByAir)
 // Direction is interpolated on the unit sphere, so looking across
 // the tower never takes the short cut through a pier. Sample travel in
 // metres and radians together to avoid a sudden swing in the belfry.
 export function flightPath(a,b,from,to,pose){
  const item=flights.find(([x,y])=>x===a&&y===b||x===b&&y===a)
  if(!item)return
- const [first,,ms,mid]=item,reverse=first!==a
+ const [first,,ms,mid,landing]=item,reverse=first!==a
  const start=reverse?to:from,finish=reverse?from:to
  // The two end views already have the right portrait framing. Apply
  // the same angular correction to each intervening keyframe.
  const portrait=Math.max(0,Math.min(1,(1.27-innerWidth/innerHeight)/.78))
- const views=[start,...mid.map(p=>pose(p.slice(0,3),p.slice(3,6),Math.min(100,p[6]+portrait*Math.min(35,p[6]*.49)))),finish]
+ const views=[start,...mid.map(p=>{
+   const h=landing?(finish.eye.y-landing)*(p[7]||0):0
+   return pose([p[0],p[1]+h,p[2]],p.slice(3,6),Math.min(100,p[6]+portrait*Math.min(35,p[6]*.49)))
+ }),finish]
  const {max,min,sqrt,hypot}=Math
  const vector=v=>v.focus.clone().sub(v.eye).normalize()
  const travel=(p,q)=>hypot(p.eye.distanceTo(q.eye),6.83*vector(p).angleTo(vector(q)),.038*(p.fov-q.fov))
@@ -235,7 +240,7 @@ export function flightPath(a,b,from,to,pose){
    const v=evaluate(j/scale)
    len.push(len[j-1]+travel(prev,v));prev=v
  }
- return {ms,at(t){
+ return {ms,approach:approachesByAir.includes(item),at(t){
    const target=(reverse?1-t:t)*len[count]
    let low=0,high=count
    while(low+1<high){
@@ -243,6 +248,8 @@ export function flightPath(a,b,from,to,pose){
      if(len[i]<=target)low=i
      else high=i
    }
-   return evaluate((low+(target-len[low])/(len[high]-len[low]))/scale)
+   const view=evaluate((low+(target-len[low])/(len[high]-len[low]))/scale)
+   if(landing)view.walk=view.eye.y<landing+1
+   return view
  }}
 }

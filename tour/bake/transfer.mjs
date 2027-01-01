@@ -1,6 +1,6 @@
 // Export the same cameras and credit register as the interactive visit.
 // Run from tour. No network access is needed. See bake/transfer.py.
-import {mkdirSync,writeFileSync,readFileSync,copyFileSync} from 'node:fs'
+import {mkdirSync,writeFileSync,readFileSync,copyFileSync,existsSync} from 'node:fs'
 import {join} from 'node:path'
 import {staticCredits} from '../src/staticCredits.mjs'
 import {build} from 'esbuild'
@@ -44,13 +44,14 @@ function sampleTrack(a,b,h){
  return {seconds:path.ms/1000,samples}
 }
 const tracks=[...paths,...flights].map(([a,b])=>{
- const flight=flights.some(e=>e[0]===a&&e[1]===b)
- return {from:a,to:b,kind:flight?'aerial':'walk',...sampleTrack(a,b,1.67),...(!flight?{seated:sampleTrack(a,b,1.22)}:{})}
+ const flight=flights.find(e=>e[0]===a&&e[1]===b)
+ return {from:a,to:b,kind:flight?'aerial':'walk',...sampleTrack(a,b,1.67),...(!flight||flight[4]?{seated:sampleTrack(a,b,1.22)}:{})}
 })
+const asset=name=>join(existsSync(join('assets',name))?'assets':'dist/data',name)
 for(const view of poses)if(view.narration){
  const file='voice/'+view.id+'.mp3'
  mkdirSync(join(root,'voice'),{recursive:true})
- copyFileSync('assets/'+file,join(root,file))
+ copyFileSync(asset(file),join(root,file))
  view.audio=file
 }
 json('visits.json',{name:'Church of the Holy Sepulchre',edition:5,metres:true,origin:'Rotunda centre on main pavement',axis:'X along the church towards the sanctuary, Y up, Z towards the entrance court',quaternion:'x y z w, camera faces -Z, local up +Y',fov:'vertical degrees at 16:10',opening:first,views:poses,tours})
@@ -61,8 +62,8 @@ globalThis.window={}
 const {credits,references,register}=await import('data:text/javascript;base64,'+Buffer.from(lib.outputFiles[0].contents).toString('base64'))
 json('references.json',{references,register})
 for(const key of ['photos','licenses','maps','carvings','helena-metrics','helena-fourth','helena-traces','accuracy','drawings'])copyFileSync('src/'+key+'.json',join(root,key+'.json'))
-copyFileSync('assets/quarter.json',join(root,'quarter.json'))
-for(const family of ['sans','display'])copyFileSync('assets/'+family+'.woff2',join(root,family+'.woff2'))
+copyFileSync(asset('quarter.json'),join(root,'quarter.json'))
+for(const family of ['sans','display'])copyFileSync(asset(family+'.woff2'),join(root,family+'.woff2'))
 const content=staticCredits(credits(),{
  database:'<a href="quarter.json">Download the footprint data</a>',
  licenses:'<a href="licenses.json">Read the licence texts</a>'

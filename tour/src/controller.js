@@ -471,7 +471,7 @@ export function createController(settings,hooks){
    if(ruler.active||observer||refine||settings.mood||settings.adjust)force=true
    if(!ruler.active&&!observer&&!state.intro&&!section()&&!state.bay)layout.applyCamera(cam,v,state.id,state.exact&&!locked)
    world.stream.detail(settings.quality)
-   let still=stillKey(),walk=+(walking()||!!state.bay),cpu=world.software&&!!world.portable&&(!world.renderer||settings.quality!=='full')
+   let still=stillKey(),walk=+(v.walk??(walking()||!!state.bay)),cpu=world.software&&!!world.portable&&(!world.renderer||settings.quality!=='full')
    if(!force&&!fast&&rest&&still&&settings.context&&displayStill(still)){
      if(!state.intro)world.prepare({cut:state.cut,walk})
      mark(true);return
@@ -616,7 +616,7 @@ export function createController(settings,hooks){
    $('#stick div').style.transform=''
    $('#stage').classList.remove('dragging')
    curtain.style.opacity=0;locked=false;moving=false;finishTravel=null
-   body.classList.remove('travelling')
+   body.classList.remove('travelling','in-transit')
  }
  function navigate(next,target,options={}){
    ruler.stop(false)
@@ -642,7 +642,8 @@ export function createController(settings,hooks){
    let interrupted=locked
    const from=cloneView(v),prior={...state}
    cancel()
-   const path=options.travel&&!interrupted&&state.id&&next.id&&state.exact&&guidedPath(state.id,next.id,from,target,settings.height)
+   const route=options.travel&&!interrupted&&state.id&&next.id&&state.exact&&guidedPath(state.id,next.id,from,target,settings.height)
+   const path=route?.approach&&!settings.journeys?null:route
    const smooth=options.glide&&prior.mode===next.mode&&!state.intro
    const ms=options.instant||settings.reduced?0:path?path.ms:smooth?510:420
    function apply(){
@@ -651,7 +652,9 @@ export function createController(settings,hooks){
    }
    function complete(){
      locked=false;moving=false;request=0;finishTravel=null
-     body.classList.remove('travelling')
+     const refocus=document.activeElement?.matches('#now [data-go="arrive"]')
+     body.classList.remove('travelling','in-transit')
+     if(refocus)document.querySelector('#now .next')?.focus({preventScroll:true})
      curtain.style.opacity=0
      v=target
      if(!ms||path||smooth)draw(false,true)
@@ -660,6 +663,10 @@ export function createController(settings,hooks){
    }
    if(!ms){apply();complete();return}
    locked=true;marks.hidden=true;body.classList.add('travelling')
+   if(path){
+     body.style.setProperty('--journey-duration',ms+'ms')
+     body.classList.add('in-transit')
+   }
    let began=performance.now(),applied=false
    finishTravel=()=>{
      cancelAnimationFrame(request)
