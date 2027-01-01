@@ -33,8 +33,8 @@ export function inspectStill(modal,update){
    Object.assign(wipe.style,{left:l+'px',top:t+'px',width:r-l+'px',height:b-t+'px'})
    const part=+divider.value
    const edge=l+(r-l)*part/100
-   left.hidden=edge-l<75
-   right.hidden=r-edge<90
+   left.hidden=edge-l<Math.max(75,left.textContent.length*7.6+32)
+   right.hidden=r-edge<Math.max(90,right.textContent.length*7.6+32)
    wipe.style.setProperty('--split',part+'%')
    print.style.setProperty('--split',Math.max(0,Math.min(100,(edge-x)*100/width))+'%')
  }

@@ -97,8 +97,8 @@ def images(data):
     verify(sha(b)==r['assets'][filename],filename+' hash')
     verify(webp(b)==((318,212)if which=='thumb'else(1440,960)),filename+' size')
  print('Verified 27 images, 9 pairs of camera settings, 32 passes per view')
-def paired_workers(data):
- d=here/'results'
+def paired_workers(data,reflected=False):
+ d=(here/'reflected' if reflected else here)/'results'
  report=load(d/'processor-courtyard.json')
  cpu,gpu=[load(d/('matchCourt'+s+'.json'))for s in ('Cpu','Gpu')]
  verify(cpu['mode']=='cpu-match'and gpu['mode']=='preview','Pair must use the two matching presets')
@@ -107,7 +107,19 @@ def paired_workers(data):
  verify(cpu['dimensions']==report['dimensions']==[450,300]and cpu['id']==report['id']=='courtyard','Unexpected reference view')
  verify(cpu['camera']['mood']==2 and cpu['camera']['adjust']==0,'Night reference')
  verify({k:v for k,v in cpu['level'].items()if k!='mode'}==gpu['level'],'Unequal material or selection settings')
- for name,worker,view in [('Cpu','processor.bin',cpu),('Gpu','worker.bin',gpu)]:
+ worker='indirect.bin' if reflected else 'worker.bin'
+ verify(bool(gpu['level'].get('reflected'))==reflected,'Wrong transport mode')
+ if reflected:
+  verify(cpu['portable']==fingerprint(data/'rt/reflected.bin'),'Wrong processor module for second bounce')
+  bands=load(d/'five-bands.json')
+  for key in ('id','mode','script','dimensions','camera','outputHash','assets','bytes'):
+   verify(bands[key]==gpu[key],'Tiled output differs in '+key)
+  verify(bands['level']==dict(gpu['level'],tilePixels=29300),'Unexpected tiled options')
+  verify(gpu['result']['bands']==1 and bands['result']==dict(gpu['result'],bands=5),'Unexpected band count')
+  baseline=load(here/'results'/'matchCourtGpu.json')
+  verify(gpu['camera']==baseline['camera'] and gpu['level']==dict(baseline['level'],reflected=True),'Baseline camera or quality changed')
+  verify(gpu['outputHash']!=baseline['outputHash'],'Second bounce was inactive')
+ for name,worker,view in [('Cpu','processor.bin',cpu),('Gpu',worker,gpu)]:
   png=d/('matchCourt'+name+'.png')
   key=name.lower()
   verify(view['result']['phase']=='complete'and view['result']['faces']==report['triangles']==400000,'Incomplete reference geometry')
@@ -116,7 +128,7 @@ def paired_workers(data):
   verify(fingerprint(png)==view['outputHash']==report[key+'_png'],'Unexpected reference image')
   verify(struct.unpack('>II',png.read_bytes()[16:24])==(450,300),'Unexpected PNG size')
  verify(report['mean_absolute']<.004 and report['percentiles']['99']==0 and report['maximum']==31,'Unexpected difference record')
- print('Matched CPU and WebGPU images, workers, cameras and four-pass settings verified')
+ print('Second bounce and five bands' if reflected else 'Standard light','· CPU and WebGPU images, workers, cameras and four-pass settings verified')
 def exhibit():
  d=here/'results'
  info=load(d/'upstream-courtyard.json')
@@ -152,6 +164,7 @@ def audit(data,base_only=False,output=None):
  rebuild.verify()
  for key,expected in {
    'stone.bin':'b00237c48bb2ec0e87e05c0269aed7827cf3e4eec1e197e430b90982f27d297e',
+   'rt/reflected.bin':'e5f4a82a181612addfcaf738507f999c75f6ff9e3b587da07e3b0318035d8d0e',
    'rt/still.bin':'1e8cd5c95f46321a6349d142b3e8ed4af84b2ab73104bd1e604f8915cc4d6b9a',
    'rt/lamps.bin':'28a28b678bd06e734aba9ef50a3002be2bfc13fc9ee1be5fae8302267090ab6c',
    'motion.wasm':'4e66dfc4224f37680b7459f00e7da5208fe571cfcee2695d409ad818a48e953d'}.items():
@@ -160,6 +173,7 @@ def audit(data,base_only=False,output=None):
    'path.bin':rebuild.manifest['wasm'],'tree.bin':rebuild.manifest['tree'],
    'lighting.bin':'119f3d44cee93865fa61d5c259c1220ab0084ea6489d1abde37935fbf8b0f5b7',
    'processor.bin':'80d7bb87c3c6b885688544df100980a96794b34e08e2b38faeff6f847cf16c22',
+   'indirect.bin':'5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294',
    'worker.bin':'9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711'}.items():
    raw=gzip.decompress((data/'rt'/key).read_bytes())
    verify(sha(raw)==expected,'Rebuild or check '+key)
@@ -170,6 +184,7 @@ def audit(data,base_only=False,output=None):
  registration(data)
  exhibit()
  paired_workers(data)
+ paired_workers(data,True)
  roofs(data,output)
  if not base_only:images(data)
  else:print('Comparison plates explicitly skipped')

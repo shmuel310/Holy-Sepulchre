@@ -1,5 +1,7 @@
 # Ray tracing without WebGPU
 
+With [Second bounce](../reflected/README.md) enabled, the same processor worker loads the optional `reflected.bin` module and records the transport choice in exported PNGs. The compile script now builds both versions. Pass `--reflected-only` to build the new module on its own. The standard module, its hash and the comparisons below remain unchanged.
+
 In **Light study**, choose **CPU preview** and press **Render with ThreeRT**. It works at the current viewpoint, including the roofs and the two section directions. Stop to keep the latest completed image. Choose **Compare**, **Inspect** or **Save PNG**. The caption shows the number of finished passes. A saved PNG includes this count, the camera, exposure, the name of the renderer and project credits. These images are interpretations of the reconstructed building.
 
 This option is manual. It can draw power, use several hundred MiB of extra memory, and take minutes. Close other large pages before trying a detailed still. The light study never starts CPU ray tracing simply because a visitor stopped walking. Start with the smallest preview. The first job can request the 24 MiB base model, lighting and several material images. The single-file browser edition already contains those inputs. There is no remote rendering service.

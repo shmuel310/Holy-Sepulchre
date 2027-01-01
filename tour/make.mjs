@@ -67,6 +67,8 @@ if(!process.env.SKIP_TRACE){
  publish('worker.bin',gzipSync(result.outputFiles[0].contents,{level:9}))
  const cpu=await build({entryPoints:['src/ray/processor.js'],bundle:true,write:false,format:'iife',minify:true,platform:'browser',target:'es2022',loader:{'.wgsl':'text'},alias:{three:'three-rt'},define:{'import.meta.url':'self.location.href'}})
  publish('processor.bin',gzipSync(cpu.outputFiles[0].contents,{level:9}))
+ const {publishReflection}=await import('./rt/reflected/build.mjs')
+ await publishReflection(out)
  publish('notices.json',JSON.stringify({project:'ThreeRT',text:fs.readFileSync('rt/THIRD-PARTY-RT.txt','utf8')}))
 }
 

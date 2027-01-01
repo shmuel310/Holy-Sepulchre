@@ -1,0 +1,110 @@
+{
+  "passes": 10,
+  "dimensions": [
+    450,
+    300
+  ],
+  "mode": "cpu-match",
+  "units": "8-bit RGB levels. Means use all channels. Other statistics use the largest absolute channel change per pixel.",
+  "rows": [
+    {
+      "id": "roofscape",
+      "triangles": 400000,
+      "meanDelta": -0.35068,
+      "meanAbsolute": 0.35474,
+      "pixelsOver4": 1650,
+      "p99": 5,
+      "maxChannel": 21,
+      "standard": "05403b9a6cde5be514a381bcf575e51056064e9fd9b6367c07a4a6caeaddc985",
+      "reflected": "29d624d6fd51968a816b65985f7d6d3e32b8c2a3628c467f5bc9d9fe0364873d"
+    },
+    {
+      "id": "tomb",
+      "triangles": 400000,
+      "meanDelta": -4.28464,
+      "meanAbsolute": 4.28686,
+      "pixelsOver4": 64497,
+      "p99": 17,
+      "maxChannel": 29,
+      "standard": "60fb6200e938111f299ebc302cb2a9a0ebb983c89aa126acb45c2a8fbbb44455",
+      "reflected": "ac064aa1d0a1b954c8c9c3779003039b1f62efe1cdb93f9217cea6d3c2e54f72"
+    },
+    {
+      "id": "courtyard",
+      "triangles": 400000,
+      "meanDelta": -1.11225,
+      "meanAbsolute": 1.11231,
+      "pixelsOver4": 10674,
+      "p99": 10,
+      "maxChannel": 27,
+      "standard": "2ed75ea8dd0610860fa3f501a7c5c3d251889640a6fbe7c197950999cc3d3bf4",
+      "reflected": "27980f8fcd435c8f41a7b45d3719ce251db3efb9da4f4c68b0f34f923bea3176"
+    },
+    {
+      "id": "saint-helena",
+      "triangles": 399999,
+      "meanDelta": -2.15795,
+      "meanAbsolute": 2.1596,
+      "pixelsOver4": 24249,
+      "p99": 13,
+      "maxChannel": 38,
+      "standard": "c4a2238341c4864e8b027bf86b832d746dbf0348a00cf5bf7a4e3349a35c17de",
+      "reflected": "c96d4b320296462b45a53e4927c85f4160d6d7e9b38bbf0f8ef40e43c172c02a"
+    },
+    {
+      "id": "rotunda",
+      "triangles": 400000,
+      "meanDelta": -1.57995,
+      "meanAbsolute": 1.58012,
+      "pixelsOver4": 12209,
+      "p99": 11,
+      "maxChannel": 28,
+      "standard": "3584c4c67cf7199f1bd7dfa054b4ab65d64fc86952421744753e0ecaf481227b",
+      "reflected": "3d86c46e1fb7e59a85ce658bf3e281d961ba4d79e3ec94e9a8feb6a80e3d7857"
+    },
+    {
+      "id": "saint-james",
+      "triangles": 400000,
+      "meanDelta": -2.04698,
+      "meanAbsolute": 2.04714,
+      "pixelsOver4": 22127,
+      "p99": 14,
+      "maxChannel": 31,
+      "standard": "26fc42b0398174bdc4ddda34d1ac77605fa0573f49f71d6837fd1b68acfa1be7",
+      "reflected": "749a52f3fcafd92239f648dc37355c13c7a79e401af6d1ba1972e0edd8953b95"
+    },
+    {
+      "id": "edicule",
+      "triangles": 400000,
+      "meanDelta": -0.73272,
+      "meanAbsolute": 0.74222,
+      "pixelsOver4": 4629,
+      "p99": 7,
+      "maxChannel": 18,
+      "standard": "daa5132691f69f4e507f446f6a1cd8c0420a96303cfd5735cf7a621fd6ea11f0",
+      "reflected": "baa0ff0bc013134beda1252c6b239eaab967aa6f87079fe71f2be279f62aed4c"
+    },
+    {
+      "id": "cutaway-lengthwise",
+      "triangles": 399211,
+      "meanDelta": -0.58793,
+      "meanAbsolute": 0.58874,
+      "pixelsOver4": 7056,
+      "p99": 10,
+      "maxChannel": 35,
+      "standard": "408940a79e6765e6aa079b2d405ecdf01a7c8227e4a813fc6b16c9bfb53e25ba",
+      "reflected": "9f37c1438c24d59d9ebc19442d51180b0b05885ec5eec43492b310aa0d5d432b"
+    },
+    {
+      "id": "intro",
+      "triangles": 400000,
+      "meanDelta": -0.26002,
+      "meanAbsolute": 0.26256,
+      "pixelsOver4": 806,
+      "p99": 4,
+      "maxChannel": 20,
+      "standard": "9519104dacadadfcc3be67de04c1a5e7e8ba0822c1bb7b6e0babd53aa9c6d14e",
+      "reflected": "51d9c867bc9c29904676f38381fc62300ab3450b4d93dbdda236f9e18bf3e942"
+    }
+  ]
+}

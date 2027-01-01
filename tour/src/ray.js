@@ -120,8 +120,12 @@ export async function develop(spec,{level},signal,hooks,cache=resourcePool()){
  const controller=new AbortController()
  const halt=()=>controller.abort()
  signal.addEventListener('abort',halt,{once:true})
+ // The optional extra bounce uses the same camera, samples and hierarchy.
+ // Keep both reference workers intact for comparison and archived views.
+ const cpu=level.mode==='cpu',reflected=level.reflected===true&&level.mode!=='full'
+ const workerName=cpu?'processor':reflected?'indirect':'worker'
  let packet
- try{packet=await cache.read(level.mode==='cpu'?'data/rt/processor.bin':'data/rt/worker.bin',controller.signal)}
+ try{packet=await cache.read('data/rt/'+workerName+'.bin',controller.signal)}
  catch(e){signal.removeEventListener('abort',halt);if(signal.aborted)return;throw e}
  if(signal.aborted){signal.removeEventListener('abort',halt);return}
  const url=URL.createObjectURL(new Blob([packet],{type:'text/javascript'}))
@@ -144,7 +148,8 @@ export async function develop(spec,{level},signal,hooks,cache=resourcePool()){
         if(m.phase==='asset'){
           if(!assetPath.test(m.name))return fail('Unknown scene resource.')
           try{
-            const copy=await cache.read(m.name,controller.signal)
+            const name=reflected&&cpu&&m.name==='data/rt/still.bin'?'data/rt/reflected.bin':m.name
+            const copy=await cache.read(name,controller.signal)
             if(signal.aborted||!worker)return
             worker.postMessage({phase:'asset',i:m.i,buffer:copy},[copy.buffer])
           }catch{worker?.postMessage({phase:'asset',i:m.i})}

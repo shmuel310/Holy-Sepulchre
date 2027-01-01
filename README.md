@@ -72,6 +72,8 @@ Try the [entrance by lamplight](http://127.0.0.1:3000/#courtyard?light=lamps), [
 
 **Render with ThreeRT** traces rays through the current view. Start with **CPU preview** for a single image on a device without WebGPU. The processor uses extra battery power and memory. On a compatible WebGPU desktop try **Quick preview**. **Refine the tour when I stop** runs the compact renderer only when you pause at a view. The largest optional still uses a 3,840-pixel long side and up to 64 passes. The 4K still and automatic refinement require hardware WebGPU and a compatible browser on HTTPS or localhost. Rendering times and memory use vary widely. See the [graphics guide](tour/rt/README.md) for limits, software versions and reproduction steps.
 
+In the development build, [Second bounce](tour/rt/reflected/README.md) adds a further reflected or diffuse path and close shadows. Finish a Standard preview, select Second bounce and render again to compare the same lens. The option works in the interior, aerial views, exterior and sections. The default light is unchanged.
+
 Open [nine finished comparisons](http://127.0.0.1:3000/#threert) on a device without WebGPU. Inspect the silver in [the burial chamber](http://127.0.0.1:3000/#threert-tomb) and the light at the top of [the Rotunda](http://127.0.0.1:3000/#threert-rotunda). Use **Copy link** to share the position of the divider and the magnified detail, as in this [close view of the domes](http://127.0.0.1:3000/#threert-roofscape?split=24&zoom=1.63&x=0.54908&y=0.57975). [The parvis at night](http://127.0.0.1:3000/#parvis-night) compares the model with a photograph and shows how individual points were aligned. The lighting is interpretive.
 
 ## What is in the archive

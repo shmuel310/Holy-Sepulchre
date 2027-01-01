@@ -56,7 +56,7 @@ export function idleFrames(settings,hooks){
  }
  function queue(spec){
    if(!available()||spec.aspect<.28||spec.aspect>3.56){reset();return}
-   const key=JSON.stringify(spec)
+   const key=JSON.stringify([spec,!!settings.reflected])
    if(key===frameId)return
    reset()
    frameId=key
@@ -70,7 +70,7 @@ export function idleFrames(settings,hooks){
    let count=0
    indicators('waiting','ThreeRT · Preparing the view')
    try{
-     await develop(spec,{level},job.signal,{
+     await develop(spec,{level:{...level,reflected:!!settings.reflected}},job.signal,{
        report(text,value){
          if(!valid())return
          const label=value===undefined?'Preparing the view':Math.floor(100*value)+'%'

@@ -421,6 +421,9 @@ static V sheet(const Surface& s,V sum,V ray,float nv){
  V white=V(.967f,.986f,1)*glint*s.sun*(P.mood>1.5f?0:P.mood>.5f?.62f:1);
  return sum*(.742f+.133f*up)+broad*(.353f+.216f*fres)+white;
 }
+#ifdef REFLECTED_LIGHT
+#include "../reflected/transport.h"
+#endif
 static V indirectPath(const Surface& s,const Hit& h,V view,V origin,float edge,float nv,U seed,bool polished,V sum,V base){
  Pair br=sobol(seed^0x2641039bu),seq=sobol(seed^0x59cbebbcu);
  V f0=mix(V(.033f),min(s.base,.97f),s.metal);
@@ -453,6 +456,13 @@ static V indirectPath(const Surface& s,const Hit& h,V view,V origin,float edge,f
      Surface z=describe(h2,o,bounce);
      V sun=P.solar*z.sun*max(dot(z.n,P.sun),0);
      incoming=z.base*(z.light*.472f+sun+z.glow)+z.spark;
+#ifdef REFLECTED_LIGHT
+     if(!glossy&&!z.glass&&!s.field&&!(z.flags&64u)){
+       V ambient=s.light*mix(.698f,.465f,P.walk)*V(.957f,.969f,1.04f)*s.base*(.833f-.31f*s.metal)*(1-.83f*smooth(.38f,.785f,s.metal));
+       sum=max(sum-ambient*contact(h2.t,chance,ambient),0);
+     }
+     incoming=secondary(z,h2,bounce,incoming,seed);
+#endif
    }else{
      incoming=sky(bounce);
      if(P.walk>.2f){

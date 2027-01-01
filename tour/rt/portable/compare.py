@@ -49,10 +49,13 @@ if __name__=='__main__':
     parser.add_argument('cpu',type=Path,nargs='?')
     parser.add_argument('gpu',type=Path,nargs='?')
     parser.add_argument('--reference',action='store_true',help='Recompute the saved courtyard result')
+    parser.add_argument('--reflected',action='store_true',help='Compare the second bounce references')
     args=parser.parse_args()
+    if args.reflected and not args.reference:parser.error('Use --reflected with --reference')
     if args.reference:
         if args.cpu or args.gpu:parser.error('Use --reference by itself')
-        ref=Path(__file__).resolve().parents[1]/'results'
+        ref=Path(__file__).resolve().parents[1]
+        ref=(ref/'reflected'if args.reflected else ref)/'results'
         result=compare(ref/'matchCourtCpu.json',ref/'matchCourtGpu.json')
         expected=json.loads((ref/'processor-courtyard.json').read_text())
         for k,v in result.items():

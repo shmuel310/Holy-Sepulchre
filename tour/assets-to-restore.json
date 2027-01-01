@@ -1015,6 +1015,7 @@
  "rt/lamps.bin",
  "rt/lighting.bin",
  "rt/path.bin",
+ "rt/reflected.bin",
  "rt/still.bin",
  "rt/tree.bin",
  "rt/views/courtyard-rt.webp",

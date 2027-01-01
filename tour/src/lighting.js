@@ -15,6 +15,7 @@ export function studyPage(settings){
     <div class="light-viewport" role="group" aria-label="Inspect image with plus, minus, zero and arrow keys">
      <div class="light-print">
       <canvas class="light-reference" role="img" aria-label="Model with the selected lighting"></canvas>
+      <canvas class="light-first" hidden role="img" aria-label="Previous ThreeRT rendering"></canvas>
       <canvas class="light-traced" hidden role="img" aria-label="ThreeRT rendering of the same view"></canvas>
      </div>
      <div class="paper-tools" role="group" aria-label="Magnification" hidden>
@@ -62,6 +63,18 @@ export function studyPage(settings){
       <button class="trace-clear" hidden>Tour view</button>
       <button class="light-save" disabled>${icon('save')} Save PNG</button>
     </div>
+    <div class="ray-path" hidden>
+      <div role="group" aria-label="ThreeRT light paths">
+       <button data-bounce="0" aria-pressed="true">Standard</button>
+       <button data-bounce="1" aria-pressed="false">Second bounce</button>
+      </div>
+      <small id="bounce-meaning">One reflected or diffuse segment per camera ray.</small>
+    </div>
+    <div class="ray-paired" hidden>
+      <span>Compare with</span>
+      <button class="pair-tour" aria-pressed="true">3D tour</button>
+      <button class="pair-render" aria-pressed="false">Previous render</button>
+    </div>
     <p class="print-note" id="light-print-advice" hidden>4K still uses up to 3,840 pixels on the long side and 64 passes. It can take a long time. After the first pass, the preview stays in place while ThreeRT refines sections of the image. The complete image replaces it when all sections finish.</p>
     <p id="light-advice" hidden>Full ThreeRT uses its own path tracer and a smaller portion of the model. Expect different colours, shadows and fine detail. This experimental mode can use several GB of memory and take many minutes. Stop if your device becomes slow. Automatic refinement always uses the compact renderer.</p>
     <progress class="light-progress" hidden aria-label="Ray tracing progress"></progress>
@@ -76,6 +89,7 @@ export function studyPage(settings){
       <p>The model uses three lighting studies. Low sun casts longer shadows from the west. Lamplight reduces the daylight entering through the roofs and gives more weight to light from the lamps. Exposure controls the brightness of the whole image. At the entrance, four virtual lights approximate the pattern on the walls in a 2006 photograph by Hynek Moravec. <button data-go="parvis-night">Compare the parvis at night</button>. The lighting and positions are estimates. They do not predict conditions on a particular date.</p>
       <p>Choose <b>CPU preview</b> to ray-trace a still with your device’s processor. A CPU still takes longer. Stop at any pass to keep the latest image. On a phone, allow extra time and watch battery use. The regular 3D tour and the nine comparisons work without running a render.</p>
       <p>The CPU and WebGPU stills use a compact version of Meshy’s ThreeRT. The two previews use smaller images and fewer passes. Each worker traces rays from your camera through selected parts of the church. Direct shadows and a reflected or scattered ray add to light calculated in advance on the full model. The image gets clearer over several passes. Fine details and colours can differ from the tour. Choose Compare to move the divider. Changing the lighting or closing this panel ends the render. Choose Save PNG to keep the last image.</p>
+      <p><b>Second bounce</b> follows more light through the scene and checks for close shadows in the stonework. It takes more time. Use the same camera and quality to render both settings, then compare them with the divider. The viewer keeps a previous still up to 2.5 million pixels. The choice also applies to automatic refinement and stays in this tab. Full ThreeRT uses its own path tracer.</p>
       <p>Saved images include the camera position and project credits. See <button data-go="credits">credits and licences</button> before sharing. The city model includes © OpenStreetMap contributors.</p>
     </details>
    </div>
@@ -90,12 +104,16 @@ export function lightStudy(modal,ctrl,settings){
  const save=$('.light-save'),trace=$('.trace-go'),progress=$('.light-progress')
  const framing=$('.light-resized')
  const auto=$('.light-auto'),quality=$('#light-quality'),advice=$('#light-advice')
+ const paths=$('.ray-path'),pathHelp=$('#bounce-meaning'),pairControls=$('.ray-paired'),first=$('.light-first')
+ const selectPrevious=$('.pair-render'),selectTour=$('.pair-tour')
+ const [leftLabel,rightLabel]=fader.querySelectorAll('b')
+ const pathName=extra=>extra?'Second bounce':'Standard'
  const preset=()=>ready?.presets?.find(p=>p.key===quality.value)
  const caution=()=>quality.value==='full'
  const printNote=$('.print-note')
  const printing=()=>quality.value==='print'
  const ev=$('#light-ev'),output=$('.light-exposure output')
- const state={running:false,alive:true,present:false,split:false,busy:false,reframe:false}
+ const state={running:false,alive:true,present:false,split:false,busy:false,reframe:false,previous:false,comparePasses:false}
  let current,key,request=0,job,ready,resize,timer=0,waitJob=0
  const message=s=>{info.textContent=s}
  function fallback(){
@@ -114,6 +132,13 @@ export function lightStudy(modal,ctrl,settings){
  function status(){
    const canvas=state.present?photo:base
    size.textContent=current?canvas.width+' × '+canvas.height+(state.present?' · '+state.samples+(state.samples===1?' pass':' passes'):''):''
+   paths.hidden=!ready?.ok||caution()
+   for(const b of paths.querySelectorAll('[data-bounce]')){
+     b.setAttribute('aria-pressed',String(Boolean(+b.dataset.bounce)===!!settings.reflected))
+     b.disabled=!current||state.busy||state.running
+   }
+   pathHelp.textContent=(state.present&&state.extra!==!!settings.reflected?'Next render · ':'')+
+     (settings.reflected?'More reflected light paths and close shadows. Takes longer.':'One reflected or diffuse segment per camera ray.')
    quality.parentElement.hidden=!ready?.ok
    quality.disabled=!current||!ready?.ok||state.busy||state.running
    advice.hidden=!caution()
@@ -133,16 +158,52 @@ export function lightStudy(modal,ctrl,settings){
    auto.setAttribute('aria-checked',String(!!settings.trace))
    save.disabled=!current||state.busy
    photo.hidden=!state.present
-   base.hidden=state.present&&!state.split
+   const pair=state.present&&state.previous,ab=pair&&state.comparePasses
+   const left=ab?pathName(!state.extra):'Tour'
+   const right=pair?pathName(state.extra):state.extra?'Second bounce':'ThreeRT'
+   if(state.present&&state.extra!==undefined)size.textContent+=' · '+pathName(state.extra)
+   pairControls.hidden=!pair
+   selectPrevious.textContent=pair?pathName(!state.extra):'Previous render'
+   selectTour.setAttribute('aria-pressed',String(!ab))
+   selectPrevious.setAttribute('aria-pressed',String(ab))
+   base.hidden=state.present&&(!state.split||ab)
+   first.hidden=!state.split||!ab
    fader.hidden=!state.split
+   leftLabel.textContent=left;rightLabel.textContent=right
    print.classList.toggle('split',state.split)
-   divider.setAttribute('aria-valuetext',divider.value+'% tour image, '+(100-+divider.value)+'% ThreeRT image')
+   divider.setAttribute('aria-label','Compare '+left+' and '+right)
+   divider.setAttribute('aria-valuetext',divider.value+'% '+left+', '+(100-+divider.value)+'% '+right)
    if(current)inspection.refresh(state.present,state.split,state.running,state.samples)
    const used=settings.mood||settings.adjust
    document.querySelector('#tools [data-go="lighting"]')?.classList.toggle('light-set',!!used)
    for(const b of body.querySelectorAll('[data-hour]'))b.setAttribute('aria-pressed',String(+b.dataset.hour===settings.mood))
  }
- function stop(reset=true){
+ function forget(){
+   state.rollback=null
+   state.previous=false;state.comparePasses=false
+   first.width=first.height=1
+ }
+ function remember(selected){
+   if(!state.present||state.choice!==selected.key||state.extra===undefined||state.samples!==selected.level.count||
+      state.extra===!!settings.reflected||photo.width*photo.height>2500000)return false
+   try{
+     first.width=photo.width;first.height=photo.height
+     first.getContext('2d',{alpha:false}).drawImage(photo,0,0)
+     first.setAttribute('aria-label',pathName(state.extra)+' rendering of this view')
+     const {renderer,samples,extra,choice}=state
+     return {renderer,samples,extra,choice}
+   }catch{return false}
+ }
+ function recover(){
+   if(!state.rollback||state.present)return
+   // No new pass arrived. Restore the completed still, including the
+   // sampling and transport metadata that will be written to a PNG.
+   photo.width=first.width;photo.height=first.height
+   photo.getContext('2d',{alpha:false}).drawImage(first,0,0)
+   Object.assign(state,state.rollback,{present:true})
+   forget()
+ }
+ function stop(reset=true,retain=false){
    job?.abort()
    job=null
    state.running=false
@@ -150,10 +211,12 @@ export function lightStudy(modal,ctrl,settings){
      state.reframe=false
      state.present=state.split=false
      state.samples=0
-     state.renderer=undefined
+     state.renderer=state.choice=state.extra=undefined
+     if(!retain)forget()
+     else{state.previous=true;state.comparePasses=true;state.rollback=retain}
      photo.width=photo.height=1
      divider.value='50'
-   }
+   }else recover()
    status()
  }
  function fit(){
@@ -257,17 +320,18 @@ export function lightStudy(modal,ctrl,settings){
    }
    if(!current||state.busy||!ready?.ok||!preset())return
    const held=state.reframe
-   stop()
-   state.reframe=held
    const selected=preset()
    const full=selected.key==='full',cpu=selected.level.mode==='cpu'
+   const extra=!full&&!!settings.reflected
+   stop(true,!full&&remember(selected))
+   state.reframe=held
    const control=job=new AbortController()
    state.running=true
    progress.removeAttribute('value')
    status()
    message('Preparing ThreeRT…')
    try{
-     await develop(current,selected,control.signal,{
+     await develop(current,{level:{...selected.level,reflected:extra}},control.signal,{
       report(text,value){
        if(control.signal.aborted)return
        message(text)
@@ -280,7 +344,12 @@ export function lightStudy(modal,ctrl,settings){
          const ctx=photo.getContext('2d',{alpha:false})
          if(bitmap instanceof ImageData)ctx.putImageData(bitmap,0,0)
          else ctx.drawImage(bitmap,0,0)
+         state.rollback=null
+         if(state.previous&&(first.width!==bitmap.width||first.height!==bitmap.height))forget()
+         if(!state.present&&state.previous)state.split=true
          state.present=true
+         state.choice=selected.key
+         state.extra=full?undefined:extra
          state.samples=passes
          state.renderer=full?'ThreeRT full':cpu?'ThreeRT compact · CPU':'ThreeRT compact'
          status()
@@ -290,6 +359,7 @@ export function lightStudy(modal,ctrl,settings){
      })
    }catch(e){
      if(!control.signal.aborted){
+       recover()
        message((e.publicMessage||'ThreeRT could not complete this view.')+(state.present?' You can save the last pass.':' The regular 3D view is still available.'))
        if(full||printing()){
          quality.value='detail'
@@ -305,6 +375,7 @@ export function lightStudy(modal,ctrl,settings){
    }finally{
      if(job===control){
        job=null
+       recover()
        state.running=false
        if(!state.present&&state.reframe){
          state.reframe=false
@@ -318,7 +389,8 @@ export function lightStudy(modal,ctrl,settings){
    if(!current||state.busy)return
    try{
      const name=label()
-     const frame={...current,renderer:state.present?state.renderer:'Tour',samples:state.present?state.samples:undefined}
+     const frame={...current,renderer:state.present?state.renderer:'Tour',samples:state.present?state.samples:undefined,
+       transport:state.present&&state.extra!==undefined?{name:pathName(state.extra),maxBounces:state.extra?2:1,contact:state.extra}:undefined}
      await saveView(state.present?photo:base,frame,name,state.present)
      if(state.alive&&!state.running)message(name+' image saved with camera information and credits.')
    }catch{if(state.alive)message('This browser could not save the image. You can still take a screenshot.')}
@@ -337,6 +409,20 @@ export function lightStudy(modal,ctrl,settings){
  body.addEventListener('click',e=>{
    const b=e.target.closest('button')
    if(!b||b.disabled)return
+   if(b.dataset.bounce!==undefined){
+     settings.reflected=!!+b.dataset.bounce
+     status()
+     const canCompare=state.present&&state.extra!==undefined&&state.extra!==settings.reflected&&
+       state.choice===preset()?.key&&state.samples===preset().level.count&&photo.width*photo.height<=2500000
+     message(pathName(settings.reflected)+' selected. '+(canCompare?'Render again at this quality to compare.':
+       state.present?'Choose Render again to replace the current still.':'Choose Render with ThreeRT to start.'))
+   }
+   if(b===selectTour||b===selectPrevious){
+     state.comparePasses=b===selectPrevious
+     state.split=true
+     status()
+     divider.focus({preventScroll:true})
+   }
    if(b.dataset.hour!==undefined)change(+b.dataset.hour)
    if(b.classList.contains('light-reset'))change(0,0)
    if(b===compare){state.split=!state.split;status();if(state.split)divider.focus({preventScroll:true})}

@@ -12,7 +12,7 @@ import {clamp} from './navigation.mjs'
 const $=s=>document.querySelector(s)
 const body=document.body
 const urlFlags=new URLSearchParams(location.search)
-const settings={trace:false,mood:0,adjust:0,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
+const settings={trace:false,reflected:false,mood:0,adjust:0,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
 const context={tour:null,active:null,free:false,minimized:false,saved:null}
 let toastTimer=0,ctrl,panels,guide,returnToGuide=false
 function notify(message,delay=2350){

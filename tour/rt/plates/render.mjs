@@ -13,12 +13,12 @@ const tour=path.resolve(here,'../..'),dist=path.join(tour,'dist')
 const {values:args}=parseArgs({options:{
   cameras:{type:'string'},id:{type:'string'},out:{type:'string'},mode:{type:'string',default:'preview'},
   passes:{type:'string'},backend:{type:'string'},list:{type:'boolean'},
-  'test-bands':{type:'boolean'},help:{type:'boolean'}
+  'test-bands':{type:'boolean'},reflected:{type:'boolean'},help:{type:'boolean'}
 }})
 const source=args.cameras?path.resolve(args.cameras):path.join(tour,'src/proofs.json')
 const plates=JSON.parse(fs.readFileSync(source,'utf8'))
 if(args.help||args.list||!args.id||!args.out){
- console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|4k|full|cpu|cpu-fine|cpu-match|cpu-study] [--cameras poses.json] [--passes N] [--backend vulkan]')
+ console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|4k|full|cpu|cpu-fine|cpu-match|cpu-study] [--cameras poses.json] [--passes N] [--reflected] [--backend vulkan]')
  console.table(plates.map(([id,m,title])=>({id,title,light:['Daylight','Low sun','Lamplight'][m]})))
  process.exit(args.help||args.list?0:2)
 }
@@ -48,6 +48,10 @@ const choices={
 if(!Object.hasOwn(choices,args.mode))throw Error('Choose a supported rendering mode.')
 const level={...choices[args.mode]}
 const cpu=level.mode==='cpu'
+if(args.reflected){
+ if(['full','plate'].includes(args.mode))throw Error('Select the compact renderer for --reflected.')
+ level.reflected=true
+}
 if(cpu&&args.backend)throw Error('Omit --backend when rendering with the CPU')
 if(args.passes){
  const count=Number(args.passes)
@@ -63,7 +67,7 @@ const out=path.resolve(args.out)
 if(fs.existsSync(out))throw Error('Choose a fresh output directory')
 const worker=args.mode==='plate'?
  Buffer.from(await (await import('./archive.mjs')).archived(key==='roofscape'?'roofscape':'standard')):
- gunzipSync(fs.readFileSync(path.join(dist,cpu?'data/rt/processor.bin':'data/rt/worker.bin')))
+ gunzipSync(fs.readFileSync(path.join(dist,cpu?'data/rt/processor.bin':args.reflected?'data/rt/indirect.bin':'data/rt/worker.bin')))
 const checksum=b=>createHash('sha256').update(b).digest('hex')
 const script=new TextDecoder().decode(worker)
 const {createCanvas,ImageData,loadImage}=await import('@napi-rs/canvas')
@@ -84,6 +88,7 @@ console.log('Adapter',adapter.info.description)
 }else console.log('Portable ThreeRT worker · CPU')
 fs.mkdirSync(out,{recursive:true})
 const setup={id:key,title,mode:args.mode,script:checksum(worker),camera:spec,level}
+if(cpu&&args.reflected)setup.portable=checksum(fs.readFileSync(path.join(dist,'data/rt/reflected.bin')))
 fs.writeFileSync(path.join(out,'setup.json'),JSON.stringify(setup,null,2)+'\n')
 if(!cpu&&!f.values){
  Object.defineProperty(Object.getPrototypeOf(f),'values',{value:function(){return this[Symbol.iterator]()}})
@@ -126,6 +131,7 @@ globalThis.OffscreenCanvas=class{
 }
 let frames=0,outputHash,dimensions
 const get=k=>{
+ if(cpu&&args.reflected&&k==='data/rt/still.bin')k='data/rt/reflected.bin'
  if(!/^data\/[a-zA-Z0-9_.\/-]+$/.test(k)||k.includes('..'))throw Error('invalid '+k)
  const bytes=fs.readFileSync(path.join(dist,k))
  return new Uint8Array(bytes[0]===31&&bytes[1]===139?gunzipSync(bytes):bytes)
