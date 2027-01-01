@@ -10,6 +10,7 @@ def check_assets(page, root):
     study = {key for key in files if key.startswith('data/doorway/')}
     assert len(study) == 8
     study.add("data/helena-reader.bin")
+    study.update(["data/elevation/metal-reader.bin", "data/elevation/metalwork.webp"])
     counts = page.evaluate('[book.count, book.entries(), book.inline ?? 0]')
     assert counts[0] == len(files) and counts[1] >= counts[2], (counts, len(files))
     assert page.evaluate("""async () => {

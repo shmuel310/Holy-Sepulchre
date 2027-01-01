@@ -7,6 +7,7 @@ import {surfacePath} from './landmarkSurface.mjs'
 import {areaFor,fromAddress} from './landmarkData.mjs'
 import {measureLayout,prepareMeasurements} from './landmarkView.js'
 import {resource,bytes,roomStreams} from './engine.js'
+import {metalLayout,prepareMetal,parseMetal} from './elevation/gallery.js'
 import {roomLayout,prepareRoom} from './surveyRoom/study.js'
 import {detailLinks,detailPage,guideDetail} from './details.js'
 import {dimensionPage,prepareDimensions,hasDimension} from './dimensions.js'
@@ -69,6 +70,7 @@ const studies=[
  ['vault','rotunda','The Rotunda dome','Compare the ribs and rays from two points on the floor.'],
  ['arch-study','gallery-vault','Twenty arches below the dome','See the south-west doorway and compare two reconstructions at arch height.'],
  ['arcade','arch-bays','Rotunda arcades','Match the columns and carved capitals to seven photographs.'],
+ ['metalwork','edicule','The arch of lamps','Turn the gilded frames and silver lamps above the door to the Edicule.'],
  ['shrine','edicule','The Edicule entrance','Inspect the front of the shrine in a cloud of measured points.'],
  ['survey','above-edicule','Inside the Edicule','Look through the roof and compare the chambers with published plans.'],
  ['lowdoor','chapel-of-the-angel','The low doorway','Trace the marble surround of the passage into the Tomb.'],
@@ -250,6 +252,16 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
      launch:pair=>onClose('measurements',pair)
    })
  }
+ function metalwork(initial=null){
+   const back=selected==='facade'?'shrine':['script','text'].includes(selected)?'script':'studies'
+   const from={shrine:'The Edicule entrance',script:'Stop notes',studies:'Studies'}
+   display('metalwork',top('metalwork','The arch of lamps',from[back],back)+
+     '<div class="modal-scroll">'+metalLayout()+'</div>')
+   release=prepareMetal(modal,initial||parseMetal(new URLSearchParams()),{
+     files:(name,signal)=>bytes('data/elevation/'+name,signal),
+     url:q=>location.href.split('#')[0]+'#metalwork?'+q
+   })
+ }
  function doorway(initial=null){
    const returning=selected==='survey'&&modal.querySelector('.bar-text [data-go=doorway]')
    if(!initial&&returning)initial={...doorRequest(),page:'section',cut:true,mm:+modal.querySelector('#sc-range').value}
@@ -322,7 +334,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    prepareParvis(modal)
  }
  function facade(east=false){
-   const back=modal.querySelector('.parvis-body')?'studies':['sources','about','script','menu','studies','credits'].includes(selected)?selected:selected==='text'?'script':'menu'
+   const back=selected==='metalwork'||modal.querySelector('.parvis-body')?'studies':['sources','about','script','menu','studies','credits'].includes(selected)?selected:selected==='text'?'script':'menu'
    const over={script:'Stop notes',menu:'Menu',studies:'Studies',sources:'Measurements',about:'About the model',credits:'Credits'}[back]
    display('facade',top('facade',east==='lowdoor'?'The low doorway':east?'The Edicule entrance':'The south entrance',over,back)+facadePage(east))
    release=prepareFacade(modal,east)
@@ -545,6 +557,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
     ${s.speech?`<h3 class="blocktitle">A closer look</h3><p>${s.text}</p>`:''}
     ${hasDimension(s.id)?dimensionButton():''}
     ${areaFor(s.id)?measurementsButton():''}
+    ${s.id==='edicule'?`<button class="survey-link" data-go="metalwork">${icon('focus')}<span>The arch of lamps<small>Turn the metalwork above the entrance</small></span>${icon('next')}</button>`:''}
     ${['chapel-of-the-angel','myrrh-bearers'].includes(s.id)?`<button class="survey-link" data-go="doorway">${icon('ruler')}<span>The carved doorway<small>Inspect the marble and six photographs</small></span>${icon('next')}</button>`:''}
     ${s.id==='west-leaf'?carvingButton('door')+facadeButton():s.descent?helenaButton()+(['incised-crosses','saint-helena','north-altar'].includes(s.id)?carvingButton('crosses'):''):s.id==='rotunda'?vaultButton()+arcadeButton():s.arcade?arcadeButton()+(s.id==='gallery-vault'?vaultButton():''):s.id==='coptic-chapel'?vaultButton()+studyButton():s.id==='edicule'?eastButton()+studyButton():['chapel-of-the-angel','myrrh-bearers','tomb'].includes(s.id)?doorButton()+studyButton():s.shrine?studyButton():['portals','courtyard','ladder'].includes(s.id)?facadeButton()+(s.id==='portals'?carvingButton('door'):''):''}
     ${hasEpoch(s.id)?epochButton():''}
@@ -670,7 +683,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
  }
  modal.addEventListener('cancel',e=>{e.preventDefault();close()})
  modal.addEventListener('click',e=>{if(e.target===modal)close()})
- return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,measurements,survey,doorway,roomStudy,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
+ return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,metalwork,measurements,survey,doorway,roomStudy,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
   get active(){return selected},get isOpen(){return modal.open},get level(){return level},get back(){return lastPage},
   resumeOnClose(){playing=true},get playing(){return playing}}
 }

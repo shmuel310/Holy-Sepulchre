@@ -8,7 +8,7 @@ const priority=['shaftstone','tesserae','grain','marble','floor','ash','metal','
 const cost=key=>priority.indexOf(key.slice(0,-5))<0?100:priority.indexOf(key.slice(0,-5))
 allMaps.sort((a,b)=>cost(a)-cost(b))
 
-function channel(blob){
+export function channel(blob){
  let url,worker,serial=0
  const pending=new Map()
  const end=(error=abort())=>{
@@ -41,7 +41,7 @@ function channel(blob){
 }
 // decodeImage and texture uploads are independent of the survey geometry.
 // Cap resolution for mobile browsers without changing sample count or picks.
-async function decodeImage(bytes,max){
+export async function decodeImage(bytes,max){
  const blob=new Blob([bytes],{type:'image/webp'})
  let url,image
  try{

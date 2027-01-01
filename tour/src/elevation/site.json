@@ -1,0 +1,84 @@
+{
+ "origin": [
+  3.258,
+  0,
+  0
+ ],
+ "ref": {
+  "centre": [
+   -0.099206389,
+   1.64226894,
+   7.973649203
+  ],
+  "width": 3024,
+  "height": 4032,
+  "params": [
+   3343.994655386889,
+   1512,
+   2016,
+   0.05252900056233553
+  ],
+  "R": [
+   [
+    0.9999873992,
+    0.0018988882,
+    0.0046471197
+   ],
+   [
+    0.0021929103,
+    -0.9979407331,
+    -0.0641052597
+   ],
+   [
+    0.0045158213,
+    0.0641146426,
+    -0.9979323223
+   ]
+  ]
+ },
+ "clouds": [
+  {
+   "path": "atlas/b_eastface0.bin",
+   "k": "eastface0",
+   "n": 29942,
+   "sha": "283f593de41388cab134a2b5bedda8c9f964f4a1cf75b265d96dfffed68a0309"
+  },
+  {
+   "path": "atlas/b_eastface1.bin",
+   "k": "eastface1",
+   "n": 34770,
+   "sha": "9916d8391f85d1be02d93bd94348d6d21ada22b9bb80f60a8e937ad8650fdd54"
+  }
+ ],
+ "stats": {
+  "count": 64712,
+  "registered": 20,
+  "other": 26,
+  "agreement": 0.023998820722791667
+ },
+ "faces": 456727,
+ "vertices": 430224,
+ "clear": 0,
+ "textures": {
+  "marble": "69d8c0590c4294079cd68abd7a7565d559934ce4158ad89e76b9cb74785f565f",
+  "metal": "4e4e3cef9829711bd4645e51ab219e0a43df85b215f671113b0de05332d0c641",
+  "surface/southstone": "704867ae86650c4b0c6142de228c7e3450b8d149ba638c4190a87ab0fc5772ff",
+  "surface/northstone": "bb7a2cf7a396c0b64afb1eebbc12519e920b7d9075f50babe1f262c98c179923",
+  "bronzed": "6a2b737266a09f1ce1daa1e05d7c7085d664eba6447ca53626eaee95f9e8dc46",
+  "grain": "27c72550b9bcb98d75824d8e3b2f0318ec65c7140139dcf70bd087f4c8e41a1b",
+  "surface/marblereturn": "e05acd2f9f5f1612c8b228de5cb486e3522dc62fe8e6d1feec6b88db48ebc2d2",
+  "wash": "4e22bd1a063bb68bf5283694e3806ff192a683a0192c7abef7cba59b14bd78cd",
+  "old": "9efe67875639c9492c0510bad49532659f7a60f8a438dc0cc2afd6d4615ca533",
+  "surface/portalicon": "7c0ec2feba28f40e3a75f6feea88f241aa3e55f580bfdfe0c97585accb2b8a08",
+  "wood": "97b1f7f0b60a67ab806c566b66b955070055e5bf4cdbc86cbf7da8e8adcf4266",
+  "surface/inscribed": "adbff1a07efa8a7e4747496a0c41de4ed88349b9bd86278b5fc3c206aa122907",
+  "surface/medallions": "3a5e71cdde7bf7be6bf5798c9b139e80bd84a8049bdd78e1714082e0be386142",
+  "surface/lunette": "0d32588e745165d4eb44a52c5c0cbc5ebfbbad2a6abf02e408bb93278b4d284c",
+  "surface/gatepainting": "dc577805baef641f0fba1b0fc0000cf4914913aefb9f38e4fc74175421688fca",
+  "surface/uppericon": "2a1d3398bdea0790d335455d73b6b0eb15ee381be464633c72210c1f288bfc56",
+  "floor": "cae14b4b62f118c20c8df268f8ae99adf10aeba89631768623865d9b4eb01019",
+  "surface/lantern": "cdbce9d6e0305901288f356d31286ae37a062d18e5a3dba00f9b8f17c689b410"
+ },
+ "prefix": "a9a897f5c899c87177e7c2e620b0d89968ff30a187b2760f594a916d897f4bae",
+ "zone": "64a6a242e1e7bf331a404b49e84e0fd71f124206afe1c7c004cf3c05ad32c2cf"
+}

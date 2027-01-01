@@ -7,6 +7,7 @@ import {createPanels} from './panels.js'
 import {fromAddress,sites} from './landmarkData.mjs'
 import {sectionRequest} from './planReadings.mjs'
 import {roomRequest} from './surveyRoom/views.mjs'
+import {parseMetal} from './elevation/galleryData.mjs'
 import {doorRequest} from './doorway/records.mjs'
 import {paintCard} from './appbar.js'
 import {stops,tours,byTour,byId} from './stops.mjs'
@@ -202,6 +203,7 @@ function routeFromLink(first=false){
  else if(id==='threert'||id.startsWith('threert-'))panels.proofs(id.slice(8),args)
  else if(id==='facade'||id==='façade')panels.facade()
  else if(id==='shrine')panels.facade(true)
+ else if(id==='metalwork')panels.metalwork(parseMetal(args))
  else if(id==='doorway')panels.doorway(doorRequest(args))
  else if(id==='lowdoor')panels.facade('lowdoor')
  else if(!first)home()
@@ -417,6 +419,7 @@ function handle(key){
   case 'parvis-night':panels.parvis();break
   case 'facade':panels.facade();break
   case 'shrine':panels.facade(true);break
+  case 'metalwork':panels.metalwork();break
   case 'doorway':panels.doorway();break
   case 'lowdoor':panels.facade('lowdoor');break
   case 'plus':ctrl.zoom(-.187);break
