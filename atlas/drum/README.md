@@ -61,7 +61,7 @@ Open [Twenty arches below the dome](http://127.0.0.1:3000/drum.html) on the loca
 
 Drag to turn the model and shift-drag to pan. **Full ring** shows the whole tier. Pick a surface on the ring to select its bay. Use **M** to measure points on the visible surfaces, **C** to compare profiles and **P** for a circular plan. **Show evidence** includes the source of the depth reading, a section diagram and the original camera pairs. The photograph at the right always looks toward the inner wall. The image credits include a link to the original and its licence.
 
-The viewer includes the original 25,760 inner triangles and the 62,834-triangle alternative. Both use the same 7,720 exterior triangles. The exterior extraction replays upperDrum to identify the surfaces, then checks the quantized triangles against the released Rotunda mesh. Only matched source triangles are used. The hatched faces seal the display cuts on a 54° sector. They have no measurement data and cannot be selected. The viewer uses the shared WebAssembly renderer from the arcade study, with its own directional light, shadow map and ambient shading. Model ruler readings are straight-line distances. They use the geometry active when the points were picked.
+The viewer includes the original 25,760 inner triangles and the 62,834-triangle alternative. Both use the same 7,720 exterior triangles. The exterior extraction replays upperDrum to identify the surfaces, then checks the quantized triangles against the released Rotunda mesh. Only matched source triangles are used. The hatched faces seal the display cuts on a 54° sector. They have no measurement data and cannot be selected. The viewer reuses the WebAssembly renderer source from the arcade study, with its own directional light, shadow map and ambient shading. Model ruler readings are straight-line distances. They use the geometry active when the points were picked.
 
 The five door details include four views of the lintel. Six distinct check photographs supplied the nine blind-arch comparison crops. The displayed outlines on those crops are predictions from other bays, translated as in the contrast test. The two supplementary bays show the median locations of the three comparison strips. Eight other bays have a photograph but no local depth estimate.
 
@@ -81,3 +81,21 @@ python test_study.py chromium
 DRUM_HTML=drum.html python test_study.py webkit
 DRUM_HTML=drum.html python test_study.py firefox
 ```
+
+## Compare the photographs and surfaces
+
+Choose **Compare 3D** on a photograph. The divider reveals the unrolled photograph at left and a ray-projected view of the selected 3D surface at right. Drag it or focus the handle and use arrow keys, Home and End. Switch profiles with **C**. The comparison is independent of the angle and light of the cutaway. Both models use the same placement. The current bay, photograph, divider and placement are in the URL. For example, open [the fourth doorway detail](http://127.0.0.1:3000/drum.html#bay=18&split=0.5).
+
+Every sample column uses a vertical plane through the camera centre and a point on the reference cylinder. Intersect the visible triangles with this plane, interpolate reciprocal horizontal range along the segment and recover barycentric coordinates before shading. A ray that hits no triangle displays dark hatching. A single camera transform applies across the section. The surface colours come from the model materials.
+
+Camera only uses the common cylinder and network registration. The optional local fit applies a rigid placement to both profiles. A supplementary bay moves along the face normal by the median wall offset. The nine checked bays also rotate to the arch centre and translate vertically to the estimated spring height. In the second photograph this includes the translation for the held-out two-arc estimate. The doorway uses the mean crown and jamb position, then the same two-coordinate grid offsets as the lintel fit. Neither model is scaled. Eight bays have no local fit. These placements test the appearance of the geometry and share observations with the estimates.
+
+The WebAssembly program in compare.cpp includes the orthographic renderer from the arcade. The additional cylinder projection operates on the same in-memory vertices. To reproduce with LLVM and LLD 19, use the following in atlas/drum.
+
+```sh
+sh compile.sh
+cmp assets/view.bin ../../tour/dist/drum/view.bin
+PROJECTIONS=1 python test_study.py chromium
+```
+
+The projection test uses the original forward ray equation in photo.js to locate a selection of hit points from the inverse renderer in the camera grid. It checks all 35 photographs in both profiles and both placement modes. A small numerical error describes only this round trip. A close image match can still hide incorrect dimensions.

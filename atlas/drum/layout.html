@@ -88,7 +88,18 @@
    <div class="photo-stage" id="photoStage">
     <div class="frame" id="frame">
       <img id="photo" alt="" draggable="false">
+      <canvas id="alignedModel" width="1" height="1" hidden aria-hidden="true"></canvas>
       <svg id="tracing" aria-hidden="true" preserveAspectRatio="none"></svg>
+    </div>
+    <div id="division" hidden>
+     <div id="wipe" tabindex="0" role="slider" aria-label="Photograph on the left, 3D model on the right" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" title="Slide to compare" aria-orientation="horizontal">
+      <span data-i="left"></span><span data-i="right"></span>
+     </div>
+    </div>
+    <button id="compare" disabled aria-pressed="false" title="Show a matched 3D rendering" data-i="sidebar"><span>Compare 3D</span></button>
+    <div id="matchBar" hidden>
+      <button id="align" title="Switch alignment" aria-pressed="true"></button>
+      <button id="swap" title="Switch profile"></button>
     </div>
     <button id="inspect" data-i="expand" aria-label="Enlarge photo" title="Inspect photograph"></button>
     <div id="photoZoom" class="tools" hidden><button id="closer" data-i="plus" aria-label="Magnify"></button><button id="further" data-i="minus" aria-label="Reduce"></button><button id="restore" data-i="reset" aria-label="Reset photograph"></button></div>

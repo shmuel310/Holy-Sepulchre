@@ -30,7 +30,7 @@ If you have a 5.1 HTML download, the [offline updater](tour/bake/edition/README.
 
 [Inspect the twenty arches](http://127.0.0.1:3000/#drum-18) at a virtual height inside the Rotunda. Select **5.1** or **Photo estimate** without moving the camera. Step between bays with the arrows or square brackets. Use **G** to inspect the lighting and **Esc** to return. Enable **Rotunda arch study** in **Viewing options** to see the estimate elsewhere in the live tour. The original profile remains the default.
 
-[Open the drum in section](http://127.0.0.1:3000/drum.html) to turn a three-bay segment, inspect its exterior or explore the full ring. Compare both models with 35 photographic details. Select **Show evidence** to see which bays have depth estimates and which borrow the common profile. [Read about the measurements](atlas/drum/README.md).
+[Open the drum in section](http://127.0.0.1:3000/drum.html) to turn a three-bay segment, inspect its exterior or explore the full ring. Use **Compare 3D** to slide between the photograph and either wall profile in each of the 35 details. Select **Show evidence** to see which bays have depth estimates and which borrow the common profile. [Read about the measurements](atlas/drum/README.md).
 
 The development edition adds an [interactive evidence atlas](http://127.0.0.1:3000/atlas.html). Choose **Evidence atlas** in the menu for the current stop or open it from a ThreeRT comparison to keep your camera framing. Inspect 16 studies, 44 architectural drawings, 12 levels and plans, 45 hand-marked landmarks and up to 7,064,568 sample records. Compare observations with visible model surfaces and export measured spans. [Build and interpretation notes](atlas/README.md) explain coverage and limitations.
 

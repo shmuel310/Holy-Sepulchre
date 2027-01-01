@@ -4,7 +4,7 @@
 
 [Open the tour](https://shmuel310.github.io/Holy-Sepulchre/) · [Inside the Edicule](https://shmuel310.github.io/Holy-Sepulchre/#edicule?tour=inside) · [Below the church](https://shmuel310.github.io/Holy-Sepulchre/#eastern-stair?tour=below) · [The two chambers in section](https://shmuel310.github.io/Holy-Sepulchre/#cutaway-lengthwise) · [Nine lighting comparisons](https://shmuel310.github.io/Holy-Sepulchre/#threert) · [The parvis at night](https://shmuel310.github.io/Holy-Sepulchre/#parvis-night)
 
-See [README.md](README.md) for local setup and rebuild instructions. The Pages edition includes the full geometry and gallery, with smaller panoramic images. The evidence atlas is still in development. Separate research archives and downloads are outside this repository.
+See [README.md](README.md) for local setup and rebuild instructions. The Pages edition includes the full geometry and gallery, with smaller panoramic images. The evidence atlas is included on the development branch. Separate research archives and downloads are outside this repository.
 
 ## Development checkpoint after Version 5.1
 
@@ -58,7 +58,7 @@ At the outer Edicule entrance 254 samples had no matching intersection. At the l
 
 ### Reading the evidence atlas
 
-The following controls are planned for the separate evidence atlas. Each study uses the source dates and reconstruction frame shown in its notes. Choose **Model** to overlay the points, **3D points** to turn them, or **Plan** for the level drawings. Points show through the masonry. Colours distinguish sources or distances, depending on the selected layers. Blank areas can reflect a lack of observations, filtering, a cut, or a different floor. The full-study statistics remain visible when only a subset is drawn.
+The development edition includes the interactive evidence atlas. Each study uses the source dates and reconstruction frame shown in its notes. Choose **Model** to overlay the points, **3D points** to turn them, or **Plan** for the level drawings. Points show through the masonry. Colours distinguish sources or distances, depending on the selected layers. Blank areas can reflect a lack of observations, filtering, a cut, or a different floor. The full-study statistics remain visible when only a subset is drawn.
 
 The map carries 7,064,568 records from 16 studies. It starts with 528,116 records and can load every point. 7,064,314 have a model comparison. The three photographic depth checks, two registered 3D records and eleven sparse camera reconstructions have different coverage and different definitions of distance. The last eleven contain 164,464 positions, including 45 manually marked features, from 853 camera entries. There are 814,094 image observations and 809,303 distinct camera and point pairs. A photograph may contribute to several studies.
 

@@ -35,6 +35,9 @@ function choices(){
  v.sun=read('light',-84,84,-47)
  v.finish=Math.round(read('surface',0,2,0))
  v.lines=arg.get('lines')!=='off'
+ v.match=arg.has('split')
+ v.mix=read('split',0,1,.5)
+ v.aligned=arg.get('fit')!=='off'
 }
 function fragment(){
  const p=new URLSearchParams()
@@ -48,6 +51,8 @@ function fragment(){
   ['zoom',v.zoom,1],['x',v.panX,0],['y',v.panY,0],['light',v.sun,-47],['surface',v.finish,0]]
  for(const [key,n,ref] of fixed)if(n!==ref)p.set(key,+n.toFixed(4))
  if(!v.lines)p.set('lines','off')
+ if(v.match)p.set('split',+v.mix.toFixed(4))
+ if(!v.aligned)p.set('fit','off')
  return '#'+p.toString()
 }
 function address(){
@@ -211,7 +216,8 @@ window.addEventListener('keydown',e=>{
  const dx=+(e.key==='ArrowRight')-+(e.key==='ArrowLeft'),dy=+(e.key==='ArrowDown')-+(e.key==='ArrowUp')
  const amount=k==='+'||k==='='?1.23:k==='-'?1/1.23:0
  if(inGallery()){
-  if(dx||dy){photoShift=add2(photoShift,-dx*35,-dy*35);placePhoto()}
+  if(k==='c'){if(loaded)version(original()?'estimate':'original')}
+  else if(dx||dy){photoShift=add2(photoShift,-dx*35,-dy*35);placePhoto()}
   else if(amount)zoomPhoto(amount)
   else if(k==='r')zoomPhoto()
   else if(['[',']'].includes(k))changePhoto(v.j+(k==='['?-1:1))
@@ -246,6 +252,14 @@ on('prev',()=>choose(v.i-1))
 on('next',()=>choose(v.i+1))
 for(const id of ['plan','title','openPlan'])on(id,()=>showPage('plan'))
 for(const page of ['help','method','evidence'])on(page,()=>showPage(page))
+on('compare',()=>{
+ if(!loaded)return
+ v.match=!v.match
+ if(v.match&&(v.mix===0||v.mix===1))v.mix=.5
+ matchControls();queue(false)
+})
+on('align',()=>{v.aligned=!v.aligned;queue(false)})
+on('swap',()=>version(original()?'estimate':'original'))
 on('lines',()=>{v.lines=!v.lines;photographOverlay();address()})
 on('wide',()=>full('model',!wide()))
 on('inspect',()=>full('photo',!inGallery()))
@@ -314,5 +328,8 @@ loadState()
 initScene().catch(e=>{
  console.error(e)
  $('load').textContent='The 3D view could not open. Photographs and evidence are still available.'
+ loaded=false
+ $('load').hidden=false
+ $('compare').disabled=true
  $('status').textContent=$('load').textContent
 })

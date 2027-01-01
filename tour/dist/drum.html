@@ -332,6 +332,30 @@ dialog::backdrop{background:rgba(17,25,21,.56);backdrop-filter:blur(7px)}
 @media(max-width:935px) and (min-width:786px){.submode button{padding:7px 6px}}
 @media(max-width:490px){.submode .i{display:none}.submode button{padding:6px 8px}}
 @media(max-width:361px){.submode button{font-size:11px;padding:6px 5px}.explorer .under{gap:1px}#image{min-width:29px;padding:5px}}
+
+#alignedModel{background:repeating-linear-gradient(45deg,#2e322c,#2e322c 4px,#564e40 4px,#564e40 7px);display:block;position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);pointer-events:none}
+#compare,#matchBar{background:#fffdf5f2;border:1px solid #f9f8ee77;border-radius:9px;position:absolute;z-index:2;left:14px;box-shadow:0 3px 15px #1e261f42;font-size:12px}
+#compare{top:14px;gap:6px;padding:7px 11px}
+#compare[aria-pressed=true]{background:var(--dark);color:white}
+#compare:hover:not(:disabled){background:var(--pale);color:var(--dark)}
+#matchBar{bottom:14px;display:flex;padding:3px}
+#matchBar button{min-height:30px;padding:6px 9px}
+#matchBar button:disabled{opacity:1;color:#46594c}
+#matchBar #swap{background:var(--teal);color:white}
+#division{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:#fffdf7;box-shadow:0 1px 5px #112a2080;pointer-events:none}
+#wipe{position:absolute;top:50%;left:0;width:41px;height:41px;display:flex;align-items:center;justify-content:center;translate:-50% -50%;background:#fdfbf2;border:1px solid #f8f4d3;color:var(--dark);box-shadow:0 3px 13px #071b1877;border-radius:100%;cursor:ew-resize;touch-action:none;pointer-events:auto}
+#wipe .i{width:16px;height:16px;stroke-width:2.1}
+#wipe:hover{background:var(--teal);color:white}
+@media(max-width:388px){
+ #matchBar,#compare{font-size:11.5px;left:8px}
+ #matchBar{bottom:8px}
+ #matchBar button{padding:6px}
+ #compare{top:8px}
+}
+@media(max-height:427px) and (orientation:landscape){
+ .photo-full #matchBar{bottom:7px}
+ .photo-full #compare,.photo-full #inspect{top:7px}
+}
 </style>
 </head>
 <body>
@@ -414,7 +438,18 @@ dialog::backdrop{background:rgba(17,25,21,.56);backdrop-filter:blur(7px)}
    <div class="photo-stage" id="photoStage">
     <div class="frame" id="frame">
       <img id="photo" alt="" draggable="false">
+      <canvas id="alignedModel" width="1" height="1" hidden aria-hidden="true"></canvas>
       <svg id="tracing" aria-hidden="true" preserveAspectRatio="none"></svg>
+    </div>
+    <div id="division" hidden>
+     <div id="wipe" tabindex="0" role="slider" aria-label="Photograph on the left, 3D model on the right" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" title="Slide to compare" aria-orientation="horizontal">
+      <span data-i="left"></span><span data-i="right"></span>
+     </div>
+    </div>
+    <button id="compare" disabled aria-pressed="false" title="Show a matched 3D rendering" data-i="sidebar"><span>Compare 3D</span></button>
+    <div id="matchBar" hidden>
+      <button id="align" title="Switch alignment" aria-pressed="true"></button>
+      <button id="swap" title="Switch profile"></button>
     </div>
     <button id="inspect" data-i="expand" aria-label="Enlarge photo" title="Inspect photograph"></button>
     <div id="photoZoom" class="tools" hidden><button id="closer" data-i="plus" aria-label="Magnify"></button><button id="further" data-i="minus" aria-label="Reduce"></button><button id="restore" data-i="reset" aria-label="Reset photograph"></button></div>
@@ -806,7 +841,7 @@ const bayAt=(x,z)=>(Math.round(atan2(x,z)*10/PI)+20)%20
 const polar=(a,r,y)=>[sin(a)*r,y,cos(a)*r]
 const axisUp=[0,1,0]
 const view=$('stage'),canvas=$('model'),ctx=canvas.getContext('2d',{alpha:true})
-const initialView=()=>({i:17,j:3,version:'estimate',view:'side',yaw:-21,tilt:8,zoom:1,panX:0,panY:0,finish:0,sun:-47,lines:true})
+const initialView=()=>({i:17,j:3,version:'estimate',view:'side',yaw:-21,tilt:8,zoom:1,panX:0,panY:0,finish:0,sun:-47,lines:true,match:false,aligned:true,mix:.5})
 let v=initialView(),wasm,scene,lastRender,job=0,later=0,measure=false,points=[],loaded=false
 const original=()=>v.version==='original'
 const selected=()=>v.i===17?'South-west doorway':'Blind arch'
@@ -867,7 +902,7 @@ function hatch(){
 }
 async function initScene(){
  const [module,bitmaps]=await Promise.all([
-   bytes('supports/inspect.bin').then(b=>WebAssembly.instantiate(b)),
+   bytes('drum/view.bin').then(b=>WebAssembly.instantiate(b)),
    Promise.all(Object.keys(refs).map(bitmap)),MeshoptDecoder.ready])
  const section=hatch()
  bitmaps.push(section)
@@ -884,6 +919,7 @@ async function initScene(){
  const capacity=nv+8544,faceLimit=nt
  const frame=alloc(160),vertex=alloc(36*capacity),faces=alloc(16*faceLimit),surface=alloc(32*(rows.length+1)),project=alloc(12*capacity),out=alloc(16)
  for(let b of bitmaps)b.address=alloc(b.rgba.byteLength)
+ const columns=alloc(16*1024),registration=alloc(32),starts=alloc(4*capacity)
  const start=top
  ensure()
  for(let b of bitmaps)new Uint8ClampedArray(memory.buffer,b.address,b.rgba.byteLength).set(b.rgba)
@@ -923,15 +959,16 @@ async function initScene(){
  floats.set([.97,.84,.67,.01],border)
  ints.set([section.address,section.w,section.h,1],border+4)
  let key='',visible=0,vertices=0,guides=0
- function prepare(W,H,S){
+ function prepare(W,H,S,compare=false){
    top=start
    const pixels=alloc(4*W*H),depth=alloc(S*S*4),samples=alloc(16*W*H)
    ensure()
-   const current=v.version+'-'+(v.view==='ring'?'all':v.i)
+   const ring=v.view==='ring'&&!compare
+   const current=v.version+'-'+(ring?'all':v.i)
    if(key!==current){
      const f=new Uint32Array(memory.buffer,faces,nt*4)
      const id=+original(),data=batches[id]
-     if(v.view==='ring'){
+     if(ring){
        f.set(data);f.set(batches[2],data.length)
        visible=written[id]+written[2];vertices=nv;guides=0
      }else{
@@ -944,8 +981,9 @@ async function initScene(){
    wasm.setup(vertex,faces,surface,frame,project,pixels,depth,samples)
    return {pixels,visible,vertices,guides}
  }
- scene={prepare,nv,nt,frame,out,list}
+ scene={prepare,nv,nt,frame,out,list,columns,registration,starts}
  loaded=true
+ $('compare').disabled=false
  $('load').hidden=true
  draw()
 }
@@ -972,6 +1010,7 @@ function draw(fast=false,plate=false){
  if(!scene)return
  const w=view.clientWidth,h=view.clientHeight
  if(!w||!h)return
+ if(!fast&&!plate)drawMatch()
  const c=camera(w,h)
  const quality=plate?min(3500/w,3200/h,sqrt(4300000/(w*h))):fast?min(1,sqrt(229000/(w*h))):min(3,max(1.8,devicePixelRatio*1.26),sqrt(1936000/(w*h)))
  const W=max(1,Math.round(w*quality)),H=max(1,Math.round(h*quality))
@@ -1165,6 +1204,7 @@ function placePhoto(){
  photoShift=[bound(photoShift[0],(a*photoScale-width)*.5),bound(photoShift[1],(b*photoScale-height)*.5)]
  frame.style.width=a+'px';frame.style.height=b+'px'
  frame.style.transform='translate(-50%,-50%) translate('+photoShift[0]+'px,'+photoShift[1]+'px) scale('+photoScale+')'
+ splitImage()
  $('closer').disabled=photoScale>=4
  $('further').disabled=photoScale<=1
 }
@@ -1176,6 +1216,7 @@ function zoomPhoto(factor=0){
 const inGallery=()=>document.body.classList.contains('photo-full')
 function fillPhoto(){
  const p=photo(),image=$('photo'),k=p.camera,token=++photoVersion
+ $('alignedModel').hidden=true
  const options=images[v.i]
  $('pictures').innerHTML=options.length===1?'<span>1 view</span>':options.map((m,i)=>
   '<button aria-label="Photograph '+(i+1)+' of '+options.length+'" title="'+esc(meta(m.camera)[1])+'" data-photo="'+i+'" aria-pressed="'+(v.j===i)+'">'+(i+1)+'</button>').join('')
@@ -1199,10 +1240,139 @@ function changePhoto(j){
  v.j=(n+j)%n
  const restore=$('pictures').contains(document.activeElement)
  fillPhoto()
+ if(v.match)queue(false)
  if(restore)$('pictures').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
  if($('drawer').open&&currentPage==='evidence')showPage('evidence')
  address()
 }
+
+// Project the actual triangles into a rectified camera view. This is a
+// rendering comparison. No image texture is transferred into the model.
+function alignment(p=photo(),i=v.i,j=v.j,local=v.aligned){
+ const R=study.radius
+ let shift=0,lift=0,depth=0,offset=[0,0]
+ if(local){
+   depth=p.distance
+   if(i===gate.bay){
+     const refs=gate.marks.map(([[x,y],l,r])=>[(2*x+l+r)/4,y])
+     shift=refs.reduce((a,b)=>a+b[0],0)/(refs.length*p.ppm)-1.8
+     lift=p.top-refs.reduce((a,b)=>a+b[1],0)/(refs.length*p.ppm)-model.stem-crown(fitted)
+     offset=gate.offsets[j]
+   }else if(cfg.profiles[i]){
+     const [dx,dy]=j===1?cfg.checks[i].scores[2]:[0,0]
+     shift=cfg.profiles[i][0]+dx
+     lift=cfg.profiles[i][1]+dy-model.stem
+   }
+ }
+ const yaw=-.745*rad+shift/R
+ const E=cfg.eyes[p.camera],C=cos(yaw),S=sin(yaw)
+ const x=E[0]-.18,z=E[2]-.074
+ const eye=add([C*x-S*z,E[1]-lift,C*z+S*x],polar(angle(i),depth,0),-1)
+ return {shift,lift,depth,offset,eye,reference:E,origin:p.top+offset[1]/p.ppm-E[1]}
+}
+// The row at y on a ray is E.y + range * (origin - y / ppm).
+// XZ is a ray from E through a sample on the rectification cylinder.
+function filmColumn(p,fit,i,x){
+ const R=study.radius
+ const a=angle(i)+((x-fit.offset[0])/p.ppm-1.8-fit.shift)/R
+ const target=add(polar(a,R+p.distance,0),polar(angle(i),fit.depth,0),-1)
+ const u=target[0]-fit.eye[0],w=target[2]-fit.eye[2],d=u*u+w*w
+ return [u,w,1/d,sqrt(d)]
+}
+function renderPhoto(){
+ const p=photo(),W=p.w,H=p.h,S=1370
+ if(W>1024)throw Error('Column limit exceeded')
+ const {pixels,visible,vertices}=scene.prepare(W,H,S,true)
+ const buffer=wasm.memory.buffer
+ const {columns,registration,starts}=scene
+ const fit=alignment()
+ const light=axes(angle(v.i)+PI-39*rad,29*rad)
+ const cam=axes(angle(v.i)+PI,0)
+ const fill=axes(angle(v.i)+PI+119*rad,32*rad).z
+ // The unflipped grid has positive x to the right along the increasing angle.
+ const off=scene.frame/4,floats=new Float32Array(buffer)
+ const target=polar(angle(v.i),10.36,18.67),k=S/12.72
+ new Uint32Array(buffer).set([vertices,visible,W,H,S,1,0,0],off)
+ floats.set([...scale(cam.x,-1),...cam.y,...cam.z,0,0,p.ppm,
+   ...light.x,...light.y,...light.z,S/2-dot(target,light.x)*k,S/2+dot(target,light.y)*k,k,
+   ...norm(add(cam.z,light.z)),...fill,1.025],off+8)
+ floats.set([...fit.eye,fit.origin,p.ppm],registration/4)
+ for(let x=0;x<W;x++)floats.set(filmColumn(p,fit,v.i,x),columns/4+x*4)
+ wasm.cylinder(columns,registration,starts)
+ const overlay=$('alignedModel')
+ if(overlay.width!==W||overlay.height!==H){overlay.width=W;overlay.height=H}
+ overlay.getContext('2d',{willReadFrequently:true}).putImageData(new ImageData(new Uint8ClampedArray(buffer,pixels,4*W*H),W,H),0,0)
+}
+// Recalculate the divider for the visible part of the photograph after
+// zooming or panning. At either extreme leave a reachable handle.
+function splitImage(){
+ if(!v.match)return
+ const clip=$('photoStage').getBoundingClientRect(),frame=$('frame').getBoundingClientRect()
+ const a=max(clip.left,frame.left),b=min(clip.right,frame.right)
+ if(b<=a)return
+ const pos=a+v.mix*(b-a),bar=$('division'),handle=$('wipe')
+ bar.style.left=pos-clip.left+'px'
+ bar.style.top=max(frame.top-clip.top,0)+'px'
+ bar.style.bottom=max(clip.bottom-frame.bottom,0)+'px'
+ handle.style.left=clamp(pos,clip.left+22,clip.right-22)-pos+'px'
+ handle.setAttribute('aria-valuenow',Math.round(v.mix*100))
+ handle.setAttribute('aria-valuetext',Math.round(v.mix*100)+'% photograph, '+Math.round((1-v.mix)*100)+'% model')
+ const x=clamp(100*(pos-frame.left)/frame.width,0,100)
+ $('alignedModel').style.clipPath='inset(0 '+x+'% 0 0)'
+ $('tracing').style.clipPath='inset(0 0 0 '+(100-x)+'%)'
+}
+let matchKey=''
+function matchControls(){
+ const active=v.match&&loaded
+ $('compare').setAttribute('aria-pressed',active)
+ $('compare').querySelector('span').textContent=active?'Photo only':'Compare 3D'
+ $('compare').title=active?'Return to photograph':'Show the 3D model through this camera'
+ $('matchBar').hidden=$('division').hidden=$('alignedModel').hidden=!active
+ $('tracing').style.clipPath=''
+ const available=!inferred()
+ $('align').disabled=!available
+ $('align').setAttribute('aria-pressed',available&&v.aligned)
+ $('align').textContent=!available||!v.aligned?'Camera only':isGate()?'Crown fit':cfg.profiles[v.i]?'Arch fit':'Wall fit'
+ $('align').title=available?'Toggle the local placement of both models':'No local placement is available'
+ $('swap').title=original()?'Show the estimate':'Show Version 5.1'
+ $('swap').textContent=original()?'3D · 5.1':'3D · Estimate'
+ $('swap').setAttribute('aria-label',closed()+'. Switch 3D profile')
+ if(active)splitImage()
+}
+function drawMatch(){
+ matchControls()
+ if(!v.match)return
+ const key=photo().name+'-'+v.version+'-'+v.aligned
+ if(key===matchKey)return
+ renderPhoto()
+ matchKey=key
+}
+function setMix(x){
+ v.mix=clamp(x,0,1)
+ splitImage()
+ address()
+}
+const wipe=$('wipe')
+function slide(e){
+ const clip=$('photoStage').getBoundingClientRect(),frame=$('frame').getBoundingClientRect()
+ const a=max(clip.left,frame.left),b=min(clip.right,frame.right)
+ if(b>a)setMix((e.clientX-a)/(b-a))
+}
+wipe.addEventListener('pointerdown',e=>{
+ if(e.button!==0)return
+ e.preventDefault()
+ wipe.setPointerCapture(e.pointerId)
+ wipe.focus({preventScroll:true})
+})
+wipe.addEventListener('pointermove',e=>{
+ if(wipe.hasPointerCapture(e.pointerId))slide(e)
+})
+wipe.addEventListener('keydown',e=>{
+ const select={Home:0,End:1,ArrowLeft:v.mix-.05,ArrowRight:v.mix+.05,ArrowUp:v.mix+.05,ArrowDown:v.mix-.05}
+ if(!Object.hasOwn(select,e.key))return
+ e.preventDefault()
+ setMix(select[e.key])
+})
 
 // Evidence attached to the selected bay. All measurements belong to the
 // reconstruction frame. Keep door, checked, supplemental and inferred separate.
@@ -1315,6 +1485,19 @@ function chart(k){
   table(['Strip','Offset','Match','Visible'],records)+
   '<p class="fine">Left and right follow the photograph as displayed. The two flanking offsets set a local zero. The recess is their mean subtracted from the centre offset. Values below −0.12 are clipped on this chart.</p>'
 }
+function alignmentNotes(){
+ const projected=alignment(photo(),v.i,v.j,true)
+ const rows=[
+ ['Camera',esc(photo().camera)],['Local wall offset',mm(projected.depth)],
+ ['Along the wall',mm(projected.shift)],['Height offset',mm(projected.lift)]]
+ if(isGate())rows.push(['Grid translation',projected.offset.map(x=>x.toFixed(1)).join(', ')+' px'])
+ const mode=inferred()?'Camera only':!v.aligned?'Camera only':isGate()?'Crown fit':cfg.profiles[v.i]?'Arch fit':'Wall fit'
+ return '<h3>Compare with the model</h3><p>Photograph '+(v.j+1)+' · '+esc(photo().camera)+' · '+mode+'. The split places the photograph on the left and the model on the right. Slide the divider or use the arrow keys to compare edges.</p>'+
+   (inferred()?'<p>This bay uses the common camera solution alone. No local offset was fitted.</p>':
+   '<p>The local fit moves both models by the same amounts. Switch to Camera only to remove the local placement. Positive offsets move the arch outward, along increasing bay numbers and up, respectively. The table lists the optional fit, even when switched off.</p>'+
+   table(['Local fit','Value'],rows))+
+   '<button data-match="1" class="action"'+(loaded?'':' disabled')+'>Compare this photograph '+icon('sidebar')+'</button>'
+}
 function evidencePage(){
  const i=v.i,list=pairs(i),rec=row()
  let html='<div class="datum">'+flag(i)+'<span>'+closed()+'</span></div>'
@@ -1343,7 +1526,7 @@ function evidencePage(){
    '<p>The model repeats the median from the main sample, 146 mm. Compare a nearby bay with a local estimate.</p>'+
    '<div class="jump">'+study.rows.filter(a=>a.passed).sort((a,b)=>min(abs(a.bay-i),20-abs(a.bay-i))-min(abs(b.bay-i),20-abs(b.bay-i))).slice(0,3).map(a=>labelControl(a.bay)).join('')+'</div>'
  }
- return html+info+sectionProfile()
+ return html+info+sectionProfile()+alignmentNotes()
 }
 
 function methodPage(){
@@ -1360,6 +1543,8 @@ function methodPage(){
  info+'<h3>What the viewer shows</h3>'+
  '<p>The two inner meshes contain 25,760 and 62,834 triangles, including cornices. Front, oblique and exterior views isolate part of the cylinder. Two planes cut the cylinder along bay boundaries. The hatched cut face is a graphic aid and is excluded from ruler picks. Both profiles include the same exterior. Its 7,720 triangles include the outer door and flashing. Directional lighting and materials aid inspection.</p>'+
  '<p>Each outline is shown on an unrolled photograph. A straight-on 3D view still has cylindrical curvature. Depth and occlusion therefore change image positions, particularly around the doorway. The handrail, stones and door panels in the model are approximate.</p>'+
+ '<h3>How the split is aligned</h3><p>Each vertical strip follows the rays of the original rectification through the model triangles. Shadows and textures come from a fixed inspection light and the 3D materials. The split contains no copied photograph on the model side. Dark hatching marks rays that miss the reconstructed surfaces.</p>'+
+ '<p><b>Camera only</b> uses the original camera centre and shared cylinder, including the estimated centre shift and angular offset of the camera network. <b>Wall fit</b> adds the local face depth. <b>Arch fit</b> also places the spring line and centre at the fitted position. On check images it uses the translation of the predicted two-arc profile for both models. <b>Crown fit</b> aligns the doorway using the common mean and the individual image translation. The comparison uses one unscaled placement for both versions. Local alignment is a visual aid and shares data with the fitted arches.</p>'+
  '<h3>Image register</h3><p>35 details from 13 photographs are included. The measurement network uses additional source frames. Each crop was rectified, resized, stored as WebP and reversed for display. Black corners fall outside the original photograph. The source licences apply to the adapted details.</p>'+
  photos.map(key=>{
    const [title,author,year,url,license,terms]=meta(key),used=Object.entries(images).filter(([i,rows])=>rows.some(q=>q.camera===key)).map(([i])=>d2(+i+1))
@@ -1372,7 +1557,7 @@ function helpPage(){
  return '<h3>Start at the doorway</h3><p>Look for the dark rail inside the south-west opening of bay 18. Compare the two models. The earlier version closes the opening with masonry. The estimate follows the shape visible in the photographs.</p>'+
  '<div class="jump">'+labelControl(17)+labelControl(14)+labelControl(5)+'</div>'+
  '<h3>Turn the stonework</h3><p>Drag across the model. Pinch or scroll to magnify. Shift-drag to pan. Select <b>Front</b> for a view centred on the arch, <b>Exterior</b> for its roof side or <b>Full ring</b> to see the entire tier. Pick a surface on the ring to visit its bay. Light and surface controls reveal the shape of the returns.</p>'+
- '<h3>Read the photographs</h3><p>Choose another numbered photograph where available. The overlay button reveals or hides the lines and picked points. The photos always show the interior. Enlarge the photo to pan and zoom. See <b>Evidence</b> for the source of the dimensions and the limits of each fit.</p>'+
+ '<h3>Read the photographs</h3><p>Choose another numbered photograph where available. The overlay button reveals or hides the lines and picked points. The photos always show the interior. Choose <b>Compare 3D</b> and drag the divider, with the photo on the left. The lower buttons switch alignment and profile. The estimates for each shape and the 3D projection have different purposes. Switch off the outline to compare the two images alone. Enlarge the photo to pan and zoom. See <b>Evidence</b> for the source of the dimensions and the limits of each fit.</p>'+
  '<h3>Take a measurement</h3><p>Choose the ruler, then pick two visible positions on the 3D model. The distance is the straight line between them. Turning preserves the points. The CSV records the two positions and the geometry version. To compare the same opening in two reconstructions, measure each one separately.</p>'+
  '<h3>Keyboard</h3>'+table(['Key','Action'],[['[ or ]','Previous or next bay'],['Arrow keys','Turn the focused model'],['Shift + arrows','Pan the model'],['+ or −','Zoom'],['M','Measure on the model'],['R','Reset view'],['C','Switch geometry'],['P','Choose on the plan'],['Esc','Leave the active tool']])+
  '<p>With the model focused, press Enter to take a ruler reading at its centre. Pan to position the centre over a detail. In the enlarged photograph, use the arrows to pan.</p>'+
@@ -1415,6 +1600,7 @@ dialog.addEventListener('click',e=>{
  if(b.id==='dismiss'){dialog.close();return}
  if(b.dataset.page){showPage(b.dataset.page);return}
  if(b.dataset.jump!=null||b.dataset.bay!=null){dialog.close();choose(Number(b.dataset.jump??b.dataset.bay));return}
+ if(b.dataset.match){dialog.close();v.match=true;v.mix=.5;full('photo',true);return}
  if(b.dataset.show!=null){dialog.close();changePhoto(Number(b.dataset.show));return}
 })
 function download(name,blob){
@@ -1487,6 +1673,9 @@ function choices(){
  v.sun=read('light',-84,84,-47)
  v.finish=Math.round(read('surface',0,2,0))
  v.lines=arg.get('lines')!=='off'
+ v.match=arg.has('split')
+ v.mix=read('split',0,1,.5)
+ v.aligned=arg.get('fit')!=='off'
 }
 function fragment(){
  const p=new URLSearchParams()
@@ -1500,6 +1689,8 @@ function fragment(){
   ['zoom',v.zoom,1],['x',v.panX,0],['y',v.panY,0],['light',v.sun,-47],['surface',v.finish,0]]
  for(const [key,n,ref] of fixed)if(n!==ref)p.set(key,+n.toFixed(4))
  if(!v.lines)p.set('lines','off')
+ if(v.match)p.set('split',+v.mix.toFixed(4))
+ if(!v.aligned)p.set('fit','off')
  return '#'+p.toString()
 }
 function address(){
@@ -1663,7 +1854,8 @@ window.addEventListener('keydown',e=>{
  const dx=+(e.key==='ArrowRight')-+(e.key==='ArrowLeft'),dy=+(e.key==='ArrowDown')-+(e.key==='ArrowUp')
  const amount=k==='+'||k==='='?1.23:k==='-'?1/1.23:0
  if(inGallery()){
-  if(dx||dy){photoShift=add2(photoShift,-dx*35,-dy*35);placePhoto()}
+  if(k==='c'){if(loaded)version(original()?'estimate':'original')}
+  else if(dx||dy){photoShift=add2(photoShift,-dx*35,-dy*35);placePhoto()}
   else if(amount)zoomPhoto(amount)
   else if(k==='r')zoomPhoto()
   else if(['[',']'].includes(k))changePhoto(v.j+(k==='['?-1:1))
@@ -1698,6 +1890,14 @@ on('prev',()=>choose(v.i-1))
 on('next',()=>choose(v.i+1))
 for(const id of ['plan','title','openPlan'])on(id,()=>showPage('plan'))
 for(const page of ['help','method','evidence'])on(page,()=>showPage(page))
+on('compare',()=>{
+ if(!loaded)return
+ v.match=!v.match
+ if(v.match&&(v.mix===0||v.mix===1))v.mix=.5
+ matchControls();queue(false)
+})
+on('align',()=>{v.aligned=!v.aligned;queue(false)})
+on('swap',()=>version(original()?'estimate':'original'))
 on('lines',()=>{v.lines=!v.lines;photographOverlay();address()})
 on('wide',()=>full('model',!wide()))
 on('inspect',()=>full('photo',!inGallery()))
@@ -1766,6 +1966,9 @@ loadState()
 initScene().catch(e=>{
  console.error(e)
  $('load').textContent='The 3D view could not open. Photographs and evidence are still available.'
+ loaded=false
+ $('load').hidden=false
+ $('compare').disabled=true
  $('status').textContent=$('load').textContent
 })
 

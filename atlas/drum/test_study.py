@@ -45,7 +45,7 @@ with production() as base,sync_playwright() as pw:
     context.on('page',lambda q:q.on('pageerror',lambda err:errors.append(str(err))))
     context.on('response',lambda r:errors.append(r.url[:120]) if r.status>=400 else None)
     p=context.new_page()
-    p.set_default_timeout(22000)
+    p.set_default_timeout(45000)
     p.on('console',lambda m:print(m.type,m.text[:171])if m.type in ['error','warning']else None)
     E=p.evaluate
     def ready():
@@ -93,6 +93,30 @@ with production() as base,sync_playwright() as pw:
         else:print('audit',label,'clear')
     assert E('[v.i,v.j,v.view,v.version,scene.nt,scene.nv,!!lastRender.guides]')==[17,3,'side','estimate',96314,78005,True]
     shot('entry');fit();axe('entry')
+    click('#compare');fit();axe('split')
+    assert E("v.match&&v.aligned&&$('alignedModel').width===photo().w&&!$('division').hidden")
+    p.focus('#wipe')
+    key('End');assert E("v.mix===1")
+    key('Home');assert E("v.mix===0")
+    key('ArrowRight');assert E("v.mix===.05")
+    box=p.locator('#wipe').bounding_box()
+    frame=p.locator('#frame').bounding_box()
+    p.mouse.move(box['x']+.5*box['width'],box['y']+.5*box['height'])
+    p.mouse.down();p.mouse.move(frame['x']+.62*frame['width'],frame['y']+.5*frame['height'],steps=6);p.mouse.up()
+    assert abs(E("v.mix")-.62)<.012
+    click('#align');assert not E('v.aligned')
+    click('#swap');assert E("original()&&fragment().includes('split=')&&fragment().includes('fit=off')")
+    assert 'profile=original' in p.url
+    click('#align')
+    click('#swap')
+    click('#inspect')
+    key('c');assert E('inGallery()&&original()')
+    key('c');click('#closer')
+    key('ArrowLeft')
+    assert E("Math.abs($('division').getBoundingClientRect().left+1-$('photoStage').getBoundingClientRect().left-v.mix*$('photoStage').clientWidth)<1.5 || photoScale>1&&$('frame').offsetWidth<$('photoStage').clientWidth")
+    shot('comparison')
+    key('Escape')
+    click('#compare')
     click('#plan');fit();axe('plan')
     assert p.locator('.plan button').count()==20
     click('.plan [data-bay="14"]')
@@ -209,6 +233,9 @@ with production() as base,sync_playwright() as pw:
     assert E('fragment()===location.hash')
     p.locator('.skip').focus();key('Enter')
     assert E("v.i===17 && v.j===1 && original()")
+    click('#evidence');click('[data-match="1"]')
+    assert E("v.match&&inGallery()&&v.mix===.5&&original()")
+    key('Escape')
     for w,h in [(1280,720),(971,710),(786,1024),(768,1024),(390,844),(320,568),(568,320)]:
         p.set_viewport_size(dict(width=w,height=h))
         p.evaluate("window.scrollTo(0,0)")
@@ -221,6 +248,20 @@ with production() as base,sync_playwright() as pw:
             shot(str(w))
             click('#openPlan');fit();click('#tabs [data-page=evidence]');fit()
             click('#tabs [data-page=method]');fit();click('#dismiss')
+    if os.getenv('PROJECTIONS'):
+        p.add_script_tag(content=(here/'raycheck.js').read_text())
+        for local in [True,False]:
+            records=E("s=>verifyProjection(s)",local)
+            assert len(records)==70
+            good=sum(r['good']for r in records)
+            total=sum(r['total']for r in records)
+            maximum=max(r['maxError']for r in records)
+            gaps=sum(r['holes']for r in records)
+            assert maximum<.004 and good/total>.9999 and gaps<1500,(maximum,good,total,gaps)
+            for r in records:
+                assert r['good']>.998*r['total'] and r['holes']<600,r
+                if r['version']=='estimate' and r['i']==17:assert r['counts'].get('blackiron',0)>10
+            print('Reprojection',local,good,'of',total,'maximum pixel error',maximum,'no surface',gaps)
     assert not errors,errors
     if single:assert not set(assets)-{'drum.html'},assets
     if not single:

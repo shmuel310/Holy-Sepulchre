@@ -117,6 +117,7 @@ function placePhoto(){
  photoShift=[bound(photoShift[0],(a*photoScale-width)*.5),bound(photoShift[1],(b*photoScale-height)*.5)]
  frame.style.width=a+'px';frame.style.height=b+'px'
  frame.style.transform='translate(-50%,-50%) translate('+photoShift[0]+'px,'+photoShift[1]+'px) scale('+photoScale+')'
+ splitImage()
  $('closer').disabled=photoScale>=4
  $('further').disabled=photoScale<=1
 }
@@ -128,6 +129,7 @@ function zoomPhoto(factor=0){
 const inGallery=()=>document.body.classList.contains('photo-full')
 function fillPhoto(){
  const p=photo(),image=$('photo'),k=p.camera,token=++photoVersion
+ $('alignedModel').hidden=true
  const options=images[v.i]
  $('pictures').innerHTML=options.length===1?'<span>1 view</span>':options.map((m,i)=>
   '<button aria-label="Photograph '+(i+1)+' of '+options.length+'" title="'+esc(meta(m.camera)[1])+'" data-photo="'+i+'" aria-pressed="'+(v.j===i)+'">'+(i+1)+'</button>').join('')
@@ -151,6 +153,7 @@ function changePhoto(j){
  v.j=(n+j)%n
  const restore=$('pictures').contains(document.activeElement)
  fillPhoto()
+ if(v.match)queue(false)
  if(restore)$('pictures').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
  if($('drawer').open&&currentPage==='evidence')showPage('evidence')
  address()

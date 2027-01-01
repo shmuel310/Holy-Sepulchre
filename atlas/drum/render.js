@@ -17,7 +17,7 @@ const bayAt=(x,z)=>(Math.round(atan2(x,z)*10/PI)+20)%20
 const polar=(a,r,y)=>[sin(a)*r,y,cos(a)*r]
 const axisUp=[0,1,0]
 const view=$('stage'),canvas=$('model'),ctx=canvas.getContext('2d',{alpha:true})
-const initialView=()=>({i:17,j:3,version:'estimate',view:'side',yaw:-21,tilt:8,zoom:1,panX:0,panY:0,finish:0,sun:-47,lines:true})
+const initialView=()=>({i:17,j:3,version:'estimate',view:'side',yaw:-21,tilt:8,zoom:1,panX:0,panY:0,finish:0,sun:-47,lines:true,match:false,aligned:true,mix:.5})
 let v=initialView(),wasm,scene,lastRender,job=0,later=0,measure=false,points=[],loaded=false
 const original=()=>v.version==='original'
 const selected=()=>v.i===17?'South-west doorway':'Blind arch'
@@ -78,7 +78,7 @@ function hatch(){
 }
 async function initScene(){
  const [module,bitmaps]=await Promise.all([
-   bytes('supports/inspect.bin').then(b=>WebAssembly.instantiate(b)),
+   bytes('drum/view.bin').then(b=>WebAssembly.instantiate(b)),
    Promise.all(Object.keys(refs).map(bitmap)),MeshoptDecoder.ready])
  const section=hatch()
  bitmaps.push(section)
@@ -95,6 +95,7 @@ async function initScene(){
  const capacity=nv+8544,faceLimit=nt
  const frame=alloc(160),vertex=alloc(36*capacity),faces=alloc(16*faceLimit),surface=alloc(32*(rows.length+1)),project=alloc(12*capacity),out=alloc(16)
  for(let b of bitmaps)b.address=alloc(b.rgba.byteLength)
+ const columns=alloc(16*1024),registration=alloc(32),starts=alloc(4*capacity)
  const start=top
  ensure()
  for(let b of bitmaps)new Uint8ClampedArray(memory.buffer,b.address,b.rgba.byteLength).set(b.rgba)
@@ -134,15 +135,16 @@ async function initScene(){
  floats.set([.97,.84,.67,.01],border)
  ints.set([section.address,section.w,section.h,1],border+4)
  let key='',visible=0,vertices=0,guides=0
- function prepare(W,H,S){
+ function prepare(W,H,S,compare=false){
    top=start
    const pixels=alloc(4*W*H),depth=alloc(S*S*4),samples=alloc(16*W*H)
    ensure()
-   const current=v.version+'-'+(v.view==='ring'?'all':v.i)
+   const ring=v.view==='ring'&&!compare
+   const current=v.version+'-'+(ring?'all':v.i)
    if(key!==current){
      const f=new Uint32Array(memory.buffer,faces,nt*4)
      const id=+original(),data=batches[id]
-     if(v.view==='ring'){
+     if(ring){
        f.set(data);f.set(batches[2],data.length)
        visible=written[id]+written[2];vertices=nv;guides=0
      }else{
@@ -155,8 +157,9 @@ async function initScene(){
    wasm.setup(vertex,faces,surface,frame,project,pixels,depth,samples)
    return {pixels,visible,vertices,guides}
  }
- scene={prepare,nv,nt,frame,out,list}
+ scene={prepare,nv,nt,frame,out,list,columns,registration,starts}
  loaded=true
+ $('compare').disabled=false
  $('load').hidden=true
  draw()
 }
@@ -183,6 +186,7 @@ function draw(fast=false,plate=false){
  if(!scene)return
  const w=view.clientWidth,h=view.clientHeight
  if(!w||!h)return
+ if(!fast&&!plate)drawMatch()
  const c=camera(w,h)
  const quality=plate?min(3500/w,3200/h,sqrt(4300000/(w*h))):fast?min(1,sqrt(229000/(w*h))):min(3,max(1.8,devicePixelRatio*1.26),sqrt(1936000/(w*h)))
  const W=max(1,Math.round(w*quality)),H=max(1,Math.round(h*quality))

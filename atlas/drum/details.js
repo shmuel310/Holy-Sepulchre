@@ -109,6 +109,19 @@ function chart(k){
   table(['Strip','Offset','Match','Visible'],records)+
   '<p class="fine">Left and right follow the photograph as displayed. The two flanking offsets set a local zero. The recess is their mean subtracted from the centre offset. Values below −0.12 are clipped on this chart.</p>'
 }
+function alignmentNotes(){
+ const projected=alignment(photo(),v.i,v.j,true)
+ const rows=[
+ ['Camera',esc(photo().camera)],['Local wall offset',mm(projected.depth)],
+ ['Along the wall',mm(projected.shift)],['Height offset',mm(projected.lift)]]
+ if(isGate())rows.push(['Grid translation',projected.offset.map(x=>x.toFixed(1)).join(', ')+' px'])
+ const mode=inferred()?'Camera only':!v.aligned?'Camera only':isGate()?'Crown fit':cfg.profiles[v.i]?'Arch fit':'Wall fit'
+ return '<h3>Compare with the model</h3><p>Photograph '+(v.j+1)+' · '+esc(photo().camera)+' · '+mode+'. The split places the photograph on the left and the model on the right. Slide the divider or use the arrow keys to compare edges.</p>'+
+   (inferred()?'<p>This bay uses the common camera solution alone. No local offset was fitted.</p>':
+   '<p>The local fit moves both models by the same amounts. Switch to Camera only to remove the local placement. Positive offsets move the arch outward, along increasing bay numbers and up, respectively. The table lists the optional fit, even when switched off.</p>'+
+   table(['Local fit','Value'],rows))+
+   '<button data-match="1" class="action"'+(loaded?'':' disabled')+'>Compare this photograph '+icon('sidebar')+'</button>'
+}
 function evidencePage(){
  const i=v.i,list=pairs(i),rec=row()
  let html='<div class="datum">'+flag(i)+'<span>'+closed()+'</span></div>'
@@ -137,7 +150,7 @@ function evidencePage(){
    '<p>The model repeats the median from the main sample, 146 mm. Compare a nearby bay with a local estimate.</p>'+
    '<div class="jump">'+study.rows.filter(a=>a.passed).sort((a,b)=>min(abs(a.bay-i),20-abs(a.bay-i))-min(abs(b.bay-i),20-abs(b.bay-i))).slice(0,3).map(a=>labelControl(a.bay)).join('')+'</div>'
  }
- return html+info+sectionProfile()
+ return html+info+sectionProfile()+alignmentNotes()
 }
 
 function methodPage(){
@@ -154,6 +167,8 @@ function methodPage(){
  info+'<h3>What the viewer shows</h3>'+
  '<p>The two inner meshes contain 25,760 and 62,834 triangles, including cornices. Front, oblique and exterior views isolate part of the cylinder. Two planes cut the cylinder along bay boundaries. The hatched cut face is a graphic aid and is excluded from ruler picks. Both profiles include the same exterior. Its 7,720 triangles include the outer door and flashing. Directional lighting and materials aid inspection.</p>'+
  '<p>Each outline is shown on an unrolled photograph. A straight-on 3D view still has cylindrical curvature. Depth and occlusion therefore change image positions, particularly around the doorway. The handrail, stones and door panels in the model are approximate.</p>'+
+ '<h3>How the split is aligned</h3><p>Each vertical strip follows the rays of the original rectification through the model triangles. Shadows and textures come from a fixed inspection light and the 3D materials. The split contains no copied photograph on the model side. Dark hatching marks rays that miss the reconstructed surfaces.</p>'+
+ '<p><b>Camera only</b> uses the original camera centre and shared cylinder, including the estimated centre shift and angular offset of the camera network. <b>Wall fit</b> adds the local face depth. <b>Arch fit</b> also places the spring line and centre at the fitted position. On check images it uses the translation of the predicted two-arc profile for both models. <b>Crown fit</b> aligns the doorway using the common mean and the individual image translation. The comparison uses one unscaled placement for both versions. Local alignment is a visual aid and shares data with the fitted arches.</p>'+
  '<h3>Image register</h3><p>35 details from 13 photographs are included. The measurement network uses additional source frames. Each crop was rectified, resized, stored as WebP and reversed for display. Black corners fall outside the original photograph. The source licences apply to the adapted details.</p>'+
  photos.map(key=>{
    const [title,author,year,url,license,terms]=meta(key),used=Object.entries(images).filter(([i,rows])=>rows.some(q=>q.camera===key)).map(([i])=>d2(+i+1))
@@ -166,7 +181,7 @@ function helpPage(){
  return '<h3>Start at the doorway</h3><p>Look for the dark rail inside the south-west opening of bay 18. Compare the two models. The earlier version closes the opening with masonry. The estimate follows the shape visible in the photographs.</p>'+
  '<div class="jump">'+labelControl(17)+labelControl(14)+labelControl(5)+'</div>'+
  '<h3>Turn the stonework</h3><p>Drag across the model. Pinch or scroll to magnify. Shift-drag to pan. Select <b>Front</b> for a view centred on the arch, <b>Exterior</b> for its roof side or <b>Full ring</b> to see the entire tier. Pick a surface on the ring to visit its bay. Light and surface controls reveal the shape of the returns.</p>'+
- '<h3>Read the photographs</h3><p>Choose another numbered photograph where available. The overlay button reveals or hides the lines and picked points. The photos always show the interior. Enlarge the photo to pan and zoom. See <b>Evidence</b> for the source of the dimensions and the limits of each fit.</p>'+
+ '<h3>Read the photographs</h3><p>Choose another numbered photograph where available. The overlay button reveals or hides the lines and picked points. The photos always show the interior. Choose <b>Compare 3D</b> and drag the divider, with the photo on the left. The lower buttons switch alignment and profile. The estimates for each shape and the 3D projection have different purposes. Switch off the outline to compare the two images alone. Enlarge the photo to pan and zoom. See <b>Evidence</b> for the source of the dimensions and the limits of each fit.</p>'+
  '<h3>Take a measurement</h3><p>Choose the ruler, then pick two visible positions on the 3D model. The distance is the straight line between them. Turning preserves the points. The CSV records the two positions and the geometry version. To compare the same opening in two reconstructions, measure each one separately.</p>'+
  '<h3>Keyboard</h3>'+table(['Key','Action'],[['[ or ]','Previous or next bay'],['Arrow keys','Turn the focused model'],['Shift + arrows','Pan the model'],['+ or −','Zoom'],['M','Measure on the model'],['R','Reset view'],['C','Switch geometry'],['P','Choose on the plan'],['Esc','Leave the active tool']])+
  '<p>With the model focused, press Enter to take a ruler reading at its centre. Pan to position the centre over a detail. In the enlarged photograph, use the arrows to pan.</p>'+
@@ -209,6 +224,7 @@ dialog.addEventListener('click',e=>{
  if(b.id==='dismiss'){dialog.close();return}
  if(b.dataset.page){showPage(b.dataset.page);return}
  if(b.dataset.jump!=null||b.dataset.bay!=null){dialog.close();choose(Number(b.dataset.jump??b.dataset.bay));return}
+ if(b.dataset.match){dialog.close();v.match=true;v.mix=.5;full('photo',true);return}
  if(b.dataset.show!=null){dialog.close();changePhoto(Number(b.dataset.show));return}
 })
 function download(name,blob){

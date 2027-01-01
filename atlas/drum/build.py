@@ -88,7 +88,7 @@ def build(project,dest,local=False):
     maps=sorted({m['texture']for m in data['materials'].values()}-{'plain'})
     assert maps==['ancient','era','grain','jerusalemStone','metal','old','wash']
     for m in maps:shared('data/'+m+'.webp')
-    kernel=shared('supports/inspect.bin')
+    kernel=asset('view.bin')
     assert kernel[:4]==b'\0asm'
     shared('supports/credits.bin')
     decoder=gzip.decompress((dist/'supports'/'reader.bin').read_bytes())
@@ -99,7 +99,7 @@ def build(project,dest,local=False):
     params=dict(brand=brand,tour=data['tour'],atlas=data['atlas'],css=(here/'style.css').read_text(),
                 config=safe(data),icons=(here.parent/'icons.js').read_text(),media='\n'.join(media.values()),
                 decoder=decoder.decode(),program='\n'.join((here/(k+'.js')).read_text()
-                   for k in ['clip','render','photo','details','visitor']))
+                   for k in ['clip','render','photo','match','details','visitor']))
     for name in ['sans','display']:params[name]=b64((dist/'data'/(name+'.woff2')).read_bytes())
     for name in ['config','decoder','program','icons']:assert '</script'not in params[name].lower()
     page=re.sub(r'\{\{(\w+)\}\}',lambda x:params[x[1]],(here/'layout.html').read_text()).encode()
