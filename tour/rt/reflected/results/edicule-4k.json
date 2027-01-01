@@ -1,0 +1,73 @@
+{
+  "id": "edicule",
+  "title": "The shrine by lamplight",
+  "mode": "cpu-4k",
+  "script": "f1de0e14036c5e78c8b7abf2783ab0147dfa50568f2e50991662b2f4db80fc18",
+  "camera": {
+    "id": "edicule",
+    "eye": [
+      10.149999999999999,
+      1.909,
+      0.04
+    ],
+    "quat": [
+      0.07961568197087825,
+      0.7017484770085128,
+      -0.0794181892327684,
+      0.7034935461107891
+    ],
+    "fov": 68,
+    "ev": 1.334,
+    "walk": true,
+    "near": 0.045,
+    "region": 5,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.5,
+    "mood": 2
+  },
+  "level": {
+    "mode": "cpu",
+    "strips": true,
+    "long": 3840,
+    "pixels": 11059200,
+    "tilePixels": 1250000,
+    "count": 16,
+    "side": 1024,
+    "budget": 460000,
+    "extra": 385000,
+    "packets": 3,
+    "lights": 72,
+    "texels": 12800000,
+    "normals": true,
+    "skySize": 2048,
+    "reflected": true
+  },
+  "portable": "08e89e7e5777a7152ac955b3cc1ecfadae36a248c2499810de0c23d6fceab71c",
+  "result": {
+    "phase": "complete",
+    "frames": 16,
+    "faces": 460000,
+    "depth": 34,
+    "bytes": 151584768,
+    "bands": 8,
+    "capacity": 1244160,
+    "rows": 2588
+  },
+  "dimensions": [
+    3840,
+    2560
+  ],
+  "outputHash": "7bb31deeb940ea020c030107022b6b7ce60de4a4f57ab4ab38415b6e32b0f3b2",
+  "assets": 48,
+  "bytes": 121621426,
+  "elapsedSeconds": 6069.306797338,
+  "distributed": {
+    "bytes": 13675505,
+    "sha256": "2db35b1a9b95aebdc6228408cff804433bedf1b5c39797399afdae70f8577eca"
+  }
+}

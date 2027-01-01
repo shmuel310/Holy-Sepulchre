@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 TOUR = HERE.parents[1]
 SIGNATURE = b'\x89PNG\r\n\x1a\n'
 SOURCE = 'c90dce831b957751f31e25ffa7a3c267119493b6564cf3903ce659809d0834ea'
-PRINTS = ('roofscape',)
+PRINTS = ('roofscape', 'edicule')
 
 
 def require(ok, message):

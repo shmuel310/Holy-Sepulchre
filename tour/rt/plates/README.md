@@ -85,14 +85,16 @@ The check validates the camera against the tour, the delivered PNG and the origi
 
 ## CPU prints with reflected light
 
-The exterior print uses the same lens as the domes comparison. The 16 passes include a second diffuse reflection. The CPU print uses a different triangle and sample budget from the 64-pass WebGPU print. Keep the complete render report with each print so those differences can be checked.
+The exterior print uses the same lens as the domes comparison. The second print faces the Edicule in lamplight. Each uses 16 passes including a second diffuse reflection. The CPU prints use a different triangle and sample budget from the 64-pass WebGPU print. Keep the complete render report with each print so those differences can be checked.
 
 ```sh
 node tour/rt/plates/render.mjs --id roofscape --mode cpu-4k --reflected --out roofs
+node tour/rt/plates/render.mjs --id edicule --mode cpu-4k --reflected --out shrine
 python3 tour/rt/plates/print_label.py roofs domes-4k.png prints
+python3 tour/rt/plates/print_label.py shrine domes-4k.png prints
 python3 tour/rt/check.py --prints prints
 ```
 
 The label tool accepts the original credited 5.1 PNG or another tour PNG with the same project credits. It checks the camera, source list, workers, preset and completed render. It inserts those credits and the camera record without decoding or re-encoding the pixels. It writes a new PNG and JSON file. Removing the four new chunks recovers the renderer file exactly.
 
-The final command checks the **published print** against the report in [reflected/results](../reflected/results/). Run it with the folder containing that print. Local reproductions can differ across systems. The label tool checks each new run against its own report.
+The final command checks both **distributed prints** against the reports in [reflected/results](../reflected/results/). Run it with the folder containing both prints. Local reproductions can differ across systems. The label tool checks each new run against its own report.
