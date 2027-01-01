@@ -107,10 +107,11 @@ with sync_playwright() as pw,production() as host:
                 image()
                 click('[data-lm=photo]')
                 assert p.locator('.lm-observed').count()==sum(str(i) in cam['obs'] for i in (a,c))
-                assert p.locator('.lm-photo').evaluate('e=>e.naturalWidth')>400
+                assert p.locator('.lm-photo').evaluate('e=>[e.naturalWidth,e.naturalHeight]')==cam['size']
+                assert 'Study JPEG' in p.locator('.lm-credit').text_content()
                 click('[data-lm=plate]')
                 assert p.locator('.lm-observed').count()==0
-                assert p.locator('.lm-plate').evaluate('e=>e.naturalWidth')>400
+                assert p.locator('.lm-plate').evaluate('e=>[e.naturalWidth,e.naturalHeight]')==cam['size']
                 click('[data-lm=reset]')
             click('[data-lm-view="0"]')
             image()

@@ -241,7 +241,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    const spec=initial||fromAddress('',getContext().active)
    display('measurements',top('measurements','Measured in photographs',from[selected]||'Studies',back)+measureLayout())
    release=prepareMeasurements(modal,spec,{
-     images:()=>bytes('data/landmarks.bin'),auto,surface:state=>bytes(surfacePath(state)),
+     images:()=>bytes('data/landmarks.bin'),full:true,auto,surface:state=>bytes(surfacePath(state)),
      local:!!window.book,atlas:atlasHere()?'atlas.html':'',
      launch:pair=>onClose('measurements',pair)
    })

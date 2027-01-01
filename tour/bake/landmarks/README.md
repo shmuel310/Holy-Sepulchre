@@ -76,9 +76,9 @@ The independent check decodes the three actual atlas packets, checks the 257 cam
 
 ## Regenerate the pictures
 
-`images.json` describes the shipped packet, including the camera, worker, source JPEG and output hashes. Use `node bake/landmarks/companion.mjs` with a packet and its adjacent `.json` report. For the installed compact packet the builder finds the manifest beside the script.
+`images.json` describes the shipped packet, including the camera, worker, source JPEG and output hashes. Use `node bake/landmarks/companion.mjs` with a packet and its adjacent `.json` report. For the installed packet the builder finds the manifest beside the script.
 
-The nine comparative pictures in this checkpoint use four-pass ThreeRT previews. The final study setting uses 24 passes. Both use Second bounce. The overscanned camera is built from the fitted optical axis. The renderer uses the same source eye point. For each destination pixel, invert the radial model at four subpixels and sample the rendered plate in linear colour. The comparison needs no artistic repositioning. Registration discrepancies are left visible.
+All nine comparisons use 24 passes of ThreeRT with Second bounce, a 550,000 triangle budget and the registered JPEGs. The site, offline editions and standalone comparison use the same images. The source JPEGs retain their registration hashes. The ray-traced frames are reprojected into each lens and encoded as WebP at quality 94. The overscanned camera is built from the fitted optical axis. The renderer uses the same source eye point. For each destination pixel, invert the radial model at four subpixels and sample the rendered plate in linear colour. The comparison needs no artistic repositioning. Registration discrepancies are left visible.
 
 To rebuild the camera files from the original evidence archive, run `register.py --atlas <atlas-directory> --source <npz-and-json-directory> --photos <jpeg-directory> --out <output-directory>` with Python, NumPy, SciPy and Pillow. The 25 JPEG inputs use the keys in `evidence.json` plus `.jpg`. To rebuild the matched pictures follow [the ThreeRT plate setup](../../rt/plates/README.md), use the exact nine JPEG files in the selection and run from `tour`.
 
@@ -87,12 +87,11 @@ for id in stoneT14 stoneT13 stoneT58 adamnew26 adamnew16 adamnew25 women22 women
 do
   node rt/plates/render.mjs --cameras bake/landmarks/rt-cameras.json --backend vulkan --id "$id" --reflected --mode study --out "$frames/$id"
 done
-node bake/landmarks/pictures.mjs --photos "$photos" --renders "$frames" --out images.bin
-node bake/landmarks/pictures.mjs --photos "$photos" --renders "$frames" --out originals.bin --source
-node bake/landmarks/companion.mjs originals.bin measurements.html
+node bake/landmarks/pictures.mjs --photos "$photos" --renders "$frames" --out images.bin --source
+node bake/landmarks/companion.mjs images.bin measurements.html
 ```
 
-For a quick pass use `--mode preview` and `--preview` on the packet builder. The compact packet limits its total to 1.5 MB. The independent full companion retains the registered JPEGs byte for byte. Check `images.bin.json` before installing it as `bake/landmarks/images.json` along with `images.bin` as `dist/data/landmarks.bin`. Rerun both checks before rebuilding the viewer.
+For a small test packet, use `--mode preview` with the renderer and replace `--source` with `--preview` on the packet builder. This limits the test packet to 1.5 MB. Keep that test output separate from the installed full-size packet. Check `images.bin.json` before installing it as `bake/landmarks/images.json` along with `images.bin` as `dist/data/landmarks.bin`. Rerun both checks before rebuilding the viewer.
 
 ## Photograph credits
 

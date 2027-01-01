@@ -1,13 +1,13 @@
 {
- "quality": 75,
- "size": 1100,
- "bytes": 1479966,
- "sha": "48740234292f177cee52c949095dcb2b189d1914c9aaf6d3a2eb48ba1e6caac1",
+ "quality": 94,
+ "size": "original",
+ "bytes": 6325272,
+ "sha": "f0bf02fbee63b90bf18b1b3c43ce2a7d49c2e049633cf9fce4efbb299c73b425",
  "reports": {
   "stoneT14": {
    "id": "stoneT14",
    "title": "Landmarks · stoneT14",
-   "mode": "preview",
+   "mode": "study",
    "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
    "camera": {
     "id": "stoneT14",
@@ -37,46 +37,47 @@
     "mood": 0
    },
    "level": {
-    "long": 450,
-    "pixels": 135000,
-    "count": 4,
-    "side": 1024,
-    "budget": 400000,
-    "lights": 66,
-    "texels": 12800000,
-    "extra": 320000,
+    "long": 2198,
+    "pixels": 3225000,
+    "count": 24,
+    "side": 1280,
+    "budget": 550000,
+    "lights": 72,
+    "texels": 15500000,
+    "extra": 460000,
     "normals": true,
     "skySize": 2048,
-    "packets": 2,
+    "packets": 3,
+    "tilePixels": 1690000,
     "reflected": true
    },
    "result": {
     "phase": "complete",
-    "frames": 4,
-    "faces": 400000,
+    "frames": 24,
+    "faces": 550000,
     "depth": 32,
-    "bands": 1
+    "bands": 2
    },
    "dimensions": [
-    424,
-    318
+    2074,
+    1555
    ],
-   "outputHash": "729a78ca96b6b82c66cecd2aa5a0089bd66284104ca033b92cd0713eb3257bde",
-   "assets": 30,
-   "bytes": 97551891,
-   "elapsedSeconds": 28.906320744000002,
+   "outputHash": "fe0855a746c3f177c58a520cde2e4150651a0d22a98a265ada0fc3b0763d86ca",
+   "assets": 31,
+   "bytes": 110062820,
+   "elapsedSeconds": 1438.256235415,
    "source": "8edcc72ed2f405e2d114e9a1f069ad3411fa49c8b6eb1a7f116209ac946951cd",
-   "margin": 1.9351617207731806,
+   "margin": 11.40778765975574,
    "maxError": 1.8074893875269244e-13,
    "output": [
-    "9b028dde7fd127f64653a8b94ed227fe4fa5160d753720a95d60913204e34479",
-    "e9ac18bc36aceb2d306e360003a1e8b7b0edc2cc48f413fda5b03b3d5791fb4c"
+    "8edcc72ed2f405e2d114e9a1f069ad3411fa49c8b6eb1a7f116209ac946951cd",
+    "18dc41e223417a815ae59956444d09ee6a1583e570b99a4c970bb783d5ed4331"
    ]
   },
   "stoneT13": {
    "id": "stoneT13",
    "title": "Landmarks · stoneT13",
-   "mode": "preview",
+   "mode": "study",
    "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
    "camera": {
     "id": "stoneT13",
@@ -106,46 +107,47 @@
     "mood": 0
    },
    "level": {
-    "long": 450,
-    "pixels": 135000,
-    "count": 4,
-    "side": 1024,
-    "budget": 400000,
-    "lights": 66,
-    "texels": 12800000,
-    "extra": 320000,
+    "long": 2198,
+    "pixels": 3225000,
+    "count": 24,
+    "side": 1280,
+    "budget": 550000,
+    "lights": 72,
+    "texels": 15500000,
+    "extra": 460000,
     "normals": true,
     "skySize": 2048,
-    "packets": 2,
+    "packets": 3,
+    "tilePixels": 1690000,
     "reflected": true
    },
    "result": {
     "phase": "complete",
-    "frames": 4,
-    "faces": 400000,
+    "frames": 24,
+    "faces": 550000,
     "depth": 32,
-    "bands": 1
+    "bands": 2
    },
    "dimensions": [
-    424,
-    318
+    2074,
+    1555
    ],
-   "outputHash": "35002d54ad8ca4b73a4f53b352e88a1713f153c4b71eea29ae5c7ea5190d540a",
-   "assets": 38,
-   "bytes": 98118377,
-   "elapsedSeconds": 19.583212188,
+   "outputHash": "984c5b6dd84c6d4f25870200c12413436da2f0230d31cf137d5cb588a235806c",
+   "assets": 39,
+   "bytes": 107690582,
+   "elapsedSeconds": 908.590635862,
    "source": "1bd8fee0cbed172b0cb9925e2fd6598e2882c2167e73c70fb7e6b7235bb26c87",
-   "margin": 1.937106535232033,
+   "margin": 11.417297680144202,
    "maxError": 1.7907092862883157e-13,
    "output": [
-    "6b6fbe9356ce4823a09f60cb3c6f6bf609b9a0baebfd195ce39ba41a3b50ea27",
-    "680c93df43fb6ebcaa7647c41013af503491a5f226d3092c84305f5401edbe83"
+    "1bd8fee0cbed172b0cb9925e2fd6598e2882c2167e73c70fb7e6b7235bb26c87",
+    "00a0d84872f06bcb959e140be15df89e8f231683ac63c8493e23ae6065687ac1"
    ]
   },
   "stoneT58": {
    "id": "stoneT58",
    "title": "Landmarks · stoneT58",
-   "mode": "preview",
+   "mode": "study",
    "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
    "camera": {
     "id": "stoneT58",
@@ -175,46 +177,47 @@
     "mood": 0
    },
    "level": {
-    "long": 450,
-    "pixels": 135000,
-    "count": 4,
-    "side": 1024,
-    "budget": 400000,
-    "lights": 66,
-    "texels": 12800000,
-    "extra": 320000,
+    "long": 2198,
+    "pixels": 3225000,
+    "count": 24,
+    "side": 1280,
+    "budget": 550000,
+    "lights": 72,
+    "texels": 15500000,
+    "extra": 460000,
     "normals": true,
     "skySize": 2048,
-    "packets": 2,
+    "packets": 3,
+    "tilePixels": 1690000,
     "reflected": true
    },
    "result": {
     "phase": "complete",
-    "frames": 4,
-    "faces": 400000,
-    "depth": 32,
-    "bands": 1
+    "frames": 24,
+    "faces": 550000,
+    "depth": 30,
+    "bands": 2
    },
    "dimensions": [
-    424,
-    318
+    2074,
+    1555
    ],
-   "outputHash": "360e5afe275079caf135e9b6f7f51faddc358d069a12ae263c9848e336830fe9",
-   "assets": 37,
-   "bytes": 96808493,
-   "elapsedSeconds": 16.555898229,
+   "outputHash": "dba52ef83cc54113d1227ac857d986796e24b05131bf94f1ad053402fdeb8466",
+   "assets": 38,
+   "bytes": 109319422,
+   "elapsedSeconds": 1443.206417018,
    "source": "c726a0eb79dbca09d3a690c83fb4149451f4d0f376ab83901aa4d18e96fd47cb",
-   "margin": 1.9301194106650428,
+   "margin": 11.383131080453154,
    "maxError": 1.8071456796839713e-13,
    "output": [
-    "c09ed5c4280356f62fc5deb4c0b11bf086deebf4c87cef1fd467b4ae67796742",
-    "95c87272174957d42909523ecec18b217ea3e387defeb746eb229722448e70c7"
+    "c726a0eb79dbca09d3a690c83fb4149451f4d0f376ab83901aa4d18e96fd47cb",
+    "12fbbbb81563277d9ed0c92e88a904926daf47b01749028131ee665ffd8f0206"
    ]
   },
   "adamnew26": {
    "id": "adamnew26",
    "title": "Landmarks · adamnew26",
-   "mode": "preview",
+   "mode": "study",
    "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
    "camera": {
     "id": "adamnew26",
@@ -244,46 +247,47 @@
     "mood": 0
    },
    "level": {
-    "long": 450,
-    "pixels": 135000,
-    "count": 4,
-    "side": 1024,
-    "budget": 400000,
-    "lights": 66,
-    "texels": 12800000,
-    "extra": 320000,
+    "long": 2198,
+    "pixels": 3225000,
+    "count": 24,
+    "side": 1280,
+    "budget": 550000,
+    "lights": 72,
+    "texels": 15500000,
+    "extra": 460000,
     "normals": true,
     "skySize": 2048,
-    "packets": 2,
+    "packets": 3,
+    "tilePixels": 1690000,
     "reflected": true
    },
    "result": {
     "phase": "complete",
-    "frames": 4,
-    "faces": 400000,
+    "frames": 24,
+    "faces": 550000,
     "depth": 33,
-    "bands": 1
+    "bands": 2
    },
    "dimensions": [
-    450,
-    300
+    2198,
+    1465
    ],
-   "outputHash": "a3e6e70dfaed0bf58ebaba4d3a6e29e010ba7dc88f8605a2b3424ece9f4c4c0b",
-   "assets": 37,
-   "bytes": 94412919,
-   "elapsedSeconds": 14.962047062000002,
+   "outputHash": "18cdef0f028f3c3633b7ae595d9eedf7add6132e639ec90a858ca9d5afe484fa",
+   "assets": 38,
+   "bytes": 99976933,
+   "elapsedSeconds": 1017.023153913,
    "source": "d3c06f42969315ef85f19277412ba2e262840e316df462241bd318e103540b35",
-   "margin": 2.8320555355326746,
+   "margin": 16.021537865184655,
    "maxError": 1.7344299173858546e-13,
    "output": [
-    "a96ce79e2b0ccbcecfee1a182e8346085748abbc7b61cb8f621336531ccefb88",
-    "22e82c93bdaf60e22c6d56b9f71cf6760a76f338755bf005c5806fe51723aa3c"
+    "d3c06f42969315ef85f19277412ba2e262840e316df462241bd318e103540b35",
+    "6b1641548b50e6e4debaeb624dffe4572ed907480297918b606549db0440bc87"
    ]
   },
   "adamnew16": {
    "id": "adamnew16",
    "title": "Landmarks · adamnew16",
-   "mode": "preview",
+   "mode": "study",
    "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
    "camera": {
     "id": "adamnew16",
@@ -313,46 +317,47 @@
     "mood": 0
    },
    "level": {
-    "long": 450,
-    "pixels": 135000,
-    "count": 4,
-    "side": 1024,
-    "budget": 400000,
-    "lights": 66,
-    "texels": 12800000,
-    "extra": 320000,
+    "long": 2198,
+    "pixels": 3225000,
+    "count": 24,
+    "side": 1280,
+    "budget": 550000,
+    "lights": 72,
+    "texels": 15500000,
+    "extra": 460000,
     "normals": true,
     "skySize": 2048,
-    "packets": 2,
+    "packets": 3,
+    "tilePixels": 1690000,
     "reflected": true
    },
    "result": {
     "phase": "complete",
-    "frames": 4,
-    "faces": 400000,
-    "depth": 32,
-    "bands": 1
+    "frames": 24,
+    "faces": 550000,
+    "depth": 31,
+    "bands": 2
    },
    "dimensions": [
-    450,
-    300
+    2197,
+    1468
    ],
-   "outputHash": "dceea1ceafb548d0c8f0160194d11ff3d94a1a20017da4ee3c97802c122057d4",
-   "assets": 35,
-   "bytes": 93791093,
-   "elapsedSeconds": 25.482615194,
+   "outputHash": "53f8d220e156d3bb5519cb466b84f8a67866f2fd5920d4a5c48aee154fd0df18",
+   "assets": 36,
+   "bytes": 97906759,
+   "elapsedSeconds": 1133.730769575,
    "source": "b0126021e99d224b3699d0ae17e4b081a1601544c28f43cb43a3b64c8b2887b8",
-   "margin": 1.8038710430658682,
+   "margin": 10.773608970735722,
    "maxError": 1.7151339406821064e-13,
    "output": [
-    "2c2b20f95078e017820fdf5deff77b64ff6270f34a66dc2a4b298c794a38efcd",
-    "39a46c5ad5cffb6a142734bd28e16bb1dc621d2f11bfec659219c92e92daf8ee"
+    "b0126021e99d224b3699d0ae17e4b081a1601544c28f43cb43a3b64c8b2887b8",
+    "ec4fcfc866936591e2462cf07f6b79f8ddeb1ea1057d4c733521533eb6a976a8"
    ]
   },
   "adamnew25": {
    "id": "adamnew25",
    "title": "Landmarks · adamnew25",
-   "mode": "preview",
+   "mode": "study",
    "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
    "camera": {
     "id": "adamnew25",
@@ -382,46 +387,47 @@
     "mood": 0
    },
    "level": {
-    "long": 450,
-    "pixels": 135000,
-    "count": 4,
-    "side": 1024,
-    "budget": 400000,
-    "lights": 66,
-    "texels": 12800000,
-    "extra": 320000,
+    "long": 2198,
+    "pixels": 3225000,
+    "count": 24,
+    "side": 1280,
+    "budget": 550000,
+    "lights": 72,
+    "texels": 15500000,
+    "extra": 460000,
     "normals": true,
     "skySize": 2048,
-    "packets": 2,
+    "packets": 3,
+    "tilePixels": 1690000,
     "reflected": true
    },
    "result": {
     "phase": "complete",
-    "frames": 4,
-    "faces": 400000,
+    "frames": 24,
+    "faces": 550000,
     "depth": 32,
-    "bands": 1
+    "bands": 2
    },
    "dimensions": [
-    450,
-    300
+    2198,
+    1465
    ],
-   "outputHash": "9431472e37e6339d3669b9cefc2f9e8f6584348ba138aa7d850325110b96c78a",
-   "assets": 35,
-   "bytes": 94063507,
-   "elapsedSeconds": 32.21146336499999,
+   "outputHash": "aed89f0f0e7d26a0254f41df7c76ea65bec1a5a349b1450647a6f604ffef280b",
+   "assets": 38,
+   "bytes": 98288581,
+   "elapsedSeconds": 2105.0222823,
    "source": "761559f4b042381c9d4399b0cf0b35519548e68ee5e25378447da311fd058e3f",
-   "margin": 2.831883503546976,
+   "margin": 16.0206977756543,
    "maxError": 1.7249573498730955e-13,
    "output": [
-    "068a8f1dd2a03009238fdeaa8d1ee5887685cfadb23b3aa1e8918e0485855a86",
-    "6df47e633a73756915132ab980c66632472dce6c29ca9ab13c5e43fff9531edc"
+    "761559f4b042381c9d4399b0cf0b35519548e68ee5e25378447da311fd058e3f",
+    "6d782622f2e38f999481bfe0b4354c1ef0ac3223aa5c6567d9a2671a087cf949"
    ]
   },
   "women22": {
    "id": "women22",
    "title": "Landmarks · women22",
-   "mode": "preview",
+   "mode": "study",
    "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
    "camera": {
     "id": "women22",
@@ -451,46 +457,47 @@
     "mood": 0
    },
    "level": {
-    "long": 450,
-    "pixels": 135000,
-    "count": 4,
-    "side": 1024,
-    "budget": 400000,
-    "lights": 66,
-    "texels": 12800000,
-    "extra": 320000,
+    "long": 2198,
+    "pixels": 3225000,
+    "count": 24,
+    "side": 1280,
+    "budget": 550000,
+    "lights": 72,
+    "texels": 15500000,
+    "extra": 460000,
     "normals": true,
     "skySize": 2048,
-    "packets": 2,
+    "packets": 3,
+    "tilePixels": 1690000,
     "reflected": true
    },
    "result": {
     "phase": "complete",
-    "frames": 4,
-    "faces": 400000,
+    "frames": 24,
+    "faces": 550000,
     "depth": 30,
-    "bands": 1
+    "bands": 2
    },
    "dimensions": [
-    318,
-    424
+    1556,
+    2073
    ],
-   "outputHash": "238ca199bf156f7747faf45dc6ac65a4d1db78d3df4e24bba52bc103bca15da1",
-   "assets": 42,
-   "bytes": 105877410,
-   "elapsedSeconds": 16.161524669000002,
+   "outputHash": "15e379083556571f880b4b8004d5f085e7c2ed7364af7a069e4ef4c2666ecccd",
+   "assets": 43,
+   "bytes": 111441424,
+   "elapsedSeconds": 1160.389734468,
    "source": "ece7331b517b610c7cded2500064203932d7b103bbbb59d4eeef015047571743",
-   "margin": 1.759522190323537,
+   "margin": 11.172145048445032,
    "maxError": 2.376730772191689e-13,
    "output": [
-    "93ad48ab2aed8b063670b91b40bba027eb5dda4bfabbadde9eacf6c5ebb2b80b",
-    "3b8a919754f0ced84876c22bc6b859f9e7413a16f6d77b6345b07f52a5aecc10"
+    "ece7331b517b610c7cded2500064203932d7b103bbbb59d4eeef015047571743",
+    "7c9c9df6f82a9673e54979781090243af22d79f95289c576435edd12964a77dd"
    ]
   },
   "women14": {
    "id": "women14",
    "title": "Landmarks · women14",
-   "mode": "preview",
+   "mode": "study",
    "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
    "camera": {
     "id": "women14",
@@ -520,46 +527,47 @@
     "mood": 0
    },
    "level": {
-    "long": 450,
-    "pixels": 135000,
-    "count": 4,
-    "side": 1024,
-    "budget": 400000,
-    "lights": 66,
-    "texels": 12800000,
-    "extra": 320000,
+    "long": 2198,
+    "pixels": 3225000,
+    "count": 24,
+    "side": 1280,
+    "budget": 550000,
+    "lights": 72,
+    "texels": 15500000,
+    "extra": 460000,
     "normals": true,
     "skySize": 2048,
-    "packets": 2,
+    "packets": 3,
+    "tilePixels": 1690000,
     "reflected": true
    },
    "result": {
     "phase": "complete",
-    "frames": 4,
-    "faces": 400000,
+    "frames": 24,
+    "faces": 550000,
     "depth": 31,
-    "bands": 1
+    "bands": 2
    },
    "dimensions": [
-    318,
-    424
+    1555,
+    2074
    ],
-   "outputHash": "6382a11dbeb5737ea45ed91af0a25f18b3cc9816d28f6725b4aaab8b2ff5177b",
-   "assets": 35,
-   "bytes": 104206100,
-   "elapsedSeconds": 22.254711044,
+   "outputHash": "1014e2a22136a448ea812984990839ccd85b70491ede2d85e4cc7c1c717d57e4",
+   "assets": 36,
+   "bytes": 109770114,
+   "elapsedSeconds": 1040.782394671,
    "source": "2ae5e85fb7a20d065c0162254120a39a4252288580e54ff7021ee6b4b05f7adf",
-   "margin": 2.6851482054193525,
+   "margin": 14.830182495376903,
    "maxError": 3.4571626269648784e-13,
    "output": [
-    "f432e2b0660e6f97bc40245e7e5f883b387d7473e560d80c84812f862526ed6e",
-    "b643892adb0487afd0c668ff1d80494374d4a6e5ddde33b7e5cbcb19a15d30a9"
+    "2ae5e85fb7a20d065c0162254120a39a4252288580e54ff7021ee6b4b05f7adf",
+    "6fe89a0354767966d4e7244f0fb81fcf47f819c3ef3f7f44627b734600f0e0bf"
    ]
   },
   "women29": {
    "id": "women29",
    "title": "Landmarks · women29",
-   "mode": "preview",
+   "mode": "study",
    "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
    "camera": {
     "id": "women29",
@@ -589,40 +597,41 @@
     "mood": 0
    },
    "level": {
-    "long": 450,
-    "pixels": 135000,
-    "count": 4,
-    "side": 1024,
-    "budget": 400000,
-    "lights": 66,
-    "texels": 12800000,
-    "extra": 320000,
+    "long": 2198,
+    "pixels": 3225000,
+    "count": 24,
+    "side": 1280,
+    "budget": 550000,
+    "lights": 72,
+    "texels": 15500000,
+    "extra": 460000,
     "normals": true,
     "skySize": 2048,
-    "packets": 2,
+    "packets": 3,
+    "tilePixels": 1690000,
     "reflected": true
    },
    "result": {
     "phase": "complete",
-    "frames": 4,
-    "faces": 400000,
-    "depth": 32,
-    "bands": 1
+    "frames": 24,
+    "faces": 550000,
+    "depth": 31,
+    "bands": 2
    },
    "dimensions": [
-    450,
-    299
+    2198,
+    1460
    ],
-   "outputHash": "205a84611db26f42eec5f54ffe8d2e2496680b0b13ee93c5bf0f401c5bc197bd",
-   "assets": 37,
-   "bytes": 104544560,
-   "elapsedSeconds": 22.491606999,
+   "outputHash": "74234b196b4e30fd20e5dfe52590c960a2d911ad2160199cc00c7337092c5209",
+   "assets": 38,
+   "bytes": 110108574,
+   "elapsedSeconds": 2333.26305693,
    "source": "9ddef2210df51b73071c0396cf178b05034a65770d6a75ffc562fc436a9ee8d5",
-   "margin": 2.7940841717363583,
+   "margin": 15.922618363662878,
    "maxError": 1.781310710979541e-13,
    "output": [
-    "d3903d3f30e396cf973243931caa4a5880b8b574846d279ebac9dfeede9e942d",
-    "3da8a0b1d600397dbfd6766c5dee50eca65f031a26af74d03c9846d96ff78a29"
+    "9ddef2210df51b73071c0396cf178b05034a65770d6a75ffc562fc436a9ee8d5",
+    "38d5515551e9ed3867086660e9556b9daeab643113b4c5fa0eb96b154fe9409f"
    ]
   }
  }

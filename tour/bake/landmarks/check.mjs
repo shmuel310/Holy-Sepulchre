@@ -17,7 +17,9 @@ const pictures=openArchive(data)
 const worker=sha(gunzipSync(read('../../dist/data/rt/indirect.bin')))
 assert.equal(sha(data),manifest.sha)
 assert.equal(data.byteLength,manifest.bytes)
-assert.ok(data.byteLength<=1500000)
+const full=manifest.size==='original'
+assert.ok(data.byteLength<=(full?7500000:1500000))
+if(full)assert.equal(manifest.quality,94)
 assert.equal(pictures.size,9)
 for(const cut of [1,4,300,data.length-1])assert.throws(()=>openArchive(data.subarray(0,cut)))
 assert.throws(()=>openArchive(Buffer.concat([data,Buffer.of(1)])))
@@ -29,6 +31,11 @@ for(const k of groups){
  for(const cam of d.views){
    const id=d.sources[cam.id].key,rec=manifest.reports[id]
    assert.ok(['preview','study'].includes(rec.mode))
+   if(full){
+     assert.equal(rec.mode,'study')
+     assert.equal(rec.output[0],rec.source)
+     assert.equal(rec.level.budget,550000)
+   }
    assert.equal(rec.source,raw.cameras[cam.id].sha)
    const view=optics.find(row=>row[0]===id)
    assert.deepEqual(rec.camera,{id,...view[4],mood:view[1]})
@@ -37,7 +44,7 @@ for(const k of groups){
    assert.equal(rec.result.phase,'complete')
    assert.equal(rec.result.frames,rec.mode==='preview'?4:24)
    for(const [i,b]of pictures.get(id).entries()){
-     assert.equal(b.type,'image/webp')
+     assert.equal(b.type,full&&i===0?'image/jpeg':'image/webp')
      assert.equal(sha(Buffer.from(await b.arrayBuffer())),rec.output[i])
    }
    for(const [i,uv]of Object.entries(cam.obs)){

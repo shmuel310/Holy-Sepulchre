@@ -1,6 +1,6 @@
 // Portable picture archive for the nine registered views. Supply the original
-// JPEG folder and the quality-checked ThreeRT output directories. The tour
-// receives compact images. The companion can retain unmodified source JPEGs.
+// JPEG folder and the quality-checked ThreeRT output directories. Use --source
+// for both current editions. Omit it for a small WebP preview packet.
 import {readFileSync,writeFileSync,renameSync,mkdirSync} from 'node:fs'
 import {resolve,join,dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
