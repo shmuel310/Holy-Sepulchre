@@ -10,9 +10,11 @@ import assert from 'node:assert/strict'
 
 const {values:args,positionals:keys}=parseArgs({options:{
  tour:{type:'string',default:'../../tour'},architecture:{type:'boolean',default:false},
+ elevation:{type:'boolean',default:false},
  input:{type:'string',default:'rt'},out:{type:'string',default:'assets'},record:{type:'string',default:'rt.json'}
 },allowPositionals:true})
 if(!keys.length)throw Error('Provide at least one camera name')
+if(args.elevation&&!args.architecture)throw Error('Use --elevation with --architecture')
 const tour=path.resolve(args.tour)
 const require=createRequire(path.join(tour,'rt/plates/package.json'))
 const {createCanvas,ImageData,loadImage}=require('@napi-rs/canvas')
@@ -38,8 +40,12 @@ async function project(key){
  const root=path.join(args.input,key)
  const report=read(path.join(root,'report.json'))
  assert.equal(report.id,key)
- assert.equal(report.mode,args.architecture?'4k':'study')
+ assert.equal(report.mode,args.elevation?'elevation':args.architecture?'4k':'study')
  if(args.architecture)assert.ok(report.level.architecture&&report.level.reflected)
+ if(args.elevation){
+   const {long,pixels,tilePixels,lights,budget,packets}=report.level
+   assert.deepEqual([long,pixels,tilePixels,lights,budget,packets],[2774,5017600,1850000,84,720000,3])
+ }
  assert.equal(report.script,worker)
  assert.deepEqual(report.camera,{...pose[4],id:key,mood:pose[1]})
  assert.equal(report.result.phase,'complete')

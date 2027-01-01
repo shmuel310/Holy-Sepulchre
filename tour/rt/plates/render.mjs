@@ -20,7 +20,7 @@ const {values:args}=parseArgs({options:{
 const source=args.cameras?path.resolve(args.cameras):path.join(tour,'src/proofs.json')
 const plates=JSON.parse(fs.readFileSync(source,'utf8'))
 if(args.help||args.list||!args.id||!args.out){
- console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|4k|full|cpu|cpu-fine|cpu-match|cpu-study|cpu-4k] [--cameras poses.json] [--passes N] [--reflected] [--architecture] [--backend vulkan]')
+ console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|elevation|4k|full|cpu|cpu-fine|cpu-match|cpu-study|cpu-4k] [--cameras poses.json] [--passes N] [--reflected] [--architecture] [--backend vulkan]')
  console.table(plates.map(([id,m,title])=>({id,title,light:['Daylight','Low sun','Lamplight'][m]})))
  process.exit(args.help||args.list?0:2)
 }
@@ -36,6 +36,7 @@ if(args.cameras){
    !Number.isFinite(spec.aspect)||spec.aspect<.28||spec.aspect>3.56)throw Error('Invalid camera geometry')
 }
 const detail={long:1440,pixels:1382400,count:32,side:1024,budget:400000,lights:66,texels:12800000,extra:320000,normals:true,skySize:2048,packets:2}
+const print4K={...detail,long:3840,pixels:11059200,tilePixels:2250000,count:64,budget:720000,extra:640000,packets:3,texels:16900000,lights:84}
 const choices={
  preview:{...detail,long:450,pixels:135000,count:4},
  cpu:{mode:'cpu',long:480,pixels:155000,count:4,side:512,budget:110000,lights:18,texels:1950000,extra:0,normals:true,skySize:1024},
@@ -45,7 +46,8 @@ const choices={
  'cpu-match':{...detail,mode:'cpu',long:450,pixels:135000,count:4},
  plate:detail,
  study:{...detail,long:2198,pixels:3225000,tilePixels:1690000,count:24,side:1280,budget:550000,extra:460000,packets:3,texels:15500000,lights:72},
- '4k':{...detail,long:3840,pixels:11059200,tilePixels:2250000,count:64,budget:720000,extra:640000,packets:3,texels:16900000,lights:84},
+ elevation:{...print4K,long:2774,pixels:5017600,tilePixels:1850000,count:24},
+ '4k':print4K,
  full:{long:384,pixels:98304,count:12,side:768,budget:128000,lights:24,texels:3500000,extra:0,normals:true,skySize:1024,mode:'full'}
 }
 if(!Object.hasOwn(choices,args.mode))throw Error('Choose a supported rendering mode.')
