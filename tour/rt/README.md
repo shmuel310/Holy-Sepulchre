@@ -1,5 +1,7 @@
 # Lighting the church
 
+[Fine surfaces](fidelity/README.md) prioritises the visible parts of the detailed model for CPU and WebGPU rendering. Try it with the standard lighting or with Second bounce. The comparison includes all 134 stops and 22 photographic poses.
+
 **Development option** · [Second bounce](reflected/README.md) traces an additional light path and reduces the broad ambient component in close crevices. Render a preview in Standard, then render the same view again with Second bounce. Use the divider to inspect both. The option also works with automatic WebGPU refinement. The nine release comparisons keep their original lighting.
 
 The **Light study** controls lighting throughout the walkable church, the exterior, aerial views and the sections. Press **G** in the 3D tour or choose **Menu → Light study**. Change the lighting, adjust exposure in tenths of a stop and return to the tour. The settings travel with a saved place or a copied stop link. A link to a fixed camera does not store an arbitrary walking pose. **Reset** restores Daylight at 0 EV. The photographs, narrated panoramas and original stills retain their recorded appearance.

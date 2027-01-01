@@ -96,4 +96,4 @@ self.onmessage=({data:m})=>{
 }
 
 // The manual large-format worker reuses the same scene preparation and asset channel.
-export {prepare,asset,progress,failure}
+export {geometry,prepare,asset,progress,failure}

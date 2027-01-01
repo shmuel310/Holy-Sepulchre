@@ -83,7 +83,7 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         click('#open')
         p.wait_for_selector('#stage')
         p.wait_for_selector('body.ready,body.fail',state='attached',timeout=220000)
-        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2286')
+        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2287')
         print('opened',E('[location.href,document.body.className,atlas.ctrl.world.objects.length,book.entries()]'),flush=True)
         shot('home')
         click('[data-go=begin]')
@@ -164,6 +164,7 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
                 }
             }""")
             p.select_option('#light-quality','studio')
+            if os.getenv('FINE_SURFACES'):click('[data-fidelity="1"]')
             click('[data-bounce="1"]')
             click('.trace-go')
             p.wait_for_function('()=>strips.length===1')
@@ -171,6 +172,9 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
             assert E('strips')==[[3840,16,1250000]]
             assert '2 passes complete' in p.inner_text('.light-info')
             assert p.locator('.light-traced').is_visible()
+            if os.getenv('FINE_SURFACES'):
+                assert 'Fine surfaces' in p.inner_text('.light-size')
+                print('Fine surfaces from local update passed',flush=True)
             print('CPU print strips from offline edition passed',flush=True)
             click('.trace-clear')
             p.select_option('#light-quality','local')

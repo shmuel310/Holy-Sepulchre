@@ -3,6 +3,7 @@
 // This tool runs only local, trusted project code. No network is needed.
 import fs from 'node:fs'
 import {printLevel} from '../../src/ray/print.mjs'
+import {renderingLevel} from '../../src/ray/detail.mjs'
 import path from 'node:path'
 import {gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
@@ -14,12 +15,12 @@ const tour=path.resolve(here,'../..'),dist=path.join(tour,'dist')
 const {values:args}=parseArgs({options:{
   cameras:{type:'string'},id:{type:'string'},out:{type:'string'},mode:{type:'string',default:'preview'},
   passes:{type:'string'},backend:{type:'string'},list:{type:'boolean'},
-  'test-bands':{type:'boolean'},reflected:{type:'boolean'},help:{type:'boolean'}
+  'test-bands':{type:'boolean'},reflected:{type:'boolean'},architecture:{type:'boolean'},help:{type:'boolean'}
 }})
 const source=args.cameras?path.resolve(args.cameras):path.join(tour,'src/proofs.json')
 const plates=JSON.parse(fs.readFileSync(source,'utf8'))
 if(args.help||args.list||!args.id||!args.out){
- console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|4k|full|cpu|cpu-fine|cpu-match|cpu-study|cpu-4k] [--cameras poses.json] [--passes N] [--reflected] [--backend vulkan]')
+ console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|4k|full|cpu|cpu-fine|cpu-match|cpu-study|cpu-4k] [--cameras poses.json] [--passes N] [--reflected] [--architecture] [--backend vulkan]')
  console.table(plates.map(([id,m,title])=>({id,title,light:['Daylight','Low sun','Lamplight'][m]})))
  process.exit(args.help||args.list?0:2)
 }
@@ -50,6 +51,10 @@ const choices={
 if(!Object.hasOwn(choices,args.mode))throw Error('Choose a supported rendering mode.')
 const level={...choices[args.mode]}
 const cpu=level.mode==='cpu'
+if(args.architecture){
+ if(['full','plate','cpu'].includes(args.mode))throw Error('Use --architecture with a detailed still or a matched preview.')
+ Object.assign(level,renderingLevel({key:cpu?'fine':'detail',level},true,false))
+}
 if(args.reflected){
  if(['full','plate'].includes(args.mode))throw Error('Select the compact renderer for --reflected.')
  level.reflected=true
@@ -70,7 +75,7 @@ const out=path.resolve(args.out)
 if(fs.existsSync(out))throw Error('Choose a fresh output directory')
 const worker=args.mode==='plate'?
  Buffer.from(await (await import('./archive.mjs')).archived(key==='roofscape'?'roofscape':'standard')):
- gunzipSync(fs.readFileSync(path.join(dist,level.strips?'data/rt/print.bin':cpu?'data/rt/processor.bin':args.reflected?'data/rt/indirect.bin':'data/rt/worker.bin')))
+ gunzipSync(fs.readFileSync(path.join(dist,args.architecture?'data/rt/architecture.bin':level.strips?'data/rt/print.bin':cpu?'data/rt/processor.bin':args.reflected?'data/rt/indirect.bin':'data/rt/worker.bin')))
 const checksum=b=>createHash('sha256').update(b).digest('hex')
 const script=new TextDecoder().decode(worker)
 const {createCanvas,ImageData,loadImage}=await import('@napi-rs/canvas')

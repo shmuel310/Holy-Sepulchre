@@ -2,6 +2,8 @@
 
 **Edition 5.1 · 31 December 2026**
 
+**Development update · 1 January 2027** — [Fine surfaces](tour/rt/fidelity/README.md) is an optional ThreeRT detail setting for supported CPU and WebGPU stills and top-tier automatic refinement at rest. Use **G** to find it. The selector and tests live in `tour/src/ray/architecture.mjs` and `tour/rt/fidelity/`. After changing it, rebuild the worker, regenerate the camera comparisons and run `tests/surfaces.py` with Chromium and WebKit. The model file and registered camera positions did not change.
+
 [Open the tour](https://shmuel310.github.io/Holy-Sepulchre/) · [Inside the Edicule](https://shmuel310.github.io/Holy-Sepulchre/#edicule?tour=inside) · [Below the church](https://shmuel310.github.io/Holy-Sepulchre/#eastern-stair?tour=below) · [The two chambers in section](https://shmuel310.github.io/Holy-Sepulchre/#cutaway-lengthwise) · [Nine lighting comparisons](https://shmuel310.github.io/Holy-Sepulchre/#threert) · [The parvis at night](https://shmuel310.github.io/Holy-Sepulchre/#parvis-night)
 
 See [README.md](README.md) for local setup and rebuild instructions. The Pages edition includes the full geometry and gallery, with smaller panoramic images. The evidence atlas is included on the development branch. Separate research archives and downloads are outside this repository.

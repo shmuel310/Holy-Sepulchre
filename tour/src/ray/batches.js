@@ -207,3 +207,6 @@ export async function selectBatches(data,cam,spec,budget,loadFine,readLight){
  model.body=null
  return {...stats,model}
 }
+
+// The high-detail renderer shares the mesh decoder and light sample layout.
+export {buffers,decode,retain}

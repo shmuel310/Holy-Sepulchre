@@ -1,6 +1,7 @@
 // A render belongs to a single camera and one set of tour settings.
 // Never block the motion renderer or keep a WebGPU device between views.
 import {availability,develop,resourcePool} from './ray.js'
+import {automaticLevel} from './ray/detail.mjs'
 const el=s=>document.querySelector(s)
 const hint='Light study · G'
 
@@ -56,7 +57,7 @@ export function idleFrames(settings,hooks){
  }
  function queue(spec){
    if(!available()||spec.aspect<.28||spec.aspect>3.56){reset();return}
-   const key=JSON.stringify([spec,!!settings.reflected])
+   const key=JSON.stringify([spec,!!settings.reflected,!!settings.fineSurfaces])
    if(key===frameId)return
    reset()
    frameId=key
@@ -70,7 +71,7 @@ export function idleFrames(settings,hooks){
    let count=0
    indicators('waiting','ThreeRT · Preparing the view')
    try{
-     await develop(spec,{level:{...level,reflected:!!settings.reflected}},job.signal,{
+     await develop(spec,{level:automaticLevel(level,settings)},job.signal,{
        report(text,value){
          if(!valid())return
          const label=value===undefined?'Preparing the view':Math.floor(100*value)+'%'

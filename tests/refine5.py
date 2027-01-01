@@ -11,6 +11,7 @@ from PIL import Image,ImageStat
 out=Path(os.getenv('OUT','tests/threeRT-browser'))
 out.mkdir(exist_ok=True,parents=True)
 lab=bool(os.getenv('LAB_GPU'))
+fine=os.getenv('FINE_SURFACES')=='1'
 def report(*a):print(*a,flush=True)
 def verify(p,sel,label):
  with p.expect_download() as d:p.locator(sel).first.click()
@@ -31,7 +32,13 @@ overrides="""
   const gpu=navigator.gpu,real=gpu.requestAdapter.bind(gpu)
   gpu.requestAdapter=async(...args)=>{
     const a=await real(...args)
-    return a?{info:{},limits:a.limits}:null
+    if(!a)return null
+    // Simulate eligibility only in the page. The worker still uses the real
+    // adapter and its limits. Retain the full geometry in fine mode.
+    const l=a.limits
+    return {info:{},limits:window.fineStudy?{maxStorageBufferBindingSize:268435456,maxBufferSize:536870912,
+      maxStorageBuffersPerShaderStage:l.maxStorageBuffersPerShaderStage,maxTextureArrayLayers:l.maxTextureArrayLayers,
+      maxTextureDimension2D:l.maxTextureDimension2D}:l}
   }
   Object.defineProperty(navigator,'deviceMemory',{value:8,configurable:true})
   const original=Worker.prototype.postMessage,kill=Worker.prototype.terminate
@@ -48,7 +55,8 @@ overrides="""
         const {phase,text,value}=e.data
         if(phase==='working'||phase==='complete'||phase==='error')seen.push([id,phase,text,value])
       })
-      Object.assign(level,{long:180,pixels:21600,count:3,budget:110000,texels:2100000,normals:false,side:512,skySize:1024,lights:16,extra:0})
+      if(window.fineStudy)Object.assign(level,{long:180,pixels:21600,count:3})
+      else Object.assign(level,{long:180,pixels:21600,count:3,budget:110000,texels:2100000,normals:false,side:512,skySize:1024,lights:16,extra:0})
       if(window.failNow){
         this.dispatchEvent(new MessageEvent('message',{data:{phase:'error',reason:'Simulated graphics failure.'}}))
         return
@@ -71,7 +79,7 @@ with production() as url,sync_playwright() as pw:
   p.on('response',lambda r:errors.append((r.status,r.url)) if r.status>=400 else None)
   p.on('request',lambda r:requests.append(r.url.split('/')[-1]) if '/rt/' in r.url else None)
   p.on('console',lambda m:report(m.type,m.text[:184]) if m.type in ('error','warning') else None)
-  if lab:p.add_init_script(overrides)
+  if lab:p.add_init_script('window.fineStudy='+json.dumps(fine)+';'+overrides)
   def click(sel):p.locator(sel).first.click(timeout=17000)
   def wait(expr,t=270000):p.wait_for_function("()=>"+expr,timeout=t)
   def msg():return p.locator('.light-info').first.text_content()
@@ -107,6 +115,13 @@ with production() as url,sync_playwright() as pw:
     sys.exit(0)
   assert lab,'Run this instrumented check on lab software WebGPU'
   assert p.evaluate("!atlas.settings.trace && !atlas.ctrl.refinement.active()")
+  if fine:
+   p.wait_for_selector('.ray-surface')
+   click('[data-fidelity="1"]')
+   click('[data-bounce="1"]')
+   assert p.evaluate("atlas.settings.fineSurfaces&&!atlas.settings.trace")
+   assert 'Fine surfaces'in p.inner_text('.light-auto')
+   assert 'architecture.bin' not in requests
   click('.light-auto')
   wait("atlas.settings.trace")
   p.keyboard.press('Escape')
@@ -134,6 +149,9 @@ with production() as url,sync_playwright() as pw:
    wait("observedFrames.length>=3")
    idle()
    shot('indoor')
+   if fine:
+    assert p.evaluate("observedFrames.every(o=>o.level.architecture&&o.level.budget===400000&&o.level.reflected)")
+    assert 'architecture.bin'in requests and 'indirect.bin'not in requests and 'worker.bin'not in requests
    assert p.evaluate("!!document.querySelector('.ray-ready') && !document.querySelector('#ray-layer').hidden")
    assert p.evaluate("observedFrames.at(-1).spec.id==='rotunda'")
    p.keyboard.press('t')
@@ -167,6 +185,8 @@ with production() as url,sync_playwright() as pw:
    wait('!!document.querySelector(".study-body")')
    noImage()
    wait("document.querySelector('.light-auto').getAttribute('aria-checked')==='true'")
+   if fine:
+    wait('document.querySelector(\'[data-fidelity="1"]\').getAttribute("aria-pressed")==="true"')
    p.evaluate("window.failNow=true")
    p.keyboard.press('Escape')
    wait("!atlas.settings.trace")

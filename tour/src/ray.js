@@ -126,7 +126,7 @@ export async function develop(spec,{level},signal,hooks,cache=resourcePool()){
  // Keep both reference workers intact for comparison and archived views.
  const cpu=level.mode==='cpu',reflected=level.reflected===true&&level.mode!=='full'
  const drum=spec.drum?currentDrum():null
- const workerName=cpu?(level.strips?'print':'processor'):reflected?'indirect':'worker'
+ const workerName=level.architecture?'architecture':cpu?(level.strips?'print':'processor'):reflected?'indirect':'worker'
  let packet
  try{packet=await cache.read('data/rt/'+workerName+'.bin',controller.signal)}
  catch(e){signal.removeEventListener('abort',halt);if(signal.aborted)return;throw e}

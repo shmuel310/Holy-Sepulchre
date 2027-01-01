@@ -91,6 +91,8 @@ if(!process.env.SKIP_TRACE){
  publish('studio.bin',module)
  const {publishReflection}=await import('./rt/reflected/build.mjs')
  await publishReflection(out)
+ const {publishArchitecture}=await import('./rt/fidelity/build.mjs')
+ await publishArchitecture(out)
  publish('notices.json',JSON.stringify({project:'ThreeRT',text:fs.readFileSync('rt/THIRD-PARTY-RT.txt','utf8')}))
 }
 

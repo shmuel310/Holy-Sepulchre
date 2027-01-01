@@ -8,6 +8,8 @@ Walk through the south entrance, visit both chambers of the Edicule, look down f
 
 [Open the published 5.1 tour on GitHub Pages](https://shmuel310.github.io/Holy-Sepulchre/)
 
+For a detailed rendering of any view in this development edition, press **G** and select [Fine surfaces](tour/rt/fidelity/README.md) on a supported desktop. Compare the two settings from the same position or save a 4K still.
+
 ## Start the tour
 
 Clone the repository or extract the archive. Open a terminal in the directory containing this README. With [Node.js 24](https://nodejs.org/) installed, run

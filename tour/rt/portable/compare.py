@@ -25,7 +25,13 @@ def compare(cpu,gpu):
         raise ValueError('Use cpu-match then preview')
     for key in ('id','dimensions','camera'):
         if a[key]!=b[key]:raise ValueError(f'Different {key}')
-    if {k:v for k,v in a['level'].items()if k!='mode'}!=b['level']:
+    settings=dict(a['level'])
+    settings.pop('mode',None)
+    if settings.get('architecture') and settings.get('strips') and settings.get('tilePixels')==1250000:
+        # The CPU frame uses a tiled allocator even for a single band.
+        if a['result']['bands']!=1:raise ValueError('Unexpected CPU band count')
+        del settings['strips'],settings['tilePixels']
+    if settings!=b['level']:
         raise ValueError('Rendering options differ')
     for key in ('frames','faces','depth'):
         if a['result'][key]!=b['result'][key]:raise ValueError(f'Different {key}')

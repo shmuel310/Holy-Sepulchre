@@ -16,8 +16,11 @@ with sync_playwright() as pw:
     b = browser(pw) if engine == 'chromium' else getattr(pw, engine).launch(executable_path=executable)
     def page(mode='local', width=1366, height=850):
         p = b.new_page(viewport={'width': width, 'height': height})
-        p.set_default_timeout(55000)
+        p.set_default_timeout(int(os.getenv('STREAM_TIMEOUT_MS', '55000')))
         p.on('pageerror', lambda e: errors.append(str(e)))
+        if os.getenv('STREAM_VERBOSE'):
+            p.on('console', lambda m: print('browser', m.type, m.text[:180], flush=True))
+            p.on('requestfailed', lambda r: print('failed', r.url[:150], r.failure, flush=True))
         count = Counter()
         def serve(route):
             url = route.request.url
@@ -56,10 +59,12 @@ with sync_playwright() as pw:
         p.goto(target+'?portable&eco&reduced', wait_until='domcontentloaded')
         p.wait_for_selector('body.ready', state='attached')
         p.wait_for_function("()=>document.querySelector('#rendered').naturalWidth>1000")
-        assert p.evaluate("book.count===2286 && book.entries()>=book.inline")
+        assert p.evaluate("book.count===2287 && book.entries()>=book.inline")
         return p, count
     def model(p):
-        assert p.evaluate('!!window.w && w.objects.length===2333 && !document.body.classList.contains("static")')
+        assert p.evaluate('!!window.w && w.objects.length===2333 && !document.body.classList.contains("static")'), (
+            p.evaluate('[document.body.className,window.w?.objects.length,document.querySelector("#stream-warning")?.textContent]'),
+            errors[:3])
         assert not p.is_visible('#stream-warning')
     p, count = page('truncated')
     model(p)
@@ -83,6 +88,11 @@ with sync_playwright() as pw:
     p.wait_for_function('()=>document.querySelector(".lm-status")?.hidden')
     assert p.locator('.lm-photo').evaluate('e=>e.naturalWidth>400')
     assert 'data/landmarks.bin' not in count
+    assert p.evaluate("""async()=>{
+        const b=await book.bytes('data/rt/architecture.bin')
+        return b[0]===31&&b[1]===139&&b.length>160000
+    }""")
+    assert 'data/rt/architecture.bin' not in count
     p.click('[data-lm=launch]')
     p.wait_for_function('()=>atlas.ctrl.ruler.active')
     assert abs(float(p.locator('#ruler').get_attribute('data-metres'))-1.790)<.001

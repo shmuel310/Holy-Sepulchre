@@ -109,7 +109,7 @@ with production() as url,sync_playwright() as pw:
   assert not p.locator('.trace-go').is_disabled(),msg()
   if lab:
    report('Capabilities',p.evaluate("deviceCaps"))
-   assert p.locator('#light-quality option').all_text_contents()==['Detailed still','Quick preview','4K still','Full ThreeRT · Experimental','CPU preview','CPU still','CPU fine detail']
+   assert p.locator('#light-quality option').all_text_contents()==['Detailed still','Quick preview','4K still','Full ThreeRT · Experimental','CPU preview','CPU still','CPU fine detail','CPU 4K still']
    p.select_option('#light-quality','print')
    assert '64 passes' in msg() and '3840 px'in msg() and p.locator('#light-print-advice').is_visible()
    inspect('print-choice')

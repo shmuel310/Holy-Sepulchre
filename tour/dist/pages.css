@@ -2459,23 +2459,23 @@ kbd{font:560 13px var(--font);color:#845d2a}
 @media(max-width:580px) and (max-height:400px){.light-abort{bottom:8px;left:6px;transform:none;width:36px;font-size:0;gap:0;padding:0}.light-abort:not(:disabled):active{transform:none}}
 
 /* The two-transport comparison retains the exact lens and pixel grid. */
-.ray-path,.ray-paired{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:11px}
-.ray-path>div,.ray-paired{font-size:12px}
-.ray-path>div{display:flex;padding:3px;gap:3px;border-radius:23px;background:#eee7dc}
-.ray-path button,.ray-paired button{min-height:31px;min-width:56px;padding:5px 13px;border-radius:20px;border:1px solid transparent;line-height:1.35}
-.ray-path button[aria-pressed=true]{background:#fffdf7;box-shadow:0 1px 4px #49341e25;color:#332619;font-weight:610}
-.ray-path button:hover:not(:disabled),.ray-paired button:hover:not(:disabled){background:#efdfbf}
-.ray-path small{flex:1;min-width:175px;font-size:12px;color:#645947;line-height:1.44}
+.ray-surface,.ray-path,.ray-paired{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:11px}
+.ray-surface>div,.ray-path>div,.ray-paired{font-size:12px}
+.ray-surface>div,.ray-path>div{display:flex;padding:3px;gap:3px;border-radius:23px;background:#eee7dc}
+.ray-surface button,.ray-path button,.ray-paired button{min-height:31px;min-width:56px;padding:5px 13px;border-radius:20px;border:1px solid transparent;line-height:1.35}
+.ray-surface button[aria-pressed=true],.ray-path button[aria-pressed=true]{background:#fffdf7;box-shadow:0 1px 4px #49341e25;color:#332619;font-weight:610}
+.ray-surface button:hover:not(:disabled),.ray-path button:hover:not(:disabled),.ray-paired button:hover:not(:disabled){background:#efdfbf}
+.ray-surface small,.ray-path small{flex:1;min-width:175px;font-size:12px;color:#645947;line-height:1.44}
 .ray-paired button{border-color:#c5b89f}
 .ray-paired button[aria-pressed=true]{border-color:#ad935f;background:#efdfbf;color:#332619}
 .ray-paired span{color:#645947}
-.ray-path button:disabled{cursor:default}
+.ray-surface button:disabled,.ray-path button:disabled{cursor:default}
 .light-first{background:#e3dccc}
 #modal[data-page=lighting] .light-size{text-align:right}
 @media(max-width:710px),(max-height:540px){
- .ray-path,.ray-paired{gap:5px 8px}
- .ray-path small{font-size:11px;flex:1 0 100%}
- .ray-path button,.ray-paired button{padding-inline:10px}
+ .ray-surface,.ray-path,.ray-paired{gap:5px 8px}
+ .ray-surface small,.ray-path small{font-size:11px;flex:1 0 100%}
+ .ray-surface button,.ray-path button,.ray-paired button{padding-inline:10px}
  .light-foot{gap:6px;align-items:flex-start}
 }
 

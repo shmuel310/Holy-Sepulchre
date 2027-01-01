@@ -3,6 +3,7 @@ import {icon} from './icons.js'
 import {inspectStill} from './inspectStill.js'
 import {saveView} from './postcard.js'
 import {availability,develop} from './ray.js'
+import {canRefine,renderingLevel} from './ray/detail.mjs'
 
 const names=['Daylight','Low sun','Lamplight']
 const symbols=['daylight','evening','lamplight']
@@ -63,6 +64,13 @@ export function studyPage(settings){
       <button class="trace-clear" hidden>Tour view</button>
       <button class="light-save" disabled>${icon('save')} Save PNG</button>
     </div>
+    <div class="ray-surface" hidden>
+      <div role="group" aria-label="Architectural detail" aria-describedby="surface-meaning">
+       <button data-fidelity="0" aria-pressed="true">Regular</button>
+       <button data-fidelity="1" aria-pressed="false">Fine surfaces</button>
+      </div>
+      <small id="surface-meaning">Choose Fine surfaces to prioritise visible stonework, roofs and fittings.</small>
+    </div>
     <div class="ray-path" hidden>
       <div role="group" aria-label="ThreeRT light paths">
        <button data-bounce="0" aria-pressed="true">Standard</button>
@@ -89,6 +97,7 @@ export function studyPage(settings){
       <p>The model uses three lighting studies. Low sun casts longer shadows from the west. Lamplight reduces the daylight entering through the roofs and gives more weight to light from the lamps. Exposure controls the brightness of the whole image. At the entrance, four virtual lights approximate the pattern on the walls in a 2006 photograph by Hynek Moravec. <button data-go="parvis-night">Compare the parvis at night</button>. The lighting and positions are estimates. They do not predict conditions on a particular date.</p>
       <p>Choose <b>CPU preview</b> to ray-trace a still with your device’s processor. A CPU still takes longer. On supported desktops, CPU 4K still renders up to 3,840 pixels on the long side. Stop at any pass to keep the latest image. On a phone, allow extra time and watch battery use. The regular 3D tour and the nine comparisons work without running a render.</p>
       <p>The CPU and WebGPU stills use a compact version of Meshy’s ThreeRT. The two previews use smaller images and fewer passes. Each worker traces rays from your camera through selected parts of the church. Direct shadows and a reflected or scattered ray add to light calculated in advance on the full model. The image gets clearer over several passes. Fine details and colours can differ from the tour. Choose Compare to move the divider. Changing the lighting or closing this panel ends the render. Choose Save PNG to keep the last image.</p>
+      <p>On supported desktops, try <b>Fine surfaces</b> with a detailed or 4K still. ThreeRT checks which surfaces face the camera before loading the detailed model. It takes longer and can use more memory. For a comparison, finish a regular still below 4K and switch only the surface setting. Render again and drag the divider to see both. A saved PNG records the setting. When you turn on automatic refinement, supported WebGPU desktops can also use Fine surfaces throughout this visit.</p>
       <p><b>Second bounce</b> follows more light through the scene and checks for close shadows in the stonework. It takes more time. Use the same camera and quality to render both settings, then compare them with the divider. The viewer keeps a previous still up to 2.5 million pixels. The choice also applies to automatic refinement and stays in this tab. Full ThreeRT uses its own path tracer.</p>
       <p>Saved images include the camera position and project credits. See <button data-go="credits">credits and licences</button> before sharing. The city model includes © OpenStreetMap contributors.</p>
     </details>
@@ -107,6 +116,9 @@ export function lightStudy(modal,ctrl,settings){
  const paths=$('.ray-path'),pathHelp=$('#bounce-meaning'),pairControls=$('.ray-paired'),first=$('.light-first')
  const selectPrevious=$('.pair-render'),selectTour=$('.pair-tour')
  const [leftLabel,rightLabel]=fader.querySelectorAll('b')
+ const surfaces=$('.ray-surface'),surfaceHelp=$('#surface-meaning')
+ let fine=!!settings.fineSurfaces
+ const surfaceName=value=>value?'Fine surfaces':'Regular'
  const pathName=extra=>extra?'Second bounce':'Standard'
  const preset=()=>ready?.presets?.find(p=>p.key===quality.value)
  const caution=()=>quality.value==='full'
@@ -134,6 +146,13 @@ export function lightStudy(modal,ctrl,settings){
  function status(){
    const canvas=state.present?photo:base
    size.textContent=current?canvas.width+' × '+canvas.height+(state.present?' · '+state.samples+(state.samples===1?' pass':' passes'):''):''
+   surfaces.hidden=!canRefine(preset())
+   for(const b of surfaces.querySelectorAll('[data-fidelity]')){
+     b.setAttribute('aria-pressed',String(Boolean(+b.dataset.fidelity)===fine))
+     b.disabled=!current||state.busy||state.running
+   }
+   surfaceHelp.textContent=(state.present&&state.fine!==fine?'Next render · ':'')+
+     (fine?'Prioritises visible carvings, roofs and fittings. Uses extra time and memory.':'Choose Fine surfaces for more of the detailed geometry in this view.')
    paths.hidden=!ready?.ok||caution()
    for(const b of paths.querySelectorAll('[data-bounce]')){
      b.setAttribute('aria-pressed',String(Boolean(+b.dataset.bounce)===!!settings.reflected))
@@ -158,16 +177,23 @@ export function lightStudy(modal,ctrl,settings){
    trace.innerHTML=state.running?icon('close')+'Stop rendering':icon('rays')+(state.present?'Render again':'Render with ThreeRT')
    progress.hidden=!state.running
    auto.hidden=!(ready?.level||settings.trace)
+   if(!auto.hidden){
+     const mode=ready?.level?.budget>=400000&&fine?' with Fine surfaces':''
+     auto.querySelector('small').textContent='ThreeRT adds reflections and soft shadows to stationary views'+mode+'. Uses extra data, graphics memory and battery. Applies for this visit.'
+   }
    auto.disabled=!current||state.busy||state.running
    auto.setAttribute('aria-checked',String(!!settings.trace))
    save.disabled=!current||state.busy
    photo.hidden=!state.present
    const pair=state.present&&state.previous,ab=pair&&state.comparePasses
-   const left=ab?pathName(!state.extra):'Tour'
-   const right=pair?pathName(state.extra):state.extra?'Second bounce':'ThreeRT'
-   if(state.present&&state.extra!==undefined)size.textContent+=' · '+pathName(state.extra)
+   const detailPair=pair&&state.compareDetail
+   const before=detailPair?surfaceName(!state.fine):pathName(!state.extra)
+   const after=detailPair?surfaceName(state.fine):pathName(state.extra)
+   const left=ab?before:'Tour'
+   const right=pair?after:state.fine?'Fine surfaces':state.extra?'Second bounce':'ThreeRT'
+   if(state.present&&state.extra!==undefined)size.textContent+=' · '+pathName(state.extra)+(state.fine?' · Fine surfaces':'')
    pairControls.hidden=!pair
-   selectPrevious.textContent=pair?pathName(!state.extra):'Previous render'
+   selectPrevious.textContent=pair?before:'Previous render'
    selectTour.setAttribute('aria-pressed',String(!ab))
    selectPrevious.setAttribute('aria-pressed',String(ab))
    base.hidden=state.present&&(!state.split||ab)
@@ -184,18 +210,26 @@ export function lightStudy(modal,ctrl,settings){
  }
  function forget(){
    state.rollback=null
-   state.previous=false;state.comparePasses=false
+   state.previous=false;state.comparePasses=false;state.compareDetail=false
    first.width=first.height=1
  }
+ // Compare one variable at a time. A second image is retained only if
+ // it has the exact same dimensions, quality, lens and number of samples.
+ function comparable(selected){
+   if(!state.present||!selected||state.choice!==selected.key||state.extra===undefined||
+      state.samples!==selected.level.count||photo.width*photo.height>2500000)return false
+   const newDetail=canRefine(selected)&&fine
+   return (newDetail!==state.fine)!==(state.extra!==!!settings.reflected)
+ }
  function remember(selected){
-   if(!state.present||state.choice!==selected.key||state.extra===undefined||state.samples!==selected.level.count||
-      state.extra===!!settings.reflected||photo.width*photo.height>2500000)return false
+   if(!comparable(selected))return false
    try{
      first.width=photo.width;first.height=photo.height
      first.getContext('2d',{alpha:false}).drawImage(photo,0,0)
-     first.setAttribute('aria-label',pathName(state.extra)+' rendering of this view')
+     const byDetail=state.extra===!!settings.reflected
+     first.setAttribute('aria-label',(byDetail?surfaceName(state.fine):pathName(state.extra))+' rendering of this view')
      const {renderer,samples,extra,choice}=state
-     return {renderer,samples,extra,choice}
+     return {renderer,samples,extra,choice,fine:state.fine}
    }catch{return false}
  }
  function recover(){
@@ -215,9 +249,13 @@ export function lightStudy(modal,ctrl,settings){
      state.reframe=false
      state.present=state.split=false
      state.samples=0
-     state.renderer=state.choice=state.extra=undefined
+     state.renderer=state.choice=state.extra=undefined;state.fine=false
      if(!retain)forget()
-     else{state.previous=true;state.comparePasses=true;state.rollback=retain}
+     else{
+       state.previous=true;state.comparePasses=true
+       state.compareDetail=retain.extra===!!settings.reflected
+       state.rollback=retain
+     }
      photo.width=photo.height=1
      divider.value='50'
    }else recover()
@@ -327,6 +365,7 @@ export function lightStudy(modal,ctrl,settings){
    const selected=preset()
    const full=selected.key==='full',cpu=selected.level.mode==='cpu'
    const extra=!full&&!!settings.reflected
+   const level=renderingLevel(selected,fine,extra)
    stop(true,!full&&remember(selected))
    state.reframe=held
    const control=job=new AbortController()
@@ -335,7 +374,7 @@ export function lightStudy(modal,ctrl,settings){
    status()
    message('Preparing ThreeRT…')
    try{
-     await develop(current,{level:{...selected.level,reflected:extra}},control.signal,{
+     await develop(current,{level},control.signal,{
       report(text,value){
        if(control.signal.aborted)return
        message(text)
@@ -355,6 +394,7 @@ export function lightStudy(modal,ctrl,settings){
          state.choice=selected.key
          state.extra=full?undefined:extra
          state.samples=passes
+         state.fine=!!level.architecture
          state.renderer=full?'ThreeRT full':selected.key==='studio'?'ThreeRT compact · CPU 4K':cpu?'ThreeRT compact · CPU':'ThreeRT compact'
          status()
        }
@@ -394,6 +434,7 @@ export function lightStudy(modal,ctrl,settings){
    try{
      const name=label()
      const frame={...current,renderer:state.present?state.renderer:'Tour',samples:state.present?state.samples:undefined,
+       surfaces:state.present&&state.fine?'Fine surfaces':undefined,
        transport:state.present&&state.extra!==undefined?{name:pathName(state.extra),maxBounces:state.extra?2:1,contact:state.extra}:undefined}
      await saveView(state.present?photo:base,frame,name,state.present)
      if(state.alive&&!state.running)message(name+' image saved with camera information and credits.')
@@ -413,12 +454,13 @@ export function lightStudy(modal,ctrl,settings){
  body.addEventListener('click',e=>{
    const b=e.target.closest('button')
    if(!b||b.disabled)return
-   if(b.dataset.bounce!==undefined){
-     settings.reflected=!!+b.dataset.bounce
+   if(b.dataset.bounce!==undefined||b.dataset.fidelity!==undefined){
+     const isSurface=b.dataset.fidelity!==undefined
+     if(isSurface)settings.fineSurfaces=fine=!!+b.dataset.fidelity
+     else settings.reflected=!!+b.dataset.bounce
      status()
-     const canCompare=state.present&&state.extra!==undefined&&state.extra!==settings.reflected&&
-       state.choice===preset()?.key&&state.samples===preset().level.count&&photo.width*photo.height<=2500000
-     message(pathName(settings.reflected)+' selected. '+(canCompare?'Render again at this quality to compare.':
+     const name=isSurface?surfaceName(fine):pathName(settings.reflected)
+     message(name+' selected. '+(comparable(preset())?'Render again at this quality to compare.':
        state.present?'Choose Render again to replace the current still.':'Choose Render with ThreeRT to start.'))
    }
    if(b===selectTour||b===selectPrevious){

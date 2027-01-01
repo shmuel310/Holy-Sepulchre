@@ -1,5 +1,7 @@
 # Recreate the nine lighting comparisons
 
+Add `--architecture` to a supported preview, study or 4K render for the optional [Fine surfaces](../fidelity/README.md) selection. It works with `--reflected`. Leave the flag off to reproduce the original plates.
+
 [View the pairs](http://127.0.0.1:3000/#threert) from the local tour. Each pair uses the camera stored in [proofs.json](../../src/proofs.json), a 3∶2 lens, a 1,440 × 960 frame, the same clipping planes, the same lighting choice and no visitor exposure adjustment. The tour image is a fully loaded portable view. The right image uses compact ThreeRT at 32 passes. The renderer estimates a sample for each pixel at each pass. Its memory budget limits the geometry to 400,000 triangles. A reflection may therefore omit an object outside the selected scene.
 
 [The render register](../rendered-views.json) contains the actual camera, worker digest, triangle counts, settings and image checksums. The dome pair precedes the adjustment to the silver and bronze response. The other eight pairs use that adjustment. The interactive renderer has since gained a banded output mode for large images. The two small source overlays in `archive/` keep the comparison workers reproducible. `archive.mjs` verifies both compiled byte sequences. Optional new renders need no further downloads once installed.

@@ -1,0 +1,45 @@
+// Keep the workers used to create the original reference plates byte stable.
+// Substitute only the scene selection imports in the still processor.
+import {readFile,writeFile,rename,mkdir} from 'node:fs/promises'
+import {gzipSync} from 'node:zlib'
+import {build} from 'esbuild'
+import path from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {combine} from '../reflected/build.mjs'
+
+const here=path.dirname(fileURLToPath(import.meta.url))
+const root=path.resolve(here,'../..')
+const ray=path.join(root,'src','ray')
+const architecture={
+ name:'architectural-detail',
+ setup(builder){
+   builder.onResolve({filter:/^\.\/(choose|batches)\.js$/},({importer})=>{
+     if(importer===path.join(ray,'processor.js'))return {path:path.join(ray,'architecture.mjs')}
+   })
+   builder.onLoad({filter:/[/\\]compact\.wgsl$/},async({path:file})=>{
+     const [base,functions]=await Promise.all([file,path.join(here,'../reflected/transport.wgsl')].map(k=>readFile(k,'utf8')))
+     if(base.includes('P.eye.w'))throw Error('Unexpected use of uniform component')
+     const first='if(!glossy&&!z.glass&&s.field==0u'
+     const last='incoming=secondary(z,h2,bounce,incoming,seed);'
+     const text=combine(base,functions)
+     const a=text.indexOf(first),b=text.indexOf(last,a)+last.length
+     if(a<0||b<=a||text.lastIndexOf(first)!==a||!text.includes(last))throw Error('Unexpected secondary shader')
+     return {contents:text.slice(0,a)+'if(P.eye.w>.5){\n'+text.slice(a,b)+'\n}'+text.slice(b),loader:'text'}
+   })
+ }
+}
+export async function publishArchitecture(dest){
+ const out=path.join(dest,'data/rt')
+ await mkdir(out,{recursive:true})
+ const result=await build({absWorkingDir:root,entryPoints:['rt/fidelity/worker.js'],bundle:true,write:false,format:'iife',
+   minify:true,metafile:true,platform:'browser',target:'es2022',loader:{'.wgsl':'text'},alias:{three:'three-rt'},
+   define:{'import.meta.url':'self.location.href'},plugins:[architecture]})
+ const code=result.outputFiles[0]
+ const modules=Object.values(result.metafile.outputs)[0].inputs
+ if(!modules['src/ray/architecture.mjs']||!code.text.includes('P.eye.w>.5')||
+    !code.text.includes('data/rt/studio.bin'))throw Error('Incomplete architectural renderer')
+ const file=path.join(out,'architecture.bin')
+ await writeFile(file+'.new',gzipSync(code.contents,{level:9}))
+ await rename(file+'.new',file)
+}
+if(fileURLToPath(import.meta.url)===path.resolve(process.argv[1]||'.'))await publishArchitecture(process.env.BUILD_DIR||path.join(root,'dist'))

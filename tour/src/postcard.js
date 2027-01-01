@@ -38,7 +38,7 @@ export async function saveView(canvas,view,light,trace){
    onlyShrine:view.onlyShrine,cleared:view.cleared,context:view.context,near:view.near,far:view.far,
    walk:view.walk,region:view.region,aspect:view.aspect,sourceLens:view.sourceLens,width:canvas.width,height:canvas.height,
    stored:view.stored||undefined,renderer:view.renderer,samples:view.samples,
-   transport:view.transport||undefined,finish:view.finish||undefined
+   transport:view.transport||undefined,surfaces:view.surfaces||undefined,finish:view.finish||undefined
  }
  const out=new Blob([png.slice(0,33),...note('Title',label),...note('Description','Digital reconstruction. '+JSON.stringify(data)),...note('Source',sources()),png.slice(33)],{type:'image/png'})
  const url=URL.createObjectURL(out),link=document.createElement('a')

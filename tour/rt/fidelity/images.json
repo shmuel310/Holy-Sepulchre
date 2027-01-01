@@ -1,0 +1,173 @@
+{
+ "worker": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+ "module": "08e89e7e5777a7152ac955b3cc1ecfadae36a248c2499810de0c23d6fceab71c",
+ "pairs": [
+  {
+   "reflected": false,
+   "id": "courtyard",
+   "dimensions": [
+    450,
+    300
+   ],
+   "passes": 4,
+   "triangles": 400000,
+   "mean_absolute": 0.002987654320987654,
+   "rms": 0.1435700027130053,
+   "psnr_db": 64.98952943689163,
+   "percentiles": {
+    "50": 0,
+    "90": 0,
+    "95": 0,
+    "99": 0,
+    "99.9": 1,
+    "99.99": 1
+   },
+   "maximum": 46,
+   "units": "8-bit RGB levels, per channel",
+   "cpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "gpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "cpu_png": "509177b3119eb437d7bd22fe896490f7e720142035d30ef620edfce92a13b7c1",
+   "gpu_png": "5d73e9c3cf94bffba7623c1eab290bc675a6f34c09bd860b64a9aef7df54d0de"
+  },
+  {
+   "reflected": true,
+   "id": "courtyard",
+   "dimensions": [
+    450,
+    300
+   ],
+   "passes": 4,
+   "triangles": 400000,
+   "mean_absolute": 0.0033111111111111115,
+   "rms": 0.1474306700423484,
+   "psnr_db": 64.759046822263,
+   "percentiles": {
+    "50": 0,
+    "90": 0,
+    "95": 0,
+    "99": 0,
+    "99.9": 1,
+    "99.99": 1
+   },
+   "maximum": 46,
+   "units": "8-bit RGB levels, per channel",
+   "cpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "gpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "cpu_png": "d62f0d58b21ad829042644bf35aa22b3b4818f5b72582c38db0d52a3f4930b4f",
+   "gpu_png": "d9480deadb3274311fc33045e587acccb016be9040328997ac78d88a3da7d46f"
+  },
+  {
+   "reflected": false,
+   "id": "tomb",
+   "dimensions": [
+    450,
+    300
+   ],
+   "passes": 4,
+   "triangles": 400000,
+   "mean_absolute": 0.0376395061728395,
+   "rms": 0.6048813780250484,
+   "psnr_db": 52.49739931960508,
+   "percentiles": {
+    "50": 0,
+    "90": 0,
+    "95": 0,
+    "99": 1,
+    "99.9": 10,
+    "99.99": 22
+   },
+   "maximum": 43,
+   "units": "8-bit RGB levels, per channel",
+   "cpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "gpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "cpu_png": "da894914b4cc611bc6afbad53534d8e9431257e149301c77baba32e808bebbd0",
+   "gpu_png": "72d5ecc416b52d528d4265237a9fbf0d65041aed39c186475b1223e01731a5ae"
+  },
+  {
+   "reflected": true,
+   "id": "tomb",
+   "dimensions": [
+    450,
+    300
+   ],
+   "passes": 4,
+   "triangles": 400000,
+   "mean_absolute": 0.03754074074074074,
+   "rms": 0.5840260437284338,
+   "psnr_db": 52.8021593241245,
+   "percentiles": {
+    "50": 0,
+    "90": 0,
+    "95": 0,
+    "99": 1,
+    "99.9": 9,
+    "99.99": 21
+   },
+   "maximum": 41,
+   "units": "8-bit RGB levels, per channel",
+   "cpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "gpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "cpu_png": "7e13ab311efc096e43a95a1fb1515076515427a96a69324dbf4ffad3430a9b96",
+   "gpu_png": "0d65c0a32366902129a287c8176ebc7af9a90d2212582cc1390fad2615bcb09e"
+  },
+  {
+   "reflected": false,
+   "id": "roofscape",
+   "dimensions": [
+    450,
+    300
+   ],
+   "passes": 4,
+   "triangles": 400000,
+   "mean_absolute": 0.007419753086419754,
+   "rms": 0.13488907193837113,
+   "psnr_db": 65.53126827559788,
+   "percentiles": {
+    "50": 0,
+    "90": 0,
+    "95": 0,
+    "99": 0,
+    "99.9": 1,
+    "99.99": 5
+   },
+   "maximum": 20,
+   "units": "8-bit RGB levels, per channel",
+   "cpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "gpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "cpu_png": "5da0528e56fdf903e6d25932401aa5490d3f18ba1532d96fd8e7d5e1c50a33e3",
+   "gpu_png": "d23f7ad871893ddf38ed34a61987ae3324537bad1ee0f4fc0eab43904657f22d"
+  },
+  {
+   "reflected": true,
+   "id": "roofscape",
+   "dimensions": [
+    450,
+    300
+   ],
+   "passes": 4,
+   "triangles": 400000,
+   "mean_absolute": 0.00771111111111111,
+   "rms": 0.1381446727792424,
+   "psnr_db": 65.3241207678467,
+   "percentiles": {
+    "50": 0,
+    "90": 0,
+    "95": 0,
+    "99": 0,
+    "99.9": 1,
+    "99.99": 5
+   },
+   "maximum": 20,
+   "units": "8-bit RGB levels, per channel",
+   "cpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "gpu": "0a974b8f926488883ab0e0c47327d7c3e8845c58f58035070ac0006244f8ec71",
+   "cpu_png": "01743d9c19bb7736e1fe796e94cccf0073d15166aa82437a9fdcc74f697993d7",
+   "gpu_png": "3a92b5aad2a68512c935a8a3fc0ca373b3e1ed03173223ab1af50a8a323d59f4"
+  }
+ ],
+ "strips": {
+  "bands": 5,
+  "cpu": "d62f0d58b21ad829042644bf35aa22b3b4818f5b72582c38db0d52a3f4930b4f",
+  "gpu": "d9480deadb3274311fc33045e587acccb016be9040328997ac78d88a3da7d46f"
+ }
+}
