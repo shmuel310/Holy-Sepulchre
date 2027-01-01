@@ -1,0 +1,26 @@
+// Normal exports and the local updater must produce the same bytes.
+import {archive} from '../inline.mjs'
+export const additions=['data/rt/indirect.bin','data/rt/reflected.bin']
+export function shell(read){
+ const text=p=>read(p).toString('utf8')
+ const font=p=>'data:font/woff2;base64,'+read(p).toString('base64')
+ const css=[text('tour.css'),text('pages.css')].join('\n').replaceAll(/url\('(.+?\.woff2)'\)/g,(_,url)=>'url("'+font(url)+'")')
+ const script='<script>'+text('viewer.js').replaceAll(/<\/script/gi,'<\\/script')+'</script>\n'
+ const parts=text('index.html')
+   .replace(/<script data-arrival>[\s\S]*?<\/script>\s*/,'')
+   .replace(/<link rel="preload" as="image"[^>]+>\s*/g,'')
+   .replace(/<link rel="stylesheet" href="tour.css">[\s\S]*?<link rel="stylesheet" href="pages.css">/,()=>'<style>'+css+'</style>')
+   .split('<script src="viewer.js"></script>')
+ if(parts.length!==2)throw Error('Missing document marker')
+ return {head:parts[0],script,foot:parts[1]}
+}
+export function directory(index){
+ return '<script>window.book=('+archive.toString()+')('+JSON.stringify(index)+');document.currentScript.remove()</script>\n'
+}
+export function payload(write,n,buf){
+ const block=3*192*1024
+ for(let i=0;i<buf.length;i+=block){
+   const end=i+block>=buf.length
+   write('<script type="application/octet-stream">'+buf.toString('base64',i,i+block)+'</script><script>book.add('+n+(end?'':',false')+')</script>\n')
+ }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#222123">
+<title>The Holy Sepulchre · Offline edition</title>
+<style>
+@font-face{font-family:Cover;src:url(data:font/woff2;base64,{{serif}}) format("woff2");font-display:swap}
+@font-face{font-family:Labels;src:url(data:font/woff2;base64,{{sans}}) format("woff2");font-weight:100 1000;font-display:swap}
+{{styles}}
+</style>
+</head>
+<body>
+<main>
+ <figure>
+  <img alt="The two domes of the church seen from the south in the reconstruction" src="data:image/webp;base64,{{image}}">
+  <div class="identity">{{icon}}<span>Sacred Atlas</span></div>
+  <figcaption><span>Jerusalem</span><i></i> Old City</figcaption>
+ </figure>
+ <section>
+  <div class="copy">
+   <div class="series"><i></i> Offline edition</div>
+   <h1>The Church of the<br> Holy Sepulchre</h1>
+   <p>Walk through the church, follow eleven guided tours and explore how light reflects off stone and silver.</p>
+   <div class="load">
+    <div id="choose">
+     <label for="file">Start with a 5.1 tour file</label>
+     <p id="hint">Choose the full or compact HTML. The file stays on your device and the original is preserved.</p>
+     <input id="file" type="file" accept=".html,text/html" aria-describedby="hint">
+     <button id="select" class="main" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V5a1 1 0 0 1 1-1h6l2 3h9a1 1 0 0 1 1 1v2M2 19l3-8h17l-3 9H3z"/></svg>Choose tour file
+     </button>
+    </div>
+    <div id="loading" hidden>
+     <div class="row"><label for="meter">Checking the tour file</label><span id="amount"></span></div>
+     <progress id="meter" max="1" value="0"></progress>
+     <button id="cancel" class="text" type="button">Cancel</button>
+    </div>
+    <div id="loaded" hidden>
+     <div class="row"><b id="edition"></b><button class="text" id="change" type="button">Change file</button></div>
+     <p id="advice">Visit now, or save a new standalone copy to keep on this device.</p>
+     <div class="actions">
+      <button type="button" class="main" id="open">Open tour <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <a download class="sub" id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>Save HTML</a>
+     </div>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+   </div>
+   <details><summary>Which file do I need?</summary>
+    <p>Use <b>holy-sepulchre.html</b> (1.52 GB) or <b>holy-sepulchre-small.html</b> (801 MB) from the 5.1 download. Only these two releases contain the complete model in the expected format.</p>
+    <p>Open the new tour on a desktop browser. Press <kbd>G</kbd> for the Light study. Try a Standard preview, then select Second bounce and render again to compare.</p>
+    <p>The measurements and camera studies are separate companion files. Original model credits and image licences appear under Credits in the tour.</p>
+   </details>
+   <noscript><p>Enable JavaScript to check a 5.1 file and open the tour.</p></noscript>
+  </div>
+ </section>
+</main>
+<script id="data" type="application/octet-stream">{{body}}</script>
+<script>{{program}}</script>
+</body></html>

@@ -20,6 +20,8 @@ Open [the church](http://127.0.0.1:3000/), [the list of tours](http://127.0.0.1:
 
 For a visit without a server, open a separately supplied single-file HTML in a current browser. The full and compact editions contain identical 3D surfaces. The compact edition uses smaller gallery images and 360° panoramas. The smaller 360° edition moves between fixed viewpoints. Choose the hosted version on a phone if the operating system treats downloaded HTML as a text file or disables scripts in its file preview.
 
+If you have a 5.1 HTML download, the [offline updater](tour/bake/edition/README.md) can open the revised viewer with that file or save a separate updated copy. The original stays intact.
+
 ## Examine the evidence
 
 [The Rotunda arcade](http://127.0.0.1:3000/supports.html) lets you turn ten columns and six piers, isolate a carved capital and measure the released geometry. Compare two shaft profiles with the restoration record or download the sections as CSV. See [sources and limits](atlas/supports/README.md).

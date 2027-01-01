@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import {createHash} from 'node:crypto'
-import {archive} from './inline.mjs'
+import {shell,directory,payload,additions} from './edition/shell.mjs'
 import {spheres,globePath} from '../src/sphereStops.mjs'
 import {narrated,stops} from '../src/stops.mjs'
 const root=process.env.BUILD_DIR||'dist'
@@ -16,15 +16,13 @@ const listOnly=process.argv[2]==='--list'
 const proxies=new Map()
 const filename=p=>proxies.get(p)||path.join(root,p)
 const read=p=>fs.readFileSync(filename(p))
-const text=p=>read(p).toString('utf8')
-const file=p=>'data:'+types[path.extname(p)]+';base64,'+read(p).toString('base64')
 const collect=(p)=>fs.readdirSync(path.join(root,p),{withFileTypes:true}).flatMap(d=>d.isDirectory()?collect(p+'/'+d.name):[p+'/'+d.name])
 const data=collect('data')
 const bytes=zlib.gunzipSync(read('data/stone.bin'))
 const meta=JSON.parse(bytes.toString('utf8',4,4+bytes.readUInt32LE(0)))
 const display=new Set(['data/jerusalem.webp','data/vertical.webp'])
 const init=new Set(['stone.bin','materials.webp','light.webp','motion.wasm','ridge.webp','sky.webp'].map(n=>'data/'+n))
-const misc=new Set(['data/arrival-jerusalem.webp','data/arrival-vertical.webp','data/rt/lighting.bin','data/rt/lamps.bin','data/rt/path.bin','data/rt/tree.bin','data/rt/worker.bin','data/rt/processor.bin','data/rt/still.bin','data/rt/indirect.bin','data/rt/reflected.bin','data/rt/notices.json','data/postcards.webp','data/quarter.json','data/portalicon.webp','data/southface.webp'])
+const misc=new Set(['data/arrival-jerusalem.webp','data/arrival-vertical.webp','data/rt/lighting.bin','data/rt/lamps.bin','data/rt/path.bin','data/rt/tree.bin','data/rt/worker.bin','data/rt/processor.bin','data/rt/still.bin',...additions,'data/rt/notices.json','data/postcards.webp','data/quarter.json','data/portalicon.webp','data/southface.webp'])
 const proofs=JSON.parse(fs.readFileSync('src/proofs.json','utf8'))
 for(const [id] of proofs)for(const kind of ['rt','tour','thumb'])misc.add('data/rt/views/'+id+'-'+kind+'.webp')
 const photos=JSON.parse(fs.readFileSync('src/photos.json','utf8'))
@@ -79,6 +77,7 @@ for(const p of [...views,...round,...spoken,...fonts,...ui]){
  if(!fs.existsSync(path.join(root,p)))throw Error('Missing '+p)
 }
 function weight(p){
+ if(additions.includes(p))return 9+additions.indexOf(p)
  if(p.startsWith('data/views/')&&!views.has(p)||p.startsWith('data/voice/')&&!spoken.has(p))return Infinity
  if(display.has(p))return 0
  if(p==='data/postcards.webp')return .5
@@ -125,25 +124,17 @@ for(const k of priority){
  if(!index.has(hash))index.set(hash,[[],t])
  index.get(hash)[0].push(k)
 }
-const css=[text('tour.css'),text('pages.css')].join('\n').replaceAll(/url\('(.+?\.woff2)'\)/g,(_,url)=>'url("'+file(url)+'")')
-const js=text('viewer.js').replaceAll(/<\/script/gi,'<\\/script')
-const parts=text('index.html').replace(/<script data-arrival>[\s\S]*?<\/script>\s*/,'').replace(/<link rel="preload" as="image"[^>]+>\s*/g,'').replace(/<link rel="stylesheet" href="tour.css">[\s\S]*?<link rel="stylesheet" href="pages.css">/,()=>'<style>'+css+'</style>').split('<script src="viewer.js"></script>')
-if(parts.length!==2)throw Error('Missing document marker')
+const {head,script,foot}=shell(read)
 const dest=process.argv[2]||'holy-sepulchre.html',temp=dest+'.part'
 const stream=fs.openSync(temp,'w'),write=s=>fs.writeFileSync(stream,s)
-write(parts[0])
-write('<script>window.book=('+archive.toString()+')('+JSON.stringify([...index.values()])+');document.currentScript.remove()</script>\n')
+write(head)
+write(directory([...index.values()]))
 let n=0
 for(const [[key]] of index.values()){
-  if(n===display.size)write('<script>'+js+'</script>\n')
-  let buf=read(key),block=3*192*1024
-  for(let i=0;i<buf.length;i+=block){
-    let end=i+block>=buf.length
-    write('<script type="application/octet-stream">'+buf.toString('base64',i,i+block)+'</script><script>book.add('+n+(end?'':',false')+')</script>\n')
-  }
-  n++
+  if(n===display.size)write(script)
+  payload(write,n++,read(key))
 }
-write(parts[1])
+write(foot)
 fs.closeSync(stream)
 fs.renameSync(temp,dest)
 console.log(dest,n,'payloads for',priority.length,'resources',Math.round(fs.statSync(dest).size/104857.6)/10,'MiB')

@@ -14,6 +14,8 @@ The point ruler, eight example measurements, 45 hand-marked positions, 11 camera
 
 ## Light in the 3D tour
 
+For a 5.1 HTML download, see [the offline updater](tour/bake/edition/README.md). It can open the tour using the old download as a local data file, or save a new standalone edition without changing the original.
+
 The development build includes [Second bounce](tour/rt/reflected/README.md) for both WebGPU and CPU compact rendering. The original light remains the default. New binaries load only on demand. The 3D geometry, registered poses, fixed photographs, standard renderers and published reference pairs are unchanged. When rebuilding the offline book, keep both new renderer files in its asset list. The nine-camera diagnostic records lighting differences at fixed settings. The match test used software WebGPU on Vulkan.
 
 Press **G** or choose **Light study** from the menu. Use **Daylight** to see the original model, **Low sun** for longer shadows or **Lamplight** for the nighttime interpretation. Adjust the exposure, then close the panel to walk through the church in the same light. A shared stop link and a saved place include these choices. Panoramas and photographs have their own lighting.
