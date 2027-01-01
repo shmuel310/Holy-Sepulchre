@@ -39,7 +39,9 @@ for(let height of [1.67,1.22]){
  }
 }
 const name=process.argv[2]||'bake/guided'
-const base=process.env.MOVEMENT||'bake/scene'
-const {groups}=JSON.parse(fs.readFileSync(base+'.json'))
-fs.writeFileSync(name+'.groups',Buffer.from(new Uint32Array(groups.flatMap(g=>[g.v,g.li/3,g.lc/3])).buffer))
+if(!process.argv.includes('--probes-only')){
+ const base=process.env.MOVEMENT||'bake/scene'
+ const {groups}=JSON.parse(fs.readFileSync(base+'.json'))
+ fs.writeFileSync(name+'.groups',Buffer.from(new Uint32Array(groups.flatMap(g=>[g.v,g.li/3,g.lc/3])).buffer))
+}
 fs.writeFileSync(name+'.probes',out.join('\n')+'\n')

@@ -210,6 +210,8 @@ The default export uses embedded textures and baked colours with `KHR_materials_
 
 ## Browser checks
 
+The [movement comparison](tour/bake/MOVEMENT.md) tests both rendering levels against the original model, including all 19 visibility regions. Run `node bake/movement.mjs` from `tour` and `python tests/movement.py` from the project root.
+
 Run `python tests/readings.py` from the repository root to exercise all five additional routes, including the 360° controls. Set `EXHAUSTIVE=1` to open all 96 photographs. To check an original 5.1 offline download with `tests/offline.py`, set `EXPECTED_TOURS=11`.
 
 Use Python 3.11 or later, Playwright, Pillow, NumPy and a local Chromium executable. Set `CHROMIUM` if needed. Run the following checks from the project root after installing the dependencies and restoring assets. Each test either intercepts local file requests or starts a temporary loopback server. The offline example assumes the full HTML was generated at the path above.

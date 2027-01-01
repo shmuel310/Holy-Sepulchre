@@ -17,6 +17,7 @@ with production() as base, sync_playwright() as pw:
     browser = getattr(pw,engine).launch(**opts)
     p = browser.new_page(viewport={'width':1280,'height':800})
     p.set_default_timeout(75000)
+    p.on('crash',lambda _:print('Page process exited',flush=True))
     errs = []
     p.on('pageerror',lambda e:errs.append(str(e)))
     E = p.evaluate
@@ -28,17 +29,24 @@ with production() as base, sync_playwright() as pw:
         E('([id,tour])=>atlas.visit(id,tour,{initial:true})',[place,tour])
         wait('!atlas.ctrl.locked')
     def move(action,target,skip=True):
-        p.locator('#now [data-go='+action+']').click()
-        wait('atlas.ctrl.locked&&document.body.classList.contains("in-transit")')
-        assert E('atlas.context.active')==target
+        # Observe the first drawn frame in-page. A slow host can return
+        # from Playwright's click after a short journey has already ended.
+        status=E("""action=>new Promise(resolve=>{
+           const $=s=>document.querySelector('#now '+s)
+           $('[data-go='+action+']').click()
+           const started=atlas.ctrl.locked&&document.body.classList.contains('in-transit')
+           requestAnimationFrame(()=>{
+             const r=$('.card-nav').getBoundingClientRect()
+             const [l,m,n]=Array.from($('.card-nav').children,x=>x.getBoundingClientRect())
+             const fits=r.y>=0&&r.bottom<=innerHeight+1&&l.right<=m.left+1&&m.right<=n.left+1&&m.width>=44&&m.height>=24
+             resolve([started,atlas.context.active,fits])
+           })
+        })""",action)
+        assert status==[True,target,True],status
         b=p.locator('#now .arrive')
-        assert b.is_visible()
-        assert E("""()=>{const nav=document.querySelector('#now .card-nav'),r=nav.getBoundingClientRect();
-           const [l,m,n]=Array.from(nav.children,x=>x.getBoundingClientRect())
-           return r.y>=0&&r.bottom<=innerHeight+1&&l.right<=m.left+1&&m.right<=n.left+1&&m.width>=44&&m.height>=24
-         }""")
-        shot(target+'-'+action)
+        if skip:shot(target+'-'+action)
         if skip:
+            assert b.is_visible()
             b.focus()
             b.press('Enter')
         wait('!atlas.ctrl.locked&&!document.body.classList.contains("in-transit")')
@@ -77,12 +85,21 @@ with production() as base, sync_playwright() as pw:
             to(a,t)
             move('next',b)
             move('back',a)
+        print('checking interruption',flush=True)
         to('calvary','guide')
-        E('atlas.handle("next")')
-        wait('atlas.ctrl.locked&&document.body.classList.contains("in-transit")')
-        E('atlas.handle("next")')
-        wait('!atlas.ctrl.locked&&atlas.context.active==="rotunda"')
-        assert not E('document.body.classList.contains("in-transit")')
+        pair=E("""()=>new Promise(resolve=>{
+            atlas.handle('next')
+            requestAnimationFrame(()=>{
+              const started=atlas.ctrl.locked&&document.body.classList.contains('in-transit')
+              const from=atlas.context.active
+              atlas.handle('next')
+              resolve([from,started,atlas.context.active])
+            })
+        })""")
+        assert pair==['chapel-of-adam',True,'rotunda'],pair
+        wait('!atlas.ctrl.locked')
+        assert E('atlas.ctrl.state.id==="rotunda"&&!document.body.classList.contains("in-transit")')
+        print('checking reduced motion',flush=True)
         E('atlas.settings.reduced=true')
         to('cupola','terraces')
         E('atlas.handle("next")')

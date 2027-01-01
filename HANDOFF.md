@@ -26,6 +26,8 @@ Open [the virtual bay circuit](http://127.0.0.1:3000/#drum-18) to compare the tw
 
 The point ruler, eight example measurements, 45 hand-marked positions, 11 camera-track indexes and nine projected surface masks are implemented. The [Rotunda camera study](atlas/rotunda/README.md) compares 1,986 shared features from two camera networks across 13 photographs. All 13 also have 24-pass ThreeRT comparisons. Use [the drum measurements](atlas/drum/README.md) for the upper arcade and keep the south-west doorway separate from the blind arches. The [arcade study](atlas/supports/README.md) now retains 608,326 original triangles from 16 supports. It checks two measured shafts and repeats the reading of Harvey’s ground plan. The results do not establish a new absolute scale. Follow-up work can use independent scale constraints to test the other shafts. Preserve the corrected alignment in the supporting studies. Avoid changing a dimension based solely on a nearest-surface reading. For rendering work, check the CPU, WebGPU and existing precomputed fallback paths.
 
+The [moving view](tour/bake/MOVEMENT.md) uses the original detailed surfaces for 85 groups in selected regions. The 33 partial meshes reuse decoded vertices and checked face ranges. No room packet, static camera, model dimension or ThreeRT input has changed. If the geometry is rebuilt, run the movement check and review any changed group before applying new selection ranges.
+
 ## Light in the 3D tour
 
 For a 5.1 HTML download, see [the offline updater](tour/bake/edition/README.md). It can open the tour using the old download as a local data file, or save a new standalone edition without changing the original.

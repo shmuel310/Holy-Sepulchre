@@ -8,6 +8,7 @@ import {createCuts} from './caps.js'
 import {createPortable} from './portable.js'
 import {manager} from './stream.js'
 import {horizon,air,createSky,createGlows} from './air.js'
+import {detailedZones,selectedFaces} from './movingDetails.mjs'
 import {ready,openMesh,firstLevel,fineLevel,roomIndex} from './mesh.mjs'
 import {drumPackage,drumVisible,isOriginal} from './innerDrum.mjs'
 export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
@@ -615,6 +616,12 @@ export function visibility(p,inside,open){
  if(z>7.199&&x>6.89)return 2
  return 5
 }
+function selectedIndex(mesh,zone){
+ if(mesh.selected?.[zone])return mesh.selected[zone]
+ const array=selectedFaces(mesh.name,zone,mesh.high.array)
+ mesh.selected??=[]
+ return mesh.selected[zone]=array===mesh.high.array?mesh.high:new T.BufferAttribute(array,1)
+}
 function indicesFor(mesh,zone){
  if(zone<0)return mesh.low
  if(mesh.cache[zone])return mesh.cache[zone]
@@ -723,6 +730,7 @@ async function loadModel(scene,progress){
     mesh.shaders=shaders;mesh.cache=[];mesh.visibility=entry.vis
     mesh.high=mesh.low=g.index;mesh.coarse=g;mesh.fine=null
     mesh.name=[area,part,m].join('.');mesh.userData={area,part,m}
+    mesh.detailedZones=0
     scene.add(mesh);objects.push(mesh)
     if(!groups.has(packet))groups.set(packet,{id:packet,meshes:[],maps:new Set(),colors:new Set()})
     let group=groups.get(packet)
@@ -948,6 +956,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
    }
    for(const [m,g,moving] of staged){
      m.fine=g;m.high=g.index;m.moving=moving;relight(m,g)
+     m.detailedZones=detailedZones(m.name,m.high.array)
      if(!mobile||prefetch)m.packed=null
    }
    if(!software)shadowsReady=false
@@ -995,7 +1004,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
        if(m.geometry===m.fine)m.geometry=m.coarse
        // Restore the full index before releasing the Three.js geometry.
        m.fine.setIndex(m.high);m.fine.dispose()
-       m.fine=null;m.high=m.low;m.moving=null
+       m.fine=null;m.high=m.low;m.moving=null;m.selected=null;m.detailedZones=0
        m.coarse.setIndex(m.low)
      }
      if(!software)shadowsReady=false
@@ -1072,7 +1081,10 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
    // Once a room has arrived, retain its finer silhouettes while walking.
    // Keep the first level for low power, site overviews and cut sliders.
    const useRoom=fast&&walk&&enhanced&&!lean&&region>0&&m.moving
-   let index=fast?indicesFor(useRoom||m,region):lean?m.low:m.high
+   // Retain the complete silhouettes of nearby railings, mouldings
+   // and stone facings when their original room has finished loading.
+   const keep=fast&&!lean&&m.fine&&region>=0&&(m.detailedZones&(1<<region))
+   let index=keep?selectedIndex(m,region):fast?indicesFor(useRoom||m,region):lean?m.low:m.high
    if(bb.min.y>cut||bb.min.z>crossCut||!index.count)continue
    if(cleared&&part==='portable'||roomsOnly&&(area!=='chamber'||part==='packing'))continue
    if(onlyShrine&&(part==='apron'||area!=='chamber'&&area!=='edicule'))continue
@@ -1103,7 +1115,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
     }
    }
    m.visible=true
-   m.geometry=useRoom?m.fine:fast||lean?m.coarse:m.fine||m.coarse
+   m.geometry=keep||useRoom?m.fine:fast||lean?m.coarse:m.fine||m.coarse
    m.material=m.shaders[stage+(fast?1:0)]
    m.geometry.setIndex(index)
    m.renderOrder=(part=='context'?2000:0)+Math.round(bb.distanceToPoint(pos)*2)

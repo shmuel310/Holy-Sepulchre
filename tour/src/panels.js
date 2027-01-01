@@ -543,7 +543,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
     ${option('context','Show the Old City',settings.context,'Surrounding streets and buildings are approximate.')}
     <label for="quality">Model detail</label>
     <div class="quality" id="quality">${Object.entries({eco:'Low power',auto:'Adaptive',full:'Full detail'}).map(([k,v])=>`<button data-quality="${k}" aria-pressed="${k===settings.quality}">${v}</button>`).join('')}</div>
-    <p>Low power keeps a lighter 3D model and loads nearby surfaces. Adaptive restores fine detail when you stop. On touch devices it releases distant rooms as you move. Full detail can be slow on older devices.${ctrl.world?.software?' This browser uses software rendering. It displays fine geometry with simplified materials.':''}</p>
+    <p>Low power keeps a lighter 3D model and loads nearby surfaces. Adaptive keeps nearby stonework and railings in view as you move. Stop to see the full surfaces. On touch devices it releases distant rooms as you move. Full detail can be slow on older devices.${ctrl.world?.software?' This browser uses software rendering. It displays fine geometry with simplified materials.':''}</p>
    </div>`,{stay:!!autofocus,autofocus})
  }
  function doc(key){
