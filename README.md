@@ -1,12 +1,12 @@
 # Church of the Holy Sepulchre · Sacred Atlas
 
-**Edition 5.1 · 31 December 2026 · Jerusalem**
+**Development edition after 5.1 · Jerusalem**
 
-Walk through the south entrance, visit both chambers of the Edicule, look down from the Rotunda gallery and follow the stairways to St Helena. The tour includes 134 viewpoints with individual panoramas, eleven guided routes, twelve plan views and 689 photographic records. [HANDOFF.md](HANDOFF.md) describes the evidence, measurements and known limitations.
+Walk through the south entrance, visit both chambers of the Edicule, look down from the Rotunda gallery and follow the stairways to St Helena. The tour includes 134 viewpoints with individual panoramas, sixteen guided routes, twelve plan views and 689 photographic records. [HANDOFF.md](HANDOFF.md) describes the evidence, measurements and known limitations.
 
 ![The domes and surrounding buildings of the church in the model](tour/dist/data/views/roofscape.webp)
 
-[Open the tour on GitHub Pages](https://shmuel310.github.io/Holy-Sepulchre/)
+[Open the published 5.1 tour on GitHub Pages](https://shmuel310.github.io/Holy-Sepulchre/)
 
 ## Start the tour
 
@@ -48,7 +48,14 @@ The development edition adds an [interactive evidence atlas](http://127.0.0.1:30
 | Through the Ethiopian chapels | 10 | [Chapel of St Michael](http://127.0.0.1:3000/#michael-door?tour=passage) |
 | The bells and the two domes | 13 | [The two domes](http://127.0.0.1:3000/#roofscape?tour=sky) |
 | Three chapels on the parvis | 18 | [The Greek chapels](http://127.0.0.1:3000/#greek-door?tour=western) |
+| The rock of Calvary | 11 | [The stairs to Calvary](http://127.0.0.1:3000/#calvary-stairs?tour=golgotha) |
+| Around the Rotunda | 5 | [The Station of the Holy Women](http://127.0.0.1:3000/#holy-women?tour=witnesses) |
+| The choir and three chapels | 6 | [The centre of the choir](http://127.0.0.1:3000/#omphalos?tour=choir) |
+| Along the north aisle | 9 | [The inlaid pavement](http://127.0.0.1:3000/#chapel-pavement?tour=inlays) |
+| Above the chapels | 9 | [The northern roofs](http://127.0.0.1:3000/#north-roofs?tour=terraces) |
 | The complete visit | 33 | [The two domes](http://127.0.0.1:3000/#roofscape?tour=complete) |
+
+All 134 stops now belong to a route. The five additional tours bring 96 close-ups to the 32 places previously available only as individual stops. Try [the striped cupola](http://127.0.0.1:3000/#cupola?tour=terraces&at=7.5). Press **I** to compare the 2007 photograph with the model. Choose the next detail and open the 2010 photograph to see the difference.
 
 The last route connects the 33 voiced stops. Other routes include silent, timed readings. Press play on a direct link to start audio. The guide uses synthesised English narration. Select a line in the transcript to hear or read it from the timing of that line. Select an image marker for more detail.
 
@@ -183,7 +190,7 @@ Use `node bake/install-views.mjs bake/prints bake/spheres` to check the inputs w
 
 ### Export to Blender or a glTF viewer
 
-The companion file `church-model.zip` contains the prepared GLB, cameras, scripts, speech, subtitles and the data for all eleven itineraries. To export a fresh copy after the mesh and lighting steps, use NumPy and Pillow. The following optional Blender command creates a new file with a camera moving through the low opening. Use an unused output name.
+The original 5.1 companion file `church-model.zip` contains the prepared GLB, cameras, scripts, speech, subtitles and eleven itineraries. The current export adds five itineraries and the new readings. To export a fresh copy after the mesh and lighting steps, use NumPy and Pillow. The following optional Blender command creates a new file with a camera moving through the low opening. Use an unused output name.
 
 ```sh
 node bake/transfer.mjs
@@ -196,6 +203,8 @@ blender --background --factory-startup --python bake/prepare_blender.py -- --fil
 The default export uses embedded textures and baked colours with `KHR_materials_unlit`. Use `python bake/transfer.py --relight --out bake/export/relight.glb` for an experimental version with editable illumination. See `bake/transfer.py --help` for zone and draft options. The GLB excludes the interactive HTML interface and recorded audio. Use `--tour guide` instead of the stop pair to assemble the 13-stop introduction with its sequencer audio, captions and cuts. Add `--seated` for the lower viewpoint. The camera script reads the MP3s and captions from the export folder. See [the Blender instructions](MODEL.md).
 
 ## Browser checks
+
+Run `python tests/readings.py` from the repository root to exercise all five additional routes, including the 360° controls. Set `EXHAUSTIVE=1` to open all 96 photographs. To check an original 5.1 offline download with `tests/offline.py`, set `EXPECTED_TOURS=11`.
 
 Use Python 3.11 or later, Playwright, Pillow, NumPy and a local Chromium executable. Set `CHROMIUM` if needed. Run the following checks from the project root after installing the dependencies and restoring assets. Each test either intercepts local file requests or starts a temporary loopback server. The offline example assumes the full HTML was generated at the path above.
 

@@ -10,6 +10,7 @@ import {arcadeReadings} from './ringGuide.mjs'
 import {inside,insideRoute} from './insideGuide.mjs'
 import {doorNote} from './timber.mjs'
 import {northGuide} from './northGuide.mjs'
+import {fieldTours,setFieldGuide} from './fieldGuide.mjs'
 const originalGuide=[
  {id:'roofscape',nearby:['lead-roofs','north-roofs','cupola','bell','deir-es-sultan'],title:'The two domes',side:'Above the Old City',type:'orbit',pos:[55,53,76],look:[12,18.32,4],fov:37,focus:[1,31,5],photo:'roofs',ref:'harvey',
  text:'Look for two domes on the skyline. The larger one stands above the Tomb. The smaller one belongs to the Greek Orthodox choir. Between them lies a story of building and rebuilding that stretches back to the fourth century.'},
@@ -224,6 +225,7 @@ for(let k of insideRoute){
 }
 for(const s of fieldNotes)if(northGuide[s.id])s.speech=northGuide[s.id].lines.join(' ')
 export const narrated=[...originalGuide,...fieldNotes.filter(s=>s.speech&&!s.reading),...inside.filter(s=>!s.reading)]
+setFieldGuide(stops)
 for(const stop of stops)if(stop.shrine||['edicule','chapel-of-the-angel','tomb','coptic-chapel'].includes(stop.id)){
  for(let key of ['pos','look','focus'])stop[key]=inShrine(stop[key])
 }
@@ -243,6 +245,7 @@ export const tours=[
  {id:'passage',title:'Through the Ethiopian chapels',detail:'Follow the stairs from the south courtyard to Deir es-Sultan',cover:'four-creatures',photo:'living-front',stops:passageRoute,readings:true,textOnly:true},
  {id:'sky',title:'The bells and the two domes',detail:'Enter the belfry, climb the lead roofs and compare the two crosses',cover:'tower-flag',photo:'both-domes',stops:flightRoute,readings:true},
  {id:'western',title:'Three chapels on the parvis',detail:'Step beneath the bell tower, pass the cistern and enter St James',cover:'saint-james',photo:'james-hall',stops:westernRoute,readings:true,textOnly:true},
+ ...fieldTours,
  {id:'complete',title:'The complete visit',detail:'Every narrated stop, from roofscape to grotto',cover:'rotunda',photo:'rotunda',stops:complete}
 ].map(it=>({...it,stops:it.stops.map(i=>typeof i==='number'?stops[i].id:i)}))
 export const byTour=Object.assign(Object.create(null),Object.fromEntries(tours.map(t=>[t.id,t])))

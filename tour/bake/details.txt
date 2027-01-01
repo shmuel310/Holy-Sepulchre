@@ -407,3 +407,133 @@ james-cloth
 1 205 98 3.1 james-rows | Blue and gold | The blue strip frames the icon on three sides. It stands out against the warmer stone and the dark wood of the case.
 2 294 217 2.63 james-rows | A sloping desk | A broad wooden frame carries a glazed cover. The light on the glass changes as you pass the stand.
 3 73 220 2.76 james-rows | Beyond the benches | In the photograph a short row of benches ends beside the desk. We have estimated the amount of space left along the wall.
+
+# Close readings throughout the church
+calvary-stairs
+1 235 265 2.42 curved-treads | The fan of steps | The bottom steps are wider than the opening above. Compare their rounded edges with the straight risers inside the doorway.
+2 213 77 3.21 curved-treads | A turn in the stair | Behind this ring of coloured stone, the stair turns to the left. The upper chapel is hidden from the entrance hall.
+3 238 132 2.88 curved-treads | Climbing to Calvary | The steep climb brings visitors from the level of the church floor to the top of the limestone outcrop.
+calvary-vault
+1 138 160 2.45 calvary-chandelier | Branches of light | Each shallow cup sits on a separate gilded arm. In the photograph you can see the chains running past them.
+2 202 66 2.16 calvary-sky | At the crown | The lines converge at the top of the vault. On either side, figures turn to follow the slopes of the ceiling.
+3 317 70 2.66 calvary-gold | Paint and mosaic | In this chapel the scenes extend over the curved surface. The neighbouring Chapel of the Nailing has a ceiling of small mosaic pieces.
+prothesis
+1 171 90 2.75 prothesis | A little roof | The canopy curves over a space only a little wider than the pictures on the table. The tall arch beside it belongs to the main altar.
+2 173 201 2.88 prothesis-panels | The table of preparation | Four slender columns rise from the corners. Their dark bases stand against the red covering of the table.
+3 231 154 3.44 prothesis-icon | Leaves in silver | The metalwork folds around the small image like a frame. The upright columns partly conceal it from the aisle.
+crucifix
+1 224 94 2.18 screen-high | The crossbar | The ends reach across the rays on the inner face of the arch. Small panels of silverwork cover the wall beyond.
+2 92 264 2.63 screen-foot | Mary | The metal covering follows the folds of the robe. It leaves the hands and face visible.
+3 403 241 2.56 screen-angle | John | Compare the pose with Mary’s joined hands. The two figures face inwards across the narrow space beneath the cross.
+silver-disc
+1 222 195 2.67 greek-open | An opening to the stone | Pilgrims reach through this hole to touch the limestone at the traditional site of the Crucifixion.
+2 268 225 3.15 greek-disc | Around the disc | Each strip separates two scenes. A continuous geometric border runs around the outer edge of the metalwork.
+3 218 114 2.43 greek-icon | Behind the altar opening | See how close the lower edge of the icon comes to the rim. The columns on both sides carry the table overhead.
+exposed-rock
+1 318 257 2.17 calvary-glass | The southern window | Two openings flank the altar. This one lies beneath the figure of John. The reflective surface is glass, with the limestone below it.
+2 232 138 2.65 limestone-split | The cleft | The line deepens as the two surfaces draw apart. The model follows the visible stone. The hidden extent of the fissure is uncertain.
+3 128 184 3.16 limestone-cross | Beside the stone | Letters run down the inner face of the case. Compare the even cut of the marble with the broken surface beside it.
+our-lady
+1 225 51 2.64 sorrows | The arched recess | The rounded gold frame surrounds a single figure of Mary. The larger arch beside it frames the Crucifixion.
+2 242 118 3.82 sorrows-close | The sword | The hilt stands clear of the dark lining. A string of beads falls from Mary’s hands below the blade.
+3 219 222 2.51 sorrows-altar | Between two chapels | The low marble table projects into the space between the Greek Orthodox and Latin altars. Two red lamps stand on it in this view.
+rock-window
+1 146 39 2.74 rock-window | Under Calvary | The picture above the frame helps locate the small window on the wall behind the altar in the Chapel of Adam.
+2 203 157 2.76 rock-north | A second view | Here the camera faces the side of the limestone instead of looking down on it. The exact course of the hidden cleft is uncertain.
+3 300 227 2.17 rock-side | Depth behind glass | The edge of the frame is closer than the stone. As you move, the opening reveals a different part of the rock.
+holy-women
+1 229 169 2.38 women-letters | A shelter over a circle | The letters curve over the opening between two pink columns. Look through the arch to the pale circle in the pavement.
+2 319 100 2.41 women-mosaic | Beyond the canopy | The figures beside the cross are much taller than the canopy appears from here. A hanging light interrupts the view of the mosaic.
+3 62 57 3.16 women-south | Birds on the stair | Within each circle the birds face one another. The row follows the diagonal of the stair up towards the gallery.
+winged-lamp
+1 228 273 2.67 women-oil | The outer inscription | The Armenian lettering runs around the lamp. A gap between two shafts lets us see the lower part of the circle.
+2 213 193 3.23 lamp-wings | The metal base | The stepped foot narrows as it rises above the stone. Open the photograph to see the inscription from the side.
+3 223 157 3.3 lamp-wings | A pair of wings | The wings spread to either side of the bowl. The lamp recorded here differs from the red glass cup in other views of the station.
+panachranta
+1 133 156 2.23 panachranta | The view between columns | From the other side of the Rotunda these columns overlap. Moving closer opens up a narrow view of the altar.
+2 213 149 2.84 panachranta | The Virgin and Child | The title means “all immaculate”. A gilt frame separates the dark image from the stone behind it.
+3 210 73 3.31 panachranta | Radiating gold | Follow the straight rays up to the curved band of ornament. The frame and painting follow a photograph taken in 2022.
+syriac-chapel
+1 165 65 2.27 syriac-vault | At the end of the apse | The vault curves over a narrowing space behind the altar. Two side openings flank the table.
+2 221 229 2.67 syriac-wood | The front of the altar | The uprights have ragged lower edges. Compare them with the carving at the top of the frame.
+3 355 167 2.95 low-door | A doorway beneath a painting | Find the dark opening directly below the framed picture. Beyond this door, the chamber is cut into the limestone.
+rock-tomb
+1 214 114 2.12 kokhim | Under the arch | Each of the two narrow recesses extends back into the rock. The larger opening enclosing them has a different curve.
+2 229 173 2.94 kokhim | Between the niches | Only a thin fin of stone divides the openings at the front. The surveyor thought the larger arch had shortened the original niches.
+3 173 155 2.35 kokhim | A traditional association | Some openings were blocked or cut away. The reconstruction follows the exposed surfaces, with no claim to identify their occupants.
+omphalos
+1 326 148 2.36 choir-room | A floor of circles | The red and white triangles form narrow rings. Look between the discs for black squares containing eight-pointed stars.
+2 235 157 2.75 bowl | The pedestal | The fluted rim is broader than the shaft. Carved leaves gather below it, just above the narrower part of the stand.
+3 229 128 3.5 navel | A divided stone | Four lines meet inside the bowl. The dark spot at the centre is easier to see from above.
+icons
+1 166 253 2.17 choir-room | The north wall | A band of red stone behind the pictures follows the line of the wooden seats. Each picture has its own frame.
+2 243 141 3.1 epitaphios | An embroidered image | The cloth inside the case is called an epitaphios. Open the photograph to see the figures gathered around the body.
+3 247 105 3.76 epitaphios | A border in gold | Small panels frame the embroidered scene. Turn around in the 3D view and look for the mourners in the painting above the opposite benches.
+iconostasis
+1 175 266 2.18 choir | The approach | The shape of the lowest step echoes the steps above. The central carpet leads the eye towards the Royal Doors.
+2 224 184 2.51 royal | The iconostasis | This tall screen of sacred images separates the choir from the sanctuary. Look through the marble columns to the two icons nearest the opening.
+3 222 213 3.72 royal | A vine on the curtain | The light embroidery forms a loop against the dark fabric. A second, narrower band runs across the lower part of the curtain.
+derision
+1 224 114 2.68 derision | A painting in three parts | The gilded frames turn the corner with the wall. The side pictures angle inwards towards the central scene.
+2 224 225 3.41 derision | Below the table | The lit enclosure stands between pale pillars. Look through the opening in the low stone screen for a better view.
+3 130 258 2.52 south-curve | Four roundels | Four small circles fit within a single large one. A different pattern fills the panels of the central chapel.
+division
+1 225 151 3.42 division | The central chapel | The Armenian Apostolic altar stands between pairs of red banners. A picture fills the small arch at the back.
+2 240 63 2.86 division | A canopy within an apse | The small open arches of the lantern repeat the larger curve of the canopy below. Beyond them rises the vault of the chapel.
+3 321 245 2.69 division-rail | A change at the steps | Compare the open stonework in this view with the thin metalwork in the earlier photograph. The two records describe different dates.
+longinus
+1 215 106 2.93 longinus | The Crucifixion | The central part of the painting hangs behind the lamps. The left and right wings follow the curve of the northern apse.
+2 215 222 3.28 longinus | A clear opening | Compare the empty space with the brightly lit enclosure at the Chapel of the Derision on the far side of the passage.
+3 294 254 2.78 longinus | Paired chapels | The low carved screen and gilded frame tie these two chapels together visually across the central Armenian altar.
+chapel-pavement
+1 204 224 2.36 apparition | A repeating pattern | The design continues under the benches in the reconstruction. The parts hidden from the camera, and some colours, are estimates.
+2 256 168 3.25 apparition | One circle and four | This arrangement is visible in a photograph taken from the other end of the chapel. The size and spacing of the small discs help locate the centre.
+3 129 188 2.64 apparition | A record of the floor | The report shows a removed pavement. The model uses later photographs for the layout visible around the benches today.
+flagellation
+1 222 137 2.87 column-stone | The column fragment | Look at the upper edge of the dark shaft. The irregular break interrupts the curve of the niche behind it.
+2 226 220 3.51 column-stone | Metal under stone | The round supports raise the metal base a little above the shelf. Look for the shadows in the gap.
+3 185 149 2.75 column-lamp | A changing setting | Compare the two records of the column. The position of the lamp changes while the broken edge of the stone is easy to recognise.
+north-aisle
+1 320 252 2.44 north-doors | The rise to the choir | The wall separates this aisle from the Greek Orthodox choir. The steps give a measure of the change in floor level.
+2 328 147 2.6 north-doors | Two doors | Compare the sill of the tall door with the lower one set into the same wall. The reconstruction does not imply visitor access through either doorway.
+3 139 102 2.35 north-aperture | A passage around the apse | A second opening comes into view under the first. Three narrow windows occupy the wall above the arch.
+eagle-inlay
+1 220 125 3.17 bonds-eagle | A double-headed eagle | Start at the narrow space between the heads. The outlines turn outwards and follow the curve of the wings.
+2 143 233 3.13 bonds-pebbles | Between the ring and the square | The stems run diagonally towards the corners. Small differences in colour separate the branches from the stones around them.
+3 231 207 2.67 bonds-roundel | Two records of a floor | The earlier photograph shows longer individual feathers and stronger relief. The later image, by Israel Zeller, supplies the pattern here.
+north-roofs
+1 190 136 3.2 wiki-air-north | The smaller dome | These windows rise above the Catholicon, the Greek Orthodox choir. The larger dome to the right covers the Rotunda.
+2 174 246 2.64 wiki-air-nw | The north aisle | Follow the terrace from the Franciscan chapels on the right to the Chapel of the Bonds on the left.
+3 211 82 3.4 lead-ribs | A glimpse of the belfry | The red roof helps locate the tower. A photograph from the other side shows how far it rises above the entrance.
+lead-roofs
+1 218 253 2.62 lead-sheets | Access to the dome | From here the exposed stair looks almost like a ladder. The photograph shows the steps and railings from an angle.
+2 212 186 3.28 southwest-dome | A sheltered opening | Locate this doorway again in the wider photograph. It gives a sense of the scale of the Rotunda roof.
+3 173 73 2.24 lead-ribs | Seams in the lead | The long raised seams divide the covering into tapering strips. Short joints cross them at intervals.
+cupola
+1 216 200 2.88 cupola-screen | Brick and stone | Look for the narrow red courses alternating with broader pale bands. The eight faces support a round dome.
+2 255 235 3.4 cupola-screen | Pierced screens | Follow the rows of holes down the panel. The pattern here is an interpretation of the distant photograph.
+3 180 220 3.18 cupola-open | A later view | Compare the openings with the earlier photograph. These views leave the date and reason for the change uncertain.
+deir-es-sultan
+1 220 113 2.12 rooftop-court | A chapel underfoot | The Ethiopian Orthodox monastic community lives here above the chapels. The low dome carries daylight down through the roof.
+2 71 146 2.76 western-return | The west side | In the twelfth century this court belonged to the canons of the Holy Sepulchre. Look for broad curves above the doors.
+3 139 76 2.84 stepped-wall | The east end | The upper arcade follows the curve of the apse. Narrow stone shafts separate the arches.
+roof-light
+1 220 205 3.12 red-grille | A barred opening | In the chapel far below, this window is high overhead. Open the photograph to see the ironwork against the dark recess.
+2 156 209 3.35 dome-post | Between two windows | The support breaks the curve of the drum. Its projecting head meets a continuous course of stone.
+3 238 150 2.44 sunny-dome | The base of the dome | The parapet rises just above the ledge. Compare its short projecting blocks with the photograph from the south-east.
+north-gate
+1 255 161 2.85 gateway | The north passage | The arch frames a second, darker threshold. Beyond it the route leaves the court.
+2 94 209 2.84 north-angle | A stair on the outside | Another doorway fits beneath the landing. In the photograph the two entrances are visible from the front.
+3 47 76 2.74 north-flight | A small canopy | Look closely at the supports beneath the red tiles. Timber and metalwork stand out against the lime plaster.
+cloister
+1 149 189 3 old-doors | Three thresholds | The different levels show how the rooms fit into the earlier fabric of the cloister.
+2 116 171 3.6 stone-console | Paired capitals | Compare the carved faces in the photograph. The rib above the capitals breaks off just clear of the wall.
+3 205 118 2.65 western-return | A covered walk | The broad arches preserve the rhythm of the walk that once sheltered this side of the court.
+cistern
+1 216 168 3.28 iron-lever | The hand pump | The photograph looks back towards the court. Locate the lever and the spout against the lighter masonry.
+2 264 179 3.24 tank-cover | Beside the basin | The cover and the pump stand side by side. Compare the joints in the low enclosure with the larger paving slabs.
+3 324 130 2.72 south-run | The lane | In the distance the upper arches of the cloister appear above the roofs of the small rooms.
+monastery-bells
+1 287 90 2.28 old-groin | The south wall | The canons ate together in a refectory along this side of the cloister. Fragments of the vault survive high on the wall.
+2 219 133 3.45 four-bells | Four bells | The photograph shows the flared lips and the clappers inside them. The upper pair sit close together under the arch.
+3 213 184 2.88 groin | Bell cords | The cords pass in front of the ledge. Their exact lengths and the parts concealed by the lower roofs are estimates.

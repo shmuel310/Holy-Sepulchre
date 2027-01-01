@@ -1,6 +1,6 @@
 // One panoramic camera per stop, preserving the eye position and opening
 // direction even for nearby details in the same room. The groups determine
-// the ordering in the index, independently of the eleven guided sequences.
+// the ordering in the index, independently of the guided sequences.
 export const areas=[
  ['The south entrance','courtyard portals ladder west-leaf stone-of-unction holy-women winged-lamp'],
  ['Calvary','calvary-stairs calvary calvary-vault nailing prothesis crucifix silver-disc exposed-rock our-lady chapel-of-adam rock-window'],

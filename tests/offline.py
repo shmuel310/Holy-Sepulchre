@@ -134,7 +134,7 @@ def run(b,filename,w,h):
  p.screenshot(path='tests/offline-roof.png',timeout=30000)
  if os.getenv('EXTENDED'):
   p.evaluate("()=>atlas.handle('routes')")
-  assert p.locator('#modal .route-card').count()==11
+  assert p.locator('#modal .route-card').count()==int(os.getenv('EXPECTED_TOURS','16'))
   p.locator('[data-tour=north]').first.click()
   assert p.locator('button.itinerary').count()==12
   p.locator('[data-start=north]').click()

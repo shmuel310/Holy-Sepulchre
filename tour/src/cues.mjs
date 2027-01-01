@@ -28,7 +28,7 @@ const times=[
  [0,4.32,10.13,14.26],
  [0,3.74,10.98,13.34]
 ]
-export const cues=Object.fromEntries([...narrated,...inside.filter(s=>s.reading),...arcadeReadings,...descentReadings,doorNote,...vartanStops,...passageStops,...stops.filter(s=>s.flight||s.western)].map((s,i)=>{
+export const cues=Object.fromEntries([...narrated,...inside.filter(s=>s.reading),...arcadeReadings,...descentReadings,doorNote,...vartanStops,...passageStops,...stops.filter(s=>s.flight||s.western||s.fieldGuide)].map((s,i)=>{
  const starts=s.times||insideGuide[s.id]?.times||northGuide[s.id]?.times||times[i]
  const lines=s.lines||insideGuide[s.id]?.lines||(s.speech||s.text).split(/(?<=\.) /)
  if(lines.length!==starts?.length)throw Error('Check the captions for '+s.id)

@@ -17,7 +17,15 @@ for(const {id} of stops)if(!tourKeys.has(id))throw Error('Missing panorama camer
 const complete=tours.find(t=>t.id==='complete').stops
 if(complete.length!==narrated.length||narrated.some(s=>!complete.includes(s.id)))throw Error('Complete route and guide recordings disagree')
 if(new Set(stops.map(s=>s.id)).size!==stops.length)throw Error('Stop IDs must be unique')
-for(const {id,stops:places,cover,readings} of tours){
+const routed=new Set(tours.flatMap(t=>t.stops))
+const details=JSON.parse(fs.readFileSync('src/details.json'))
+if(new Set(tours.map(t=>t.id)).size!==tours.length)throw Error('Tour IDs must be unique')
+for(const {id,fieldGuide} of stops){
+ if(!routed.has(id)||!details[id]?.length)throw Error('Missing guided visit or close-up at '+id)
+ if(fieldGuide&&cues[id]?.some((_,i)=>!details[id].some(d=>d.line===i)))throw Error('Missing field detail at '+id)
+}
+for(const {id,stops:places,cover,readings,textOnly} of tours){
+ if(Boolean(textOnly)!==places.every(k=>byId[k]?.reading))throw Error('Check tour audio label for '+id)
  if(!byId[cover]||new Set(places).size!==places.length)throw Error('Unknown cover or duplicate stop in '+id)
  for(const k of places){
  const line=cues[k],reading=byId[k]?.reading

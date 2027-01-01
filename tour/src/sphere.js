@@ -322,12 +322,12 @@ export function preparePanorama(container,key,{active,routeId,asset,thumb,reduce
    cancel();hands.clear();clearTimeout(tapTimer);lastTap=0
    id=next;chosen=-1;view=resetAngles()
    root.dataset.id=id
-   const keys=journeys.get(routeKey)?.keys||spheres
+   const route=journeys.get(routeKey),keys=route?.keys||spheres
    const i=keys.indexOf(id),s=byId[id]
    root.dataset.route=routeKey
    reading=!spoken[id]||quiet
    hideNote();showUI(true);buttons()
-   one('.pan-top .eyebrow').textContent=(routeKey?'360° · '+directions[routeKey]:'360° reconstruction')+' · '+pad(i+1)+' / '+keys.length
+   one('.pan-top .eyebrow').textContent=(routeKey?'360° · '+(route.short||directions[routeKey]||route.title):'360° reconstruction')+' · '+pad(i+1)+' / '+keys.length
    one('.pan-grid span').textContent=routeKey?'Tour stops':'All views'
    one('.pan-grid').setAttribute('aria-label',routeKey?'Browse tour stops and all panoramas':'Browse panoramas and tours')
    for(const [action,limit,normal] of [['next',i===keys.length-1,'Next'],['prev',i===0,'Previous']]){
