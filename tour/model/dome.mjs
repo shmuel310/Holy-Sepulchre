@@ -184,7 +184,7 @@ function accessHatch(){
   }
  })
 }
-function upperDrum(){
+export function upperDrum(){
  const R=11.759
  profile('drumStone',0,0,0,[[15.25,11.985],[16.054,11.985],[16.148,11.996],[16.183,11.987],[16.295,R],[21.604,R],[21.683,11.812,'dressing'],[21.771,11.871],[21.876,11.967],[eaves,11.842]],128)
  // Continuous dark skirting along the foot of the drum, below

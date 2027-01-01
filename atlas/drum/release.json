@@ -1,0 +1,33 @@
+{
+ "sources": {
+  "stone": "b00237c48bb2ec0e87e05c0269aed7827cf3e4eec1e197e430b90982f27d297e",
+  "zones/rotunda": "cad37b523aba2428e26213690d42022cab36925b216cb15f5b0eedf26475d360",
+  "inner-drum": "dca88bcb16db12eb751e5c002c72d08bb6f1951fa71c554dde99c1c571b3474e"
+ },
+ "outside": {
+  "vertices": 7022,
+  "faces": 7720,
+  "bytes": 39305,
+  "hash": "57ef96a01f1a36c56bb074ede2afa49f5f0d7e6e0f649d221c2e8a6c4de6e84b"
+ },
+ "compressed": 93018,
+ "hash": "b281f2a5d9c98f1368333722a4009ebde1fb43f097787333e7733cf40d26c509",
+ "vertices": 23235,
+ "faces": 25760,
+ "compare": [
+  {
+   "material": "keyed",
+   "count": 8320,
+   "faces": 10760,
+   "vertices": "d03c5cae3019f236d62842fbe435843a88123731c9c53c8a85cf711c9a82e62f",
+   "indices": "2fd5bb969bd77ba6181c70422f0808e9952617547d909836d4653913ebfb1be9"
+  },
+  {
+   "material": "dressed",
+   "count": 14915,
+   "faces": 15000,
+   "vertices": "e94ddc2d7ed6e24e53c10d48b6a11b5df86ca5c5064758ad87d040e78b557b8b",
+   "indices": "13bb933cd717c689a8c0928564dc7b47e48bb51ec7aaf47d01ab48b0f5d86b7a"
+  }
+ ]
+}

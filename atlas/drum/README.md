@@ -54,3 +54,30 @@ python catalog.py --out assets
 ```
 
 The contact sheet produced by tracearch.py is local diagnostic output. The source images have been cylindrically reprojected and cropped. Black corners are outside the original frame. No missing stones have been painted in.
+
+## Examine the three-dimensional section
+
+Open [Twenty arches below the dome](http://127.0.0.1:3000/drum.html) on the local server or use the separate single-file drum.html in a browser. Start with bay 18. Choose **Exterior** to see the door on the roof side. The two doors are shown in their estimated positions. The surviving evidence here does not resolve the passage between them.
+
+Drag to turn the model and shift-drag to pan. **Full ring** shows the whole tier. Pick a surface on the ring to select its bay. Use **M** to measure points on the visible surfaces, **C** to compare profiles and **P** for a circular plan. **Show evidence** includes the source of the depth reading, a section diagram and the original camera pairs. The photograph at the right always looks toward the inner wall. The image credits include a link to the original and its licence.
+
+The viewer includes the original 25,760 inner triangles and the 62,834-triangle alternative. Both use the same 7,720 exterior triangles. The exterior extraction replays upperDrum to identify the surfaces, then checks the quantized triangles against the released Rotunda mesh. Only matched source triangles are used. The hatched faces seal the display cuts on a 54° sector. They have no measurement data and cannot be selected. The viewer uses the shared WebAssembly renderer from the arcade study, with its own directional light, shadow map and ambient shading. Model ruler readings are straight-line distances. They use the geometry active when the points were picked.
+
+The five door details include four views of the lintel. Six distinct check photographs supplied the nine blind-arch comparison crops. The displayed outlines on those crops are predictions from other bays, translated as in the contrast test. The two supplementary bays show the median locations of the three comparison strips. Eight other bays have a photograph but no local depth estimate.
+
+To build from the distributed assets, run these commands inside atlas/drum. The Python builder requires NumPy and Pillow. The HTML contains embedded fonts. The single-file version also carries the compressed geometry, texture maps, photograph details, resources and credits.
+
+```sh
+python build.py
+python build.py --local drum.html
+```
+
+To repeat the mesh extraction after installing the tour dependencies, run `node release.mjs ../../tour assets`. The optional assets directory takes precedence over tour/dist/drum when rebuilding. The builder verifies source files and geometry extracts by SHA-256. The 35 image details can be regenerated with catalog.py using the separate full-resolution photographs.
+
+With Python Playwright and its browsers installed, run the following. Use CHROMIUM for a custom executable path, AXE_PATH for a local axe.min.js and SHOTS for an optional screenshot directory.
+
+```sh
+python test_study.py chromium
+DRUM_HTML=drum.html python test_study.py webkit
+DRUM_HTML=drum.html python test_study.py firefox
+```

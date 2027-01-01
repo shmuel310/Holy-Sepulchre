@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f1">
+<meta name="description" content="Inspect the twenty arches below the dome of the Church of the Holy Sepulchre in 3D. Compare the original and estimated sections with registered photographs.">
+<title>Twenty arches below the dome · Sacred Atlas</title>
+<style>
+@font-face{font-family:DM;src:url(data:font/woff2;base64,{{sans}}) format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:Caslon;src:url(data:font/woff2;base64,{{display}}) format('woff2');font-display:swap}
+{{css}}</style>
+</head>
+<body>
+<a class="skip" href="#model">Go to the model</a>
+<header class="mast">
+ <a class="brand" href="{{tour}}" target="_blank" rel="noopener">{{brand}}<span>Sacred Atlas</span></a>
+ <span class="context">Church of the Holy Sepulchre <i></i> Jerusalem</span>
+ <nav aria-label="Related studies">
+  <a href="rotunda.html" data-i="camera" id="panorama" target="_blank" rel="noopener" aria-label="Compare photographs of the Rotunda"><span>Rotunda</span></a>
+  <a href="{{atlas}}#atlas?plate=rotunda&amp;active=ring,vault" data-i="cloud" target="_blank" rel="noopener" aria-label="Evidence atlas"><span>Evidence atlas</span></a>
+  <button id="help" data-i="book" aria-label="How to explore"><span>How to explore</span></button>
+ </nav>
+</header>
+<main>
+ <div class="lead">
+  <div>
+   <p class="kicker">Anastasis <i></i> The inner drum</p>
+   <h1>Twenty arches below the dome</h1>
+  </div>
+  <div class="locate">
+   <button id="plan" title="Choose on the circular plan" aria-label="Choose a bay on the circular plan"><svg id="map" aria-hidden="true" viewBox="-51 -51 102 102"></svg></button>
+   <div class="step">
+    <button data-i="left" id="prev" aria-label="Previous bay" title="Previous bay · ["></button>
+    <button id="title" title="Choose on plan"><span id="number"></span><span id="place"></span></button>
+    <button data-i="right" id="next" aria-label="Next bay" title="Next bay · ]"></button>
+   </div>
+  </div>
+ </div>
+ <div class="viewers">
+  <section class="explorer" aria-label="Model viewer">
+   <div class="bar">
+    <div class="mode" role="group" aria-label="Geometry">
+     <button data-version="estimate" aria-pressed="true">Photo estimate</button><button data-version="original" aria-pressed="false">Version 5.1</button>
+    </div>
+    <div class="tools">
+     <button id="ruler" data-i="ruler" title="Measure two points · M" aria-label="Measure the model" aria-pressed="false"></button>
+     <button id="settings" data-i="sliders" title="Light and surface" aria-label="Light and surface" aria-expanded="false" aria-controls="light"></button>
+     <button id="wide" data-i="expand" title="Expand 3D view" aria-label="Expand 3D view" aria-pressed="false"></button>
+    </div>
+   </div>
+   <div id="stage" class="stage">
+    <canvas width="1" height="1" id="model" tabindex="0" aria-label="3D model. Drag to turn, scroll to zoom, or use arrows, plus and minus. Press R to reset." aria-describedby="modelDescription"></canvas>
+    <svg id="tape" aria-hidden="true"></svg>
+    <div id="distance" hidden><span id="span"></span><button data-i="undo" id="clear" title="Clear points" aria-label="Clear points"></button><button data-i="download" id="points" title="Save measurement" aria-label="Download measurement as CSV" hidden></button></div>
+    <div class="cap" id="sceneTitle"><span id="scope"></span><span id="measure"></span></div>
+    <div id="scale"><span></span></div>
+    <div id="load">Opening the stonework…</div>
+    <div id="light" hidden>
+     <div class="popup-head"><span>Surface &amp; light</span><button id="less" data-i="close" aria-label="Close settings"></button></div>
+     <div class="mode" role="group" aria-label="Surface"><button data-finish="0">Stone</button><button data-finish="1">Plaster</button><button data-finish="2">Relief</button></div>
+     <label for="sun"><span>Light angle</span> <output id="angle" for="sun"></output></label>
+     <input type="range" id="sun" min="-84" max="84" step="1" value="-47">
+     <p>Directional light for studying the shape. The full tour has separate lighting.</p>
+    </div>
+    <div id="zoom" class="tools">
+     <button data-i="plus" id="plus" aria-label="Zoom in"></button>
+     <button data-i="minus" id="minus" aria-label="Zoom out"></button>
+     <button data-i="reset" id="reset" aria-label="Reset view" title="Reset view · R"></button>
+    </div>
+   </div>
+   <div class="under">
+    <div role="group" aria-label="Model view" class="submode">
+     <button data-view="front" data-i="eye">Front</button>
+     <button data-view="side" data-i="cube">Oblique</button>
+     <button data-view="outside" data-i="cut">Exterior</button>
+     <button data-view="ring" data-i="plan">Full ring</button>
+    </div>
+    <span id="drag">Drag to turn <i></i> Scroll to zoom</span>
+    <button id="image" data-i="download" title="Save current model image" aria-label="Save 3D view as a PNG"></button>
+   </div>
+  </section>
+  <section class="plate" aria-label="Photographs and outlines">
+   <div class="bar">
+    <h2>Photograph</h2>
+    <div id="pictures" role="group" aria-label="Photograph number"></div>
+   </div>
+   <div class="photo-stage" id="photoStage">
+    <div class="frame" id="frame">
+      <img id="photo" alt="" draggable="false">
+      <svg id="tracing" aria-hidden="true" preserveAspectRatio="none"></svg>
+    </div>
+    <button id="inspect" data-i="expand" aria-label="Enlarge photo" title="Inspect photograph"></button>
+    <div id="photoZoom" class="tools" hidden><button id="closer" data-i="plus" aria-label="Magnify"></button><button id="further" data-i="minus" aria-label="Reduce"></button><button id="restore" data-i="reset" aria-label="Reset photograph"></button></div>
+    <span id="missing" hidden>Photograph unavailable</span>
+   </div>
+   <div class="under">
+    <button id="lines" data-i="layers" aria-pressed="true">Outline</button>
+    <span id="credit"></span>
+   </div>
+  </section>
+ </div>
+ <div class="notes">
+   <div class="finding">
+    <span id="tag"></span>
+    <h2 id="headline"></h2>
+    <p id="modelDescription"></p>
+   </div>
+   <div class="stats" id="stats"></div>
+   <button data-i="chart" class="green" id="evidence">Show evidence</button>
+ </div>
+ <section class="circuit" aria-label="The twenty bays">
+  <div class="section-label"><h2>Around the drum</h2><button data-i="plan" id="openPlan">Circular plan</button></div>
+  <div id="rail" role="group" aria-label="Choose a bay"></div>
+  <div class="legend" id="legend"></div>
+ </section>
+ <footer>
+  <div><button id="method" data-i="sources">Sources &amp; method</button><button id="data" data-i="download">Measurements</button><button id="copy" data-i="link">Copy view</button></div>
+  <div><a id="arcade" href="supports.html" target="_blank" rel="noopener">Arcade below<span data-i="leave"></span></a><a id="visit" class="green" href="{{tour}}#rotunda" target="_blank" rel="noopener">Visit in 3D<span data-i="arrow"></span></a></div>
+ </footer>
+</main>
+<dialog id="drawer" aria-labelledby="dialogTitle">
+ <div class="dialog-head">
+  <div><span class="kicker" id="category"></span><h2 id="dialogTitle"></h2></div>
+  <button id="dismiss" data-i="close" aria-label="Close" autofocus></button>
+ </div>
+ <div id="tabs" role="group" aria-label="Study pages">
+  <button data-page="plan">Plan</button><button data-page="evidence">Evidence</button><button data-page="method">Sources</button><button data-page="help">Guide</button>
+ </div>
+ <div id="body"></div>
+</dialog>
+<div id="status" class="sr" role="status"></div>
+<div id="notice" hidden></div>
+<script id="config" type="application/json">{{config}}</script>
+{{media}}
+<script>{{decoder}}</script>
+<script>
+'use strict'
+{{icons}}
+{{program}}
+</script>
+</body>
+</html>
