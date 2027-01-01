@@ -1874,6 +1874,9 @@ kbd{font:560 13px var(--font);color:#845d2a}
  .saved-go{gap:9px}
  .saved-forget{width:36px}
 }
+.study-links .vault-register{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 0;color:#4d3921;text-decoration:none;font-size:13px;font-weight:575;border-top:1px solid var(--sep)}
+.study-links .vault-register:hover{color:#85531d;text-decoration:underline}
+.vault-register svg:last-child{margin-left:auto}
 
 /* Panoramic reconstructions */
 #open-sphere b{font:inherit;letter-spacing:.02em}

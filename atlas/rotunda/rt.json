@@ -1,0 +1,71 @@
+{
+ "onion17": {
+  "id": "onion17",
+  "title": "Anastasis · onion17",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion17",
+   "eye": [
+    5.5451665,
+    1.7895042,
+    8.9403515
+   ],
+   "quat": [
+    0.403559467345994,
+    0.25020005263562395,
+    -0.12385751719349072,
+    0.8713202656952337
+   ],
+   "fov": 56.27180446313721,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.4988290398126465,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 33,
+   "bands": 2
+  },
+  "dimensions": [
+   2198,
+   1466
+  ],
+  "outputHash": "377c959d36373e89004eecb7bbc87e2c88c06dc3fdfc05e5459c684f302aba4a",
+  "assets": 43,
+  "bytes": 132190585,
+  "elapsedSeconds": 1221.6854329609998,
+  "margin": 6.528661703020703,
+  "maxError": 1.7044750448769627e-13,
+  "output": "19b3bf9f5c18e1528a688d8f849020f41c2ba2939b477d42a628c7de8dc745d7",
+  "outputDimensions": [
+   1280,
+   854
+  ]
+ }
+}

@@ -105,6 +105,20 @@ with production()as url, sync_playwright()as pw:
  q.evaluate('locate("portico",0)')
  q.wait_for_timeout(350)
  assert q.evaluate("v.selectedCam?.[0]==='portico'&&readAddress(viewCode())")
+ q.close()
+ p=ctx.new_page();configure(p)
+ p.goto(url+'#vault')
+ link=p.locator('.vault-register')
+ link.wait_for()
+ assert link.get_attribute('href')=='rotunda.html#view?camera=onion23'
+ p.locator('[data-lens="1"]').click()
+ assert link.get_attribute('href')=='rotunda.html#view?camera=onion18'
+ with p.expect_popup()as new:link.click()
+ q=new.value;configure(q)
+ q.wait_for_function('()=>!!window.imageFit&&loaded&&v.key==="onion18"')
+ assert q.evaluate('names.length===13 && camera.matches.length>0')
+ print('Rotunda',q.evaluate('[v.key, camera.matches.length]'),flush=True)
+ q.close()
  print('errors',errors,flush=True)
  assert not errors
  b.close()

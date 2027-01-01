@@ -1,0 +1,405 @@
+[
+ [
+  "onion17",
+  0,
+  "Anastasis \u00b7 onion17",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    5.5451665,
+    1.7895042,
+    8.9403515
+   ],
+   "quat": [
+    0.403559467345994,
+    0.25020005263562395,
+    -0.12385751719349072,
+    0.8713202656952337
+   ],
+   "fov": 56.27180446313721,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.4988290398126465
+  }
+ ],
+ [
+  "onion18",
+  0,
+  "Anastasis \u00b7 onion18",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    5.5873203,
+    1.7993351,
+    8.971806
+   ],
+   "quat": [
+    0.34484484470313026,
+    0.2617382124178749,
+    -0.07655715726773868,
+    0.8981726687631126
+   ],
+   "fov": 76.96199704180913,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6677099634846114
+  }
+ ],
+ [
+  "onion19",
+  0,
+  "Anastasis \u00b7 onion19",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    2.074173,
+    1.8059698,
+    9.145383
+   ],
+   "quat": [
+    0.4315456484887293,
+    0.28819889136781335,
+    -0.18863020856284932,
+    0.8337436036950098
+   ],
+   "fov": 55.11839358859137,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.4988290398126465
+  }
+ ],
+ [
+  "onion20",
+  0,
+  "Anastasis \u00b7 onion20",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    -4.0381293,
+    1.8759109,
+    7.4959164
+   ],
+   "quat": [
+    0.37986507765124117,
+    -0.10599775150804275,
+    0.07324347542467967,
+    0.9160253232110835
+   ],
+   "fov": 77.47902385794748,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6677099634846114
+  }
+ ],
+ [
+  "onion21",
+  0,
+  "Anastasis \u00b7 onion21",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    -4.477137,
+    1.7967248,
+    7.77885
+   ],
+   "quat": [
+    0.4697639429569077,
+    -0.22054321342680192,
+    0.30697505702122413,
+    0.797777439688398
+   ],
+   "fov": 31.321296844463667,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.4988290398126465
+  }
+ ],
+ [
+  "onion22",
+  0,
+  "Anastasis \u00b7 onion22",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    -9.692302,
+    1.8920721,
+    3.7511792
+   ],
+   "quat": [
+    0.2806713896049095,
+    -0.3815336650031478,
+    0.16415399585074453,
+    0.8652797808644027
+   ],
+   "fov": 77.6745932989987,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6677099634846114
+  }
+ ],
+ [
+  "onion23",
+  0,
+  "Anastasis \u00b7 onion23",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    -10.548008,
+    1.9933003,
+    0.1649125
+   ],
+   "quat": [
+    -0.2465693994374603,
+    0.6636010754452863,
+    -0.29326383089440144,
+    -0.64252118207733
+   ],
+   "fov": 62.893217249771546,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6677099634846114
+  }
+ ],
+ [
+  "fac31",
+  0,
+  "Anastasis \u00b7 fac31",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    7.6897197,
+    1.994031,
+    -0.3280944
+   ],
+   "quat": [
+    0.22685039773195562,
+    0.6575732626420357,
+    -0.22869573245998778,
+    0.6810540090637097
+   ],
+   "fov": 76.76363871756928,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6677099634846114
+  }
+ ],
+ [
+  "onion9",
+  0,
+  "Anastasis \u00b7 onion9",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    7.228349,
+    1.4170316,
+    10.377644
+   ],
+   "quat": [
+    0.138373110609184,
+    0.32127858951272514,
+    -0.041892088783974324,
+    0.9358835414079938
+   ],
+   "fov": 65.54787724531242,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6666666666666666
+  }
+ ],
+ [
+  "edc10",
+  0,
+  "Anastasis \u00b7 edc10",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    4.5228715,
+    1.4571528,
+    6.818582
+   ],
+   "quat": [
+    0.2536593185955827,
+    0.30129488572822966,
+    -0.04032537581391246,
+    0.9182876488274817
+   ],
+   "fov": 56.500858288001865,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5005861664712778
+  }
+ ],
+ [
+  "onion11",
+  0,
+  "Anastasis \u00b7 onion11",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    -8.4035845,
+    1.5017776,
+    3.8009057
+   ],
+   "quat": [
+    0.19608353010758464,
+    -0.4892896719306539,
+    0.1583036598338726,
+    0.8349172518553816
+   ],
+   "fov": 65.5475758611576,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6666666666666666
+  }
+ ],
+ [
+  "onion12",
+  0,
+  "Anastasis \u00b7 onion12",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    -8.404592,
+    1.5114019,
+    3.8757231
+   ],
+   "quat": [
+    0.19892850959116914,
+    -0.5757996409220592,
+    0.1528186343086902,
+    0.7781572377057806
+   ],
+   "fov": 64.77618240999848,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6666666666666666
+  }
+ ],
+ [
+  "onion13",
+  0,
+  "Anastasis \u00b7 onion13",
+  "Rotunda camera registration",
+  {
+   "eye": [
+    -0.4746294,
+    1.2140491,
+    -10.1277485
+   ],
+   "quat": [
+    0.021257201492217728,
+    0.9708844151768721,
+    -0.23858099542745842,
+    -0.0032699192995465404
+   ],
+   "fov": 46.15672040171352,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5005861664712778
+  }
+ ]
+]

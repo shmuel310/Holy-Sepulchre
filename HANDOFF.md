@@ -10,7 +10,7 @@ See [README.md](README.md) for local setup and rebuild instructions. The Pages e
 
 Start with [the evidence atlas notes](atlas/README.md). The hosted tour and atlas share the existing study images and plans. Menu links carry the current stop, and the ThreeRT comparison link also preserves the crop and divider. The atlas is available separately as a standalone HTML document. The geometry and existing standalone tour stay at the verified 5.1 baseline.
 
-The point ruler, eight example measurements, 45 hand-marked positions, 11 camera-track indexes and nine projected surface masks are implemented. The next architectural priority is to investigate discrepancies in the Rotunda and to document distinguishable structural features with independent scale constraints. Preserve the corrected alignment in the supporting studies. Avoid changing a dimension based solely on a nearest-surface reading. For rendering work, check the CPU, WebGPU and existing precomputed fallback paths.
+The point ruler, eight example measurements, 45 hand-marked positions, 11 camera-track indexes and nine projected surface masks are implemented. The [Rotunda camera study](atlas/rotunda/README.md) compares 1,986 shared features from two camera networks across 13 photographs. Check the committed camera records in atlas/rotunda/rt.json before generating more ThreeRT views. The next architectural priority is to document distinguishable structural features with independent scale constraints. Preserve the corrected alignment in the supporting studies. Avoid changing a dimension based solely on a nearest-surface reading. For rendering work, check the CPU, WebGPU and existing precomputed fallback paths.
 
 ## Light in the 3D tour
 

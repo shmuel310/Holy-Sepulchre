@@ -2,6 +2,8 @@
 
 Start the tour with `node tour/serve.mjs` at the repository root. Visit [the atlas](http://127.0.0.1:3000/atlas.html) directly or open **Evidence atlas** from the tour menu. The tour passes the current stop or the matching ThreeRT camera. Returning to the original tab preserves a tour in progress.
 
+[Beneath the Rotunda](http://127.0.0.1:3000/rotunda.html) pairs 13 photographs with the 3D model at the calculated camera positions. Follow shared features across several images and inspect both 3D estimates here using the ruler. See [camera notes](rotunda/README.md) for the analysis and rebuild steps.
+
 ## What the drawings show
 
 Choose one of 44 architectural drawings, rotate the samples in 3D or follow markers on the 12 plans. Switch between sample categories, camera support and model separation. The on-demand viewer starts with 528,116 records and can show all 7,064,568. Markers identify 134 tour viewpoints. Empty space means the selected sources provide no samples there. It does not establish that masonry is absent.

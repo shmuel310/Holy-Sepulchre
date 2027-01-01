@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-edition="{{kind}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ed">
+<meta name="description" content="Compare thirteen photographs of the Rotunda of the Church of the Holy Sepulchre with the 3D model through the same calculated lenses.">
+<title>The Rotunda · Sacred Atlas</title>
+<style>
+@font-face{font-family:DM;src:url(data:font/woff2;base64,{{sans}}) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Caslon;src:url(data:font/woff2;base64,{{display}}) format("woff2");font-display:swap}
+{{css}}</style>
+</head>
+<body>
+<a class="skip" href="#stage">Go to comparison</a>
+<header class="mast">
+ <a class="brand" id="start" href="{{tour}}" target="_blank" rel="noopener">{{mark}}<span>Sacred Atlas</span></a>
+ <span class="context">Church of the Holy Sepulchre <i></i> Jerusalem</span>
+ <nav aria-label="Related views">
+  <a href="{{tour}}#rotunda" data-i="cube" target="_blank" rel="noopener">Visit in 3D</a>
+  <a href="{{atlas}}#atlas?plate=rotunda&amp;active=ring,vault" data-i="cloud" target="_blank" rel="noopener" id="openAtlas">Evidence atlas</a>
+  <button data-i="book" id="guide" title="How to read the comparison" aria-label="How to read the comparison"><span>How to read</span></button>
+ </nav>
+</header>
+<main>
+ <section class="titlebar" aria-label="Rotunda cameras">
+  <div class="heading"><div class="eyebrow">Photographic study <span> / </span> Anastasis</div><h1>Beneath the Rotunda</h1></div>
+  <div class="chooser">
+   <button id="previous" data-i="left" aria-label="Previous photograph" title="Previous photograph"></button>
+   <button id="gallery" data-i="grid" aria-haspopup="dialog"><span id="counter">13 photographs</span></button>
+   <button id="next" data-i="right" aria-label="Next photograph" title="Next photograph"></button>
+  </div>
+ </section>
+ <div id="work">
+  <section id="viewer" aria-label="Compare the photograph and model">
+   <div id="mount">
+    <div id="stage" tabindex="0" role="group" aria-label="Image comparison. Use plus and minus for zoom, arrow keys to pan and zero to fit.">
+     <div id="plane">
+      <img draggable="false" id="drawing" alt="Model drawn from the registered camera">
+      <div id="curtain"><img draggable="false" id="photo" alt="Rotunda photograph"></div>
+      <div id="seam"></div>
+     </div>
+     <canvas id="dots" aria-hidden="true"></canvas>
+     <div id="handle" aria-hidden="true"><span data-i="left"></span><span data-i="right"></span></div>
+    </div>
+    <div class="tags" aria-hidden="true"><span id="before">Model</span><span id="after">Photograph</span></div>
+    <div id="status" role="status">Opening the camera…</div>
+    <div id="controls">
+     <div class="stack">
+      <button id="minus" data-i="minus" title="Zoom out" aria-label="Zoom out"></button>
+      <button id="reset" title="Fit image" aria-label="Fit image">1×</button>
+      <button id="plus" data-i="plus" title="Zoom in" aria-label="Zoom in"></button>
+     </div>
+     <button id="expand" data-i="expand" title="Enlarge the comparison" aria-label="Enlarge the comparison" aria-pressed="false"></button>
+    </div>
+   </div>
+   <div class="slider">
+    <button id="modelOnly">Model</button>
+    <input type="range" id="wipe" aria-label="Fraction of the model visible" value="50" min="0" max="100">
+    <button id="photoOnly">Photo</button>
+    <button id="split" data-i="reset" aria-label="Equal split" title="Equal split"></button>
+   </div>
+   <div id="extra"></div>
+  </section>
+  <aside id="side" aria-labelledby="caption">
+   <div class="description">
+    <div class="eyebrow" id="year"></div>
+    <h2 id="caption">The drum and dome</h2>
+    <p id="note"></p>
+    <div id="credit"></div>
+   </div>
+   <div class="study">
+    <button id="marks" aria-pressed="false" aria-controls="panel" data-i="cloud">Shared features<span class="switch"></span></button>
+    <div id="panel"></div>
+   </div>
+   <div class="links">
+    <button id="methods" data-i="chart">Compare the two reconstructions</button>
+    <button id="save" data-i="link">Share this view</button>
+   </div>
+  </aside>
+ </div>
+ <section class="sequence" aria-label="Photographic sequence"><div id="strip"></div></section>
+ <footer><span>Jerusalem <i></i> Church of the Holy Sepulchre</span><button id="citations">Sources and licences</button></footer>
+</main>
+<dialog id="overlay" aria-labelledby="dialogTitle">
+ <div class="dialogHeader"><h2 id="dialogTitle">Photographs</h2><button id="close" data-i="close" aria-label="Close"></button></div>
+ <div id="dialogContent"></div>
+</dialog>
+<div class="sr" aria-live="polite" id="announce"></div>
+<noscript>Enable JavaScript to explore the registered photographs.</noscript>
+<script id="config" type="application/json">{{config}}</script>
+{{media}}
+<script>
+'use strict'
+{{icons}}
+{{main}}
+</script>
+</body>
+</html>

@@ -86,6 +86,9 @@ function updateBody(){
  const stats=k?stat(fnum(s.n),'Matched')+stat(mm(s.median),'Median','mm')+stat(mm(s.p95),'95th percentile','mm'):stat(n,'Studies')+stat(fnum(total),'Points')+stat(isPlan()?Object.keys(site.loc[v.plan]).length:geo[v.plate].span,isPlan()?'Tour stops':'Figure width',isPlan()?'':'m')
  const msg=k?t[6]:n?'Study counts include repeated features. The three methods measure different quantities. Use Findings to compare individual studies.':'No dedicated point set is selected here. See the architectural register for historical sources.'
  el('detail').innerHTML='<div class="story"><div><div class="eyebrow">'+(k?method[r.kind][0]:'Field notes')+'</div><h2>'+esc(title)+'</h2><p>'+esc(t?t[5]:intro)+'</p></div><div><div class="stats">'+stats+'</div><p class="note">'+esc(msg)+'</p></div></div>'
+ if(['ring','vault'].includes(k)||!isPlan()&&['rotunda','vault'].includes(v.plate)){
+  el('detail').querySelector('.story p')?.insertAdjacentHTML('afterend','<a class="quick-rotunda" href="rotunda.html" target="_blank" rel="noopener">Compare 13 photographs '+icon('leave')+'</a>')
+ }
  el('visit').title=places[station()]?.title||name
 }
 function legend(){

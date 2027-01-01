@@ -10,29 +10,38 @@ import {parseArgs} from 'node:util'
 
 const here=path.dirname(fileURLToPath(import.meta.url))
 const tour=path.resolve(here,'../..'),dist=path.join(tour,'dist')
-const source=path.join(tour,'src/proofs.json')
-const plates=JSON.parse(fs.readFileSync(source,'utf8'))
 const {values:args}=parseArgs({options:{
-  id:{type:'string'},out:{type:'string'},mode:{type:'string',default:'preview'},
+  cameras:{type:'string'},id:{type:'string'},out:{type:'string'},mode:{type:'string',default:'preview'},
   passes:{type:'string'},backend:{type:'string'},list:{type:'boolean'},
   'test-bands':{type:'boolean'},help:{type:'boolean'}
 }})
+const source=args.cameras?path.resolve(args.cameras):path.join(tour,'src/proofs.json')
+const plates=JSON.parse(fs.readFileSync(source,'utf8'))
 if(args.help||args.list||!args.id||!args.out){
- console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|4k|full|cpu|cpu-fine|cpu-match] [--passes N] [--backend vulkan]')
+ console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|4k|full|cpu|cpu-fine|cpu-match|cpu-study] [--cameras poses.json] [--passes N] [--backend vulkan]')
  console.table(plates.map(([id,m,title])=>({id,title,light:['Daylight','Low sun','Lamplight'][m]})))
  process.exit(args.help||args.list?0:2)
 }
 const plate=plates.find(row=>row[0]===args.id)
 if(!plate)throw Error('Unknown viewpoint. Use --list to see the names.')
 const [key,mood,title,note,geometry]=plate
+if(args.cameras&&args.mode==='plate')throw Error('Historic plates use the archived camera list.')
 const spec={id:key,...geometry,mood}
+if(args.cameras){
+ const finite=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite)
+ if(spec.id!==key||!finite(spec.eye,3)||!finite(spec.quat,4)||Math.abs(Math.hypot(...spec.quat)-1)>.00001||
+   ![0,1,2].includes(mood)||!Number.isFinite(spec.fov)||spec.fov<=1||spec.fov>=165||
+   !Number.isFinite(spec.aspect)||spec.aspect<.28||spec.aspect>3.56)throw Error('Invalid camera geometry')
+}
 const detail={long:1440,pixels:1382400,count:32,side:1024,budget:400000,lights:66,texels:12800000,extra:320000,normals:true,skySize:2048,packets:2}
 const choices={
  preview:{...detail,long:450,pixels:135000,count:4},
  cpu:{mode:'cpu',long:480,pixels:155000,count:4,side:512,budget:110000,lights:18,texels:1950000,extra:0,normals:true,skySize:1024},
  'cpu-fine':{mode:'cpu',long:1600,pixels:1760000,count:24,side:1024,budget:320000,lights:54,texels:8300000,extra:258000,packets:2,normals:true,skySize:2048},
+ 'cpu-study':{...detail,mode:'cpu',long:2048,pixels:2120000,count:24,budget:360000,extra:278000,texels:9800000},
  'cpu-match':{...detail,mode:'cpu',long:450,pixels:135000,count:4},
  plate:detail,
+ study:{...detail,long:2198,pixels:3225000,tilePixels:1690000,count:24,side:1280,budget:550000,extra:460000,packets:3,texels:15500000,lights:72},
  '4k':{...detail,long:3840,pixels:11059200,tilePixels:2250000,count:64,budget:720000,extra:640000,packets:3,texels:16900000,lights:84},
  full:{long:384,pixels:98304,count:12,side:768,budget:128000,lights:24,texels:3500000,extra:0,normals:true,skySize:1024,mode:'full'}
 }

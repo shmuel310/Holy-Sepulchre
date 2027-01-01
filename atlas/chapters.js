@@ -25,6 +25,9 @@ function table(rows){
 }
 const caution='These are local comparisons with the reconstruction. The inputs overlap and helped shape the model. No independent control survey establishes a tolerance for the whole church.'
 const explanation='All distances are in millimetres. Half the matched records fall at or below the median. The 95th percentile includes 95 in 100. RMS gives more weight to large differences. The percentages use matched records only.'
+function rotundaStudy(){
+ return '<h3>Inside the Rotunda</h3><p>Follow 1,986 features across 13 shared photographs. Each pair links back to the 3D ruler. The two reconstructions put the same feature a median of 513 mm apart. This is separate from their distances to the model.</p><p><a class="rotunda-link" href="rotunda.html" rel="noopener" target="_blank">Compare the photographs '+icon('leave')+'</a>'+(hosted?'':' · Keep rotunda.html beside this file.')+'</p>'
+}
 function findings(){
  let html='<p class="intro">7,064,568 records · 7,064,314 matched · 254 missed rays. Choose a study for its source notes and individual areas.</p><p>'+explanation+' Tables always use the full records, independent of the points visible on screen.</p><div class="bar">'+btn('csv',icon('download')+' Download tables')+printButton()+'</div>'
  for(const m of methods){
@@ -32,12 +35,14 @@ function findings(){
   html+='<h3>'+method[m][0]+'</h3><p>'+method[m][1]+'</p>'+table(a.map(k=>[theme[k][0],meta[k].summary,k]))
  }
  html+=noteBlock(caution)+'<h3>Where the records disagree</h3><p>The two Rotunda groups share 13 photographs. Correcting a duplicate 79 cm shift in the 16-view alignment changed its median from 339.8 to 366.6 mm. The 21-view median is 149.7 mm. Keep both results provisional. At St Helena the tablet scan contains two traces of the lower flight and no points in the dome window.</p><p>The full set includes repeated positions and outliers. Eleven sparse studies contain 164,464 positions, including 45 hand marks. A second calculation checked every saved triangle and 319 additional searches checked the whole mesh. These calculations check the software only.</p>'
+ html+=rotundaStudy()
  dialog('Findings',html,'wide','All sixteen studies')
 }
 function study(k){
  const a=meta[k],t=theme[k],s=a.summary
  const sparse=a.kind==='sparse'
  let html='<p class="intro">'+t[5]+'</p><div class="bar">'+choose('study',k,'Show on model','primary')+choose('orbit',k,'Orbit points')+choose('source',k,'Sources')+printButton()+'</div>'
+ if(k==='ring'||k==='vault')html+=rotundaStudy()
  html+='<h3>'+method[a.kind][0]+'</h3><p>'+method[a.kind][1]+'</p><p>'+t[6]+'</p>'
  if(sparse){
   html+='<p>'+fnum(a.count)+' positions · '+fnum(a.distinct)+' distinct coordinates · '+a.frames[0]+' cameras · '+a.manual+' hand marks.</p><p>'+fnum(a.rays)+' feature observations yield '+fnum(a.distinctRays)+' distinct camera and point pairs. '+fnum(a.supports[2])+' positions appear in at least four cameras. The median '+(['john','james'].includes(k)?'of per-point mean image errors':'image residual')+' is '+round(a.pixels,3)+' pixels in the working images. Image agreement alone cannot establish scale.</p>'

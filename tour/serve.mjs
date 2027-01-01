@@ -8,7 +8,7 @@ const here=path.dirname(fileURLToPath(import.meta.url))
 const preview=process.argv.includes('--preview')
 const dir=path.resolve(here,preview?'../preview/live':'dist')
 const port=preview?3000:Number(process.env.PORT||3000)
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.wasm':'application/wasm','.bin':'application/octet-stream','.json':'application/json','.mp3':'audio/mpeg','.webp':'image/webp','.woff2':'font/woff2'}
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.wasm':'application/wasm','.bin':'application/octet-stream','.json':'application/json','.mp3':'audio/mpeg','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'}
 // Compress only small text resources. Geometry, photographs and audio
 // already have their own coding and need stable byte offsets.
 const cache=new Map()

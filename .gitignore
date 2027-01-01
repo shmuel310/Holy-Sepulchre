@@ -49,3 +49,17 @@ __pycache__/
 /atlas/*.working
 /atlas/*.png
 /atlas/audit-*.json
+
+# Local registered views
+/atlas/rotunda/assets/
+/atlas/rotunda/study/
+/atlas/rotunda/check/
+/atlas/rotunda/rt/
+/atlas/rotunda/sight
+/atlas/rotunda/geometry
+/atlas/rotunda/shots/
+/atlas/rotunda/*.html.pending
+/atlas/rotunda/rotunda.html
+/atlas/rotunda/coverage-map.html
+/atlas/rotunda/audit-*.json
+/tour/dist/*.working

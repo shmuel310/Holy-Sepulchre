@@ -3,6 +3,7 @@ import {icon} from './icons.js'
 import {resource} from './engine.js'
 import {pairTools} from './facade.js'
 const names=['vault-west','vault-south']
+const registered=()=>!window.book&&!window.LOCAL&&/^https?:$/.test(location.protocol)
 const shots=['onion23','onion18']
 const focus=[
  ['Whole view',[1,.5,.5],[1,.5,.5]],
@@ -36,6 +37,7 @@ export const vaultPage=()=>`
     <div class="study-tool" role="group" aria-label="Divider position">${['Model','Compare','Photo'].map((v,i)=>`<button data-amount="${100-i*50}">${v}</button>`).join('')}</div>
     <p class="facade-byline">${link('Bahnfrend · 2019 '+icon('leave'),photos[names[0]].href)} &nbsp;·&nbsp; ${link('CC BY-SA 4.0',photos[names[0]].terms)}</p>
     <div class="study-links">
+     ${registered()?'<a class="vault-register" href="rotunda.html#view?camera='+shots[0]+'" target="_blank" rel="noopener">'+icon('cloud')+'Compare 13 photographs '+icon('leave')+'</a>':''}
      <button data-place="rotunda">${icon('walk')}Visit the Rotunda${icon('next')}</button>
      <button data-image="vault-eye">${icon('photo')}Look at the skylight${icon('next')}</button>
     </div>
@@ -62,6 +64,8 @@ export function prepareVault(modal){
    images[1].src=resource('data/photos/'+names[k]+'.webp')
    images[1].alt=photo.title
    modal.querySelector('.facade-byline a').href=photo.href
+   const link=modal.querySelector('.vault-register')
+   if(link)link.href='rotunda.html#view?camera='+shots[k]
    tools.refocus(at(k))
  }
 }
