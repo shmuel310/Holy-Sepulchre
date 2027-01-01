@@ -98,6 +98,10 @@ with production()as url, sync_playwright()as pw:
  assert q.locator('.source-entry').count()==10
  q.locator('#closePane').click()
  q.locator('#endRuler').click()
+ q.evaluate("pick('ring')")
+ q.wait_for_function('()=>whenReady()&&!raf')
+ assert q.locator('.quick-rotunda').get_attribute('href')=='rotunda.html'
+ assert q.locator('.quick-drum').get_attribute('href')=='drum.html#bay=18&split=0.5'
  q.evaluate("pick('portico')")
  q.wait_for_function('()=>whenReady()&&!raf')
  q.locator('#cameras').click()
@@ -111,24 +115,36 @@ with production()as url, sync_playwright()as pw:
  link=p.locator('.vault-register')
  link.wait_for()
  assert link.get_attribute('href')=='rotunda.html#view?camera=onion23'
+ assert p.locator('.drum-study').get_attribute('href')=='drum.html#bay=8&split=0.5'
  p.locator('[data-lens="1"]').click()
  assert link.get_attribute('href')=='rotunda.html#view?camera=onion18'
+ assert p.locator('.drum-study').get_attribute('href')=='drum.html#bay=11&split=0.5'
  with p.expect_popup()as new:link.click()
  q=new.value;configure(q)
  q.wait_for_function('()=>!!window.imageFit&&loaded&&v.key==="onion18"')
  assert q.evaluate('names.length===13 && camera.matches.length>0')
  print('Rotunda',q.evaluate('[v.key, camera.matches.length]'),flush=True)
  assert q.locator('.links .arcade').get_attribute('href')=='supports.html'
+ assert q.locator('#arch').get_attribute('href')=='drum.html#bay=11&photo=1&split=0.5'
+ with q.expect_popup()as new:q.locator('#arch').click()
+ r=new.value;configure(r)
+ r.wait_for_function("()=>loaded&&scene&&lastRender&&!lastRender.fast&&!job&&$('photo').naturalWidth===photo().w")
+ assert r.evaluate("v.match&&v.i===10&&v.j===0&&photo().camera==='onion18'&&v.mix===.5")
+ assert r.locator('#visit').get_attribute('href')=='./#drum-11'
+ assert r.locator('#panorama').get_attribute('href')=='rotunda.html#view?camera=onion18'
+ r.close()
  q.close()
  assert p.locator('.arcade-study').get_attribute('href')=='supports.html'
  p.goto(url+'?stills&reduced#dimensions')
  link=p.locator('.dm-supports')
  link.wait_for()
  assert link.get_attribute('href')=='supports.html'
+ assert p.locator('.dm-drum').get_attribute('href')=='drum.html#bay=18&split=0.5'
  with p.expect_popup()as new:link.click()
  q=new.value;configure(q)
  q.wait_for_function('()=>!!window.drawIcons && !!active && !busy && v.key==="pair"')
  assert q.evaluate('active.nt===116096 && !local')
+ assert q.locator('.navLinks a').get_attribute('href')=='drum.html#bay=18&split=0.5'
  q.click('[data-part="c2"]')
  q.wait_for_function('()=>!!active && !busy && v.key==="c2"')
  assert q.locator('#visit').get_attribute('href')=='./#twin-shafts'

@@ -2,8 +2,10 @@ import {photos,link,references} from './library.js'
 import {icon} from './icons.js'
 import {resource} from './engine.js'
 import {pairTools} from './facade.js'
+import {atlasHere,drumDetail} from './studyLinks.js'
 const names=['vault-west','vault-south']
-const registered=()=>!window.book&&!window.LOCAL&&/^https?:$/.test(location.protocol)
+// The two dome views include the first photographs of bays 8 and 11.
+const details=[8,11]
 const shots=['onion23','onion18']
 const focus=[
  ['Whole view',[1,.5,.5],[1,.5,.5]],
@@ -37,8 +39,9 @@ export const vaultPage=()=>`
     <div class="study-tool" role="group" aria-label="Divider position">${['Model','Compare','Photo'].map((v,i)=>`<button data-amount="${100-i*50}">${v}</button>`).join('')}</div>
     <p class="facade-byline">${link('Bahnfrend · 2019 '+icon('leave'),photos[names[0]].href)} &nbsp;·&nbsp; ${link('CC BY-SA 4.0',photos[names[0]].terms)}</p>
     <div class="study-links">
-     ${registered()?'<a class="vault-register" href="rotunda.html#view?camera='+shots[0]+'" target="_blank" rel="noopener">'+icon('cloud')+'Compare 13 photographs '+icon('leave')+'</a>':''}
-     ${registered()?'<a class="arcade-study" href="supports.html" target="_blank" rel="noopener">'+icon('ruler')+'Measure the arcade '+icon('leave')+'</a>':''}
+     ${atlasHere()?'<a class="vault-register" href="rotunda.html#view?camera='+shots[0]+'" target="_blank" rel="noopener">'+icon('cloud')+'Compare 13 photographs '+icon('leave')+'</a>':''}
+     ${atlasHere()?'<a class="arcade-study" href="supports.html" target="_blank" rel="noopener">'+icon('ruler')+'Measure the arcade '+icon('leave')+'</a>':''}
+     ${atlasHere()?'<a class="drum-study" href="'+drumDetail(details[0])+'" target="_blank" rel="noopener">'+icon('compare')+'Compare an arch in this photo '+icon('leave')+'</a>':''}
      ${document.body.classList.contains('static')?'':'<button data-go="arch-study">'+icon('orbit')+'Inspect the twenty arches'+icon('next')+'</button>'}
      <button data-place="rotunda">${icon('walk')}Visit the Rotunda${icon('next')}</button>
      <button data-image="vault-eye">${icon('photo')}Look at the skylight${icon('next')}</button>
@@ -68,6 +71,8 @@ export function prepareVault(modal){
    modal.querySelector('.facade-byline a').href=photo.href
    const link=modal.querySelector('.vault-register')
    if(link)link.href='rotunda.html#view?camera='+shots[k]
+   const detail=modal.querySelector('.drum-study')
+   if(detail)detail.href=drumDetail(details[k])
    tools.refocus(at(k))
  }
 }

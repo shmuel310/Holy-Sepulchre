@@ -55,6 +55,9 @@ with production()as base,sync_playwright()as pw:
         x,y,z=result[6]
         assert max(abs(x-3.74*math.sin(expected)),abs(y-18.39),abs(z-3.74*math.cos(expected)))<1.e-6
         assert p.locator('.bay-options button[aria-pressed=true]').count()==1
+        link=p.locator('.bay-title a')
+        assert link.is_visible()and link.get_attribute('target')=='_blank'
+        assert link.get_attribute('href')==f'drum.html#bay={bay}'+(''if on else '&profile=original')+'&split=0.5'
         return result[6:]
     try:
         p.goto(base+'?'+quality+'&reduced#drum-18',wait_until='domcontentloaded')
@@ -105,7 +108,7 @@ with production()as base,sync_playwright()as pw:
                 wait('Math.abs(w.camera.aspect-innerWidth/innerHeight)<.004')
                 p.wait_for_timeout(230)
                 pose(18,True)
-                assert E("""[...document.querySelectorAll('#now button')].every(b=>{
+                assert E("""[...document.querySelectorAll('#now button,#now a')].every(b=>{
                   const {left,right,bottom,top,width,height}=b.getBoundingClientRect()
                   return left>=0&&right<=innerWidth&&top>=0&&bottom<=innerHeight&&
                     b.contains(document.elementFromPoint(left+width/2,top+height/2))

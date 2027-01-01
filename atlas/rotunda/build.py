@@ -35,6 +35,16 @@ def build(tour,target,local=False):
     assert sum(len(rec['matches'])for rec in data['photos'].values())==6789
     assets={}
     config=dict(keys=list(data['photos']),images={},thumbs={},rt={},standalone=local,counts=analysis['pairs'])
+    # Prefer a photographed bay near the middle of the available run, or
+    # the doorway where the jamb and lintel are clear in this photograph.
+    preferred={'onion13':2,'onion17':18,'onion18':11,'onion19':18,'onion20':14,
+        'onion21':13,'onion22':11,'onion23':8,'fac31':18,'onion9':12,'onion12':5}
+    arches=parse(here.parent/'drum/images.json')
+    config['bays']={}
+    assert set(preferred)==(set(data['photos'])&{r['camera']for a in arches.values()for r in a})
+    for camera,bay in preferred.items():
+        detail=next(j for j,rec in enumerate(arches[str(bay-1)],1)if rec['camera']==camera)
+        config['bays'][camera]=[bay,detail]
     def emit(file,content):
         if not re.fullmatch(r'[a-z0-9_-]+\.(webp|jpg|bin)',file):raise ValueError(file)
         if local:

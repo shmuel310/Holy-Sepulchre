@@ -184,6 +184,14 @@ with production()as base,sync_playwright()as pw:
         p.locator('#strip [data-key="'+name+'"]').click()
         ready(name)
         assert E('camera.matches.every(a=>inverse[a[0]].includes(v.key))')
+        detail=E('cfg.bays[v.key]||null')
+        arch=p.locator('#arch')
+        assert arch.locator('svg').count()==1
+        if detail:
+            assert arch.get_attribute('href')==f'drum.html#bay={detail[0]}&photo={detail[1]}&split=0.5'
+            assert 'in this photo'in arch.inner_text()
+        else:
+            assert name in ('onion11','edc10')and arch.get_attribute('href')=='drum.html'
         p.wait_for_function('()=>!!grid&&grid.key===v.key&&!id("contours").hidden')
         witness=proofs[name]
         checks=E("""rows=>rows.map(([i,mm,x,y,z])=>{

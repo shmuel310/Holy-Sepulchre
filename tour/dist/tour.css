@@ -327,6 +327,10 @@ body.raw{background:linear-gradient(#acc4d8,#e9ddca 55%,#f3e5cf)}
 .bay-view .bay-nav,.bay-view .bay-options,.bay-view .bay-tools{display:flex;align-items:center}
 .bay-view .bay-title{width:202px;text-align:center;padding:1px 6px}
 .bay-view .bay-title span{display:block;font-size:10px;line-height:1.4;text-transform:uppercase;letter-spacing:.135em;color:var(--gold);font-weight:650}
+.bay-view .bay-title a{display:block;color:inherit;text-decoration:none;border-radius:9px}
+.bay-view .bay-title a:hover,.bay-view .bay-title a:focus-visible{background:#fff1}
+.bay-view .bay-title a span{text-decoration:underline;text-underline-offset:2px}
+.bay-view .bay-title .ico{display:inline-block;vertical-align:middle;width:13px;height:13px;margin-top:-2px}
 .bay-view .bay-title strong{display:block;font:400 23px/1.14 var(--serif);letter-spacing:-.012em}
 .bay-view .bay-bar button{border-radius:22px;min-width:44px;height:44px}
 .bay-view .bay-bar button:hover{background:#fff2}

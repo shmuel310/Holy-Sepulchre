@@ -104,7 +104,8 @@ thead th:not(:first-child){text-align:right}
 #drawing b{color:var(--ink);font-size:14px}
 #drawing .caption{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.5;margin-top:4px}
 .navLinks{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding-top:9px;border-top:1px solid var(--line)}
-.navLinks button{text-align:left;font-size:13px;padding:5px 2px;min-height:32px;gap:9px}
+.navLinks a{text-decoration:none}
+.navLinks button,.navLinks a{text-align:left;font-size:13px;padding:5px 2px;min-height:32px;gap:9px}
 footer{justify-content:space-between;border-top:1px solid var(--line);margin-top:16px;padding:11px 0 20px;font-size:12px;color:var(--muted)}
 footer span{gap:9px}
 footer button{font-size:12px}

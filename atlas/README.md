@@ -10,6 +10,8 @@ Start the tour with `node tour/serve.mjs` at the repository root. Visit [the atl
 
 [The drum measurements](drum/README.md) record a separate photographic study of the twenty arches directly below the lining of the dome. Thirty-seven comparisons in nine bays and three supplementary comparisons in two more bays define a candidate profile. The south-west doorway is analysed separately.
 
+Choose the Rotunda or dome in the atlas to open the related camera and wall studies. With the hosted tour, select **Photos** in the virtual bay controls to inspect that same bay with the selected arch profile. Keep the four study downloads together in one folder for linked use offline. A separate offline tour works by itself and omits links to the studies.
+
 ## What the drawings show
 
 Choose one of 44 architectural drawings, rotate the samples in 3D or follow markers on the 12 plans. Switch between sample categories, camera support and model separation. The on-demand viewer starts with 528,116 records and can show all 7,064,568. Markers identify 134 tour viewpoints. Empty space means the selected sources provide no samples there. It does not establish that masonry is absent.

@@ -2,6 +2,7 @@ import {bookmark,stopFragment} from './visitMemory.js'
 import {cues} from './cues.mjs'
 import {preparePanorama,spherePage} from './sphere.js'
 import {spheres} from './sphereStops.mjs'
+import {atlasHere} from './studyLinks.js'
 import {resource,bytes} from './engine.js'
 import {detailLinks,detailPage,guideDetail} from './details.js'
 import {dimensionPage,prepareDimensions,hasDimension} from './dimensions.js'
@@ -31,7 +32,6 @@ import licenses from './licenses.json'
 const $=s=>document.querySelector(s)
 const row=(k,t,svg,extra='')=>`<button class="row" data-go="${k}">${icon(svg)}<span>${t}</span>${extra}${icon('next')}</button>`
 // The downloadable tour and plate book have no neighbouring atlas files.
-const atlasHere=()=>!window.book&&!window.LOCAL&&/^https?:$/.test(location.protocol)
 const atlasRow=id=>{
  if(!atlasHere())return ''
  const link='atlas.html#atlas'+(id&&Object.hasOwn(byId,id)?'?at='+encodeURIComponent(id):'')

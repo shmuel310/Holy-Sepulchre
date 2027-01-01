@@ -6,6 +6,8 @@ Move the divider across a window or an arch. The slider always refers to the vis
 
 Turn on **Shared features** to see individual observations. Select one, follow it into a second photograph, or open both 3D estimates in the atlas with the ruler already set. A saved link records the camera, zoom, framing, divider, renderer and chosen observation. **Compare the two reconstructions** provides the method, statistics and CSV download. The credit beside each picture opens its original source and licence. The viewer includes the credits and notices offline.
 
+Eleven of the thirteen views are also sources for the [drum section](../drum/README.md). **Inspect bay** opens a detail of the current photograph with the 3D comparison already on. The other two views offer the general study. Keep `drum.html`, `supports.html`, `rotunda.html` and `coverage-map.html` together for these links when using the offline editions. Rebuilding reads the camera and detail order from `atlas/drum/images.json`.
+
 ## What these numbers mean
 
 Two photogrammetric reconstructions of the space share 13 photographs. The 16-view group and the 21-view group have different scale and orientation constraints. The displayed 3D coordinates are those in the corrected atlas. For each shared shot, registration.py projects 3D points through their own estimated camera and removes the stored projection residual to recover the measured image position. It accepts mutual nearest image matches within 0.01 pixel. The same pair of tracks must agree in three or more distinct photographs. No mesh distances enter the matching rule. There are 1,986 unique pairs and 6,789 observations.

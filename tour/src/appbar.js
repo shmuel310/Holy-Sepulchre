@@ -1,3 +1,4 @@
+import {atlasHere,drumDetail} from './studyLinks.js'
 import {spheres} from './sphereStops.mjs'
 import {resource} from './engine.js'
 import {icon} from './icons.js'
@@ -43,9 +44,12 @@ export function paintCard(ctrl,guide,{active,tour,saved,minimized,free},settings
    now.hidden=false
    now.className='bay-bar glass'
    const title=state.bay===18?'South-west doorway':'Rotunda arches'
+   const study=atlasHere()
+   const label='<span>'+(study?'Virtual bay '+padded(state.bay)+'/20 · Photos '+icon('leave'):'Bay '+padded(state.bay)+' / 20 · Virtual view')+'</span><strong>'+title+'</strong>'
+   const heading=study?`<a href="${drumDetail(state.bay,state.estimate)}" aria-label="Compare bay ${state.bay} with the photographs in a new tab" title="Open the cutaway and photographs" target="_blank" rel="noopener">${label}</a>`:label
    now.innerHTML=`<div class="bay-nav">
      ${button('arch-prev','Previous bay · [','prev')}
-     <div class="bay-title"><span>Bay ${padded(state.bay)} / 20 · Virtual view</span><strong>${title}</strong></div>
+     <div class="bay-title">${heading}</div>
      ${button('arch-next','Next bay · ]','next')}
    </div>
    <div class="bay-options" role="group" aria-label="Arch profile">

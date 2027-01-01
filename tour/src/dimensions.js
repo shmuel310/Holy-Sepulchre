@@ -6,6 +6,7 @@ import {ringStations,shafts} from '../model/ring.mjs'
 import {boundary,register120} from '../model/measures.mjs'
 import {basket,lining,nicheDepth,portalOffset,ringDatum,shaftFoot} from '../model/observations.mjs'
 import {pose,setCamera,project,station} from './studio.js'
+import {atlasHere,drumDetail} from './studyLinks.js'
 import {resource} from './engine.js'
 import {references} from './library.js'
 import {icon} from './icons.js'
@@ -119,7 +120,7 @@ function body(i){
     </table>
     <p class="dm-note">${s.note}</p>
     <div class="dm-citations">${cite(s.ref,s.pages)}${s.ref2?cite(s.ref2,s.pages2):''}</div>
-    ${i===0&&!window.book&&!window.LOCAL&&/^https?:$/.test(location.protocol)?'<div class="dm-study"><a class="dm-supports" href="supports.html" target="_blank" rel="noopener"><span><b>Inspect the Rotunda arcade</b><i>Turn and measure 10 columns and 6 piers</i></span>'+icon('leave')+'</a></div>':''}
+    ${i===0&&atlasHere()?'<div class="dm-study"><a class="dm-link dm-supports" href="supports.html" target="_blank" rel="noopener"><span><b>Inspect the Rotunda arcade</b><i>Turn and measure 10 columns and 6 piers</i></span>'+icon('leave')+'</a><a class="dm-link dm-drum" href="'+drumDetail(18)+'" target="_blank" rel="noopener"><span><b>See the arches above the arcade</b><i>Compare the profiles with 35 photo details</i></span>'+icon('leave')+'</a></div>':''}
     <button class="dm-visit" data-place="${s.stop}">${icon('orbit')} Visit this stop ${icon('arrow')}</button>
    </div>
   </div>`

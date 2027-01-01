@@ -204,6 +204,9 @@ function renderPanel(){
  const p=id('panel')
  const was=p.contains(document.activeElement)?document.activeElement.id:''
  const totals=camera.matches.length
+ const arch=id('arch'),detail=cfg.bays[v.key]
+ arch.href=detail?'drum.html#bay='+detail[0]+'&photo='+detail[1]+'&split=0.5':'drum.html'
+ arch.lastChild.textContent=detail?'Inspect bay '+detail[0]+' in this photo':'Explore the twenty arches'
  id('marks').setAttribute('aria-pressed',String(v.marks))
  const n=integer(totals)
  const plural=totals!==1

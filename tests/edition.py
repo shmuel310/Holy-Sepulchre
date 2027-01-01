@@ -128,6 +128,7 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         previous=E('[atlas.context.active,atlas.context.tour]')
         E("()=>atlas.handle('arch-study')")
         p.wait_for_function('()=>atlas.ctrl.state.bay===18&&!atlas.ctrl.locked&&w.drum')
+        assert not p.locator('.bay-title a').count()
         shot('arches')
         click('[data-go=arch-original]')
         assert E('!w.drum')
