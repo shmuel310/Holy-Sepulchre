@@ -12,7 +12,7 @@ import {clamp} from './navigation.mjs'
 const $=s=>document.querySelector(s)
 const body=document.body
 const urlFlags=new URLSearchParams(location.search)
-const settings={trace:false,reflected:false,mood:0,adjust:0,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
+const settings={drum:urlFlags.get('drum')==='1',trace:false,reflected:false,mood:0,adjust:0,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
 const context={tour:null,active:null,free:false,minimized:false,saved:null}
 let toastTimer=0,ctrl,panels,guide,returnToGuide=false
 function notify(message,delay=2350){
@@ -61,7 +61,22 @@ function setHash(id,tour=null,time=0){
 }
 // Retain the original link time when changing a preset that came
 // with a view. A plain stop remains a plain stop until Copy Link.
+function setArchAddress(bay,estimate){
+ const fragment=stopFragment('drum-'+bay,null,0,ctrl.lightState)
+ const suffix=estimate?'':(fragment.includes('?')?'&':'?')+'profile=original'
+ try{history.replaceState(null,'',fragment+suffix)}catch{}
+}
+function inspectArch(bay=18,estimate=true,options={}){
+ if(!Number.isInteger(bay)||bay<1||bay>20)return
+ if(body.classList.contains('static')){visit('rotunda');notify('The arch study needs the live 3D view.');return}
+ leave();panels.close(false)
+ if(!ctrl.world)ctrl.showStop('rotunda',{instant:true})
+ ctrl.finishTravel()
+ setArchAddress(bay,estimate)
+ ctrl.showBay(bay,estimate,options)
+}
 function lightingChanged(){
+ if(ctrl.state.bay){setArchAddress(ctrl.state.bay,ctrl.state.estimate);return}
  const [id,raw]=location.hash.slice(1).split('?')
  if(!raw||!(Object.hasOwn(byId,id)||id==='exterior'||id.startsWith('cutaway-')))return
  const args=new URLSearchParams(raw)
@@ -109,6 +124,11 @@ function manual(){
  setHash(ctrl.state.mode==='interior'?ctrl.state.id:'exterior')
 }
 function arrived(state){
+ if(state.bay){
+   updateText('Rotunda · Bay '+state.bay+' of 20 · '+(state.estimate?'Photographic estimate':'Original model'))
+   setArchAddress(state.bay,state.estimate)
+   return
+ }
  if(state.intro)guide.preload('courtyard')
  if(state.id)updateText((station(state.id)?.title||'')+(context.tour?' · Stop '+(byTour[context.tour].stops.indexOf(state.id)+1):''))
  if($('#place')&&state.mode==='interior')$('#place').textContent=ctrl.location
@@ -124,6 +144,12 @@ function routeFromLink(first=false){
  ctrl.ruler.stop(false)
  const [id,query]=location.hash.slice(1).split('?')
  const args=new URLSearchParams(query),tour=args.get('tour')
+ if(/^drum-(?:[1-9]|1[0-9]|20)$/.test(id)){
+   const light=lightAt(args)
+   if(light)ctrl.openLight(light)
+   inspectArch(Number(id.slice(5)),args.get('profile')!=='original',{instant:true})
+   return
+ }
  const target=Object.hasOwn(byId,id)||id==='exterior'||id.startsWith('cutaway-')
  const light=target?lightAt(args):null
  if(light&&!Object.hasOwn(byId,id))ctrl.openLight(light)
@@ -169,6 +195,20 @@ function setting(k){
   case 'labels':labels();break
   case 'details':settings.details=!settings.details;ctrl.mark();break
   case 'seated':settings.height=settings.height<1.5?1.67:1.22;ctrl.changeEye();break
+  case 'drum':{
+    if(ctrl.world&&!ctrl.world.hasDrum){notify('The original arches are in use. The study file could not be loaded.');break}
+    if(ctrl.state.bay){ctrl.showBay(ctrl.state.bay,!ctrl.state.estimate,{keep:true});break}
+    settings.drum=!settings.drum
+    ctrl.refinement.reset()
+    ctrl.ruler.stop(false)
+    const url=new URL(location.href)
+    if(settings.drum)url.searchParams.set('drum','1')
+    else url.searchParams.delete('drum')
+    try{history.replaceState(null,'',url.href)}catch{}
+    ctrl.draw(false,true)
+    notify(settings.drum?'Estimated arches · Look up in the Rotunda':'Original Rotunda arches')
+    break
+  }
   case 'context':settings.context=!settings.context;ctrl.draw(false,true);break
   case 'reduced':settings.reduced=!settings.reduced;body.classList.toggle('reduce',settings.reduced);break
   case 'cc':guide.caption();break
@@ -245,6 +285,15 @@ async function downloadDatabase(){
 }
 function handle(key){
  switch(key){
+  case 'arch-study':inspectArch();break
+  case 'arch-return':if(context.saved)resume();else visit('rotunda');break
+  case 'arch-prev':case 'arch-next':
+   if(ctrl.state.bay)inspectArch(1+(ctrl.state.bay+(key==='arch-prev'?18:0))%20,ctrl.state.estimate)
+   break
+  case 'arch-estimate':case 'arch-original':
+   if(ctrl.state.bay&&ctrl.state.estimate!==(key==='arch-estimate'))
+     inspectArch(ctrl.state.bay,key==='arch-estimate',{keep:true})
+   break
   case 'home':home();break
   case 'exterior':home(false);break
   case 'interior':visit('stone-of-unction');break
@@ -413,6 +462,7 @@ function bind(){
    if(e.target.matches('input,select,textarea')&&e.code!=='Escape')return
    if(e.code==='Escape'){
     if(body.classList.contains('max-view')){body.classList.remove('max-view');fullUI();return}
+    if(ctrl.state.bay){handle('arch-return');return}
     if(context.tour||context.active)manual()
     else if(!ctrl.state.intro)home()
     return
@@ -423,6 +473,9 @@ function bind(){
      if(ctrl.locked)ctrl.finishTravel()
      panels.viewList('browse',{focus:true})
      return
+   }
+   if(ctrl.state.bay&&['BracketLeft','BracketRight'].includes(e.code)){
+     e.preventDefault();if(!e.repeat)handle(e.code==='BracketLeft'?'arch-prev':'arch-next');return
    }
    if(ctrl.keyDown(e)){e.preventDefault();return}
    if(e.repeat)return
@@ -444,7 +497,9 @@ function main(){
    },
    wall(){notify('Path ends here · Try the floor plan',1750)},
    moved(){if(context.active&&!context.free&&ctrl.state.mode==='interior'&&matchMedia('(max-width:760px)').matches&&!context.minimized){context.minimized=true;refresh()}},
-   fallback(){notify('Fixed views · Choose a stop to continue',4200)}
+   fallback(){
+     if(location.hash.startsWith('#drum-'))setHash('rotunda')
+     notify('Fixed views · Choose a stop to continue',4200)}
  })
  panels=createPanels(settings,ctrl,guide,()=>context,(k,id,light)=>{
    const apply=()=>{if(light)ctrl.openLight(light)}

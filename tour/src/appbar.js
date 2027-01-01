@@ -18,6 +18,7 @@ export function paintCard(ctrl,guide,{active,tour,saved,minimized,free},settings
  document.body.classList.toggle('guided',!!itinerary)
  document.body.classList.toggle('free',free)
  document.body.classList.toggle('tiny-card',minimized)
+ document.body.classList.toggle('bay-view',!!state.bay)
  section.hidden=state.mode!=='section'
  if(!section.hidden){
    const key=state.level,special=key==='edicule',long=!!state.lengthwise
@@ -38,7 +39,24 @@ export function paintCard(ctrl,guide,{active,tour,saved,minimized,free},settings
  const resume=saved?`<button class="pill resume" data-go="resume">${icon('play')}Return to tour</button>`:''
  now.hidden=true
  now.className=''
- if(itinerary&&s&&!free){
+ if(state.bay){
+   now.hidden=false
+   now.className='bay-bar glass'
+   const title=state.bay===18?'South-west doorway':'Rotunda arches'
+   now.innerHTML=`<div class="bay-nav">
+     ${button('arch-prev','Previous bay · [','prev')}
+     <div class="bay-title"><span>Bay ${padded(state.bay)} / 20 · Virtual view</span><strong>${title}</strong></div>
+     ${button('arch-next','Next bay · ]','next')}
+   </div>
+   <div class="bay-options" role="group" aria-label="Arch profile">
+    <button data-go="arch-original" aria-pressed="${!state.estimate}">5.1</button>
+    <button data-go="arch-estimate" aria-pressed="${state.estimate}"${ctrl.world?.hasDrum?'':' disabled'}>Photo estimate</button>
+   </div>
+   <div class="bay-tools">
+     ${button('lighting','Light study · G','daylight')}
+     ${button('arch-return',saved?'Return to tour · Esc':'Return to the Rotunda floor · Esc','close')}
+   </div>`
+ }else if(itinerary&&s&&!free){
    let last=i===itinerary.stops.length-1
    now.hidden=false
    now.className='card glass'+(minimized?' compact':'')

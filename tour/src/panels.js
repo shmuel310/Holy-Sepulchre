@@ -60,6 +60,7 @@ const studies=[
  ['facade','portals','The south entrance','See where the twin arches align with the photographic record.'],
  ['parvis-night','courtyard','The parvis at night','Compare the colour of the arches with a 2006 photograph of the closed doors.'],
  ['vault','rotunda','The Rotunda dome','Compare the ribs and rays from two points on the floor.'],
+ ['arch-study','gallery-vault','Twenty arches below the dome','See the south-west doorway and compare two reconstructions at arch height.'],
  ['arcade','arch-bays','Rotunda arcades','Match the columns and carved capitals to seven photographs.'],
  ['shrine','edicule','The Edicule entrance','Inspect the front of the shrine in a cloud of measured points.'],
  ['survey','above-edicule','Inside the Edicule','Look through the roof and compare the chambers with published plans.'],
@@ -153,7 +154,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
  let lastStudy=''
  function studyIndex(){
    const focus=selected&&selected!=='menu'&&lastStudy
-   const cards=studies.map(([id,image,title,copy])=>`
+   const cards=studies.filter(([id])=>id!=='arch-study'||!document.body.classList.contains('static')).map(([id,image,title,copy])=>`
     <button class="research-link" data-go="${id}">
      <span class="study-print">${!byId[image]?`<img alt="" src="${resource('data/thumb/'+image+'.webp')}">`:thumbnail(image)}</span>
      <span><strong>${title}</strong><span>${copy}</span></span>
@@ -521,6 +522,8 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
     ${option('seated','Seated view',settings.height<1.5,'Lower the camera to about 1.2 m above the floor.')}
     <div class="subtext">Rendering</div>
     ${document.body.classList.contains('static')?'':`<button class="study-setting" data-go="lighting">${icon('daylight')}Light study <small>${settings.trace?'ThreeRT · ':''}${['Daylight','Low sun','Lamplight'][settings.mood]}</small>${icon('next')}</button>`}
+    ${document.body.classList.contains('static')?'':option('drum','Rotunda arch study',ctrl.state.bay?ctrl.state.estimate:settings.drum,ctrl.world&&!ctrl.world.hasDrum?'The study file is unavailable. The original arches remain visible.':'Try a shallower, pointed profile and the south-west door in the live 3D view. Based on photographs. Panoramas retain the original model.')}
+    ${document.body.classList.contains('static')?'':`<button class="study-setting" data-go="arch-study">${icon('orbit')}View the arches <small>20 bays</small>${icon('next')}</button>`}
     ${option('context','Show the Old City',settings.context,'Surrounding streets and buildings are approximate.')}
     <label for="quality">Model detail</label>
     <div class="quality" id="quality">${Object.entries({eco:'Low power',auto:'Adaptive',full:'Full detail'}).map(([k,v])=>`<button data-quality="${k}" aria-pressed="${k===settings.quality}">${v}</button>`).join('')}</div>

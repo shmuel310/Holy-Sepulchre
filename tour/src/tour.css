@@ -320,3 +320,34 @@ body.raw{background:linear-gradient(#acc4d8,#e9ddca 55%,#f3e5cf)}
 
 .static #tools [data-go=lighting],.measuring #tools [data-go=lighting]{display:none}
 @media(max-width:1150px){#tools [data-go=lighting]{display:none}}
+
+/* Virtual positions below the dome. Keep the masonry clear of the guide. */
+.bay-view #interface :is(#stick,#credit,#lower,#hints,#meta,#open-sphere){display:none!important}
+.bay-view #now.bay-bar{display:flex;align-items:center;position:absolute;inset:auto auto var(--edge) 50%;transform:translateX(-50%);color:var(--ivory);width:max-content;max-width:calc(100% - 2*var(--pad));padding:8px;gap:10px;border-radius:36px;background:rgba(29,28,26,.86);white-space:nowrap;pointer-events:auto}
+.bay-view .bay-nav,.bay-view .bay-options,.bay-view .bay-tools{display:flex;align-items:center}
+.bay-view .bay-title{width:202px;text-align:center;padding:1px 6px}
+.bay-view .bay-title span{display:block;font-size:10px;line-height:1.4;text-transform:uppercase;letter-spacing:.135em;color:var(--gold);font-weight:650}
+.bay-view .bay-title strong{display:block;font:400 23px/1.14 var(--serif);letter-spacing:-.012em}
+.bay-view .bay-bar button{border-radius:22px;min-width:44px;height:44px}
+.bay-view .bay-bar button:hover{background:#fff2}
+.bay-view .bay-options{background:#0d0e0f68;padding:3px;border-radius:24px}
+.bay-view .bay-options button{padding:0 16px;font-size:14px;font-weight:560;min-width:56px;height:38px}
+.bay-view .bay-options button[aria-pressed=true]{color:#211f1c;background:var(--gold)}
+.bay-view [data-go="arch-return"]{margin-left:3px;background:#ffffff12}
+.bay-view #rail [data-go=labels],.bay-view #tools [data-go=lighting],.measuring #now.bay-bar{display:none!important}
+@media(max-width:761px){
+ .bay-view #interface #now.bay-bar{display:grid;grid-template-columns:auto auto;gap:6px 4px;border-radius:26px;max-width:calc(100% - 16px)}
+ .bay-view .bay-title{width:auto;flex:1}
+ .bay-view .bay-nav{grid-column:1/-1}
+ .bay-view .bay-options button{padding:0 13px;font-size:13px;min-width:49px}
+ .bay-view .bay-tools{margin-left:auto}
+ .bay-view .bay-nav button{background:#fff1}
+}
+@media(max-height:510px) and (min-width:527px){
+ .bay-view #interface #now.bay-bar{display:flex;bottom:max(8px,env(safe-area-inset-bottom));border-radius:35px;gap:3px;padding:4px;max-width:calc(100% - 12px)}
+ .bay-view .bay-title{width:168px}
+ .bay-view .bay-title strong{font-size:19px}
+ .bay-view .bay-title span{font-size:9px;letter-spacing:.1em}
+ .bay-view .bay-bar button{min-width:40px;height:40px}
+ .bay-view .bay-options button{font-size:12px;padding:0 10px;height:35px}
+}

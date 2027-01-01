@@ -1,7 +1,7 @@
 // Optional reconstruction of the inner drum, calibrated in atlas/drum.
 // Keep these as separate packets. Version 5.1 and its measurements remain usable.
 import {PI,sin,cos,mix,rand,tau,group,grid,keepGrid,tint,profile,disk,mat,
-        zone,tag,withSeed,box,block,cyl,rod,uv} from './geom.mjs'
+        zone,tag,withSeed,box,cyl,rod,uv} from './geom.mjs'
 
 export const profileData={
   bays:20,face:10.51,depth:.146,inner:.793,outer:1.172,offset:.178,
@@ -47,8 +47,9 @@ function ringStone(i){
  // Each stone has a small setback from the wall. The joints and their
  // variations are interpretive.
  const n=2*tooth
+ let previous
  for(let j=0;j<n;j++){
-   const d=reveal+rand(-.004,.005),a=j/n,b=(j+1)/n
+   const d=reveal+Math.round(rand(-4,5))*.001,a=j/n,b=(j+1)/n
    const pos=(u,t,z)=>{
      const {x,y}=stone(mix(inner,outer,t),u)
      return [xyz(x,y,z),normal(x)]
@@ -67,16 +68,17 @@ function ringStone(i){
      },w===outer))
    }
    // The narrow return bridges two neighbouring stones at each joint.
-   // The eased edge creates a line of shadow without painting it black.
-   if(j){
+   // The same samples as the ring faces keep the stone joint closed.
+   if(j&&Math.abs(d-previous)>.0005){
      const l=stone(inner,a),h=stone(outer,a)
      const dx=h.x-l.x,dy=h.y-l.y,L=Math.hypot(dx,dy)
      const n=[dy/L*cos(l.x/face),-dx/L,-dy/L*sin(l.x/face)]
      keepGrid(1,1,()=>grid(shade,1,3,(s,t)=>{
-       const p=pos(a,t,mix(reveal-.005,reveal+.009,s))
-       return [p[0],n,s*.014,t*L]
+       const p=pos(a,t,mix(previous,d,s))
+       return [p[0],d>previous?n:n.map(v=>-v),s*Math.abs(d-previous),t*L]
      },true))
    }
+   previous=d
  }
 }
 function sides(isGate){
@@ -108,8 +110,8 @@ function back(i,gate){
  const rear=gate?lintel.depth:depth, base=step*i, m=gate?shade:course
  const top=gate?apex-lintel.drop:floor
  const point=(x,y)=>[xyz(x,y,rear),normal(x),base+x,y]
- keepGrid(7,4,()=>grid(m,10,gate?2:12,(s,t)=>{
-    const x=mix(-inner,inner,s),y=mix(top,stem,t)
+ keepGrid(segments,4,()=>grid(m,segments,gate?2:10,(s,t)=>{
+    const {x}=stone(inner,s),y=mix(top,stem,t)
     return point(x,y)
  },true))
  // Runs of arches are capped by a fan mesh. End sections at the two
@@ -167,9 +169,9 @@ function door(){
  }
 }
 export function makeInnerDrum(){
- // 10 repeats of the Jerusalem stone texture, meeting across the seam.
- mat(course,0xd3ccc1,'jerusalemStone',step*2,{matte:.52,variation:.94})
- mat(ring,0xdad1c4,'wash',2.27,{matte:.59})
+ // 13 repeats of the Jerusalem stone texture, meeting across the seam.
+ mat(course,0xd1cfc9,'jerusalemStone',step*bays/13,{matte:.62,variation:.86})
+ mat(ring,0xd6d1c9,'wash',2.27,{matte:.59})
  mat('drumJamb',0xb9ad9e,'wash',2.44,{matte:.69})
  mat(shade,0x94877a,'wash',2.16,{matte:.69})
  mat('drumSurround',0xcbc5bb,'wash',1.8,{matte:.68})

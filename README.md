@@ -28,6 +28,8 @@ If you have a 5.1 HTML download, the [offline updater](tour/bake/edition/README.
 
 [Beneath the Rotunda](http://127.0.0.1:3000/rotunda.html) aligns 13 photographs with the model. Each view has a full-geometry render and a 24-pass ThreeRT comparison. Compare the drum, oculus and Edicule, follow a shared feature across photographs and inspect both estimates of its position with the 3D ruler. [Read about the cameras and the limits of the measurements.](atlas/rotunda/README.md)
 
+[Inspect the twenty arches](http://127.0.0.1:3000/#drum-18) at a virtual height inside the Rotunda. Select **5.1** or **Photo estimate** without moving the camera. Step between bays with the arrows or square brackets. Use **G** to inspect the lighting and **Esc** to return. Enable **Rotunda arch study** in **Viewing options** to see the estimate elsewhere in the live tour. The original profile remains the default.
+
 [Measurements of the drum](atlas/drum/README.md) use camera pairs to estimate the recesses of the upper arches and to locate a doorway visible through the south-west opening. The measured sample and the inferred bays are distinguished throughout.
 
 The development edition adds an [interactive evidence atlas](http://127.0.0.1:3000/atlas.html). Choose **Evidence atlas** in the menu for the current stop or open it from a ThreeRT comparison to keep your camera framing. Inspect 16 studies, 44 architectural drawings, 12 levels and plans, 45 hand-marked landmarks and up to 7,064,568 sample records. Compare observations with visible model surfaces and export measured spans. [Build and interpretation notes](atlas/README.md) explain coverage and limitations.

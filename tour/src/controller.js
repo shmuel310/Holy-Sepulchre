@@ -61,14 +61,14 @@ export function createController(settings,hooks){
       const r=img.getBoundingClientRect()
       return [r.left+r.width*item.x/450,r.top+r.height*item.y/300]
     }
-    if(!world||settings.height<1.5&&item.obscured)return
+    if(!world||state.bay||settings.height<1.5&&item.obscured)return
     const [x,y,depth]=project(cam,item.p)
     if(depth>=0&&depth<=1)return [x,y]
  })
- const walking=()=>state.mode==='interior'
+ const walking=()=>state.mode==='interior'&&!state.bay
  const section=()=>state.mode==='section'
  const inFrame=()=>state.id&&station(state.id)?.type==='orbit'&&!section()
- const onFlight=()=>inFrame()&&station(state.id)?.flight
+ const onFlight=()=>!!state.bay||inFrame()&&station(state.id)?.flight
  const markerData={
    ...Object.fromEntries([...vartanStops,...passageStops,...westernStops].map(s=>[s.id,s.focus.slice()])), 
    'arch-bays':[5.019,4.684,8.769],'pier-cross':[-7.303,.803,-7.261],'leaf-capital':[-7.602,5.817,-7.201],'twin-shafts':[5.059,3.832,-9.119],
@@ -167,6 +167,8 @@ export function createController(settings,hooks){
  }
  function stillKey(){
   if(state.intro)return portrait()?'upright':'intro'
+  if(state.bay)return null
+  if(world?.drum&&Math.hypot(v.eye.x,v.eye.z)<17.7)return null
   if(state.exact&&state.id&&settings.height===1.67&&!section())return state.id
   return null
  }
@@ -192,7 +194,7 @@ export function createController(settings,hooks){
   credit();hooks.update(state);layout.recalculate()
  }
  function credit(){
-   let show=!section()&&(!walking()||v.eye.z>17.36||v.eye.x>54&&v.eye.y>3.5)&&settings.context
+   let show=!section()&&!state.bay&&(!walking()||v.eye.z>17.36||v.eye.x>54&&v.eye.y>3.5)&&settings.context
    $('#credit').hidden=!show
  }
  function updateCompass(){
@@ -344,7 +346,7 @@ export function createController(settings,hooks){
  function mark(visible=true){
    marker.schedule()
    updateCompass()
-   if(ruler.active||!visible||!settings.labels||locked||moving||body.classList.contains('raw')||!world&&!state.intro){
+   if(state.bay||ruler.active||!visible||!settings.labels||locked||moving||body.classList.contains('raw')||!world&&!state.intro){
      marks.hidden=true;return
    }
    const w=innerWidth,h=innerHeight
@@ -447,11 +449,11 @@ export function createController(settings,hooks){
    const source=canvas&&canvas.style.display!=='none'?canvas:world.renderer?.domElement
    if(!source)return
    const {walk,cut,context,onlyShrine=false,cleared=false,crossCut=200}=flags
-   const name=state.id?station(state.id).title:section()?cuts[state.level]?.title||'Cutaway':'Church of the Holy Sepulchre'
+   const name=state.bay?'Rotunda · Bay '+String(state.bay).padStart(2,'0'):state.id?station(state.id).title:section()?cuts[state.level]?.title||'Cutaway':'Church of the Holy Sepulchre'
    const spec={eye:cam.position.toArray(),quat:cam.quaternion.toArray(),near:cam.near,far:cam.far,
     fov:cam.fov,region:visibility(cam.position,walk,cut<100),walk,cut,context,onlyShrine,cleared,crossCut,
     ev:exposure(v,walk,state.cut),mood:flags.mood,adjust:settings.adjust,aspect:cam.aspect,
-    name,id:state.id||(section()?'section-'+state.level:state.intro?'overview':'exterior')}
+    name:world.drum?name+' · Estimated drum':name,drum:world.drum||undefined,id:state.id||(section()?'section-'+state.level:state.intro?'overview':'exterior')}
    if(observer)observer({source,spec})
    else{
      const p=cam.projectionMatrix.elements
@@ -462,13 +464,14 @@ export function createController(settings,hooks){
  }
  function draw(fast=false,rest=false,force=false){
    if(!world||body.classList.contains('raw'))return
+   world.useDrum(state.bay?state.estimate:settings.drum)
    setCamera(cam,observer?{...v,shift:0,lift:0}:v)
    const refine=refinement.active()
    if(fast||ruler.active||observer)refinement.reset()
    if(ruler.active||observer||refine||settings.mood||settings.adjust)force=true
-   if(!ruler.active&&!observer&&!state.intro&&!section())layout.applyCamera(cam,v,state.id,state.exact&&!locked)
+   if(!ruler.active&&!observer&&!state.intro&&!section()&&!state.bay)layout.applyCamera(cam,v,state.id,state.exact&&!locked)
    world.stream.detail(settings.quality)
-   let still=stillKey(),walk=+walking(),cpu=world.software&&!!world.portable&&(!world.renderer||settings.quality!=='full')
+   let still=stillKey(),walk=+(walking()||!!state.bay),cpu=world.software&&!!world.portable&&(!world.renderer||settings.quality!=='full')
    if(!force&&!fast&&rest&&still&&settings.context&&displayStill(still)){
      if(!state.intro)world.prepare({cut:state.cut,walk})
      mark(true);return
@@ -621,9 +624,9 @@ export function createController(settings,hooks){
    // geometry is streaming or when the renderer is unavailable.
    pending=null
    if(!world){
-     if(next.mode==='section'||!next.exact){
+     if(next.bay||next.mode==='section'||!next.exact){
        if(!body.classList.contains('static')){
-         pending=()=>navigate(next,target,{...options,instant:true})
+         pending=()=>next.bay?showBay(next.bay,next.estimate,{...options,instant:true}):navigate(next,target,{...options,instant:true})
          hooks.notify('Opening the 3D view when it’s ready')
        }
        return
@@ -687,7 +690,32 @@ export function createController(settings,hooks){
   if(!s)return
   navigate({mode:s.type?'exterior':'interior',id,intro:false,cut:200,exact:true},stopView(id,settings.height),options)
  }
+ // The drum is well above the gallery. This is a virtual inspection
+ // position with a fixed eye, so movement cannot walk through the wall.
+ function bayView(index){
+   const angle=(index-1)*twoPi/20,s=sin(angle),c=cos(angle)
+   // Frame from the lip of the lower cornice to above the crown.
+   // Keep both ends in view above the toolbar on compact displays.
+   const narrow=innerWidth<=761,short=innerHeight<=510&&innerWidth>=527
+   const head=short?59:narrow?122:88,foot=short?64:narrow?142:90
+   const h=innerHeight
+   const height=clamp(max(narrow?7.38:6.89,3.41*h/innerWidth,5.03*h/max(1,h-head-foot)),6.89,14.4)
+   const y=18.36+.5*height*(head-foot)/h
+   return pose([3.74*s,18.39,3.74*c],[10.54*s,y,10.54*c],2*Math.atan(height/13.6)*deg)
+ }
+ function showBay(bay,estimate=true,options={}){
+   if(!Number.isInteger(bay)||bay<1||bay>20)return
+   if(body.classList.contains('static'))return
+   if(world&&!world.hasDrum&&estimate){
+     estimate=false
+     hooks.notify('Showing the original arches. The estimate could not be loaded.',4200)
+   }
+   const target=options.keep&&bay===state.bay?cloneView(v):bayView(bay)
+   navigate({mode:'interior',bay,estimate,id:'rotunda',intro:false,cut:200,exact:options.keep?state.exact:true},
+     target,{glide:!!state.bay,instant:!!options.keep,...options})
+ }
  function reset(options={}){
+  if(state.bay)return showBay(state.bay,state.estimate,options)
   const next={...state,exact:true}
   let target=state.intro?frameIntro():section()?sectionView(state.level||sectionLevel(state.cut),state.lengthwise,state.saved):state.id?stopView(state.id,settings.height):exteriorView()
   navigate(next,target,{glide:!state.intro,...options})
@@ -829,7 +857,7 @@ export function createController(settings,hooks){
      if(body.classList.contains('raw'))return
      world.resize(activeScale)
      if(state.exact){
-       v=state.intro?frameIntro():section()?sectionView(state.level||sectionLevel(state.cut),state.lengthwise,state.saved):state.id?stopView(state.id,settings.height):exteriorView()
+       v=state.bay?bayView(state.bay):state.intro?frameIntro():section()?sectionView(state.level||sectionLevel(state.cut),state.lengthwise,state.saved):state.id?stopView(state.id,settings.height):exteriorView()
      }else if(section()&&state.level==='edicule'){
        const frame=sectionView('edicule',state.lengthwise,state.saved)
        v.shift=frame.shift
@@ -875,6 +903,7 @@ export function createController(settings,hooks){
      if(!observer&&!settings.mood&&!settings.adjust&&!ruler.active&&settings.context&&!cover.hidden&&img.dataset.view===stillKey()&&world.software&&settings.quality!=='full')return
      draw(false,true)
     })
+    settings.drum=world.useDrum(settings.drum)
     cam=world.camera
     window.w=world
     window.view=(p=[54,50,82],target=[11,11.5,6],fov=37,cut=200,walk=0,exposure=1,fast=false)=>{
@@ -889,6 +918,7 @@ export function createController(settings,hooks){
     if(pendingLight)openLight(pendingLight)
    }catch(e){
     console.warn('Using fixed views.',e.message)
+    settings.drum=false
     body.classList.add('static')
     cancelLight()
     hooks.fallback()
@@ -898,7 +928,7 @@ export function createController(settings,hooks){
    if(pending&&world){let action=pending;pending=null;action()}
    else{hooks.arrived(state);mark(true)}
  }
- return {openLight,cancelLight,lightingChanged:hooks.lightingChanged,get lightState(){const {mood,adjust}=pendingLight||settings;return {mood,adjust}},studyFrames,refinement,annotate:marker.annotate,ruler,boot,reframe,overview,showStop,selectLevel,reset,sectionCut,furnishings,north,zoom,keyDown,freeze,mark,draw,
+ return {openLight,cancelLight,lightingChanged:hooks.lightingChanged,get lightState(){const {mood,adjust}=pendingLight||settings;return {mood,adjust}},studyFrames,refinement,annotate:marker.annotate,ruler,boot,reframe,overview,showStop,showBay,selectLevel,reset,sectionCut,furnishings,north,zoom,keyDown,freeze,mark,draw,
  finishTravel(){finishTravel?.()},get view(){return v},get world(){return world},get state(){return state},get locked(){return locked},get waiting(){return !world&&!body.classList.contains('static')},get location(){return levelName(v.eye.x,v.eye.y,v.eye.z)},move(x,z){if(locked||!walking())return false;let ok=moveFeet(v.eye,x,z,settings.height);if(ok){state.exact=false;hooks.moved()};locate(v,true);draw();return ok},
  changeEye(){
    if(walking()){

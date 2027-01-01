@@ -46,7 +46,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--tour',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--spp',type=int,default=256)
+    p.add_argument('--spp',type=int,default=384)
     p.add_argument('--threads',type=int,default=3)
     p.add_argument('--check',action='store_true')
     a=p.parse_args()

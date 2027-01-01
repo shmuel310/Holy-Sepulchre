@@ -1,6 +1,6 @@
 // Normal exports and the local updater must produce the same bytes.
 import {archive} from '../inline.mjs'
-export const additions=['data/rt/indirect.bin','data/rt/reflected.bin']
+export const additions=['data/rt/indirect.bin','data/rt/reflected.bin','data/inner-drum.bin']
 export function shell(read){
  const text=p=>read(p).toString('utf8')
  const font=p=>'data:font/woff2;base64,'+read(p).toString('base64')

@@ -1,7 +1,8 @@
 // Ray tracing runs only on request for stationary views. Its scene, Three.js release,
 // WASM module and WebGPU device only live in the dedicated worker.
 import {estimate,fit} from '../rt/vendor/packages/three/src/start.ts'
-import {bytes} from './engine.js'
+import {bytes,currentDrum} from './engine.js'
+import {replaceDrum} from './innerDrum.mjs'
 const GiB=2**30,MiB=2**20
 const levels=[
  {memory:3.74*GiB,side:1024,texels:12800000,budget:400000,extra:320000,packets:2,lights:66,skySize:2048,normals:true,long:2048,pixels:2320000,count:48},
@@ -123,6 +124,7 @@ export async function develop(spec,{level},signal,hooks,cache=resourcePool()){
  // The optional extra bounce uses the same camera, samples and hierarchy.
  // Keep both reference workers intact for comparison and archived views.
  const cpu=level.mode==='cpu',reflected=level.reflected===true&&level.mode!=='full'
+ const drum=spec.drum?currentDrum():null
  const workerName=cpu?'processor':reflected?'indirect':'worker'
  let packet
  try{packet=await cache.read('data/rt/'+workerName+'.bin',controller.signal)}
@@ -149,7 +151,7 @@ export async function develop(spec,{level},signal,hooks,cache=resourcePool()){
           if(!assetPath.test(m.name))return fail('Unknown scene resource.')
           try{
             const name=reflected&&cpu&&m.name==='data/rt/still.bin'?'data/rt/reflected.bin':m.name
-            const copy=await cache.read(name,controller.signal)
+            const copy=replaceDrum(name,await cache.read(name,controller.signal),drum)
             if(signal.aborted||!worker)return
             worker.postMessage({phase:'asset',i:m.i,buffer:copy},[copy.buffer])
           }catch{worker?.postMessage({phase:'asset',i:m.i})}

@@ -9,6 +9,7 @@ import {createPortable} from './portable.js'
 import {manager} from './stream.js'
 import {horizon,air,createSky,createGlows} from './air.js'
 import {ready,openMesh,firstLevel,fineLevel,roomIndex} from './mesh.mjs'
+import {drumPackage,drumVisible,isOriginal} from './innerDrum.mjs'
 export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
 const sun=V(-.54,.855,.63).normalize(), rgb=(r,g,b)=>new T.Color(r,g,b)
 export function resource(path){return window.book?.url(path)||window.LOCAL?.[path]||path}
@@ -628,8 +629,8 @@ function indicesFor(mesh,zone){
  }
  return mesh.cache[zone]=new T.BufferAttribute(indices,1)
 }
-export async function unpack(path){
- const packed=await bytes(path)
+export async function unpack(path,signal){
+ const packed=await bytes(path,signal)
  if(path.endsWith('stone.bin'))performance.mark('geometry-received')
  if(packed[0]!==31||packed[1]!==139)return packed
  let stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))
@@ -683,10 +684,18 @@ function previewTable(image,names,tile,columns){
  return out
 }
 const pause=()=>new Promise(fn=>setTimeout(fn,1))
+let drumStudy=null
+export function currentDrum(){return drumStudy}
 async function loadModel(scene,progress){
  performance.mark('geometry-start')
  const sheet=loadSurfaceImage('data/materials.webp')
- let {textures,details,glows,sections,names,tile,columns,body}=openMesh(await unpack('data/stone.bin'))
+ const model=openMesh(await unpack('data/stone.bin'))
+ // Start the optional packet only once the main model has arrived.
+ // Transfer it while decoding the original geometry and its materials.
+ const stopDrum=new AbortController()
+ const pendingDrum=unpack('data/inner-drum.bin',stopDrum.signal)
+   .then(data=>({data})).catch(error=>({error}))
+ let {textures,details,glows,sections,names,tile,columns,body}=model
  performance.mark('geometry-inflated')
  progress(.42)
  await ready
@@ -700,33 +709,53 @@ async function loadModel(scene,progress){
    return slot
  }
  let mats={},objects=[],groups=new Map(),last=performance.now()
- for(let k=0;k<details.length;k++){
-   const entry=details[k],{area,part,m,packet}=entry
-   const id=m+(area==='saviour'?'!':part==='context'?'~':'')
-   const shaders=mats[id]??=shader(textures[m],area==='saviour'?2:+(part==='context'),initial)
-   for(const material of shaders)material.defaultAttributeValues.localLamp=[0,0,0]
-   const {packed,index}=firstLevel(entry,body)
-   let g=surface(entry,packed,index)
-   let mesh=new T.Mesh(g,shaders[0])
-   mesh.entry=entry;mesh.packed=packed
-   mesh.shaders=shaders;mesh.cache=[];mesh.visibility=entry.vis
-   mesh.high=mesh.low=g.index;mesh.coarse=g;mesh.fine=null
-   mesh.name=[area,part,m].join('.');mesh.userData={area,part,m}
-   scene.add(mesh);objects.push(mesh)
-   if(!groups.has(packet))groups.set(packet,{id:packet,meshes:[],maps:new Set(),colors:new Set()})
-   let group=groups.get(packet)
-   group.meshes.push(mesh)
-   group.bytes=(group.bytes||0)+entry.count*28+entry.ic*(entry.count>65534?4:2)
-   group.maps.add(shaders[0].uniforms.img)
-   group.colors.add(shaders[0].uniforms.img)
-   group.maps.add(shaders[0].uniforms.detail)
-   if(!(k%16)&&performance.now()-last>32){
-     progress(.42+.34*k/details.length)
-     await pause()
-     last=performance.now()
-   }
+ async function attach(entries){
+  for(let k=0;k<entries.length;k++){
+    const entry=entries[k],{area,part,m,packet}=entry
+    const id=m+(area==='saviour'?'!':part==='context'?'~':'')
+    const shaders=mats[id]??=shader(textures[m],area==='saviour'?2:+(part==='context'),initial)
+    for(const material of shaders)material.defaultAttributeValues.localLamp=[0,0,0]
+    const {packed,index}=firstLevel(entry,entry.drum?drumStudy.geometry:body)
+    let g=surface(entry,packed,index)
+    let mesh=new T.Mesh(g,shaders[0])
+    mesh.entry=entry;mesh.originalDrum=isOriginal(entry)
+    mesh.packed=entry.drum?null:packed
+    mesh.shaders=shaders;mesh.cache=[];mesh.visibility=entry.vis
+    mesh.high=mesh.low=g.index;mesh.coarse=g;mesh.fine=null
+    mesh.name=[area,part,m].join('.');mesh.userData={area,part,m}
+    scene.add(mesh);objects.push(mesh)
+    if(!groups.has(packet))groups.set(packet,{id:packet,meshes:[],maps:new Set(),colors:new Set()})
+    let group=groups.get(packet)
+    if(!entry.drum){
+      group.meshes.push(mesh)
+      group.bytes=(group.bytes||0)+entry.count*28+entry.ic*(entry.count>65534?4:2)
+    }
+    group.maps.add(shaders[0].uniforms.img)
+    group.colors.add(shaders[0].uniforms.img)
+    group.maps.add(shaders[0].uniforms.detail)
+    if(!(k%16)&&performance.now()-last>32){
+      if(entries===details)progress(.42+.34*k/details.length)
+      await pause()
+      last=performance.now()
+    }
+  }
  }
- body=null
+ await attach(details)
+ // A cached or interrupted installation can still open 5.1.
+ const cancelDrum=setTimeout(()=>stopDrum.abort(),1800)
+ try{
+   const {data,error}=await pendingDrum
+   if(error)throw error
+   drumStudy=drumPackage(model,data)
+ }catch(e){
+   drumStudy=null
+   console.warn('Using the original Rotunda profile.',e.message)
+ }finally{clearTimeout(cancelDrum)}
+ if(drumStudy){
+   Object.assign(textures,drumStudy.textures)
+   await attach(drumStudy.details)
+ }
+ model.body=body=null
  performance.mark('geometry-ready')
  return {objects,glows,sections,groups}
 }
@@ -791,13 +820,22 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
  streetCam.lookAt(target);streetCam.updateMatrixWorld()
  matrices.streetPV.value.multiplyMatrices(streetCam.projectionMatrix,streetCam.matrixWorldInverse)
  const shadowMat=new T.MeshBasicMaterial({side:T.DoubleSide,colorWrite:false})
+ let drumOn=false,shadowsReady=false
+ function useDrum(request){
+   const active=!!(drumStudy&&request)
+   if(active!==drumOn){
+     drumOn=active
+     shadowsReady=false
+   }
+   return active
+ }
  function castShadows(){
   const restore=[]
   // The sky, glows and temporary cut caps never cast a shadow.
   for(let m of scene.children)if(!m.shaders){restore.push([m,m.visible]);m.visible=false}
   for(let m of objects){
    const {part,area,m:id}=m.userData
-   m.visible=(part!=='furnish'||area==='edicule'||area==='chamber')&&area!=='helena'&&area!=='vartan'&&!texturesExcluded.includes(id)
+   m.visible=drumVisible(m,drumOn)&&(part!=='furnish'||area==='edicule'||area==='chamber')&&area!=='helena'&&area!=='vartan'&&!texturesExcluded.includes(id)
    const {kind,img}=m.shaders[0].uniforms
    if(kind.value>3.5){
      if(!m.leafDepth)m.leafDepth=new T.MeshBasicMaterial({side:T.DoubleSide,map:img.value,alphaTest:.44,colorWrite:false})
@@ -819,7 +857,6 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
   matrices.shadow.value=rt.depthTexture
  }
  const texturesExcluded=['glass','opal','amber','flame','garnet','oil']
- let shadowsReady=false
  matrices.radiance.value=await roomPromise
  matrices.ridge.value=await ridgePromise
  const clouds=await skyPromise
@@ -844,7 +881,8 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
    if(!lightingData||!g||g.userData.hasLight)return
    const count=g.attributes.position.count
    const start=g===mesh.coarse?mesh.localCoarse:mesh.localFine
-   const values=lightingData.subarray(start,start+count)
+   const source=mesh.entry.drum?drumStudy.light:lightingData
+   const values=source.subarray(start,start+count)
    const normals=g.attributes.normal
    if(normals.isInterleavedBufferAttribute&&normals.data.stride===4){
      const bytes=normals.data.array
@@ -868,9 +906,14 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
    if(waitingLight)return waitingLight
    waitingLight=unpack('data/rt/lighting.bin').then(data=>{
      if(data[0]!==86||data[1]!==76||data[2]!==84||data[3]!==50)throw Error('Unknown lighting edition')
-     let offset=4
+     let offset=4,extra=0
      for(const mesh of objects){
        const {initial,count}=mesh.entry
+       if(mesh.entry.drum){
+         mesh.localCoarse=mesh.localFine=extra+1
+         extra+=1+count
+         continue
+       }
        const court=data[offset++]
        if(court!==0&&court!==1)throw Error('Unknown lighting layout')
        mesh.localCoarse=offset
@@ -882,7 +925,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
        mesh.courtFine=court?(count===initial?mesh.courtCoarse:offset):0
        if(court&&count!==initial)offset+=count*2
      }
-     if(offset!==data.length)throw Error('This lighting file needs the matching model.')
+     if(offset!==data.length||extra!==(drumStudy?.light.length||0))throw Error('This lighting file needs the matching model.')
      lightingData=data
      for(const m of objects){relight(m,m.coarse);relight(m,m.fine)}
    })
@@ -1024,6 +1067,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
   for(let m of objects){
    let {area,part}=m.userData
    m.visible=false
+   if(!drumVisible(m,drumOn))continue
    const bb=m.geometry.boundingBox
    // Once a room has arrived, retain its finer silhouettes while walking.
    // Keep the first level for low power, site overviews and cut sliders.
@@ -1075,6 +1119,6 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
   renderer.render(scene,camera)
   return renderer.info.render
  }
- return {lightFields,get readyLight(){return !!lightingData},camera,renderer,scene,render,resize,castShadows,glows,objects,T,software,portable,cuts,stream,
+ return {useDrum,get drum(){return drumOn},hasDrum:!!drumStudy,lightFields,get readyLight(){return !!lightingData},camera,renderer,scene,render,resize,castShadows,glows,objects,T,software,portable,cuts,stream,
    prepare({cut,walk}){stream.priority(camera.position,visibility(camera.position,walk,cut<100),cut)}}
 }
