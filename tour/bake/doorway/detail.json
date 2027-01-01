@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "bytes": 2319009,
+ "sha256": "d7b6bd402c2f4fb052a901a8119910220c67c287f8aa62d13bd92080f3593455",
+ "model": "0c26688b47be122b5ef61087bcb7f4c534b746dfb9961e4590546507f3d9bf73",
+ "wasm": "cf2b5a2c95093d82b3bdff20c44038612b8434131bc8853cfae3eec151b10ee4",
+ "javascript": "58ebbcd762249d196f148eda86f7aadad7ce9f8e94ec111877730ebd266eb731",
+ "images": {
+  "marble": "69d8c0590c4294079cd68abd7a7565d559934ce4158ad89e76b9cb74785f565f",
+  "bronzed": "6a2b737266a09f1ce1daa1e05d7c7085d664eba6447ca53626eaee95f9e8dc46",
+  "metal": "4e4e3cef9829711bd4645e51ab219e0a43df85b215f671113b0de05332d0c641",
+  "surface/angelDoor": "55de815df8152a92b53b56dcb6563c4b742b2d01fc613b9c9f30fa797b10c3d0",
+  "trumpets": "32f26602c43fa659cdac39e8d97023ab01d6df8d99f3cf554f3f8ee30396f194"
+ },
+ "layers": {
+  "kind": "ee41358e763b6ac926f7eaa6ef012f02fdfe62d1840dc545324965f5a29a4c80",
+  "front": "2348a5f18c5327c5b83fcb40a6ec496b4283c2130fc3cd35d42d9f9aebf0f7bd",
+  "observed": "bc676534c72ab5c8480480e777d8cc3774eb195b70b9fe5b9ae32898625b8dff"
+ },
+ "statistics": {
+  "width": 681,
+  "height": 831,
+  "samplesPerMetre": 500,
+  "origin": [
+   -0.716,
+   2.338
+  ],
+  "domain": 304987,
+  "original": 193232,
+  "retained": 159594,
+  "strong": 138110,
+  "symmetry": 32690,
+  "inferred": 112703,
+  "compared": 136861,
+  "support": [
+   14810,
+   76992,
+   37023,
+   30769
+  ],
+  "residuals": {
+   "front": {
+    "count": 159594,
+    "medianMM": 2.90616,
+    "p95MM": 36.70771,
+    "within15MM": 141344
+   },
+   "relief": {
+    "count": 136861,
+    "medianMM": 2.44623,
+    "p95MM": 11.37048,
+    "within15MM": 133366
+   }
+  },
+  "bytes": 304689,
+  "sha256": "d3b3d834baa1f9c8d2fbb67d8d5517283bcc0b353a4c3a81663e093a951867db",
+  "clouds": {
+   "14": "ec0f334d88ae74c05d12e877cb926c8bcffd75b25da5a479e709d013c58426cd",
+   "17": "474c7a023aad346791386c661038e48ac3f9e0b8ce4b7b58cb84e7dd803af540",
+   "21": "beb310fecab762f97e579689fbd9eed63fd615f3a3bb22acdc5a84e1bb54df4e",
+   "23": "eca880d9de729e016224d168d124b66010e9d69da9fd17b89dceedb7e7dafb43",
+   "25": "ba67401c5748ec355de7ecc1b07355e020267929b3c60fc0fa3f51af8f341766"
+  },
+  "mesh": {
+   "stone": "b00237c48bb2ec0e87e05c0269aed7827cf3e4eec1e197e430b90982f27d297e",
+   "zones/shrine": "64a6a242e1e7bf331a404b49e84e0fd71f124206afe1c7c004cf3c05ad32c2cf"
+  }
+ }
+}
