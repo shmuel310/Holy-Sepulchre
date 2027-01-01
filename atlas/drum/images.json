@@ -1,0 +1,392 @@
+{
+ "0": [
+  {
+   "camera": "onion13",
+   "distance": 0.0,
+   "h": 848,
+   "name": "0-0.webp",
+   "ppm": 150,
+   "sha": "ada7d8aebb450436e4724ae4a0c3690f9fa77249d7db9c74f2803f9adc906907",
+   "top": 21.55,
+   "w": 540
+  }
+ ],
+ "1": [
+  {
+   "camera": "onion13",
+   "distance": 0.0,
+   "h": 848,
+   "name": "1-0.webp",
+   "ppm": 150,
+   "sha": "a2ee127a57e9028215a7107ec023f59e395348bc90ff0ac51bb44cefd1980470",
+   "top": 21.55,
+   "w": 540
+  }
+ ],
+ "2": [
+  {
+   "camera": "onion13",
+   "distance": 0.0,
+   "h": 848,
+   "name": "2-0.webp",
+   "ppm": 150,
+   "sha": "11c1781859ca93d26f6b32a942ac8d2b71ab3a629407db157103d241f4129ada",
+   "top": 21.55,
+   "w": 540
+  }
+ ],
+ "3": [
+  {
+   "camera": "onion23",
+   "distance": -0.07592,
+   "h": 1017,
+   "name": "3-0.webp",
+   "ppm": 180,
+   "sha": "4005f2a5ca56bcb2fdeae31905c933863c3a85a6298853c68579dfb8cc7782b1",
+   "top": 21.55,
+   "w": 648
+  },
+  {
+   "camera": "onion12",
+   "distance": -0.07592,
+   "h": 1017,
+   "name": "3-1.webp",
+   "ppm": 180,
+   "sha": "c108f9d88fca444fd07d1bcccf4432b3248eef21ec34c9a3ac78312971a36692",
+   "top": 21.55,
+   "w": 648
+  }
+ ],
+ "4": [
+  {
+   "camera": "onion12",
+   "distance": -0.05552,
+   "h": 848,
+   "name": "4-0.webp",
+   "ppm": 150,
+   "sha": "76b4e3e0d066e93a27c424a2cecd70120923fff290d2f908facfb148f38c19e0",
+   "top": 21.55,
+   "w": 540
+  },
+  {
+   "camera": "onion27",
+   "distance": -0.05552,
+   "h": 848,
+   "name": "4-1.webp",
+   "ppm": 150,
+   "sha": "26d3500c33f4850ac6966206003ed3eef5de01dc823945263fbeb0f5df238ada",
+   "top": 21.55,
+   "w": 540
+  }
+ ],
+ "5": [
+  {
+   "camera": "onion8",
+   "distance": 0.0,
+   "h": 848,
+   "name": "5-0.webp",
+   "ppm": 150,
+   "sha": "23aaffc57086825146b45bdabe7f6836be60b69f6c8eb8b4c8f5f4d0bd426849",
+   "top": 21.55,
+   "w": 540
+  }
+ ],
+ "6": [
+  {
+   "camera": "onion8",
+   "distance": 0.0,
+   "h": 848,
+   "name": "6-0.webp",
+   "ppm": 150,
+   "sha": "5499a7ae68b9378e94088c677f3ac0e5823002da471d4c92660204e6964a5bce",
+   "top": 21.55,
+   "w": 540
+  }
+ ],
+ "7": [
+  {
+   "camera": "onion23",
+   "distance": 0.06207,
+   "h": 1017,
+   "name": "7-0.webp",
+   "ppm": 180,
+   "sha": "46a1cf8c98a59578f9f4a66049acec1c934b45f3ca0546d5c4c1247382c2677b",
+   "top": 21.55,
+   "w": 648
+  },
+  {
+   "camera": "onion8",
+   "distance": 0.06207,
+   "h": 1017,
+   "name": "7-1.webp",
+   "ppm": 180,
+   "sha": "2a04432ae5fba20e9488296a2698d58115a4fcc40220403e36b868aed8f05c65",
+   "top": 21.55,
+   "w": 648
+  }
+ ],
+ "8": [
+  {
+   "camera": "onion17",
+   "distance": 0.03228,
+   "h": 1017,
+   "name": "8-0.webp",
+   "ppm": 180,
+   "sha": "1bb67dff695e4bc646758caf8a87bdced648af7b84deb86c13185d4ad8864f07",
+   "top": 21.55,
+   "w": 648
+  },
+  {
+   "camera": "onion19",
+   "distance": 0.03228,
+   "h": 1017,
+   "name": "8-1.webp",
+   "ppm": 180,
+   "sha": "cd152b655646cd52294b1121001a993353e028bd529ffc7c884169df153a2a9f",
+   "top": 21.55,
+   "w": 648
+  }
+ ],
+ "9": [
+  {
+   "camera": "onion18",
+   "distance": -0.03194,
+   "h": 1017,
+   "name": "9-0.webp",
+   "ppm": 180,
+   "sha": "9a701b6f4e381c8caecb39625d586aad23e6e40f27bba41a485cda332012c609",
+   "top": 21.55,
+   "w": 648
+  },
+  {
+   "camera": "onion19",
+   "distance": -0.03194,
+   "h": 1017,
+   "name": "9-1.webp",
+   "ppm": 180,
+   "sha": "7e85f9cb66b3a990cf4022c55c664facf3c89c97e8a598d0a1179e86c6dcdb6f",
+   "top": 21.55,
+   "w": 648
+  }
+ ],
+ "10": [
+  {
+   "camera": "onion18",
+   "distance": -0.04726,
+   "h": 1017,
+   "name": "10-0.webp",
+   "ppm": 180,
+   "sha": "f9c91031d95688e43a2a4f250d0860145c2f9c1553b29be87d25604cffc1684d",
+   "top": 21.55,
+   "w": 648
+  },
+  {
+   "camera": "onion22",
+   "distance": -0.04726,
+   "h": 1017,
+   "name": "10-1.webp",
+   "ppm": 180,
+   "sha": "e7ebf69eed3b01d5cd6de8178c3feb963b39081c430f53c8340c28d8e3ee61f7",
+   "top": 21.55,
+   "w": 648
+  }
+ ],
+ "11": [
+  {
+   "camera": "onion18",
+   "distance": -0.06126,
+   "h": 1017,
+   "name": "11-0.webp",
+   "ppm": 180,
+   "sha": "e0824d093eff10d9100affa853dd9eac9fa10b7fa9663ed67cbace3a7487645e",
+   "top": 21.55,
+   "w": 648
+  },
+  {
+   "camera": "onion9",
+   "distance": -0.06126,
+   "h": 1017,
+   "name": "11-1.webp",
+   "ppm": 180,
+   "sha": "9c0478b3ee098f857e6df99a76e2b86aec6cdd06a8b1f429ed199d5cf0d6a538",
+   "top": 21.55,
+   "w": 648
+  }
+ ],
+ "12": [
+  {
+   "camera": "onion21",
+   "distance": -0.0946,
+   "h": 848,
+   "name": "12-0.webp",
+   "ppm": 150,
+   "sha": "037b2b61305a04b93f06c11ce299662ea3beee69e2ef8da7870d4f34e56e8d30",
+   "top": 21.55,
+   "w": 540
+  },
+  {
+   "camera": "onion22",
+   "distance": -0.0946,
+   "h": 848,
+   "name": "12-1.webp",
+   "ppm": 150,
+   "sha": "0f6ab0e08d995f2dc7533435a324949c6a9a6c44ee5054acd6bca0c6a38e17f8",
+   "top": 21.55,
+   "w": 540
+  }
+ ],
+ "13": [
+  {
+   "camera": "onion20",
+   "distance": 0.0,
+   "h": 848,
+   "name": "13-0.webp",
+   "ppm": 150,
+   "sha": "3089e0623e1178b14ddb322e132060f8304c565449858316e35e540e31c1d3e3",
+   "top": 21.55,
+   "w": 540
+  }
+ ],
+ "14": [
+  {
+   "camera": "onion17",
+   "distance": 0.01055,
+   "h": 1017,
+   "name": "14-0.webp",
+   "ppm": 180,
+   "sha": "73e881ccceb8667823a4f088b82c8cf4059f12e00cbab2e2834a2c156cc36a7b",
+   "top": 21.55,
+   "w": 648
+  },
+  {
+   "camera": "onion20",
+   "distance": 0.01055,
+   "h": 1017,
+   "name": "14-1.webp",
+   "ppm": 180,
+   "sha": "c9f0b0f534a24432e33abd5585d160b60f9ec34f4b104909965b2598a432a93c",
+   "top": 21.55,
+   "w": 648
+  }
+ ],
+ "15": [
+  {
+   "camera": "onion18",
+   "distance": 0.02613,
+   "h": 1017,
+   "name": "15-0.webp",
+   "ppm": 180,
+   "sha": "7c83471c0b8270183fdac84b170e4e4568cac406dc89f77566a5f27cdb69ce13",
+   "top": 21.55,
+   "w": 648
+  },
+  {
+   "camera": "onion19",
+   "distance": 0.02613,
+   "h": 1017,
+   "name": "15-1.webp",
+   "ppm": 180,
+   "sha": "497751e694daf2bfc2daa0a0221a3996f4eb8ad441e7941415fd5eedfee87f61",
+   "top": 21.55,
+   "w": 648
+  }
+ ],
+ "16": [
+  {
+   "camera": "onion17",
+   "distance": -0.00715,
+   "h": 1017,
+   "name": "16-0.webp",
+   "ppm": 180,
+   "sha": "237c5b682f2a037846818bf2af2c77440219e364bbe8ccecb63708239226cadc",
+   "top": 21.55,
+   "w": 648
+  },
+  {
+   "camera": "onion19",
+   "distance": -0.00715,
+   "h": 1017,
+   "name": "16-1.webp",
+   "ppm": 180,
+   "sha": "0ed4bf7f5c2d750fcb01c4ab809de99b88511f03b9f5ae220cb56a59b9062713",
+   "top": 21.55,
+   "w": 648
+  }
+ ],
+ "17": [
+  {
+   "camera": "onion13",
+   "distance": 0.0,
+   "h": 1177,
+   "name": "17-0.webp",
+   "ppm": 190,
+   "sha": "f3f31e1b67db0b302acd81d29dc2d496c75a565801a05e635a819a53d8862f11",
+   "top": 21.84,
+   "w": 684
+  },
+  {
+   "camera": "onion27",
+   "distance": 0.0,
+   "h": 1177,
+   "name": "17-1.webp",
+   "ppm": 190,
+   "sha": "80d3504a963158f4c39d633a0cf3c0972efda636044af31a45ed3d239dc72bfd",
+   "top": 21.84,
+   "w": 684
+  },
+  {
+   "camera": "onion19",
+   "distance": 0.0,
+   "h": 1177,
+   "name": "17-2.webp",
+   "ppm": 190,
+   "sha": "c5026958ef096b6e87d51dbb52b62dd953fd8e99a654200201b7c68978071b64",
+   "top": 21.84,
+   "w": 684
+  },
+  {
+   "camera": "onion17",
+   "distance": 0.0,
+   "h": 1177,
+   "name": "17-3.webp",
+   "ppm": 190,
+   "sha": "f5ce22860fd0b18a1b0f3ba9a3dffaa2ca8fe0986750fa2cb39b311fbd72a441",
+   "top": 21.84,
+   "w": 684
+  },
+  {
+   "camera": "fac31",
+   "distance": 0.0,
+   "h": 1177,
+   "name": "17-4.webp",
+   "ppm": 190,
+   "sha": "ccffd42a20b89e8d8a8338fa9bec5153d4e77cfc3d1053ad7b1f1c5d6ac400fe",
+   "top": 21.84,
+   "w": 684
+  }
+ ],
+ "18": [
+  {
+   "camera": "onion17",
+   "distance": 0.0,
+   "h": 848,
+   "name": "18-0.webp",
+   "ppm": 150,
+   "sha": "4726f3620f2fae311a253a09cc9f64b848c4b29bdbba7cfd5202478b9d4ffbf2",
+   "top": 21.55,
+   "w": 540
+  }
+ ],
+ "19": [
+  {
+   "camera": "onion27",
+   "distance": 0.0,
+   "h": 848,
+   "name": "19-0.webp",
+   "ppm": 150,
+   "sha": "5ed3bff96e9ffb42d5a9bc86f0cf26c0317f934d356f7a310ef52e80267729fd",
+   "top": 21.55,
+   "w": 540
+  }
+ ]
+}

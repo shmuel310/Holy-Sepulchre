@@ -412,5 +412,488 @@
    1280,
    1917
   ]
+ },
+ "onion9": {
+  "id": "onion9",
+  "title": "Anastasis · onion9",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion9",
+   "eye": [
+    7.228349,
+    1.4170316,
+    10.377644
+   ],
+   "quat": [
+    0.138373110609184,
+    0.32127858951272514,
+    -0.041892088783974324,
+    0.9358835414079938
+   ],
+   "fov": 65.54787724531242,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6666666666666666,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 35,
+   "bands": 2
+  },
+  "dimensions": [
+   1465,
+   2198
+  ],
+  "outputHash": "c4ce96dbb33dcf037cb929e16256a900087cf7abc1142351f32804d7568090ea",
+  "assets": 39,
+  "bytes": 114473177,
+  "elapsedSeconds": 894.600476245,
+  "margin": 6.173201640297407,
+  "maxError": 2.5602047462984867e-13,
+  "output": "bf7940bb23f2e93c512b2e2c2e62804f33b3f3e777530d6feb5db84f7b49f79e",
+  "outputDimensions": [
+   1280,
+   1920
+  ]
+ },
+ "onion20": {
+  "id": "onion20",
+  "title": "Anastasis · onion20",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion20",
+   "eye": [
+    -4.0381293,
+    1.8759109,
+    7.4959164
+   ],
+   "quat": [
+    0.37986507765124117,
+    -0.10599775150804275,
+    0.07324347542467967,
+    0.9160253232110835
+   ],
+   "fov": 77.47902385794748,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6677099634846114,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 31,
+   "bands": 2
+  },
+  "dimensions": [
+   1467,
+   2198
+  ],
+  "outputHash": "f4bdeb2fdd4fdcf46ce4b369ccd8bbb4a0818a1c04b9973c79d050605738eba2",
+  "assets": 33,
+  "bytes": 122651395,
+  "elapsedSeconds": 1108.75126031,
+  "margin": 6.225326589305382,
+  "maxError": 2.5563107111572454e-13,
+  "output": "14febfcb69787b598a05d8a45e4b305815fbb20f639f0598e24e24eae95e8dc2",
+  "outputDimensions": [
+   1280,
+   1917
+  ]
+ },
+ "onion21": {
+  "id": "onion21",
+  "title": "Anastasis · onion21",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion21",
+   "eye": [
+    -4.477137,
+    1.7967248,
+    7.77885
+   ],
+   "quat": [
+    0.4697639429569077,
+    -0.22054321342680192,
+    0.30697505702122413,
+    0.797777439688398
+   ],
+   "fov": 31.321296844463667,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.4988290398126465,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 31,
+   "bands": 2
+  },
+  "dimensions": [
+   2198,
+   1466
+  ],
+  "outputHash": "c736301422f43a0d05dbbf47ba22127b5f0e2d0a46f654cebadfe1c75414c0bd",
+  "assets": 30,
+  "bytes": 122309411,
+  "elapsedSeconds": 564.5321132789999,
+  "margin": 20.21937945031482,
+  "maxError": 2.4884257792145556e-13,
+  "output": "7ebb9ef7c3f6fc20c3fae4c1fa6249b23e0658852a67c29a51c035fe32376fe2",
+  "outputDimensions": [
+   1280,
+   854
+  ]
+ },
+ "onion22": {
+  "id": "onion22",
+  "title": "Anastasis · onion22",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion22",
+   "eye": [
+    -9.692302,
+    1.8920721,
+    3.7511792
+   ],
+   "quat": [
+    0.2806713896049095,
+    -0.3815336650031478,
+    0.16415399585074453,
+    0.8652797808644027
+   ],
+   "fov": 77.6745932989987,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6677099634846114,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 36,
+   "bands": 2
+  },
+  "dimensions": [
+   1467,
+   2198
+  ],
+  "outputHash": "c6316067e92f6ee3c068707a8d500dba66ee8067fb78d26e3874a0251e4fe3fa",
+  "assets": 37,
+  "bytes": 123848343,
+  "elapsedSeconds": 760.767055121,
+  "margin": 6.230199997211457,
+  "maxError": 2.5581572657143174e-13,
+  "output": "3d144698d7526779b558e32b336e6e74162a475b4725c551deb8a5266a847195",
+  "outputDimensions": [
+   1280,
+   1917
+  ]
+ },
+ "onion11": {
+  "id": "onion11",
+  "title": "Anastasis · onion11",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion11",
+   "eye": [
+    -8.4035845,
+    1.5017776,
+    3.8009057
+   ],
+   "quat": [
+    0.19608353010758464,
+    -0.4892896719306539,
+    0.1583036598338726,
+    0.8349172518553816
+   ],
+   "fov": 65.5475758611576,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6666666666666666,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 36,
+   "bands": 2
+  },
+  "dimensions": [
+   1465,
+   2198
+  ],
+  "outputHash": "3ae7ca3ae3e780e344e03d123e6680c2888ac3368a104e9933d606c06ec684e8",
+  "assets": 28,
+  "bytes": 122303331,
+  "elapsedSeconds": 681.538009033,
+  "margin": 6.18062463936235,
+  "maxError": 2.558667997343549e-13,
+  "output": "42897b4ff40b032e8384cb5e4b9e095f7e494b7b5e00db3acd1cd09db4bb14c3",
+  "outputDimensions": [
+   1280,
+   1920
+  ]
+ },
+ "onion12": {
+  "id": "onion12",
+  "title": "Anastasis · onion12",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion12",
+   "eye": [
+    -8.404592,
+    1.5114019,
+    3.8757231
+   ],
+   "quat": [
+    0.19892850959116914,
+    -0.5757996409220592,
+    0.1528186343086902,
+    0.7781572377057806
+   ],
+   "fov": 64.77618240999848,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6666666666666666,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 34,
+   "bands": 2
+  },
+  "dimensions": [
+   1465,
+   2198
+  ],
+  "outputHash": "55b47399419d1f592bc90a4a61061a2999afe67c26511896e80bff97f50ead4c",
+  "assets": 35,
+  "bytes": 123823047,
+  "elapsedSeconds": 617.613610663,
+  "margin": 6.171033742847499,
+  "maxError": 2.5611284706570843e-13,
+  "output": "c7a82cb6c1b5b378571a918137ab9cdc89feba62437c074687c7053857e627c0",
+  "outputDimensions": [
+   1280,
+   1920
+  ]
+ },
+ "onion13": {
+  "id": "onion13",
+  "title": "Anastasis · onion13",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion13",
+   "eye": [
+    -0.4746294,
+    1.2140491,
+    -10.1277485
+   ],
+   "quat": [
+    0.021257201492217728,
+    0.9708844151768721,
+    -0.23858099542745842,
+    -0.0032699192995465404
+   ],
+   "fov": 46.15672040171352,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5005861664712778,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 36,
+   "bands": 2
+  },
+  "dimensions": [
+   2198,
+   1465
+  ],
+  "outputHash": "b1836f7475564faa9a0979874c7ed256e02d17f8188b6cda170c52fedaf515d4",
+  "assets": 42,
+  "bytes": 107616587,
+  "elapsedSeconds": 509.767078273,
+  "margin": 6.483564893611515,
+  "maxError": 1.7055221509755996e-13,
+  "output": "28608979f07e5ab4489c02c0508133c6ef0412d189baf83526841a7d877b4797",
+  "outputDimensions": [
+   1280,
+   853
+  ]
  }
 }

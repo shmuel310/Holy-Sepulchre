@@ -6,6 +6,8 @@ Start the tour with `node tour/serve.mjs` at the repository root. Visit [the atl
 
 [The Rotunda arcade](http://127.0.0.1:3000/supports.html) opens 10 columns and 6 piers from the same mesh used by the tour. Inspect their forms in isolation, download the measurements and check two shafts against recorded dimensions. See [the study notes](supports/README.md) for the limits of the plan and profile readings.
 
+[The drum measurements](drum/README.md) record a separate photographic study of the twenty arches directly below the lining of the dome. Thirty-seven comparisons in nine bays and three supplementary comparisons in two more bays define a candidate profile. The southern doorway is analysed separately.
+
 ## What the drawings show
 
 Choose one of 44 architectural drawings, rotate the samples in 3D or follow markers on the 12 plans. Switch between sample categories, camera support and model separation. The on-demand viewer starts with 528,116 records and can show all 7,064,568. Markers identify 134 tour viewpoints. Empty space means the selected sources provide no samples there. It does not establish that masonry is absent.

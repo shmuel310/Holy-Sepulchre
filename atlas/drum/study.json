@@ -1,0 +1,313 @@
+{
+ "rows": [
+  {
+   "bay": 0,
+   "frames": 0,
+   "possible": 0,
+   "passed": 0
+  },
+  {
+   "bay": 1,
+   "frames": 0,
+   "possible": 0,
+   "passed": 0
+  },
+  {
+   "bay": 2,
+   "frames": 3,
+   "possible": 3,
+   "passed": 0
+  },
+  {
+   "bay": 3,
+   "frames": 4,
+   "possible": 6,
+   "passed": 6,
+   "camera": "onion23",
+   "alternate": "onion12",
+   "relief": 137.5,
+   "inner": 1574.8,
+   "band": 376.0,
+   "rise": 959.7,
+   "contrast": [
+    0.3512,
+    0.7418,
+    1.3751
+   ]
+  },
+  {
+   "bay": 4,
+   "frames": 0,
+   "possible": 0,
+   "passed": 0
+  },
+  {
+   "bay": 5,
+   "frames": 0,
+   "possible": 0,
+   "passed": 0
+  },
+  {
+   "bay": 6,
+   "frames": 0,
+   "possible": 0,
+   "passed": 0
+  },
+  {
+   "bay": 7,
+   "frames": 5,
+   "possible": 10,
+   "passed": 1,
+   "camera": "onion23",
+   "alternate": "onion8",
+   "relief": 150.9,
+   "inner": 1576.4,
+   "band": 379.8,
+   "rise": 959.4,
+   "contrast": [
+    0.4196,
+    0.7473,
+    1.5076
+   ]
+  },
+  {
+   "bay": 8,
+   "frames": 9,
+   "possible": 36,
+   "passed": 1,
+   "camera": "onion17",
+   "alternate": "onion19",
+   "relief": 142.8,
+   "inner": 1583.4,
+   "band": 377.8,
+   "rise": 923.4,
+   "contrast": [
+    0.4089,
+    0.8718,
+    1.3195
+   ]
+  },
+  {
+   "bay": 9,
+   "frames": 7,
+   "possible": 21,
+   "passed": 4,
+   "camera": "onion18",
+   "alternate": "onion19",
+   "relief": 148.9,
+   "inner": 1589.2,
+   "band": 378.8,
+   "rise": 930.1,
+   "contrast": [
+    0.3718,
+    1.1056,
+    1.4744
+   ]
+  },
+  {
+   "bay": 10,
+   "frames": 6,
+   "possible": 15,
+   "passed": 4,
+   "camera": "onion18",
+   "alternate": "onion22",
+   "relief": 146.2,
+   "inner": 1586.6,
+   "band": 378.6,
+   "rise": 927.5,
+   "contrast": [
+    0.3912,
+    0.9016,
+    1.3226
+   ]
+  },
+  {
+   "bay": 11,
+   "frames": 10,
+   "possible": 45,
+   "passed": 7,
+   "camera": "onion18",
+   "alternate": "onion9",
+   "relief": 148.0,
+   "inner": 1590.0,
+   "band": 383.0,
+   "rise": 958.1,
+   "contrast": [
+    0.4087,
+    0.8473,
+    1.1703
+   ]
+  },
+  {
+   "bay": 12,
+   "frames": 6,
+   "possible": 15,
+   "passed": 0
+  },
+  {
+   "bay": 13,
+   "frames": 5,
+   "possible": 10,
+   "passed": 0
+  },
+  {
+   "bay": 14,
+   "frames": 8,
+   "possible": 28,
+   "passed": 9,
+   "camera": "onion17",
+   "alternate": "onion20",
+   "relief": 143.9,
+   "inner": 1574.2,
+   "band": 380.9,
+   "rise": 947.5,
+   "contrast": [
+    0.559,
+    0.8319,
+    1.4939
+   ]
+  },
+  {
+   "bay": 15,
+   "frames": 6,
+   "possible": 15,
+   "passed": 4,
+   "camera": "onion18",
+   "alternate": "onion19",
+   "relief": 149.3,
+   "inner": 1593.6,
+   "band": 382.6,
+   "rise": 966.7,
+   "contrast": [
+    0.3553,
+    0.6915,
+    1.1819
+   ]
+  },
+  {
+   "bay": 16,
+   "frames": 5,
+   "possible": 10,
+   "passed": 1,
+   "camera": "onion17",
+   "alternate": "onion19",
+   "relief": 140.9,
+   "inner": 1600.6,
+   "band": 377.1,
+   "rise": 961.9,
+   "contrast": [
+    0.3545,
+    0.7681,
+    1.1913
+   ]
+  },
+  {
+   "bay": 17,
+   "frames": 0,
+   "possible": 0,
+   "passed": 0
+  },
+  {
+   "bay": 18,
+   "frames": 0,
+   "possible": 0,
+   "passed": 0
+  },
+  {
+   "bay": 19,
+   "frames": 0,
+   "possible": 0,
+   "passed": 0
+  }
+ ],
+ "radius": 10.51,
+ "total": 37,
+ "fitted": 9,
+ "photos": 13,
+ "extension": {
+  "pairs": 3,
+  "bays": 2,
+  "combined": 145.4
+ },
+ "candidates": 214,
+ "rayError": 0.0,
+ "dropped": [
+  142.9,
+  146.5
+ ],
+ "quantiles": [
+  135.0,
+  135.3,
+  142.2,
+  145.6,
+  148.4,
+  153.8,
+  155.8
+ ],
+ "bayMedian": 146.2,
+ "spans": [
+  1586.6,
+  2343.8,
+  378.6,
+  177.9,
+  954.8
+ ],
+ "elevation": [
+  19.15942,
+  -0.12514,
+  0.1014
+ ],
+ "elevationResidual": 42.9,
+ "heldOut": [
+  0.3912,
+  0.8319,
+  1.3226
+ ],
+ "better": 9,
+ "strips": [
+  [
+   -1.56,
+   -1.13
+  ],
+  [
+   -0.49,
+   0.49
+  ],
+  [
+   1.13,
+   1.56
+  ]
+ ],
+ "fits": {
+  "vault": {
+   "points": 1009,
+   "params": [
+    0.180333,
+    0.074931,
+    10.509319,
+    0.146546,
+    -0.747916,
+    3.997995
+   ],
+   "residual": [
+    44.9,
+    151.5
+   ]
+  },
+  "ring": {
+   "points": 873,
+   "params": [
+    0.140653,
+    0.299212,
+    10.331314,
+    0.140179,
+    -0.516331,
+    4.091803
+   ],
+   "residual": [
+    30.8,
+    173.7
+   ]
+  }
+ }
+}

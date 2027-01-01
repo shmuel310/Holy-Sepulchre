@@ -26,7 +26,9 @@ If you have a 5.1 HTML download, the [offline updater](tour/bake/edition/README.
 
 [The Rotunda arcade](http://127.0.0.1:3000/supports.html) lets you turn ten columns and six piers, isolate a carved capital and measure the released geometry. Compare two shaft profiles with the restoration record or download the sections as CSV. See [sources and limits](atlas/supports/README.md).
 
-[Beneath the Rotunda](http://127.0.0.1:3000/rotunda.html) aligns 13 photographs with the model. Compare the drum, oculus and Edicule, follow a shared feature across photographs and inspect both estimates of its position with the 3D ruler. [Read about the cameras and the limits of the measurements.](atlas/rotunda/README.md)
+[Beneath the Rotunda](http://127.0.0.1:3000/rotunda.html) aligns 13 photographs with the model. Each view has a full-geometry render and a 24-pass ThreeRT comparison. Compare the drum, oculus and Edicule, follow a shared feature across photographs and inspect both estimates of its position with the 3D ruler. [Read about the cameras and the limits of the measurements.](atlas/rotunda/README.md)
+
+[Measurements of the drum](atlas/drum/README.md) use camera pairs to estimate the recesses of the upper arches and to locate a doorway visible through the south-west opening. The measured sample and the inferred bays are distinguished throughout.
 
 The development edition adds an [interactive evidence atlas](http://127.0.0.1:3000/atlas.html). Choose **Evidence atlas** in the menu for the current stop or open it from a ThreeRT comparison to keep your camera framing. Inspect 16 studies, 44 architectural drawings, 12 levels and plans, 45 hand-marked landmarks and up to 7,064,568 sample records. Compare observations with visible model surfaces and export measured spans. [Build and interpretation notes](atlas/README.md) explain coverage and limitations.
 
