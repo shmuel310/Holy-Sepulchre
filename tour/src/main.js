@@ -5,6 +5,7 @@ import {createController} from './controller.js'
 import {createGuide,toggle,durations} from './guide.js'
 import {createPanels} from './panels.js'
 import {fromAddress,sites} from './landmarkData.mjs'
+import {sectionRequest} from './planReadings.mjs'
 import {paintCard} from './appbar.js'
 import {stops,tours,byTour,byId} from './stops.mjs'
 import {station,sectionLevel,cuts,cutLabel,levelFor} from './studio.js'
@@ -112,11 +113,12 @@ function home(intro=true){
  leave();panels.close(false);setHash(intro?'':'exterior')
  ctrl.overview(intro,{instant:settings.reduced})
 }
-function section(k,lengthwise=false,cleared=false,cut){
+function section(k,lengthwise=false,cleared=false,cut,reading=null){
  if(!Object.hasOwn(cuts,k))k='main'
  if(body.classList.contains('static')){panels.showPlan(k);return}
  leave();panels.close(false);setHash(lengthwise?'cutaway-lengthwise':'cutaway-'+k)
- ctrl.selectLevel(k,{instant:ctrl.state.mode==='section',lengthwise,cleared,cut,saved:!!context.saved})
+ ctrl.selectLevel(k,{instant:!!reading||ctrl.state.mode==='section',lengthwise,cleared,cut,saved:!!context.saved})
+ if(reading)ctrl.ruler.start(reading)
 }
 function manual(){
  ctrl.finishTravel()
@@ -156,7 +158,11 @@ function routeFromLink(first=false){
  if(light&&!Object.hasOwn(byId,id))ctrl.openLight(light)
  if(Object.hasOwn(byId,id))visit(id,tour,{initial:true,time:timeAt(id,args),light})
  else if(id==='exterior')home(false)
- else if(id==='cutaway-lengthwise')section('edicule',true)
+ else if(id==='cutaway-lengthwise'||id==='cutaway-edicule'){
+   const along=id==='cutaway-lengthwise',h=args.get('height')
+   const cut=!along&&['120','130'].includes(h)?cuts.edicule.offset+Number(h)/100:undefined
+   section('edicule',along,args.get('clear')==='1',cut)
+ }
  else if(id.startsWith('cutaway-'))section(Object.hasOwn(cuts,id.slice(8))?id.slice(8):'main')
  else if(id==='roof-plan')panels.showPlan('roofs')
  else if(id==='chapel-plan')panels.showPlan('western')
@@ -172,7 +178,11 @@ function routeFromLink(first=false){
    panels.measurements(pair,auto&&pair.cells?.length===2)
    if(auto&&!pair.cells)showMeasurement(pair)
  }
- else if(id==='survey')panels.survey()
+ else if(id==='survey'){
+   const view=sectionRequest(args)
+   if(view&&args.get('ruler')==='1')view.launch=true
+   panels.survey(view)
+ }
  else if(id==='vault')panels.vault()
  else if(id==='carvings'||id==='timber-door'||id==='stone-crosses'||id==='marble-relief')panels.carvings(({'timber-door':'door','stone-crosses':'crosses','marble-relief':'relief'})[id])
  else if(id==='traces'||id==='shaft-traces')panels.traces(id==='shaft-traces'?'shaft':'flight')
@@ -543,7 +553,8 @@ function main(){
      const playing=returnToGuide
      ctrl.ruler.stop(false)
      ctrl.draw(false,true)
-     panels.measurements(pair)
+     if(pair.section)panels.survey(pair.state)
+     else panels.measurements(pair)
      if(playing)panels.resumeOnClose()
    },
    measured(restore){
@@ -561,6 +572,7 @@ function main(){
    if(k==='advance')next()
    if(k==='visit'){visit(id,null,{light})}
    if(k==='measurements')showMeasurement(id)
+   if(k==='section-pair')section('edicule',false,true,id.data.heightAboveRotundaM,id)
    if(k==='home'){home();apply()}
    if(k==='cutaway'){apply();section('edicule',true)}
  })

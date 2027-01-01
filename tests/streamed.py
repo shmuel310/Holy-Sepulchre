@@ -59,7 +59,7 @@ with sync_playwright() as pw:
         p.goto(target+'?portable&eco&reduced', wait_until='domcontentloaded')
         p.wait_for_selector('body.ready', state='attached')
         p.wait_for_function("()=>document.querySelector('#rendered').naturalWidth>1000")
-        assert p.evaluate("book.count===2287 && book.entries()>=book.inline")
+        assert p.evaluate("book.count===2288 && book.entries()>=book.inline")
         return p, count
     def model(p):
         assert p.evaluate('!!window.w && w.objects.length===2333 && !document.body.classList.contains("static")'), (
@@ -106,7 +106,14 @@ with sync_playwright() as pw:
     p.click('[data-lm=project]')
     assert '154 mm' in p.locator('.lm-depths').inner_text()
     assert not any(k.startswith('data/sight/') for k in count)
-    print('Courtyard, terraces, Rotunda, Tomb, panorama, measured marks and visible surfaces',len(count),'requests by path')
+    p.evaluate('location.hash="survey?height=120&span=middle&layer=both&source=model"')
+    p.wait_for_selector('.sc-room:not(.sc-pending) .sc-live')
+    assert p.locator('.sc-badge').inner_text()=='0.47 m'
+    assert 'data/slices.bin' not in count
+    p.click('[data-sc=launch]')
+    p.wait_for_function('()=>atlas.ctrl.ruler.active && atlas.ctrl.state.level==="edicule"')
+    assert abs(float(p.locator('#ruler').get_attribute('data-metres'))-.473519)<.000003
+    print('Courtyard, terraces, Rotunda, Tomb, panorama, measured marks, visible surfaces and Edicule plans',len(count),'requests by path')
     p.close()
     p, count = page('corrupt')
     model(p)

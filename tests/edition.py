@@ -83,7 +83,7 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         click('#open')
         p.wait_for_selector('#stage')
         p.wait_for_selector('body.ready,body.fail',state='attached',timeout=220000)
-        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2287')
+        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2288')
         print('opened',E('[location.href,document.body.className,atlas.ctrl.world.objects.length,book.entries()]'),flush=True)
         shot('home')
         click('[data-go=begin]')
@@ -232,6 +232,16 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         click('[data-lm=launch]')
         p.wait_for_function('()=>atlas.ctrl.ruler.active&&atlas.ctrl.ruler.pair?.cells?.length===2')
         print('Photograph, 3D gate, model reference and full surface ruler passed',flush=True)
+        E('location.hash="survey?height=130&span=door&source=plan&layer=both"')
+        p.wait_for_selector('.sc-room:not(.sc-pending) .sc-live')
+        click('[data-sc=launch]')
+        p.wait_for_function('()=>atlas.ctrl.ruler.active && atlas.ctrl.state.level==="edicule"')
+        assert abs(E('atlas.ctrl.state.cut')-1.412)<.000001
+        assert 1.58<float(p.locator('#ruler').get_attribute('data-metres'))<1.61
+        click('.ru-source')
+        p.wait_for_selector('.sc-room:not(.sc-pending) .sc-live')
+        assert p.locator('.sc-menu select').input_value()=='door'
+        print('Edicule plan, second height, cutaway and return passed',flush=True)
         check('complete')
         assert not failures,failures
     except Exception:

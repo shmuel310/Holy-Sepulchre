@@ -1,0 +1,47 @@
+:root{--font:Sans,Arial,sans-serif;--serif:Atlas,Georgia,serif;--sep:#4a3b242a;--panel-pad:22px;--room:100dvh}
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ee;color:#2c2821;font:420 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;border:0;gap:8px;background:none;padding:0;position:relative;line-height:1.35;font-weight:550;font-size:14px}
+[hidden]{display:none!important}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #a97531;outline-offset:3px}
+.ico{width:20px;height:20px;flex:none}
+header{background:#2a261f;color:#faf1dd}
+header>div,main,footer{width:min(1140px,92vw);margin:0 auto}
+header>div{height:65px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{display:inline-flex;align-items:center;gap:11px}
+.brand{font:26px var(--serif)}
+.brand svg{width:32px;color:#efd7a7}
+.return{font-size:13px;padding:8px 14px;border-radius:24px;border:1px solid #fff5dc66}
+.return span{font-size:18px;line-height:1}
+.return:hover{background:#ffffff22}
+.intro{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin:30px 0 18px;border-bottom:1px solid var(--sep);padding-bottom:17px}
+.intro p{max-width:403px;font-size:14px;line-height:1.55;color:#5a5044;margin:0 0 3px}
+.subtext{font:680 10px/1.55 var(--font);color:#856d48;letter-spacing:.15em;text-transform:uppercase}
+h1{font:normal clamp(36px,4vw,56px)/1.08 var(--serif);margin:8px 0 0;letter-spacing:-.015em}
+.quality button{font-size:13px;border:1px solid var(--sep);border-radius:21px}
+.quality button[aria-pressed=true]{background:#3d3125;color:white}
+.quality button[aria-pressed=false]:hover{background:#eee8dc}
+#modal .study-visual{width:100%}
+#modal .study-visual.vaults{max-width:575px}
+#modal p{line-height:1.54}
+#modal .study-credit{font-size:12.5px}
+#modal .study-credit p{margin:0}
+.sc-room .sc-frame canvas{height:clamp(343px,calc(100dvh - 426px),579px)}
+footer{border-top:1px solid var(--sep);margin-top:24px;padding:14px 0 30px;color:#6b5f4c;font-size:12.5px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:876px){.sc-room .sc-frame canvas{min-height:413px}}
+@media(max-width:875px){
+ .intro{margin:19px 0 14px;padding-bottom:13px}
+ .intro p{max-width:650px}
+ .sc-room .sc-frame canvas{height:clamp(224px,72vw,435px)}
+}
+@media(max-width:540px){
+ .brand{font-size:20px;gap:6px}
+ .brand svg{width:26px}
+ .return{font-size:11px;gap:6px;padding:7px 10px}
+ header>div{height:54px}
+ .subtext{font-size:9px;letter-spacing:.105em}
+ .intro p{font-size:13px;line-height:1.45}
+}
+@media(max-width:350px){.brand svg{display:none}}

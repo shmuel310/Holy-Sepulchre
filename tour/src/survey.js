@@ -1,5 +1,6 @@
+import {sectionLayout,prepareSections} from './sectionStudy.js'
 import {link,references} from './library.js'
-import {resource} from './engine.js'
+import {resource,bytes} from './engine.js'
 import {icon} from './icons.js'
 import {shrineCut,chapelDatum,register120,register130,rock120,rock130,fabric120} from '../model/measures.mjs'
 
@@ -76,7 +77,8 @@ export const comparison=()=>`<div class="modal-scroll study">
    </figure>
    <div class="study-foot">
     <button id="magnify" aria-pressed="false">${icon('zoom')}<span>Enlarge</span></button>
-    <span class="study-hint">Drag the divider or use the arrow keys</span>
+    <button id="sc-open">${icon('ruler')}<span>Plan ruler</span></button>
+    <span class="study-hint" hidden>Drag the divider or use the arrow keys</span>
     <button id="layer-key" aria-pressed="true">${icon('focus')}<span>Colours</span></button>
    </div>
   </div>
@@ -97,6 +99,7 @@ export const comparison=()=>`<div class="modal-scroll study">
    <div><b>Published plan</b><div id="study-source">${source(120)}</div></div>
    <p class="study-method"></p>
  </div>
+ ${sectionLayout()}
 </div>`
 // The two oblique halves need separate vertical centres when enlarged.
 // Anchors are percentages of the full plate, prior to the 2.16× zoom.
@@ -105,7 +108,7 @@ const targets={
  floor:[['Tomb',0,50],['Passage',26,50],['Chapel',82,50]],
  vault:[['Tomb',0,83],['Passage',35,93],['Chapel',94,97],['Drum',0,0],['Dome',90,16]]
 }
-export function prepareStudy(modal,section){
+export function prepareStudy(modal,section,initial,launch){
  const $=s=>modal.querySelector(s)
  const $$=s=>Array.from(modal.querySelectorAll(s))
  const input=$('#reveal'),view=$('.study-window'),lens=$('#magnify'),layers=$('#layer-key')
@@ -156,6 +159,8 @@ export function prepareStudy(modal,section){
    const d=drawings[h],vault=h==='vault'
    if(current!==h)$('.study-clip').innerHTML=plate(h,furnished)
    current=h
+   $('#sc-open').hidden=!!d.file
+   $('.study-hint').hidden=!d.file
    for(let q of $$('[data-survey]'))q.setAttribute('aria-pressed',q.dataset.survey===String(h))
    $('.study-visual').classList.toggle('vaults',vault)
    $('.study-key').innerHTML=d.file?'':key(h)
@@ -179,4 +184,18 @@ export function prepareStudy(modal,section){
  for(let b of $$('[data-survey]'))b.onclick=()=>choose(+b.dataset.survey||b.dataset.survey)
  choose(section?.lengthwise?'vault':section?.cleared?'floor':section?.cut>1.361?130:120)
  split(50)
+ const comparison=$('.study-pair'),credits=$('.study-credit')
+ const sc=prepareSections(modal,drawings,launch,h=>{
+   comparison.hidden=credits.hidden=false
+   choose(h)
+   $('.modal-scroll').scrollTop=0
+   $('#sc-open').focus({preventScroll:true})
+ },{resource,bytes})
+ function enter(start){
+   comparison.hidden=credits.hidden=true
+   sc.open(start)
+ }
+ $('#sc-open').onclick=()=>enter({h:current})
+ if(initial)enter(initial)
+ return sc.destroy
 }

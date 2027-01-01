@@ -252,12 +252,32 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    display('dimensions',top('dimensions','Published dimensions',from[selected]||'Menu',back)+dimensionPage(getContext().active))
    prepareDimensions(modal)
  }
- function survey(){
+ function survey(initial=null){
    let back=['sources','about','script','menu','studies'].includes(selected)?selected:selected==='text'?'script':'menu'
    let over={script:'Stop notes',menu:'Menu',studies:'Studies',sources:'Measurements',about:'About the model'}[back]
    display('survey',top('survey','Inside the Edicule',over,back)+comparison())
    const s=ctrl.state
-   prepareStudy(modal,s?.mode==='section'&&s.level==='edicule'?s:null)
+   let observer=null
+   const open=(pair,notice)=>{
+     const button=modal.querySelector('[data-sc=launch]')
+     if(ctrl.waiting){
+       notice('Opening the 3D cutaway…')
+       observer?.disconnect()
+       const requested=pair.data.link
+       observer=new MutationObserver(()=>{
+         if(ctrl.waiting)return
+         observer.disconnect()
+         observer=null
+         if(button.isConnected&&!button.closest('[hidden]')&&!button.disabled&&button.dataset.reading===requested)button.click()
+       })
+       observer.observe(document.body,{attributes:true,attributeFilter:['class']})
+       return
+     }
+     if(!ctrl.world){notice('The live cutaway is unavailable. Save the reading or use the plan.');return}
+     onClose('section-pair',pair)
+   }
+   const leaveStudy=prepareStudy(modal,s?.mode==='section'&&s.level==='edicule'?s:null,initial,open)
+   release=()=>{observer?.disconnect();leaveStudy()}
  }
  function parvis(){
    const links={studies:'Studies',lighting:'Light study',facade:'The south entrance',credits:'Credits'}

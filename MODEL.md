@@ -5,6 +5,8 @@ Use **church.glb** for 3D editing. Use the separate HTML tour for the interactiv
 
 ### Evidence atlas
 
+The [Edicule section study](tour/bake/sections/README.md) uses a chapel datum 0.112 m above the main floor. It derives two plans and a doorway profile from the released geometry. You can transfer any measured span to the scene using the exported world coordinates. The printed passage outlines and the reconstructed soffit differ. No mesh vertices were changed to make them match.
+
 The [landmark study](tour/bake/landmarks/README.md) retains the marked pixels and the fitted cameras for three locations. The tour can place the 42 eligible points on the original 3D scene. Of the 330 distances, 139 have corresponding reference spans from the model construction. The model and the photo fit share inputs. Compare those readings in the same view, especially before interpreting apparent differences of millimetres.
 
 The [measurement companion](atlas/README.md) overlays retained observations on drawings, floor plans and registered camera views. These are model-frame comparisons. The imagery and constrained resection do not establish absolute accuracy. The 3D ruler snaps to stored samples and does not alter any geometry. The nine image masks were traced against the full bake geometry and use the same camera parameters as the ThreeRT comparison plates.

@@ -30,6 +30,8 @@ The [illustrated guide](tour/bake/illustrated/README.md) includes a searchable i
 
 ## Examine the evidence
 
+[Measure the Edicule](http://127.0.0.1:3000/#survey?height=120&span=middle&layer=both&source=model) at 1.20 and 1.30 m above the chapel floor. Choose from 19 examples, place two points, or follow the changing opening under the carved door. Select a number to see the corresponding line and open it in the cutaway. The [plan ruler notes](tour/bake/sections/README.md) explain the drawing scales, 53 readings and limits on accuracy.
+
 [Measured in photographs](http://127.0.0.1:3000/#measurements) compares the Stone of Unction, Chapel of Adam and Station of the Holy Women with nine matched 24-pass ThreeRT views. Each photograph uses the same JPEG as the camera study. Pick two landmarks or try a suggested pair. Compare the estimated length, horizontal distance and rise. Choose **See in 3D** to locate the points in the church, **Model** to compare the architectural references where available or **Photos** to return to the picture. [Measurements and checks](tour/bake/landmarks/README.md) explains the 330 available pairs and the sensitivity to individual cameras.
 
 Use **Full model** to see all the reconstructed geometry from each photographic position. **Outlines** projects its edges over both pictures. **Surface ruler** finds the first visible surface at two selected pixels. Try **Check both landmarks** to see why a measurement to the near face of a finial can differ from a measurement to its centre. [Try the Stone of Unction](http://127.0.0.1:3000/#measurements?site=unction&a=0&b=1&view=0&mesh=1&edges=1&cells=).
