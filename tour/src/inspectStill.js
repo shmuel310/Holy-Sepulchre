@@ -2,14 +2,17 @@
 // screen coordinates, even when the centre of the image is off screen.
 import {icon} from './icons.js'
 import {paper} from './paper.js'
+import {detailBox,nestDetail} from './studyCrop.mjs'
 
-export function inspectStill(modal,update){
+export function inspectStill(modal,update,select){
  const $=s=>modal.querySelector(s)
- const body=$('.study-body'),frame=$('.light-frame'),print=$('.light-print'),photo=$('.light-traced')
+ const body=$('.study-body'),frame=$('.light-frame'),print=$('.light-print')
  const base=$('.light-reference'),viewport=$('.light-viewport'),tools=$('.paper-tools')
  const wipe=$('.light-wipe'),divider=wipe.querySelector('input'),handle=wipe.querySelector('i')
  const expand=$('.light-expand'),scale=$('.light-scale'),split=$('.light-split')
  const abort=$('.light-abort')
+ const target=$('.light-target'),mark=$('.light-target-box')
+ let selection=null,canSelect=false,parent=null
  const [left,right]=wipe.querySelectorAll('b')
  let active=false,drag=null,pane,rect,top=0,hasRender=false,painting=0,running=false,passes=0
  const limit=32
@@ -24,10 +27,22 @@ export function inspectStill(modal,update){
    const l=Math.max(0,x),r=Math.min(w,x+width)
    const t=Math.max(0,y),b=Math.min(h,y+height)
    if(active){
-     const px=hasRender?photo.width:base.width
+     const px=hasRender?$('.light-traced').width:base.width
      scale.textContent=Math.max(1,Math.round(width*100/px))+'%'+(running&&passes&&frame.clientWidth>=520?' · Pass '+passes:'')
      scale.title=px+' px at the original resolution'
      tools.querySelector('[data-paper=actual]').disabled=Math.abs(width-px)<1||px<width/(rect?.scale||1)-1
+   }
+   const box=full&&canSelect&&!running?detailBox(x,y,width,height,w,h):null
+   selection=nestDetail(parent,box)
+   target.hidden=!box
+   target.disabled=!selection
+   mark.hidden=!selection
+   if(box){
+     const {u,v,side}=box
+     const label=selection?'Frame detail · '+(1/selection.side).toFixed(1)+'×':'32× limit · Zoom out'
+     if(target.lastElementChild.textContent!==label)target.lastElementChild.textContent=label
+     Object.assign(mark.style,{left:x+(u-side*.5)*width+'px',top:y+(v-side*.5)*height+'px',
+       width:width*side+'px',height:height*side+'px'})
    }
    if(wipe.hidden)return
    Object.assign(wipe.style,{left:l+'px',top:t+'px',width:r-l+'px',height:b-t+'px'})
@@ -60,7 +75,7 @@ export function inspectStill(modal,update){
         paint(p){rect=p;draw()},
         custom(action,api){
           if(action!=='actual')return false
-          const px=hasRender?photo.width:base.width
+          const px=hasRender?$('.light-traced').width:base.width
           api.zoom(px/(rect.w*rect.scale))
           viewport.focus({preventScroll:true})
           return true
@@ -76,7 +91,9 @@ export function inspectStill(modal,update){
    painting=requestAnimationFrame(()=>{update();body.scrollTop=active?0:top})
    ;(active?viewport:expand).focus({preventScroll:true})
  }
- function refresh(present,paired,working,count){
+ function refresh(present,paired,working,count,canFrame,detail){
+    parent=detail
+    canSelect=canFrame
     hasRender=present
     running=working
     passes=count
@@ -101,6 +118,12 @@ export function inspectStill(modal,update){
  modal.addEventListener('cancel',cancel,true)
  abort.onclick=()=>{if(running)$('.trace-go').click()}
  expand.onclick=()=>full(!active)
+ target.onclick=()=>{
+   if(!active||!selection||running)return
+   const box=selection
+   full(false)
+   select(box)
+ }
  split.onclick=()=>{$('.trace-compare').click();if(wipe.hidden)split.focus({preventScroll:true})}
  function move(e){
    const box=wipe.getBoundingClientRect()

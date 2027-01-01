@@ -8,7 +8,7 @@ Walk through the south entrance, visit both chambers of the Edicule, look down f
 
 [Open the published 5.1 tour on GitHub Pages](https://shmuel310.github.io/Holy-Sepulchre/)
 
-For a detailed rendering of any view in this development edition, press **G** and select [Fine surfaces](tour/rt/fidelity/README.md) on a supported desktop. Compare the two settings from the same position or save a 4K still.
+For a detailed rendering of any view in this development edition, press **G** and select [Fine surfaces](tour/rt/fidelity/README.md) on a supported desktop. Compare the two settings from the same position or save a 4K still. To study one small feature such as a carved capital, choose **Inspect**, zoom in and drag the feature into the outline. **[Frame detail](tour/rt/fidelity/README.md#framing-a-detail)** lets ThreeRT spend the entire output resolution on that area. **Full frame** takes you back to the original composition.
 
 ## Start the tour
 

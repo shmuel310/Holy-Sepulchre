@@ -3,6 +3,10 @@
 
 Use **church.glb** for 3D editing. Use the separate HTML tour for the interactive visit, narration, photo comparisons, section planes and walking routes. The model combines contemporary photographs with earlier surveys and conservation records. It represents several dates. Measurements describe a reconstruction and cannot be used as field control.
 
+### Detail cameras in the HTML tour
+
+When **Frame detail** is active, the exported PNG records the full position and orientation plus the reduced vertical field of view and off-axis shift. To project a point on the saved frame back into the original study, let (x, y) be image fractions from the upper left. Look up `detail` in the Description field. The corresponding fractions are `u + side × (x − 0.5)` and `v + side × (y − 0.5)`. The [lens notes](tour/rt/fidelity/README.md#framing-a-detail) give the conventions for using the optional wider source lens. Image resolution cannot establish the accuracy of a depicted object.
+
 ### Evidence atlas
 
 The [St Helena study](tour/bake/surveyRoom/README.md) uses the same 183 chapel groups and 1,204,011 triangles as the visit. Each of the four shafts has a section at 1 mm intervals from 810 to 2,380 mm above the chapel floor. The sections follow the changing centre of the shaft. A 551 mm east–west chord through the northwest column at 1.4 m is an example of a model reading. Neither the interval between sections nor the displayed precision is a survey tolerance. The two source clouds helped shape the model.

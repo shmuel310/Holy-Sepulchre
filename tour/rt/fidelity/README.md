@@ -4,6 +4,22 @@ At any stop, frame a view and open the lighting study with **G**. Choose **CPU f
 
 The choice lasts for the current tab. It also applies to automatic refinement at rest on the highest WebGPU tier if that feature is enabled. Both lighting modes work. Quick previews, modest devices, the separate experimental full engine, navigation and survey measurements keep their existing paths. Fine surfaces can require more memory, downloads and setup time. The choice is optional.
 
+## Framing a detail
+
+Open **Inspect** and enlarge the image with the mouse wheel, pinch gesture, **+**, or the zoom controls. Pan with a drag or arrow keys. The light outline shows the precise area available for a new rendering at the same aspect ratio. Move the subject into it, choose **Frame detail**, then **Render with ThreeRT**. The 3D preview and the new still use the same lens. Check the light and field with a preview before committing to a large render. Finer output pixels can reveal the limits of the texture or mesh.
+
+A second framing can reach further into the same view. The limit is 32× across all framings. Choose **Back** to undo one step or **Full frame** to reset the lens. When a still has been rendered the viewer can retain one completed canvas while visiting a detail, including the latest pass of a stopped job. A matching camera, aspect and light are required to restore the image. Save any still you want to keep as a PNG. The experimental full renderer needs the original lens. The compact CPU and WebGPU paths support shifted lenses.
+
+The PNG Description records `detail.u` and `detail.v` as centre fractions from the top left of the original study. `detail.side` is the retained fraction in each direction and `detail.aspect` and `detail.fov` describe that original field. For exceptionally wide or tall screens, `sourceLens` gives the tour lens before the study takes its central field. Top-level `fov` is the vertical angle in degrees of the final image. With tangent half-angle t and aspect a, a ray through pixel fractions x and y has camera direction proportional to
+
+```text
+[(2x − 1 + offset[0]) × a × t, (1 − 2y + offset[1]) × t, −1]
+```
+
+The shift is [(2u − 1) / side, (1 − 2v) / side]. The position, orientation, section, near and far planes stay fixed. The embedded lens matches the compact ray worker. Original camera tracks and survey data remain unchanged.
+
+From the repository root run `node tour/bake/lens-test.mjs` to test 33,750 individual and 1,125 nested rays, including corners of clamped phone and panoramic views. The maximum observed unit direction error was below 2.2 × 10⁻¹⁴. For browser tests run `RENDER=1 python tests/closeups.py chromium` and `PHONE=1 VIEW=edicule python tests/closeups.py webkit`. Set PLAYWRIGHT_WEBKIT when using a specific WebKit executable.
+
 ## What changes
 
 [The selector](../../src/ray/architecture.mjs) projects triangles into a depth buffer before distributing the detail budget. It uses the visible area of each group to select nearby packets, with room for up to two small additional packets. The next pass keeps short sequences of visible triangles and gives some space to neighbours, small outlines and shadow casters. A crowded frame gets another pass with shorter runs. The test accounts for clipping planes, including the two inactive section planes in normal viewing.

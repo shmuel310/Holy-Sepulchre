@@ -1,4 +1,4 @@
-import {studyCrop} from './studyCrop.mjs'
+import {studyCrop,detailLens} from './studyCrop.mjs'
 import {icon} from './icons.js'
 import {inspectStill} from './inspectStill.js'
 import {saveView} from './postcard.js'
@@ -34,10 +34,14 @@ export function studyPage(settings){
     <button type="button" class="light-expand" aria-expanded="false" hidden>${icon('zoom')}Inspect</button>
     <button type="button" class="light-split" aria-pressed="false" hidden>${icon('compare')}Compare</button>
     <span class="light-scale" hidden></span>
+    <span class="light-target-box" hidden aria-hidden="true"></span>
+    <button type="button" class="light-target" title="Use this area for the next render" hidden>${icon('focus')}<span>Frame detail</span></button>
     <button type="button" class="light-abort" hidden>${icon('close')}Stop rendering</button>
    </div>
    <div class="light-foot">
     <strong class="light-place"></strong>
+    <button type="button" class="light-parent" title="Return to the previous framing" hidden>${icon('back')}Back</button>
+    <button type="button" class="light-wide" hidden>${icon('expand')}Full frame</button>
     <span class="light-size"></span>
    </div>
    <div class="light-resized" hidden>
@@ -94,6 +98,7 @@ export function studyPage(settings){
     <details class="light-notes">
       <summary>How the lighting works</summary>
       <p>Choose <b>Inspect</b> to fill the window. Use the zoom buttons, pinch or scroll, then drag the view. With the image focused, use + or − to zoom, arrow keys to move and 0 to fit. Choose <b>1:1</b> to see each image pixel at one browser pixel. The comparison handle moves independently. A saved PNG includes the whole study image. At extreme window shapes, both images use a centre crop to keep the same framing. If you rotate or resize the window, the render keeps its original frame. Choose Tour view or Use new framing to release it.</p>
+      <p>For a close-up, choose <b>Inspect</b>, zoom in and drag the detail into the outline. Choose <b>Frame detail</b> to view that area of the model, then <b>Render with ThreeRT</b> to trace it at the selected resolution. Repeat up to 32×. Use <b>Back</b> for the preceding detail or <b>Full frame</b> for the original lens. The last framed still can be restored if the camera and lighting match. Save important renders before changing the light or framing another still. The experimental full engine requires the original lens.</p>
       <p>The model uses three lighting studies. Low sun casts longer shadows from the west. Lamplight reduces the daylight entering through the roofs and gives more weight to light from the lamps. Exposure controls the brightness of the whole image. At the entrance, four virtual lights approximate the pattern on the walls in a 2006 photograph by Hynek Moravec. <button data-go="parvis-night">Compare the parvis at night</button>. The lighting and positions are estimates. They do not predict conditions on a particular date.</p>
       <p>Choose <b>CPU preview</b> to ray-trace a still with your device’s processor. A CPU still takes longer. On supported desktops, CPU 4K still renders up to 3,840 pixels on the long side. Stop at any pass to keep the latest image. On a phone, allow extra time and watch battery use. The regular 3D tour and the nine comparisons work without running a render.</p>
       <p>The CPU and WebGPU stills use a compact version of Meshy’s ThreeRT. The two previews use smaller images and fewer passes. Each worker traces rays from your camera through selected parts of the church. Direct shadows and a reflected or scattered ray add to light calculated in advance on the full model. The image gets clearer over several passes. Fine details and colours can differ from the tour. Choose Compare to move the divider. Changing the lighting or closing this panel ends the render. Choose Save PNG to keep the last image.</p>
@@ -108,7 +113,8 @@ export function studyPage(settings){
 export function lightStudy(modal,ctrl,settings){
  const $=s=>modal.querySelector(s)
  const body=$('.study-body'),info=$('.light-info'),waiter=$('.light-wait'),place=$('.light-place'),size=$('.light-size')
- const frame=$('.light-frame'),print=$('.light-print'),base=$('.light-reference'),photo=$('.light-traced')
+ const frame=$('.light-frame'),print=$('.light-print'),base=$('.light-reference')
+ let photo=$('.light-traced')
  const fader=$('.light-wipe'),divider=fader.querySelector('input'),compare=$('.trace-compare'),clear=$('.trace-clear')
  const save=$('.light-save'),trace=$('.trace-go'),progress=$('.light-progress')
  const framing=$('.light-resized')
@@ -142,7 +148,10 @@ export function lightStudy(modal,ctrl,settings){
    return 'Optional WebGPU still · up to '+p.level.long+' px · '+p.level.count+' passes. '+note
  }
  const label=()=>names[settings.mood]
- const inspection=inspectStill(modal,fit)
+ const wide=$('.light-wide'),parent=$('.light-parent')
+ const previous=[]
+ let detail=null,lens=null,heldPhoto=null
+ const inspection=inspectStill(modal,fit,frameDetail)
  function status(){
    const canvas=state.present?photo:base
    size.textContent=current?canvas.width+' × '+canvas.height+(state.present?' · '+state.samples+(state.samples===1?' pass':' passes'):''):''
@@ -203,7 +212,13 @@ export function lightStudy(modal,ctrl,settings){
    print.classList.toggle('split',state.split)
    divider.setAttribute('aria-label','Compare '+left+' and '+right)
    divider.setAttribute('aria-valuetext',divider.value+'% '+left+', '+(100-+divider.value)+'% '+right)
-   if(current)inspection.refresh(state.present,state.split,state.running,state.samples)
+   wide.hidden=!detail
+   parent.hidden=previous.length<2
+   wide.disabled=parent.disabled=state.running||state.busy
+   const full=quality.querySelector('option[value=full]')
+   if(full)full.disabled=!!detail
+   if(current)inspection.refresh(state.present,state.split,state.running,state.samples,
+     !state.busy&&!state.reframe&&!caution(),detail)
    const used=settings.mood||settings.adjust
    document.querySelector('#tools [data-go="lighting"]')?.classList.toggle('light-set',!!used)
    for(const b of body.querySelectorAll('[data-hour]'))b.setAttribute('aria-pressed',String(+b.dataset.hour===settings.mood))
@@ -271,9 +286,10 @@ export function lightStudy(modal,ctrl,settings){
  function observe({source,spec:view}){
    if(!state.alive)return
    const {spec,x,y,w,h}=studyCrop(view,source.width,source.height)
+   if(lens)Object.assign(spec,{detail:lens.detail,offset:lens.offset})
    const stamp=JSON.stringify(spec)
-   // The worker traces the original unshifted lens. Keep its exact
-   // reference and aspect, even across a browser resize or rotation.
+   // Keep the exact reference, off-axis lens and aspect used to start
+   // this render, even across a browser resize or rotation.
    if(key&&(state.running||state.present)&&!state.busy){
      state.reframe=stamp!==key
      fit()
@@ -286,7 +302,7 @@ export function lightStudy(modal,ctrl,settings){
    }
    current=spec
    key=stamp
-   place.textContent=spec.name+(spec.sourceLens?' · Centre crop':'')
+   place.textContent=spec.name+(spec.detail?' · '+(1/spec.detail.side).toFixed(1)+'× detail':spec.sourceLens?' · Centre crop':'')
    if(!state.busy&&Math.round(spec.adjust*10)!==+ev.value){
      ev.value=Math.round(spec.adjust*10)
      exposure()
@@ -302,6 +318,63 @@ export function lightStudy(modal,ctrl,settings){
    ctx.drawImage(source,x,y,w,h,0,0,bw,bh)
    status()
  }
+ // Both the model preview and the worker use the same off-axis frustum.
+ // A crop does not change the tour's view, track or authored camera.
+ observe.frame=cam=>{
+   lens=detail?detailLens(cam.fov,cam.aspect,detail):null
+   if(!lens)return
+   const {viewFov,dx,dy}=lens
+   const a=cam.aspect
+   cam.fov=viewFov
+   cam.setViewOffset(a,1,dx*a*.5,-dy*.5,a,1)
+ }
+ // Detach one completed canvas, including a stopped partial render.
+ // A 4K image is never copied or read back solely to visit a detail.
+ function releasePhoto(){
+   if(!heldPhoto)return
+   heldPhoto.canvas.width=heldPhoto.canvas.height=1
+   heldPhoto=null
+ }
+ function holdPhoto(){
+   if(!state.present)return
+   releasePhoto()
+   const {renderer,samples,extra,choice,fine}=state
+   heldPhoto={canvas:photo,key,detail,fields:{renderer,samples,extra,choice,fine}}
+   const blank=photo.cloneNode(false)
+   blank.width=blank.height=1
+   photo.replaceWith(blank)
+   photo=blank
+ }
+ function restorePhoto(){
+   if(!heldPhoto)return false
+   if(heldPhoto.key!==key){
+     // A changed aspect, light, or camera cannot share a comparison.
+     if(!previous.includes(heldPhoto.detail))releasePhoto()
+     return false
+   }
+   photo.replaceWith(heldPhoto.canvas)
+   photo=heldPhoto.canvas
+   Object.assign(state,heldPhoto.fields,{present:true})
+   heldPhoto=null
+   status()
+   return true
+ }
+ function frameDetail(box,back=false){
+   if(!state.alive||state.busy||state.running||!current||box&&(caution()||state.reframe))return
+   if(box){
+     holdPhoto()
+     previous.push(detail)
+   }else if(back)box=previous.pop()??null
+   else previous.length=0
+   stop()
+   detail=box
+   ctrl.draw(false,false,true)
+   const restored=restorePhoto()
+   message(restored?'Previous render restored.':box?'Detail framed. Render to trace this area at the selected resolution.':fallback())
+   ;(box?(trace.disabled?save:trace):$('.light-expand')).focus({preventScroll:true})
+ }
+ wide.onclick=()=>frameDetail(null)
+ parent.onclick=()=>frameDetail(null,true)
  const rest=ctrl.studyFrames(observe)
  if(typeof ResizeObserver!=='undefined'){
   resize=new ResizeObserver(fit)
@@ -360,7 +433,7 @@ export function lightStudy(modal,ctrl,settings){
      message(state.present?'Stopped. You can save the last pass.':'Rendering stopped. The tour view is unchanged.')
      return
    }
-   if(!current||state.busy||!ready?.ok||!preset())return
+   if(!current||state.busy||!ready?.ok||!preset()||detail&&caution())return
    const held=state.reframe
    const selected=preset()
    const full=selected.key==='full',cpu=selected.level.mode==='cpu'
@@ -513,6 +586,7 @@ export function lightStudy(modal,ctrl,settings){
    state.alive=false
    ++request;clearTimeout(timer);clearTimeout(waitJob)
    resize?.disconnect()
+   releasePhoto()
    stop()
    inspection.release()
    rest()

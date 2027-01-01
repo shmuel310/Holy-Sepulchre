@@ -36,14 +36,15 @@ export async function saveView(canvas,view,light,trace){
    id:view.id,name:view.name,drum:view.drum?'Photographic profile · estimate':undefined,lighting:light,mood:view.mood,exposure:view.adjust,ev:view.ev,
    eye:view.eye,orientation:view.quat,fov:view.fov,cut:view.cut,crossCut:view.crossCut,
    onlyShrine:view.onlyShrine,cleared:view.cleared,context:view.context,near:view.near,far:view.far,
-   walk:view.walk,region:view.region,aspect:view.aspect,sourceLens:view.sourceLens,width:canvas.width,height:canvas.height,
+   walk:view.walk,region:view.region,aspect:view.aspect,sourceLens:view.sourceLens,
+   offset:view.offset,detail:view.detail,width:canvas.width,height:canvas.height,
    stored:view.stored||undefined,renderer:view.renderer,samples:view.samples,
    transport:view.transport||undefined,surfaces:view.surfaces||undefined,finish:view.finish||undefined
  }
  const out=new Blob([png.slice(0,33),...note('Title',label),...note('Description','Digital reconstruction. '+JSON.stringify(data)),...note('Source',sources()),png.slice(33)],{type:'image/png'})
  const url=URL.createObjectURL(out),link=document.createElement('a')
  link.href=url
- link.download='Holy-Sepulchre-'+view.id+'-'+light.toLowerCase().replace(/ /g,'-')+(trace?'-ThreeRT':'')+'.png'
+ link.download='Holy-Sepulchre-'+view.id+'-'+(view.detail?'detail-':'')+light.toLowerCase().replace(/ /g,'-')+(trace?'-ThreeRT':'')+'.png'
  link.click()
  setTimeout(()=>URL.revokeObjectURL(url),90000)
 }

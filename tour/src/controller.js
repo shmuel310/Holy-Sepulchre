@@ -500,6 +500,7 @@ export function createController(settings,hooks){
    if(!world||body.classList.contains('raw'))return
    world.useDrum(state.bay?state.estimate:settings.drum)
    setCamera(cam,observer?{...v,shift:0,lift:0}:v)
+   observer?.frame?.(cam)
    const refine=refinement.active()
    if(fast||ruler.active||observer)refinement.reset()
    if(ruler.active||observer||refine||settings.mood||settings.adjust)force=true
