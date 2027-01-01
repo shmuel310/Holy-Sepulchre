@@ -457,11 +457,19 @@ static V indirectPath(const Surface& s,const Hit& h,V view,V origin,float edge,f
      V sun=P.solar*z.sun*max(dot(z.n,P.sun),0);
      incoming=z.base*(z.light*.472f+sun+z.glow)+z.spark;
 #ifdef REFLECTED_LIGHT
+#ifdef PRINT_BANDS
+     // The print module carries both paths. start is otherwise used only
+     // for GPU dispatch. CPU dispatch takes explicit row ranges.
+     if(P.start){
+#endif
      if(!glossy&&!z.glass&&!s.field&&!(z.flags&64u)){
        V ambient=s.light*mix(.698f,.465f,P.walk)*V(.957f,.969f,1.04f)*s.base*(.833f-.31f*s.metal)*(1-.83f*smooth(.38f,.785f,s.metal));
        sum=max(sum-ambient*contact(h2.t,chance,ambient),0);
      }
      incoming=secondary(z,h2,bounce,incoming,seed);
+#ifdef PRINT_BANDS
+     }
+#endif
 #endif
    }else{
      incoming=sky(bounce);
@@ -561,6 +569,15 @@ static Sample path(Pair q,U seed){
  if(s.glass)base=all;
  return {base,h.t,all-base,guide};
 }
+// CPU print bands reuse storage. All camera, lamp and random sample
+// coordinates remain global. Only the history and output buffers move.
+static inline U localIndex(U i){
+#ifdef PRINT_BANDS
+ return i-P.offset*P.w;
+#else
+ return i;
+#endif
+}
 // Operate on independent row ranges in one worker. Preserve exact seeds
 // when changing the cadence of progress reports.
 extern "C" void accumulate(U start,U end,U pass){
@@ -573,7 +590,7 @@ extern "C" void accumulate(U start,U end,U pass){
     Pair p=pass?sobol(seed):Pair{.5f,.5f};
     Sample v=path({(x+p.x)*w-1,(y+p.y)*h+1},seed);
     float power=dot(v.delta,v.delta);
-    History& r=history[i];
+    History& r=history[localIndex(i)];
     if(!pass)r={v.base,v.depth,v.delta,v.guide,power};
     else{
       r.base=mix(r.base,v.base,g);
@@ -604,7 +621,7 @@ extern "C" void resolve(U start,U end){
  float k=2.8f*fade+.37f;
  for(U y=start;y<end;y++){
   for(U x=0;x<P.w;x++){
-   U i=x+y*P.w;
+   U i=localIndex(x+y*P.w);
    const auto& r=history[i];
    V n=rgb(r.guide)*2-1;
    float preserve=clip(unit(r.guide>>24)*1.25f-.16f,.014f,.947f);

@@ -87,7 +87,7 @@ export function studyPage(settings){
       <summary>How the lighting works</summary>
       <p>Choose <b>Inspect</b> to fill the window. Use the zoom buttons, pinch or scroll, then drag the view. With the image focused, use + or − to zoom, arrow keys to move and 0 to fit. Choose <b>1:1</b> to see each image pixel at one browser pixel. The comparison handle moves independently. A saved PNG includes the whole study image. At extreme window shapes, both images use a centre crop to keep the same framing. If you rotate or resize the window, the render keeps its original frame. Choose Tour view or Use new framing to release it.</p>
       <p>The model uses three lighting studies. Low sun casts longer shadows from the west. Lamplight reduces the daylight entering through the roofs and gives more weight to light from the lamps. Exposure controls the brightness of the whole image. At the entrance, four virtual lights approximate the pattern on the walls in a 2006 photograph by Hynek Moravec. <button data-go="parvis-night">Compare the parvis at night</button>. The lighting and positions are estimates. They do not predict conditions on a particular date.</p>
-      <p>Choose <b>CPU preview</b> to ray-trace a still with your device’s processor. A CPU still takes longer. Stop at any pass to keep the latest image. On a phone, allow extra time and watch battery use. The regular 3D tour and the nine comparisons work without running a render.</p>
+      <p>Choose <b>CPU preview</b> to ray-trace a still with your device’s processor. A CPU still takes longer. On supported desktops, CPU 4K still renders up to 3,840 pixels on the long side. Stop at any pass to keep the latest image. On a phone, allow extra time and watch battery use. The regular 3D tour and the nine comparisons work without running a render.</p>
       <p>The CPU and WebGPU stills use a compact version of Meshy’s ThreeRT. The two previews use smaller images and fewer passes. Each worker traces rays from your camera through selected parts of the church. Direct shadows and a reflected or scattered ray add to light calculated in advance on the full model. The image gets clearer over several passes. Fine details and colours can differ from the tour. Choose Compare to move the divider. Changing the lighting or closing this panel ends the render. Choose Save PNG to keep the last image.</p>
       <p><b>Second bounce</b> follows more light through the scene and checks for close shadows in the stonework. It takes more time. Use the same camera and quality to render both settings, then compare them with the divider. The viewer keeps a previous still up to 2.5 million pixels. The choice also applies to automatic refinement and stays in this tab. Full ThreeRT uses its own path tracer.</p>
       <p>Saved images include the camera position and project credits. See <button data-go="credits">credits and licences</button> before sharing. The city model includes © OpenStreetMap contributors.</p>
@@ -111,7 +111,8 @@ export function lightStudy(modal,ctrl,settings){
  const preset=()=>ready?.presets?.find(p=>p.key===quality.value)
  const caution=()=>quality.value==='full'
  const printNote=$('.print-note')
- const printing=()=>quality.value==='print'
+ const gpuNote=printNote.textContent
+ const printing=()=>quality.value==='print'||quality.value==='studio'
  const ev=$('#light-ev'),output=$('.light-exposure output')
  const state={running:false,alive:true,present:false,split:false,busy:false,reframe:false,previous:false,comparePasses:false}
  let current,key,request=0,job,ready,resize,timer=0,waitJob=0
@@ -121,6 +122,7 @@ export function lightStudy(modal,ctrl,settings){
    if(!p)return ready?.notice||'Checking WebGPU support…'
    if(p.level.mode==='cpu'){
      const size='Up to '+p.level.long+' px · '+p.level.count+' passes. '
+     if(p.key==='studio')return size+'A large CPU render can take hours. Use Preview to check the framing first.'
      const cost=p.key==='local'?'Uses your processor and extra data. Allow a few minutes.':'May take many minutes and use significant battery power.'
      return (ready.hardware?'':'Using the CPU because hardware WebGPU is unavailable. ')+size+cost+' Stop at any time.'
    }
@@ -143,6 +145,8 @@ export function lightStudy(modal,ctrl,settings){
    quality.disabled=!current||!ready?.ok||state.busy||state.running
    advice.hidden=!caution()
    printNote.hidden=!printing()
+   printNote.textContent=quality.value==='studio'?
+     'CPU 4K still keeps the complete first pass available while it refines the image in strips. Save the preview or stop at any time. Keep this tab open. The final 16-pass image replaces the preview when all strips finish.':gpuNote
    if(printing()||caution())quality.setAttribute('aria-describedby',printing()?'light-print-advice':'light-advice')
    else quality.removeAttribute('aria-describedby')
    compare.hidden=clear.hidden=!state.present
@@ -351,7 +355,7 @@ export function lightStudy(modal,ctrl,settings){
          state.choice=selected.key
          state.extra=full?undefined:extra
          state.samples=passes
-         state.renderer=full?'ThreeRT full':cpu?'ThreeRT compact · CPU':'ThreeRT compact'
+         state.renderer=full?'ThreeRT full':selected.key==='studio'?'ThreeRT compact · CPU 4K':cpu?'ThreeRT compact · CPU':'ThreeRT compact'
          status()
        }
        bitmap.close?.()

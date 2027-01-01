@@ -94,3 +94,6 @@ self.onmessage=({data:m})=>{
  if(m.phase==='asset'){pending.get(m.i)?.(m.buffer);pending.delete(m.i)}
  else if(m.phase==='start')render(m.spec,m.level).catch(failure)
 }
+
+// The manual large-format worker reuses the same scene preparation and asset channel.
+export {prepare,asset,progress,failure}

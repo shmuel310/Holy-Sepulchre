@@ -79,12 +79,16 @@ with production()as site,sync_playwright()as pw:
    assert p.locator('.light-auto').is_hidden()and 'CPU'in note()
    assert p.locator('#light-quality').input_value()=='local'
    assert not set(requests).intersection(['tree.bin','worker.bin','processor.bin','still.bin','path.bin'])
-   assert p.locator('#light-quality option').all_text_contents()==(['CPU preview','CPU still']if handheld else['CPU preview','CPU still','CPU fine detail'])
+   assert p.locator('#light-quality option').all_text_contents()==(['CPU preview','CPU still']if handheld else['CPU preview','CPU still','CPU fine detail','CPU 4K still'])
    p.select_option('#light-quality','still')
    assert ('720 px'if handheld else '1024 px')in note(),note()
    if not handheld:
      p.select_option('#light-quality','fine')
      assert '1600 px'in note()and'24 passes'in note()
+     p.select_option('#light-quality','studio')
+     assert '3840 px' in note() and '16 passes' in note()
+     assert p.is_visible('#light-print-advice')
+     assert 'print.bin' not in requests and 'studio.bin' not in requests
    p.select_option('#light-quality','local')
    shot('choice')
    log('before click',p.locator('.trace-go').evaluate("b=>[b.disabled,b.textContent,b.getBoundingClientRect().toJSON(),window.starts?.length]"))

@@ -127,8 +127,19 @@ def paired_workers(data,reflected=False):
   verify(view['script']==report[key]==sha(gzip.decompress((data/'rt'/worker).read_bytes())),'Unexpected renderer')
   verify(fingerprint(png)==view['outputHash']==report[key+'_png'],'Unexpected reference image')
   verify(struct.unpack('>II',png.read_bytes()[16:24])==(450,300),'Unexpected PNG size')
+ strips=load(d/'cpu-bands.json')
+ verify(strips['level']==dict(cpu['level'],strips=True,tilePixels=29300),'CPU band settings')
+ verify(strips['portable']==fingerprint(data/'rt/studio.bin'),'Unexpected print module')
+ verify(strips['script']==sha(gzip.decompress((data/'rt/print.bin').read_bytes())),'Unexpected print worker')
+ for field in ('id','mode','camera','dimensions','outputHash','assets'):
+  verify(strips[field]==cpu[field],'CPU band test differs in '+field)
+ r=strips['result']
+ verify(r['bands']==5 and r['rows']==316 and r['capacity']==28800,'Incorrect row overlap')
+ for field in ('phase','faces','frames','depth'):
+  verify(r[field]==cpu['result'][field],'CPU band render differs in '+field)
+ verify(r['bytes']<cpu['result']['bytes'],'History storage did not shrink')
  verify(report['mean_absolute']<.004 and report['percentiles']['99']==0 and report['maximum']==31,'Unexpected difference record')
- print('Second bounce and five bands' if reflected else 'Standard light','· CPU and WebGPU images, workers, cameras and four-pass settings verified')
+ print('Second bounce and five bands' if reflected else 'Standard light','· CPU, print strips and WebGPU images, workers, cameras and four-pass settings verified')
 def exhibit():
  d=here/'results'
  info=load(d/'upstream-courtyard.json')

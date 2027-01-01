@@ -83,7 +83,7 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         click('#open')
         p.wait_for_selector('#stage')
         p.wait_for_selector('body.ready,body.fail',state='attached',timeout=220000)
-        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2274')
+        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2276')
         print('opened',E('[location.href,document.body.className,atlas.ctrl.world.objects.length,book.entries()]'),flush=True)
         shot('home')
         click('[data-go=begin]')
@@ -142,6 +142,31 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         p.wait_for_selector('.ray-path')
         p.wait_for_function('()=>!document.querySelector(".trace-go").disabled')
         print('lighting',p.inner_text('.light-info'),flush=True)
+        if os.getenv('PRINT'):
+            # Use the real packaged program, lights and tree in several
+            # small strips. Full dimensions are tested by the plate builder.
+            E("""()=>{
+                window.strips=[]
+                const send=Worker.prototype.postMessage
+                Worker.prototype.postMessage=function(m,...a){
+                   if(m?.phase==='start'&&m.level?.strips){
+                      strips.push([m.level.long,m.level.count,m.level.tilePixels])
+                      m={...m,level:{...m.level,pixels:21100,long:185,count:2,tilePixels:5300}}
+                   }
+                   return send.call(this,m,...a)
+                }
+            }""")
+            p.select_option('#light-quality','studio')
+            click('[data-bounce="1"]')
+            click('.trace-go')
+            p.wait_for_function('()=>strips.length===1')
+            p.wait_for_selector('.light-progress',state='hidden',timeout=360000)
+            assert E('strips')==[[3840,16,1250000]]
+            assert '2 passes complete' in p.inner_text('.light-info')
+            assert p.locator('.light-traced').is_visible()
+            print('CPU print strips from offline edition passed',flush=True)
+            click('.trace-clear')
+            p.select_option('#light-quality','local')
         if os.getenv('RENDER'):
             for setting in (0,1):
                 click('[data-bounce="%d"]'%setting)

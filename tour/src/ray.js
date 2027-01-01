@@ -2,6 +2,7 @@
 // WASM module and WebGPU device only live in the dedicated worker.
 import {estimate,fit} from '../rt/vendor/packages/three/src/start.ts'
 import {bytes,currentDrum} from './engine.js'
+import {printLevel} from './ray/print.mjs'
 import {replaceDrum} from './innerDrum.mjs'
 const GiB=2**30,MiB=2**20
 const levels=[
@@ -47,7 +48,7 @@ export function processorPresets(){
  return [
    {key:'local',name:'CPU preview',level:quick},
    {key:'still',name:'CPU still',level:still},
-   ...(modest?[]:[{key:'fine',name:'CPU fine detail',level:fine}])
+   ...(modest?[]:[{key:'fine',name:'CPU fine detail',level:fine},{key:'studio',name:'CPU 4K still',level:printLevel}])
  ]
 }
 export async function availability(){
@@ -81,7 +82,7 @@ async function hardware(){
 }
 // Only model data and textures within this local build are served to
 // the worker. Never detach an array owned by the offline book.
-const assetPath=/^data\/(?:stone\.bin|zones\/[a-z]+\.bin|rt\/(?:path|lamps|tree|lighting|still)\.bin|(?:surface\/)?[a-zA-Z0-9_-]+\.webp)$/
+const assetPath=/^data\/(?:stone\.bin|zones\/[a-z]+\.bin|rt\/(?:path|lamps|tree|lighting|still|studio)\.bin|(?:surface\/)?[a-zA-Z0-9_-]+\.webp)$/
 // Retain compressed inputs only for automatic refinement. Each worker
 // gets a fresh transferable buffer. Offline editions already hold blobs.
 export function resourcePool(){
@@ -125,7 +126,7 @@ export async function develop(spec,{level},signal,hooks,cache=resourcePool()){
  // Keep both reference workers intact for comparison and archived views.
  const cpu=level.mode==='cpu',reflected=level.reflected===true&&level.mode!=='full'
  const drum=spec.drum?currentDrum():null
- const workerName=cpu?'processor':reflected?'indirect':'worker'
+ const workerName=cpu?(level.strips?'print':'processor'):reflected?'indirect':'worker'
  let packet
  try{packet=await cache.read('data/rt/'+workerName+'.bin',controller.signal)}
  catch(e){signal.removeEventListener('abort',halt);if(signal.aborted)return;throw e}

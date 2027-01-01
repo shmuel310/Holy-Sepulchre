@@ -2,6 +2,7 @@
 // as the church tour. The WebGPU surfaces use Dawn and a Node canvas.
 // This tool runs only local, trusted project code. No network is needed.
 import fs from 'node:fs'
+import {printLevel} from '../../src/ray/print.mjs'
 import path from 'node:path'
 import {gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
@@ -18,7 +19,7 @@ const {values:args}=parseArgs({options:{
 const source=args.cameras?path.resolve(args.cameras):path.join(tour,'src/proofs.json')
 const plates=JSON.parse(fs.readFileSync(source,'utf8'))
 if(args.help||args.list||!args.id||!args.out){
- console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|4k|full|cpu|cpu-fine|cpu-match|cpu-study] [--cameras poses.json] [--passes N] [--reflected] [--backend vulkan]')
+ console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|4k|full|cpu|cpu-fine|cpu-match|cpu-study|cpu-4k] [--cameras poses.json] [--passes N] [--reflected] [--backend vulkan]')
  console.table(plates.map(([id,m,title])=>({id,title,light:['Daylight','Low sun','Lamplight'][m]})))
  process.exit(args.help||args.list?0:2)
 }
@@ -39,6 +40,7 @@ const choices={
  cpu:{mode:'cpu',long:480,pixels:155000,count:4,side:512,budget:110000,lights:18,texels:1950000,extra:0,normals:true,skySize:1024},
  'cpu-fine':{mode:'cpu',long:1600,pixels:1760000,count:24,side:1024,budget:320000,lights:54,texels:8300000,extra:258000,packets:2,normals:true,skySize:2048},
  'cpu-study':{...detail,mode:'cpu',long:2048,pixels:2120000,count:24,budget:360000,extra:278000,texels:9800000},
+ 'cpu-4k':printLevel,
  'cpu-match':{...detail,mode:'cpu',long:450,pixels:135000,count:4},
  plate:detail,
  study:{...detail,long:2198,pixels:3225000,tilePixels:1690000,count:24,side:1280,budget:550000,extra:460000,packets:3,texels:15500000,lights:72},
@@ -60,14 +62,15 @@ if(args.passes){
  level.count=count
 }
 if(args['test-bands']){
- if(args.mode!=='preview')throw Error('--test-bands requires preview mode')
+ if(!['preview','cpu-match','cpu'].includes(args.mode))throw Error('--test-bands requires preview, cpu or cpu-match mode')
+ if(cpu)level.strips=true
  level.tilePixels=29300
 }
 const out=path.resolve(args.out)
 if(fs.existsSync(out))throw Error('Choose a fresh output directory')
 const worker=args.mode==='plate'?
  Buffer.from(await (await import('./archive.mjs')).archived(key==='roofscape'?'roofscape':'standard')):
- gunzipSync(fs.readFileSync(path.join(dist,cpu?'data/rt/processor.bin':args.reflected?'data/rt/indirect.bin':'data/rt/worker.bin')))
+ gunzipSync(fs.readFileSync(path.join(dist,level.strips?'data/rt/print.bin':cpu?'data/rt/processor.bin':args.reflected?'data/rt/indirect.bin':'data/rt/worker.bin')))
 const checksum=b=>createHash('sha256').update(b).digest('hex')
 const script=new TextDecoder().decode(worker)
 const {createCanvas,ImageData,loadImage}=await import('@napi-rs/canvas')
@@ -88,7 +91,8 @@ console.log('Adapter',adapter.info.description)
 }else console.log('Portable ThreeRT worker · CPU')
 fs.mkdirSync(out,{recursive:true})
 const setup={id:key,title,mode:args.mode,script:checksum(worker),camera:spec,level}
-if(cpu&&args.reflected)setup.portable=checksum(fs.readFileSync(path.join(dist,'data/rt/reflected.bin')))
+if(level.strips)setup.portable=checksum(fs.readFileSync(path.join(dist,'data/rt/studio.bin')))
+else if(cpu&&args.reflected)setup.portable=checksum(fs.readFileSync(path.join(dist,'data/rt/reflected.bin')))
 fs.writeFileSync(path.join(out,'setup.json'),JSON.stringify(setup,null,2)+'\n')
 if(!cpu&&!f.values){
  Object.defineProperty(Object.getPrototypeOf(f),'values',{value:function(){return this[Symbol.iterator]()}})
@@ -131,7 +135,7 @@ globalThis.OffscreenCanvas=class{
 }
 let frames=0,outputHash,dimensions
 const get=k=>{
- if(cpu&&args.reflected&&k==='data/rt/still.bin')k='data/rt/reflected.bin'
+ if(cpu&&!level.strips&&args.reflected&&k==='data/rt/still.bin')k='data/rt/reflected.bin'
  if(!/^data\/[a-zA-Z0-9_.\/-]+$/.test(k)||k.includes('..'))throw Error('invalid '+k)
  const bytes=fs.readFileSync(path.join(dist,k))
  return new Uint8Array(bytes[0]===31&&bytes[1]===139?gunzipSync(bytes):bytes)

@@ -14,19 +14,20 @@ To see the difference without rendering anything, open [the nine comparisons](ht
 | CPU preview | 480 px, 4 passes | Render a chosen view using the device processor |
 | CPU still | 1,024 px, 12 passes | A longer local render. Touch and smaller systems use up to 720 px and 8 passes |
 | CPU fine detail | 1,600 px, 24 passes | Higher detail on a larger desktop without WebGPU |
+| CPU 4K still | 3,840 px, 16 passes | A print from a larger desktop without WebGPU. Allow several hours |
 | Refine the tour when I stop | 1,920 px long side, 16 passes | A stationary view in the tour. Movement interrupts the job |
 | Quick preview | 896 px, 8 passes | Try a composition before spending time on a still |
 | Detailed still | 2,048 px, 48 passes | Compare the view with the moving renderer and save a PNG |
 | 4K still | 3,840 px, 64 passes | More surfaces and larger textures for close inspection |
 | Full ThreeRT · Experimental | 1,024 px, 24 passes | Try the upstream engine on a smaller selection of surfaces |
 
-These are upper limits. Aspect ratio, total pixel count, estimated memory and graphics capabilities also constrain a render. The 4K option limits the image to 11,059,200 pixels. A 3∶2 camera produces 3,840 × 2,560 pixels. A portrait camera places the long side vertically. A render may take several minutes or longer. Start with Quick preview. Keep the tab visible. Stop a job to avoid further rendering. Check the pass count before saving a partially refined frame.
+These are upper limits. Aspect ratio, total pixel count, estimated memory and graphics capabilities also constrain a render. Both 4K options limit the image to 11,059,200 pixels before rounding. A 3∶2 camera produces 3,840 × 2,560 pixels. A portrait camera places the long side vertically. A render may take several minutes or longer. Start with Quick preview. Keep the tab visible. Stop a job to avoid further rendering. Check the pass count before saving a partially refined frame.
 
 The WebGL and portable movement engines support the three lighting settings. Ray tracing is optional. The [CPU renderer](portable/README.md) can render your camera without WebGPU. It requires WebAssembly, workers, offscreen 2D canvas, bitmaps and a decompression stream. It is only available on devices meeting the memory checks. CPU jobs always require an explicit choice and can run for many minutes.
 
 GPU rendering requires a secure context such as HTTPS or localhost, WebGPU, a compatible hardware adapter, workers, OffscreenCanvas, bitmap decoding and a decompression stream. The viewer rejects known software adapters for this feature. File URLs and mobile browsers differ in what they expose. A browser may support WebGPU in a page but fail to provide it in a worker. A failed attempt leaves the regular tour available. Use **ThreeRT comparisons** to inspect rendered pairs on these systems. The comparison plates also work without a 3D context.
 
-The availability test in `src/ray.js` uses ThreeRT’s startup estimates, reported memory where available, the adapter limits and the input device. The WebGPU checks require at least eight storage buffers per stage, 128 MiB per storage binding and 256 MiB per buffer. The two most intensive options require the largest desktop profile, a 512 MiB maximum buffer size, an 8,192 texture dimension and 256 texture layers. These are capability checks. They cannot determine free VRAM or guarantee performance.
+The availability test in `src/ray.js` uses ThreeRT’s startup estimates, reported memory where available, the adapter limits and the input device. The WebGPU checks require at least eight storage buffers per stage, 128 MiB per storage binding and 256 MiB per buffer. The two most intensive GPU options require the largest desktop profile, a 512 MiB maximum buffer size, an 8,192 texture dimension and 256 texture layers. These are capability checks. They cannot determine free VRAM or guarantee performance.
 
 ## How the lighting works
 

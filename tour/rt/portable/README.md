@@ -16,8 +16,17 @@ The browser must support dedicated workers, WebAssembly, image bitmaps, an offsc
 | Still on a touch device or smaller system | 720 | 361,000 | 8 | 110,000 |
 | Still on a larger desktop | 1,024 | 738,000 | 12 | 196,000 |
 | Fine detail on a larger desktop | 1,600 | 1,760,000 | 24 | 320,000 |
+| 4K still on a larger desktop | 3,840 | 11,059,200 | 16 | 460,000 |
 
-The triangle limits apply before splitting cut faces or adding section caps. The preview and smaller still use only the first mesh. The larger still may select one extra packet, the fine setting up to two. The renderer retains the camera's aspect ratio over the range 0.28 to 3.56. Outside this range, both views use the same centre crop. The saved metadata includes the original and cropped fields of view. Final dimensions are rounded to whole pixels. The largest presets are absent on handheld and coarse pointer devices and where the memory report is below 6 GiB.
+The triangle limits apply before splitting cut faces or adding section caps. The preview and smaller still use only the first mesh. The larger still may select one extra packet, fine up to two and 4K up to three. The renderer retains the camera's aspect ratio over the range 0.28 to 3.56. Outside this range, both views use the same centre crop. The saved metadata includes the original and cropped fields of view. Final dimensions are rounded to whole pixels. The largest presets are absent on handheld and coarse pointer devices and where the memory report is below 6 GiB.
+
+## Printing a large still
+
+First check the view with **CPU preview**. Leave the page open after starting **CPU 4K still**. The longer render may take hours. You can save the first pass while it runs. When all 16 passes finish across the image, save again to keep the final image. The PNG records the pass count, camera, exposure and light path. Either light path works with this preset, including the restored second bounce.
+
+The [print worker](../../src/ray/print.js) and [WebAssembly module](still.cpp) build the geometry and select the lights once per job. The print uses up to 72 local lights, 12,800,000 texels and 1,250,000 pixels per strip. Filtering uses two overlap rows on each side of an internal boundary for a 5 × 5 neighbourhood. The camera rays and random samples keep their full-frame coordinates. Each refined strip restarts at sample one. The worker publishes only complete images so stopping midway always leaves a consistent frame after the preview.
+
+The worker limits its WebAssembly allocation to 225 MiB. A full-size image can use another 42.2 MiB outside that heap. Asset decoding, selection, acceleration structures and browser display surfaces also use memory. A 3∶2 camera produces a 3,840 × 2,560 image. The pixel limit applies before rounding to the nearest integer.
 
 ## Shared pipeline
 
@@ -61,3 +70,14 @@ To recompute the statistics on the supplied PNGs using Python and Pillow, run `p
 ## Browser test
 
 The automated browser test `python tests/processor51.py` uses the packaged worker, forces WebGPU to be unavailable and checks the original CPU preview dimensions. Use `PHONE=1` to test a touch layout, or `SMALL=1` to shorten rendering for a control test. It compares the red channel sum in the exported PNG with the frame delivered to the viewer. The test also checks that a reported 2 GiB device keeps the lighting controls without launching the CPU renderer.
+
+Run `python tests/cpuprint.py` from the repository root to check the larger preset without WebGPU. By default the browser runs a reduced raster with all 16 passes. Add `REAL_PRINT=1 VIEW=roofscape` to save the complete first 3,840-pixel frame and stop refinement. To check the strip boundaries or render an entire image outside the browser, run these commands from `tour/`.
+
+```sh
+LLVMROOT=/usr sh rt/portable/compile.sh --print-only
+node rt/plates/render.mjs --mode cpu-match --test-bands --id courtyard --out /tmp/court
+node rt/plates/render.mjs --mode cpu-match --test-bands --id courtyard --out /tmp/court-extra --reflected
+node rt/plates/render.mjs --mode cpu-4k --id edicule --out /tmp/shrine --reflected
+```
+
+Both five-strip courtyard runs matched the corresponding single-frame PNG byte for byte. See the [standard](../results/cpu-bands.json) and [second bounce](../reflected/results/cpu-bands.json) test records.
