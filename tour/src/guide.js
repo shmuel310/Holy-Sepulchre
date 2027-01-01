@@ -57,7 +57,9 @@ export function createGuide(settings,{notify,goNext,highlight=()=>{}}){
   ready=preload(current).then(src=>{
     if(key!==current||stamp!==generation)return
     if(audio.getAttribute('src')!==src||audio.error){
-      sourceKey=current;audio.src=src;audio.load()
+      // Assigning src already starts resource selection. An immediate
+      // load() can interrupt WebKit as it closes the current document.
+      sourceKey=current;audio.src=src
       if(resumeAt>0)audio.currentTime=resumeAt
       return
     }
