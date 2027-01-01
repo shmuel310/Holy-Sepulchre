@@ -1,0 +1,281 @@
+[
+ [
+  "stoneT13",
+  0,
+  "Landmarks · stoneT13",
+  "Photo registration",
+  {
+   "eye": [
+    15.301370620727539,
+    1.4362066984176636,
+    13.661641120910645
+   ],
+   "quat": [
+    -0.13996748063069686,
+    -0.46295827854039184,
+    -0.0661626303312746,
+    0.87275497308492
+   ],
+   "fov": 42.69216676114006,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 2,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.3333333333333333
+  }
+ ],
+ [
+  "stoneT14",
+  0,
+  "Landmarks · stoneT14",
+  "Photo registration",
+  {
+   "eye": [
+    18.450143814086914,
+    1.4501324892044067,
+    15.899250030517578
+   ],
+   "quat": [
+    -0.05894127764825338,
+    0.008800067716753063,
+    -0.008548245944107365,
+    0.9981860608567178
+   ],
+   "fov": 43.291006271616816,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 2,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.3333333333333333
+  }
+ ],
+ [
+  "stoneT58",
+  0,
+  "Landmarks · stoneT58",
+  "Photo registration",
+  {
+   "eye": [
+    15.33092212677002,
+    1.4377241134643555,
+    9.74199390411377
+   ],
+   "quat": [
+    0.0684558685030023,
+    0.8743783139901941,
+    0.1387424890006443,
+    -0.45992051469473655
+   ],
+   "fov": 46.612421588617536,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 2,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.3333333333333333
+  }
+ ],
+ [
+  "adamnew16",
+  0,
+  "Landmarks · adamnew16",
+  "Photo registration",
+  {
+   "eye": [
+    32.24331283569336,
+    1.4694350957870483,
+    16.1777400970459
+   ],
+   "quat": [
+    -0.07124747048781704,
+    -0.527510265512613,
+    -0.03739542814289889,
+    0.8457294482764033
+   ],
+   "fov": 46.354570345110616,
+   "ev": 1.58,
+   "walk": true,
+   "near": 0.045,
+   "region": 4,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.4970760233918128
+  }
+ ],
+ [
+  "adamnew25",
+  0,
+  "Landmarks · adamnew25",
+  "Photo registration",
+  {
+   "eye": [
+    29.322416305541992,
+    1.5409003496170044,
+    15.184024810791016
+   ],
+   "quat": [
+    -0.007031032401530303,
+    -0.6766933251477724,
+    -0.0014541496451632883,
+    0.7362299869827562
+   ],
+   "fov": 35.950372741726305,
+   "ev": 1.58,
+   "walk": true,
+   "near": 0.045,
+   "region": 4,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5005861664712778
+  }
+ ],
+ [
+  "adamnew26",
+  0,
+  "Landmarks · adamnew26",
+  "Photo registration",
+  {
+   "eye": [
+    28.81043815612793,
+    1.4688215255737305,
+    14.936683654785156
+   ],
+   "quat": [
+    -0.02105875925409168,
+    -0.7043568524834749,
+    -0.01974843042089211,
+    0.7092587345349802
+   ],
+   "fov": 36.24861423489828,
+   "ev": 1.58,
+   "walk": true,
+   "near": 0.045,
+   "region": 4,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5005861664712778
+  }
+ ],
+ [
+  "women14",
+  0,
+  "Landmarks · women14",
+  "Photo registration",
+  {
+   "eye": [
+    9.138803482055664,
+    1.6391757726669312,
+    11.218234062194824
+   ],
+   "quat": [
+    0.02855228545118504,
+    0.9038561707518867,
+    -0.01987399799553481,
+    0.4264197624324224
+   ],
+   "fov": 60.725398944904846,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 2,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.7498535442296427
+  }
+ ],
+ [
+  "women22",
+  0,
+  "Landmarks · women22",
+  "Photo registration",
+  {
+   "eye": [
+    10.86717700958252,
+    1.4610722064971924,
+    10.414706230163574
+   ],
+   "quat": [
+    0.05451540547631262,
+    0.8362939409362177,
+    -0.0735661491099674,
+    0.5405816650833186
+   ],
+   "fov": 64.03602402804964,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 2,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.750733137829912
+  }
+ ],
+ [
+  "women29",
+  0,
+  "Landmarks · women29",
+  "Photo registration",
+  {
+   "eye": [
+    7.570871353149414,
+    1.6121493577957153,
+    9.378019332885742
+   ],
+   "quat": [
+    0.03102344303990756,
+    0.9984315018303386,
+    -0.021819156594588298,
+    0.04118259996971175
+   ],
+   "fov": 81.52668213073413,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 2,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5058823529411764
+  }
+ ]
+]

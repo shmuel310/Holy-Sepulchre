@@ -5,6 +5,8 @@ Use **church.glb** for 3D editing. Use the separate HTML tour for the interactiv
 
 ### Evidence atlas
 
+The [landmark study](tour/bake/landmarks/README.md) retains the marked pixels and the fitted cameras for three locations. The tour can place the 42 eligible points on the original 3D scene. Of the 330 distances, 139 have corresponding reference spans from the model construction. The model and the photo fit share inputs. Compare those readings in the same view, especially before interpreting apparent differences of millimetres.
+
 The [measurement companion](atlas/README.md) overlays retained observations on drawings, floor plans and registered camera views. These are model-frame comparisons. The imagery and constrained resection do not establish absolute accuracy. The 3D ruler snaps to stored samples and does not alter any geometry. The nine image masks were traced against the full bake geometry and use the same camera parameters as the ThreeRT comparison plates.
 
 The [Rotunda registration study](atlas/rotunda/README.md) compares the same features in two camera networks using the original image positions. The 513 mm median difference between reconstructed positions falls to about 25 mm on withheld pairs after a diagnostic similarity fit. Shared cameras limit this check. No diagnostic transform has been applied to the model. The direct camera renders use the existing mesh and 21-view lens solution.

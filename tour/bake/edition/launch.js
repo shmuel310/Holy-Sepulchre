@@ -91,11 +91,11 @@ function reader(file,pack,edition){
    return f
  }
  async function read(f){
-   if(f.k>=pack.oldCount)return new Blob([decode(pack.extra[f.k-pack.oldCount])],{type:f.type})
-   const ranges=edition.positions[f.k],parts=[]
+   const extra=f.k>=pack.oldCount
+   const ranges=extra?pack.extra[f.k-pack.oldCount]:edition.positions[f.k],parts=[]
    for(let n=0;n<ranges.length;n+=2){
      const at=ranges[n],len=ranges[n+1]
-     parts.push(decode(await file.slice(at,at+len).text()))
+     parts.push(decode(extra?pack.trailer.slice(at,at+len):await file.slice(at,at+len).text()))
    }
    return new Blob(parts,{type:f.type})
  }

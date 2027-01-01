@@ -8,7 +8,7 @@ import {basket,lining,nicheDepth,portalOffset,ringDatum,shaftFoot} from '../mode
 import {pose,setCamera,project,station} from './studio.js'
 import {atlasHere,drumDetail} from './studyLinks.js'
 import {resource} from './engine.js'
-import {references} from './library.js'
+import {references,measurementsButton} from './library.js'
 import {icon} from './icons.js'
 import portals from './portico.json'
 
@@ -129,7 +129,7 @@ export function dimensionPage(place){
  const index=Math.max(0,pageFor(place))
  return `<div class="dm-strip" aria-label="Choose an example">${sizes.map((s,i)=>`<button data-dm="${i}" aria-pressed="${index===i}">${s.short}</button>`).join('')}</div>
   <div class="modal-scroll dm-content"><div class="dm-inner">${body(index)}</div>
-   <p class="dm-foot">The model brings together several dates and sources. Only the published figures describe the measurements recorded by their authors. The free ruler measures the reconstruction.</p></div>`
+   ${measurementsButton()}<p class="dm-foot">The model brings together several dates and sources. Only the published figures describe the measurements recorded by their authors. The free ruler measures the reconstruction.</p></div>`
 }
 export function prepareDimensions(modal){
  const el=selector=>modal.querySelector(selector)

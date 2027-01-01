@@ -99,6 +99,7 @@ export function reference(k){
  let [who,title,note,url]=references[k]||references.guide
  return `<article class="reading"><small>${who}</small><h3>${link(title+icon('leave'),url)}</h3><p>${note}</p></article>`
 }
+export const measurementsButton=()=>`<button class="survey-link" data-go="measurements">${icon('compare')}<span>Measured in photographs<small>Check a span against the 3D model</small></span>${icon('next')}</button>`
 export const dimensionButton=()=>`<button class="survey-link" data-go="dimensions">${icon('ruler')}<span>Published dimensions<small>Compare the records and the model</small></span>${icon('next')}</button>`
 export const studyButton=()=>`<button class="survey-link" data-go="survey">${icon('compare')}<span>Inside the Edicule<small>Compare the floor, walls and vaults</small></span>${icon('next')}</button>`
 export const carvingButton=k=>`<button class="survey-link" data-go="${k==='door'?'timber-door':k==='crosses'?'stone-crosses':'carvings'}">${icon('layers')}<span>${k==='door'?'The timber door':k==='crosses'?'Crosses in stone':'Wood and stone'}<small>Explore surface scans with a movable light</small></span>${icon('next')}</button>`
@@ -153,6 +154,7 @@ export function about(){
  <p>The ${spheres.length} panoramic views use the same geometry, materials and light as the walk. Each is a 360° render from a fixed camera. Use <b>Photographs</b> for views recorded at the church.</p>
  <aside class="notice"><strong>An interpretive reconstruction</strong><p>Dimensions come from historical survey drawings and published conservation studies. Photographs helped us reconstruct point clouds at the south entrance, the Edicule and several chapels. At St Helena we also used Moshe Caine’s mobile laser scan and photographic point cloud. No independent survey checks the entire model. Use it for learning and orientation, never for site work or access decisions.</p></aside>
  ${dimensionButton()}
+ ${measurementsButton()}
  ${epochButton()}
  ${skylineButton()}
  ${chapelButton()}
@@ -246,6 +248,9 @@ export function credits(){
  return `<section class="prose">
  <h3>Photographs and artwork</h3>
  <p>From Wikimedia Commons. Choose a title or author to open the source. The photographs were resized and converted to WebP. Thumbnail previews are cropped. Selected images also supply details on the 3D surfaces through cropping, perspective correction, projection and relighting. Licences appear with the photographs and the adaptations below. Authors have not endorsed the tour.</p>
+ <h3>Measured in photographs</h3>
+ <p>The Stone of Unction, the Chapel of Adam and the Station of the Holy Women appear in nine photographic comparisons. Each view links to the photographer and licence. For the source list behind a span, select a pair and expand its photograph list. The links go to Wikimedia Commons.</p>
+ ${measurementsButton()}
  <h3>Then and now</h3>
  <p>We matched nine historic photographs to the reconstruction. The sources are the Metropolitan Museum of Art in New York, the J. Paul Getty Museum, PikiWiki Israel and the Photochrom and Matson collections at the Library of Congress. We cropped most images to concentrate on the architecture and used the left image of each stereo pair. The 3D views use the same scene as the walk.</p>
  ${epochButton()}

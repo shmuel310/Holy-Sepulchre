@@ -8,6 +8,8 @@ See [README.md](README.md) for local setup and rebuild instructions. The Pages e
 
 ## Development checkpoint after Version 5.1
 
+The [photo measurements](tour/bake/landmarks/README.md) link 42 usable marks at three locations to the actual 3D ruler and atlas. All 45 records are retained, including three single-image marks excluded from pairing. There are 23 examples. The current comparison pictures are four-pass ThreeRT previews. To resume full-size rendering, see the camera list and the build instructions in the link. Run both numerical checks and `tests/measurements.py` after replacing the plate packet. Preserve the registered JPEG hashes and independent coordinate sets.
+
 The [guided route update](tour/bake/CONNECTIONS.md) connects 173 of 178 transitions. Twenty additional walks and eight new flights include five connections between the ground and an aerial view. Check the **Skip** control and **Extended routes** setting with `python tests/approaches.py`. Use `?journeys=0` to start with the longer routes disabled. The compact **guided-cameras.zip** companion works alongside the original **church-model.zip**. The checksum and geometry of the original GLB are unchanged.
 
 To try the revised viewer without first downloading 5.1, open **church-3d.html** with internet access. The [build and browser checks](tour/bake/edition/README.md#open-a-smaller-download-with-internet) use the checked-in assets. The standalone viewer fetches its original model from the published site. Keep a self-contained edition available for visits without a reliable connection.

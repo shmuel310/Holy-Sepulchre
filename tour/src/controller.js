@@ -45,12 +45,43 @@ export function createController(settings,hooks){
  // released between animation frames. Holds use ordinary elapsed time.
  let pressed=new Set(),held=new Set(),pointers=new Map(),turn=[0,0],pan=[0,0],dragged=false,pinched=false,scroll=0
  let lastMove=0,startKey=0,marching=false,stick=[0,0],stickId,border=0,frameCounter=0,cutSlider=false
+ let rulerView=null
+ // Frame the two 3D references in the space between the top and bottom
+ // controls. Keep the actual stop position and seated/standing eye height.
+ function fitPair(){
+   const points=ruler.targets
+   if(!points)return
+   if(!rulerView)rulerView={view:cloneView(v),exact:state.exact}
+   const w=innerWidth,h=innerHeight
+   const top=$('#ruler .ru-bar').getBoundingClientRect().bottom+24
+   const bottom=$('#ruler .ru-card').getBoundingClientRect().top-26
+   const safeH=max(46,bottom-top),safeW=max(72,w-86)
+   // One frustum for both readings. Switching the source must leave the
+   // architecture still so their displacement remains visible.
+   const mid=points.reduce((sum,p)=>sum.add(p),points[0].clone().set(0,0,0)).divideScalar(points.length)
+   v=pose(rulerView.view.eye,mid,58)
+   setCamera(cam,v)
+   const plane=points.map(p=>p.clone().applyMatrix4(cam.matrixWorldInverse))
+   let scale=0
+   for(const p of plane)scale=max(scale,2*abs(p.x)/safeW/-p.z,2*abs(p.y)/safeH/-p.z)
+   v.fov=clamp(2*Math.atan(h*.5*scale*1.21)*deg,18,119)
+   v.lift=(h-top-bottom)/(2*h)
+   state.exact=false
+ }
+ function clearPair(){
+   if(!rulerView)return
+   state.exact=rulerView.exact
+   v=state.exact&&state.id?stopView(state.id,settings.height):rulerView.view
+   rulerView=null
+ }
  const ruler=createRuler(canvas,{
    state:()=>state,world:()=>world,zoom,
-   begin(){freeze();moving=false;draw(false,false,true)},
+   begin(){freeze();moving=false;fitPair();draw(false,false,true)},
+   photos:hooks.photos,
+   clearPair(){clearPair();draw(false,false,true)},
    still(){if(moving){moving=false;clearTimeout(finalTimer);draw(false,false,true)}},
    end(restore){
-     freeze()
+     clearPair();freeze()
      if(restore){layout.recalculate();draw(false,true)}
      hooks.measured(restore)
    }
@@ -863,7 +894,8 @@ export function createController(settings,hooks){
      }
      if(body.classList.contains('raw'))return
      world.resize(activeScale)
-     if(state.exact){
+     if(ruler.pair)fitPair()
+     else if(state.exact){
        v=state.bay?bayView(state.bay):state.intro?frameIntro():section()?sectionView(state.level||sectionLevel(state.cut),state.lengthwise,state.saved):state.id?stopView(state.id,settings.height):exteriorView()
      }else if(section()&&state.level==='edicule'){
        const frame=sectionView('edicule',state.lengthwise,state.saved)

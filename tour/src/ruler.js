@@ -1,5 +1,6 @@
 import {Raycaster,Vector2,Vector3,Matrix4,Vector4} from 'three'
 import {icon} from './icons.js'
+import {study,snapshot,stats,validPair} from './landmarkData.mjs'
 
 // Pick directly on the triangle buffers used for this frame. The architectural
 // meshes are all in local metres with identity transforms. The additional
@@ -86,18 +87,42 @@ export function createRuler(canvas,hooks){
   <div class="ru-cross" aria-hidden="true" hidden></div>
   <div class="ru-bar glass">
    <span>${icon('ruler')}<b>Measure in 3D</b></span>
+   <button class="ru-source" type="button" title="Measured in photographs">${icon('photo')} Photos</button>
    <button class="ru-exit" aria-label="Exit measurement" title="Exit measurement (Esc)">${icon('close')}</button>
   </div>
   <div class="ru-card glass">
    <div class="ru-steps" aria-live="polite" aria-atomic="true"></div>
    <div class="ru-tools">
+    <button class="ru-compare" title="Switch between photo marks and model points" hidden>${icon('compare')}<span></span></button>
     <button class="ru-undo" title="Undo last point (Backspace)">${icon('back')} Undo</button>
     <button class="ru-clear" title="Start a new measurement">${icon('reset')} Clear</button>
     <button class="ru-export" title="Save coordinates and distance as JSON">${icon('save')} Save</button>
    </div>
   </div>
   <div class="ru-message glass" role="status" hidden></div>`
- let points=[],timer,oldLabel,aim,enabled=false
+ let points=[],timer,oldLabel,aim,enabled=false,pair=null,usingModel=false
+ const compare=$('.ru-compare')
+ function landmarks(){
+   const {k,a,b}=pair,d=study(k)
+   const records=[d.marks[a],d.marks[b]]
+   const both=records.every(m=>m.model)
+   if(!both)usingModel=false
+   const r=stats(k,a,b)
+   const unstable=r.endpoints.some(q=>q.maxShift>.1)||Math.abs(r.largest.change)>.05
+   root.classList.toggle('ru-sensitive',unstable&&!usingModel)
+   compare.hidden=!both
+   compare.querySelector('span').textContent=usingModel?'Photo':'Model'
+   compare.setAttribute('aria-label',usingModel?'Show fitted photo marks':'Show model reference points')
+   points=records.map(m=>({p:new Vector3(...(usingModel?m.model:m.p)),part:m.name,
+     object:k+'0.'+m.id,detail:usingModel?'model reference':'photo estimate',cameraCount:m.support}))
+ }
+ function switchReference(){
+   if(!pair||compare.hidden)return
+   usingModel=!usingModel
+   landmarks()
+   update()
+   // update() reprojects against the current view, including any user pan or zoom.
+ }
  const ends=[$('.ru-a'),$('.ru-b')],cross=$('.ru-cross'),msg=$('.ru-message')
  function update(){
    const [a,b]=points
@@ -108,9 +133,15 @@ export function createRuler(canvas,hooks){
      <small>${a?'Drag to look around. Pinch or scroll to zoom.':'Model estimates · Drag to turn · Scroll or pinch to zoom'}</small>`
    }else{
     const s=spans(a.p,b.p)
-    html=`<div class="ru-data"><span><small>Distance</small><b>${label(s.distance)}</b></span><span><small>Horizontal</small><b>${label(s.plan)}</b></span><span><small>Rise A to B</small><b>${signed(s.rise)}</b></span></div>
-     <p><b>A</b> ${a.part} <span>·</span> <b>B</b> ${b.part}</p><small>Model estimate${points.some(q=>q.detail==='motion')?' · Preview mesh':''} · Straight line</small>`
+    const display=n=>pair?n.toFixed(3)+' m':label(n)
+    const rise=n=>pair?((n<-.0005?'−':n>=.0005?'+':'')+display(Math.abs(n))):signed(n)
+    html=`<div class="ru-data"><span><small>Distance</small><b>${display(s.distance)}</b></span><span><small>Horizontal</small><b>${display(s.plan)}</b></span><span><small>Rise A to B</small><b>${rise(s.rise)}</b></span></div>
+     <p><b>A</b> ${a.part} <span>·</span> <b>B</b> ${b.part}</p><small>${pair?(usingModel?'Model references':root.classList.contains('ru-sensitive')?'Sensitive photo fit':'Photo estimates')+' · Shown through surfaces':'Model estimate'+(points.some(q=>q.detail==='motion')?' · Preview mesh':'')+' · Straight line'}</small>`
    }
+   root.classList.toggle('ru-registered',!!pair)
+   root.classList.toggle('ru-model',!!pair&&usingModel)
+   if(!pair){compare.hidden=true;root.classList.remove('ru-sensitive')}
+   $('.ru-undo').hidden=!!pair
    $('.ru-steps').innerHTML=html
    $('.ru-tools').hidden=!a
    $('.ru-export').disabled=!b
@@ -153,7 +184,7 @@ export function createRuler(canvas,hooks){
    if(!enabled)return
    if(!keys){cross.hidden=true;aim=null}
    msg.hidden=true
-   if(points.length===2){message('Undo to adjust point B or clear to start again.');return}
+   if(points.length===2){message(pair?'Clear the pair to place your own points.':'Undo to adjust point B or clear to start again.');return}
    hooks.still()
    const point=pickSurface(hooks.world(),x,y,innerWidth,innerHeight)
    if(!point){message('Select a solid surface on the building.');return}
@@ -162,6 +193,7 @@ export function createRuler(canvas,hooks){
  }
  function change(n){
    msg.hidden=true
+   if(pair){n=0;pair=null;hooks.clearPair()}
    points.length=clamp(n,0,points.length)
    update();canvas.focus({preventScroll:true})
  }
@@ -190,43 +222,55 @@ export function createRuler(canvas,hooks){
  function save(){
    if(points.length<2)return
    const state=hooks.state()
-   const coord=p=>p.toArray().map(x=>+x.toFixed(4))
-   const data={site:'Church of the Holy Sepulchre, Jerusalem',edition:4,
+   const coord=p=>p.toArray().map(x=>+x.toFixed(pair?6:4))
+   const data={site:'Church of the Holy Sepulchre, Jerusalem',edition:pair?'5.1+':4,
     units:'metres',frame:'Rotunda centre, main pavement. X along church to sanctuary, Y up, Z towards entrance court.',
-    notice:'Model estimate only. These coordinates and straight-line distances do not establish surveyed dimensions, clearance or an accessible path.',
+    notice:'Reconstruction estimate only. These coordinates and straight-line distances do not establish surveyed dimensions, clearance or an accessible path.',
     view:state.id||state.level||state.mode,
     ...(state.mode==='section'?{section:state.lengthwise?{z:state.depth}:{y:state.cut}}:{}),
+    ...(pair?{source:usingModel?'model reference':'photo estimate',evidence:snapshot(pair)}:{}),
     points:points.map(({p,...rest},i)=>({point:i?'B':'A',xyz:coord(p),...rest})),
-    metres:Object.fromEntries(Object.entries(spans(...points.map(q=>q.p))).map(([k,v])=>[k,+v.toFixed(4)]))}
+    metres:Object.fromEntries(Object.entries(spans(...points.map(q=>q.p))).map(([k,v])=>[k,+v.toFixed(pair?6:4)]))}
    const a=document.createElement('a')
    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}))
    a.download='holy-sepulchre-'+data.view+'-measurement.json';a.click()
    setTimeout(()=>URL.revokeObjectURL(a.href),6000)
  }
- function start(){
+ function start(input=null){
    if(enabled)return
+   pair=input&&validPair(input.k,input.a,input.b)?input:null;usingModel=false
    enabled=true
    points=[];aim=null;cross.hidden=true;msg.hidden=true
    body.classList.add('measuring')
    root.hidden=false
    oldLabel=canvas.getAttribute('aria-label')
    canvas.setAttribute('aria-label','Measure on the 3D model. Arrow keys move the cursor. Hold Shift for fine adjustment. Enter places a point. Backspace undoes. Escape exits.')
-   hooks.begin()
+   if(pair)landmarks()
    update()
+   hooks.begin()
    canvas.focus({preventScroll:true})
  }
  function stop(restore=true){
    if(!enabled)return
-   enabled=false;points=[];root.hidden=true
+   enabled=false;points=[];pair=null;root.hidden=true
    clearTimeout(timer)
    canvas.setAttribute('aria-label',oldLabel)
    body.classList.remove('measuring')
    if(restore)canvas.focus({preventScroll:true})
    hooks.end(restore)
  }
+ compare.onclick=switchReference
+ $('.ru-source').onclick=()=>hooks.photos(pair)
  $('.ru-undo').onclick=()=>change(points.length-1)
  $('.ru-clear').onclick=()=>change(0)
  $('.ru-export').onclick=save
  $('.ru-exit').onclick=()=>stop()
- return {start,stop,key,place,show,get active(){return enabled}}
+ return {start,stop,key,place,show,get active(){return enabled},get pair(){return pair},get targets(){
+   if(!pair)return null
+   const {k,a,b}=pair,m=study(k).marks
+   const refs=[m[a],m[b]]
+   const coords=refs.map(q=>q.p)
+   if(refs.every(q=>q.model))coords.push(...refs.map(q=>q.model))
+   return coords.map(p=>new Vector3(...p))
+ }}
 }

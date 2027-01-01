@@ -3,6 +3,8 @@ import {cues} from './cues.mjs'
 import {preparePanorama,spherePage} from './sphere.js'
 import {spheres} from './sphereStops.mjs'
 import {atlasHere} from './studyLinks.js'
+import {areaFor,fromAddress} from './landmarkData.mjs'
+import {measureLayout,prepareMeasurements} from './landmarkView.js'
 import {resource,bytes} from './engine.js'
 import {detailLinks,detailPage,guideDetail} from './details.js'
 import {dimensionPage,prepareDimensions,hasDimension} from './dimensions.js'
@@ -15,7 +17,7 @@ import {cuts,levelFor,sectionLevel,station,travelTime} from './studio.js'
 import {about,credits,sources,reference,link,photos,photoInfo} from './library.js'
 import {activeLevel,plan,preparePlan,maps} from './plan.js'
 import {comparison,prepareStudy} from './survey.js'
-import {dimensionButton,studyButton,facadeButton,eastButton,doorButton,vaultButton,arcadeButton,helenaButton,carvingButton} from './library.js'
+import {dimensionButton,measurementsButton,studyButton,facadeButton,eastButton,doorButton,vaultButton,arcadeButton,helenaButton,carvingButton} from './library.js'
 import {carvingPage,prepareCarving} from './carvings.js'
 import {tracePage,prepareTraces} from './traces.js'
 import {helenaPage,prepareHelena} from './helena.js'
@@ -54,6 +56,7 @@ const studies=[
  ['drawings','roofscape','The measured church','Compare eight drawings from 1914 with matching cuts through the model.'],
  ['excavation','ship-stone','Beneath St Vartan','Lift the paving, follow six walls and read the ship drawing.'],
  ['dimensions','twin-shafts','Published dimensions','Compare six parts of the model with published measurements.'],
+ ['measurements','stone-of-unction','Measured in photographs','Compare the marble setting, chapel gate and canopy in nine photographs and matching ThreeRT views.'],
  ['helena','saint-helena','St Helena scans','Move through two scans and slice the chapel to compare profiles.'],
  ['traces','grotto-stair','Two scans, one stair','Isolate the overlapping stair and shaft profiles in the mobile record.'],
  ['carvings','west-leaf','Wood and stone','Turn the timber door, carved crosses and marble relief in 3D.'],
@@ -230,6 +233,17 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    const tabs=modal.querySelector('.map-tabs'),tab=tabs.querySelector('[aria-pressed=true]')
    if(tab)tabs.scrollLeft=tab.offsetLeft-tabs.offsetLeft-(tabs.clientWidth-tab.offsetWidth)/2
    if(!k)modal.querySelector('.stop-row[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+ }
+ function measurements(initial){
+   const from={studies:'Studies',sources:'Measurements',credits:'Credits',script:'Stop notes',text:'Stop notes',dimensions:'Published dimensions'}
+   const back=Object.hasOwn(from,selected)?selected==='text'?'script':selected:'studies'
+   const spec=initial||fromAddress('',getContext().active)
+   display('measurements',top('measurements','Measured in photographs',from[selected]||'Studies',back)+measureLayout())
+   release=prepareMeasurements(modal,spec,{
+     images:()=>bytes('data/landmarks.bin'),
+     local:!!window.book,atlas:atlasHere()?'atlas.html':'',
+     launch:pair=>onClose('measurements',pair)
+   })
  }
  function dimensions(){
    const from={studies:'Studies',sources:'Measurements',about:'About the model',script:'Stop notes',text:'Stop notes'}
@@ -445,6 +459,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
     ${detailLinks(id)}
     ${s.speech?`<h3 class="blocktitle">A closer look</h3><p>${s.text}</p>`:''}
     ${hasDimension(s.id)?dimensionButton():''}
+    ${areaFor(s.id)?measurementsButton():''}
     ${s.id==='west-leaf'?carvingButton('door')+facadeButton():s.descent?helenaButton()+(['incised-crosses','saint-helena','north-altar'].includes(s.id)?carvingButton('crosses'):''):s.id==='rotunda'?vaultButton()+arcadeButton():s.arcade?arcadeButton()+(s.id==='gallery-vault'?vaultButton():''):s.id==='coptic-chapel'?vaultButton()+studyButton():s.id==='edicule'?eastButton()+studyButton():['chapel-of-the-angel','myrrh-bearers','tomb'].includes(s.id)?doorButton()+studyButton():s.shrine?studyButton():['portals','courtyard','ladder'].includes(s.id)?facadeButton()+(s.id==='portals'?carvingButton('door'):''):''}
     ${hasEpoch(s.id)?epochButton():''}
     ${chapels.hasEpoch(s.id)?chapelButton():''}
@@ -569,7 +584,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
  }
  modal.addEventListener('cancel',e=>{e.preventDefault();close()})
  modal.addEventListener('click',e=>{if(e.target===modal)close()})
- return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,survey,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
+ return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,measurements,survey,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
   get active(){return selected},get isOpen(){return modal.open},get level(){return level},get back(){return lastPage},
-  get playing(){return playing}}
+  resumeOnClose(){playing=true},get playing(){return playing}}
 }

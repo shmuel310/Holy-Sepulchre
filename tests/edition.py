@@ -83,7 +83,7 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         click('#open')
         p.wait_for_selector('#stage')
         p.wait_for_selector('body.ready,body.fail',state='attached',timeout=220000)
-        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2276')
+        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2277')
         print('opened',E('[location.href,document.body.className,atlas.ctrl.world.objects.length,book.entries()]'),flush=True)
         shot('home')
         click('[data-go=begin]')
@@ -211,6 +211,14 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         p.wait_for_selector('.sphere.pan-ready[data-route=terraces][data-id=cupola]')
         assert 'Terraces' in p.text_content('.pan-top .eyebrow')
         print('field guide, credited photographs and panoramic route passed',flush=True)
+        E('location.hash="measurements?site=adam&a=0&b=3&view=0"')
+        p.wait_for_function('()=>document.querySelector(".lm-status")?.hidden')
+        assert p.locator('.lm-photo').evaluate('e=>e.naturalWidth>400')
+        click('[data-lm=launch]')
+        p.wait_for_function('()=>atlas.ctrl.ruler.active')
+        click('.ru-compare')
+        assert abs(float(p.locator('#ruler').get_attribute('data-metres'))-2.792)<.001
+        print('Photograph, 3D gate and model reference passed',flush=True)
         check('complete')
         assert not failures,failures
     except Exception:

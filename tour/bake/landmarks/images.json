@@ -1,0 +1,629 @@
+{
+ "quality": 75,
+ "size": 1100,
+ "bytes": 1479966,
+ "sha": "48740234292f177cee52c949095dcb2b189d1914c9aaf6d3a2eb48ba1e6caac1",
+ "reports": {
+  "stoneT14": {
+   "id": "stoneT14",
+   "title": "Landmarks · stoneT14",
+   "mode": "preview",
+   "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
+   "camera": {
+    "id": "stoneT14",
+    "eye": [
+     18.450143814086914,
+     1.4501324892044067,
+     15.899250030517578
+    ],
+    "quat": [
+     -0.05894127764825338,
+     0.008800067716753063,
+     -0.008548245944107365,
+     0.9981860608567178
+    ],
+    "fov": 43.291006271616816,
+    "ev": 1.334,
+    "walk": true,
+    "near": 0.045,
+    "region": 2,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.3333333333333333,
+    "mood": 0
+   },
+   "level": {
+    "long": 450,
+    "pixels": 135000,
+    "count": 4,
+    "side": 1024,
+    "budget": 400000,
+    "lights": 66,
+    "texels": 12800000,
+    "extra": 320000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 2,
+    "reflected": true
+   },
+   "result": {
+    "phase": "complete",
+    "frames": 4,
+    "faces": 400000,
+    "depth": 32,
+    "bands": 1
+   },
+   "dimensions": [
+    424,
+    318
+   ],
+   "outputHash": "729a78ca96b6b82c66cecd2aa5a0089bd66284104ca033b92cd0713eb3257bde",
+   "assets": 30,
+   "bytes": 97551891,
+   "elapsedSeconds": 28.906320744000002,
+   "source": "8edcc72ed2f405e2d114e9a1f069ad3411fa49c8b6eb1a7f116209ac946951cd",
+   "margin": 1.9351617207731806,
+   "maxError": 1.8074893875269244e-13,
+   "output": [
+    "9b028dde7fd127f64653a8b94ed227fe4fa5160d753720a95d60913204e34479",
+    "e9ac18bc36aceb2d306e360003a1e8b7b0edc2cc48f413fda5b03b3d5791fb4c"
+   ]
+  },
+  "stoneT13": {
+   "id": "stoneT13",
+   "title": "Landmarks · stoneT13",
+   "mode": "preview",
+   "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
+   "camera": {
+    "id": "stoneT13",
+    "eye": [
+     15.301370620727539,
+     1.4362066984176636,
+     13.661641120910645
+    ],
+    "quat": [
+     -0.13996748063069686,
+     -0.46295827854039184,
+     -0.0661626303312746,
+     0.87275497308492
+    ],
+    "fov": 42.69216676114006,
+    "ev": 1.334,
+    "walk": true,
+    "near": 0.045,
+    "region": 2,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.3333333333333333,
+    "mood": 0
+   },
+   "level": {
+    "long": 450,
+    "pixels": 135000,
+    "count": 4,
+    "side": 1024,
+    "budget": 400000,
+    "lights": 66,
+    "texels": 12800000,
+    "extra": 320000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 2,
+    "reflected": true
+   },
+   "result": {
+    "phase": "complete",
+    "frames": 4,
+    "faces": 400000,
+    "depth": 32,
+    "bands": 1
+   },
+   "dimensions": [
+    424,
+    318
+   ],
+   "outputHash": "35002d54ad8ca4b73a4f53b352e88a1713f153c4b71eea29ae5c7ea5190d540a",
+   "assets": 38,
+   "bytes": 98118377,
+   "elapsedSeconds": 19.583212188,
+   "source": "1bd8fee0cbed172b0cb9925e2fd6598e2882c2167e73c70fb7e6b7235bb26c87",
+   "margin": 1.937106535232033,
+   "maxError": 1.7907092862883157e-13,
+   "output": [
+    "6b6fbe9356ce4823a09f60cb3c6f6bf609b9a0baebfd195ce39ba41a3b50ea27",
+    "680c93df43fb6ebcaa7647c41013af503491a5f226d3092c84305f5401edbe83"
+   ]
+  },
+  "stoneT58": {
+   "id": "stoneT58",
+   "title": "Landmarks · stoneT58",
+   "mode": "preview",
+   "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
+   "camera": {
+    "id": "stoneT58",
+    "eye": [
+     15.33092212677002,
+     1.4377241134643555,
+     9.74199390411377
+    ],
+    "quat": [
+     0.0684558685030023,
+     0.8743783139901941,
+     0.1387424890006443,
+     -0.45992051469473655
+    ],
+    "fov": 46.612421588617536,
+    "ev": 1.334,
+    "walk": true,
+    "near": 0.045,
+    "region": 2,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.3333333333333333,
+    "mood": 0
+   },
+   "level": {
+    "long": 450,
+    "pixels": 135000,
+    "count": 4,
+    "side": 1024,
+    "budget": 400000,
+    "lights": 66,
+    "texels": 12800000,
+    "extra": 320000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 2,
+    "reflected": true
+   },
+   "result": {
+    "phase": "complete",
+    "frames": 4,
+    "faces": 400000,
+    "depth": 32,
+    "bands": 1
+   },
+   "dimensions": [
+    424,
+    318
+   ],
+   "outputHash": "360e5afe275079caf135e9b6f7f51faddc358d069a12ae263c9848e336830fe9",
+   "assets": 37,
+   "bytes": 96808493,
+   "elapsedSeconds": 16.555898229,
+   "source": "c726a0eb79dbca09d3a690c83fb4149451f4d0f376ab83901aa4d18e96fd47cb",
+   "margin": 1.9301194106650428,
+   "maxError": 1.8071456796839713e-13,
+   "output": [
+    "c09ed5c4280356f62fc5deb4c0b11bf086deebf4c87cef1fd467b4ae67796742",
+    "95c87272174957d42909523ecec18b217ea3e387defeb746eb229722448e70c7"
+   ]
+  },
+  "adamnew26": {
+   "id": "adamnew26",
+   "title": "Landmarks · adamnew26",
+   "mode": "preview",
+   "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
+   "camera": {
+    "id": "adamnew26",
+    "eye": [
+     28.81043815612793,
+     1.4688215255737305,
+     14.936683654785156
+    ],
+    "quat": [
+     -0.02105875925409168,
+     -0.7043568524834749,
+     -0.01974843042089211,
+     0.7092587345349802
+    ],
+    "fov": 36.24861423489828,
+    "ev": 1.58,
+    "walk": true,
+    "near": 0.045,
+    "region": 4,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.5005861664712778,
+    "mood": 0
+   },
+   "level": {
+    "long": 450,
+    "pixels": 135000,
+    "count": 4,
+    "side": 1024,
+    "budget": 400000,
+    "lights": 66,
+    "texels": 12800000,
+    "extra": 320000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 2,
+    "reflected": true
+   },
+   "result": {
+    "phase": "complete",
+    "frames": 4,
+    "faces": 400000,
+    "depth": 33,
+    "bands": 1
+   },
+   "dimensions": [
+    450,
+    300
+   ],
+   "outputHash": "a3e6e70dfaed0bf58ebaba4d3a6e29e010ba7dc88f8605a2b3424ece9f4c4c0b",
+   "assets": 37,
+   "bytes": 94412919,
+   "elapsedSeconds": 14.962047062000002,
+   "source": "d3c06f42969315ef85f19277412ba2e262840e316df462241bd318e103540b35",
+   "margin": 2.8320555355326746,
+   "maxError": 1.7344299173858546e-13,
+   "output": [
+    "a96ce79e2b0ccbcecfee1a182e8346085748abbc7b61cb8f621336531ccefb88",
+    "22e82c93bdaf60e22c6d56b9f71cf6760a76f338755bf005c5806fe51723aa3c"
+   ]
+  },
+  "adamnew16": {
+   "id": "adamnew16",
+   "title": "Landmarks · adamnew16",
+   "mode": "preview",
+   "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
+   "camera": {
+    "id": "adamnew16",
+    "eye": [
+     32.24331283569336,
+     1.4694350957870483,
+     16.1777400970459
+    ],
+    "quat": [
+     -0.07124747048781704,
+     -0.527510265512613,
+     -0.03739542814289889,
+     0.8457294482764033
+    ],
+    "fov": 46.354570345110616,
+    "ev": 1.58,
+    "walk": true,
+    "near": 0.045,
+    "region": 4,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.4970760233918128,
+    "mood": 0
+   },
+   "level": {
+    "long": 450,
+    "pixels": 135000,
+    "count": 4,
+    "side": 1024,
+    "budget": 400000,
+    "lights": 66,
+    "texels": 12800000,
+    "extra": 320000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 2,
+    "reflected": true
+   },
+   "result": {
+    "phase": "complete",
+    "frames": 4,
+    "faces": 400000,
+    "depth": 32,
+    "bands": 1
+   },
+   "dimensions": [
+    450,
+    300
+   ],
+   "outputHash": "dceea1ceafb548d0c8f0160194d11ff3d94a1a20017da4ee3c97802c122057d4",
+   "assets": 35,
+   "bytes": 93791093,
+   "elapsedSeconds": 25.482615194,
+   "source": "b0126021e99d224b3699d0ae17e4b081a1601544c28f43cb43a3b64c8b2887b8",
+   "margin": 1.8038710430658682,
+   "maxError": 1.7151339406821064e-13,
+   "output": [
+    "2c2b20f95078e017820fdf5deff77b64ff6270f34a66dc2a4b298c794a38efcd",
+    "39a46c5ad5cffb6a142734bd28e16bb1dc621d2f11bfec659219c92e92daf8ee"
+   ]
+  },
+  "adamnew25": {
+   "id": "adamnew25",
+   "title": "Landmarks · adamnew25",
+   "mode": "preview",
+   "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
+   "camera": {
+    "id": "adamnew25",
+    "eye": [
+     29.322416305541992,
+     1.5409003496170044,
+     15.184024810791016
+    ],
+    "quat": [
+     -0.007031032401530303,
+     -0.6766933251477724,
+     -0.0014541496451632883,
+     0.7362299869827562
+    ],
+    "fov": 35.950372741726305,
+    "ev": 1.58,
+    "walk": true,
+    "near": 0.045,
+    "region": 4,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.5005861664712778,
+    "mood": 0
+   },
+   "level": {
+    "long": 450,
+    "pixels": 135000,
+    "count": 4,
+    "side": 1024,
+    "budget": 400000,
+    "lights": 66,
+    "texels": 12800000,
+    "extra": 320000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 2,
+    "reflected": true
+   },
+   "result": {
+    "phase": "complete",
+    "frames": 4,
+    "faces": 400000,
+    "depth": 32,
+    "bands": 1
+   },
+   "dimensions": [
+    450,
+    300
+   ],
+   "outputHash": "9431472e37e6339d3669b9cefc2f9e8f6584348ba138aa7d850325110b96c78a",
+   "assets": 35,
+   "bytes": 94063507,
+   "elapsedSeconds": 32.21146336499999,
+   "source": "761559f4b042381c9d4399b0cf0b35519548e68ee5e25378447da311fd058e3f",
+   "margin": 2.831883503546976,
+   "maxError": 1.7249573498730955e-13,
+   "output": [
+    "068a8f1dd2a03009238fdeaa8d1ee5887685cfadb23b3aa1e8918e0485855a86",
+    "6df47e633a73756915132ab980c66632472dce6c29ca9ab13c5e43fff9531edc"
+   ]
+  },
+  "women22": {
+   "id": "women22",
+   "title": "Landmarks · women22",
+   "mode": "preview",
+   "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
+   "camera": {
+    "id": "women22",
+    "eye": [
+     10.86717700958252,
+     1.4610722064971924,
+     10.414706230163574
+    ],
+    "quat": [
+     0.05451540547631262,
+     0.8362939409362177,
+     -0.0735661491099674,
+     0.5405816650833186
+    ],
+    "fov": 64.03602402804964,
+    "ev": 1.334,
+    "walk": true,
+    "near": 0.045,
+    "region": 2,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 0.750733137829912,
+    "mood": 0
+   },
+   "level": {
+    "long": 450,
+    "pixels": 135000,
+    "count": 4,
+    "side": 1024,
+    "budget": 400000,
+    "lights": 66,
+    "texels": 12800000,
+    "extra": 320000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 2,
+    "reflected": true
+   },
+   "result": {
+    "phase": "complete",
+    "frames": 4,
+    "faces": 400000,
+    "depth": 30,
+    "bands": 1
+   },
+   "dimensions": [
+    318,
+    424
+   ],
+   "outputHash": "238ca199bf156f7747faf45dc6ac65a4d1db78d3df4e24bba52bc103bca15da1",
+   "assets": 42,
+   "bytes": 105877410,
+   "elapsedSeconds": 16.161524669000002,
+   "source": "ece7331b517b610c7cded2500064203932d7b103bbbb59d4eeef015047571743",
+   "margin": 1.759522190323537,
+   "maxError": 2.376730772191689e-13,
+   "output": [
+    "93ad48ab2aed8b063670b91b40bba027eb5dda4bfabbadde9eacf6c5ebb2b80b",
+    "3b8a919754f0ced84876c22bc6b859f9e7413a16f6d77b6345b07f52a5aecc10"
+   ]
+  },
+  "women14": {
+   "id": "women14",
+   "title": "Landmarks · women14",
+   "mode": "preview",
+   "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
+   "camera": {
+    "id": "women14",
+    "eye": [
+     9.138803482055664,
+     1.6391757726669312,
+     11.218234062194824
+    ],
+    "quat": [
+     0.02855228545118504,
+     0.9038561707518867,
+     -0.01987399799553481,
+     0.4264197624324224
+    ],
+    "fov": 60.725398944904846,
+    "ev": 1.334,
+    "walk": true,
+    "near": 0.045,
+    "region": 2,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 0.7498535442296427,
+    "mood": 0
+   },
+   "level": {
+    "long": 450,
+    "pixels": 135000,
+    "count": 4,
+    "side": 1024,
+    "budget": 400000,
+    "lights": 66,
+    "texels": 12800000,
+    "extra": 320000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 2,
+    "reflected": true
+   },
+   "result": {
+    "phase": "complete",
+    "frames": 4,
+    "faces": 400000,
+    "depth": 31,
+    "bands": 1
+   },
+   "dimensions": [
+    318,
+    424
+   ],
+   "outputHash": "6382a11dbeb5737ea45ed91af0a25f18b3cc9816d28f6725b4aaab8b2ff5177b",
+   "assets": 35,
+   "bytes": 104206100,
+   "elapsedSeconds": 22.254711044,
+   "source": "2ae5e85fb7a20d065c0162254120a39a4252288580e54ff7021ee6b4b05f7adf",
+   "margin": 2.6851482054193525,
+   "maxError": 3.4571626269648784e-13,
+   "output": [
+    "f432e2b0660e6f97bc40245e7e5f883b387d7473e560d80c84812f862526ed6e",
+    "b643892adb0487afd0c668ff1d80494374d4a6e5ddde33b7e5cbcb19a15d30a9"
+   ]
+  },
+  "women29": {
+   "id": "women29",
+   "title": "Landmarks · women29",
+   "mode": "preview",
+   "script": "5ad494e5ab4c5f74139b455e63a8d5b934693f7716a18bdebdd5eaa6dd01a294",
+   "camera": {
+    "id": "women29",
+    "eye": [
+     7.570871353149414,
+     1.6121493577957153,
+     9.378019332885742
+    ],
+    "quat": [
+     0.03102344303990756,
+     0.9984315018303386,
+     -0.021819156594588298,
+     0.04118259996971175
+    ],
+    "fov": 81.52668213073413,
+    "ev": 1.334,
+    "walk": true,
+    "near": 0.045,
+    "region": 2,
+    "context": true,
+    "onlyShrine": false,
+    "cut": 200,
+    "crossCut": 200,
+    "adjust": 0,
+    "cleared": false,
+    "aspect": 1.5058823529411764,
+    "mood": 0
+   },
+   "level": {
+    "long": 450,
+    "pixels": 135000,
+    "count": 4,
+    "side": 1024,
+    "budget": 400000,
+    "lights": 66,
+    "texels": 12800000,
+    "extra": 320000,
+    "normals": true,
+    "skySize": 2048,
+    "packets": 2,
+    "reflected": true
+   },
+   "result": {
+    "phase": "complete",
+    "frames": 4,
+    "faces": 400000,
+    "depth": 32,
+    "bands": 1
+   },
+   "dimensions": [
+    450,
+    299
+   ],
+   "outputHash": "205a84611db26f42eec5f54ffe8d2e2496680b0b13ee93c5bf0f401c5bc197bd",
+   "assets": 37,
+   "bytes": 104544560,
+   "elapsedSeconds": 22.491606999,
+   "source": "9ddef2210df51b73071c0396cf178b05034a65770d6a75ffc562fc436a9ee8d5",
+   "margin": 2.7940841717363583,
+   "maxError": 1.781310710979541e-13,
+   "output": [
+    "d3903d3f30e396cf973243931caa4a5880b8b574846d279ebac9dfeede9e942d",
+    "3da8a0b1d600397dbfd6766c5dee50eca65f031a26af74d03c9846d96ff78a29"
+   ]
+  }
+ }
+}

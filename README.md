@@ -28,6 +28,8 @@ The [illustrated guide](tour/bake/illustrated/README.md) includes a searchable i
 
 ## Examine the evidence
 
+[Measured in photographs](http://127.0.0.1:3000/#measurements) compares the Stone of Unction, Chapel of Adam and Station of the Holy Women with nine matched ThreeRT views. Pick two landmarks or try a suggested pair. Compare the estimated length, horizontal distance and rise. Choose **See in 3D** to locate the points in the church, **Model** to compare the architectural references where available or **Photos** to return to the picture. [Measurements and checks](tour/bake/landmarks/README.md) explains the 330 available pairs and the sensitivity to individual cameras.
+
 [The Rotunda arcade](http://127.0.0.1:3000/supports.html) lets you turn ten columns and six piers, isolate a carved capital and measure the released geometry. Compare two shaft profiles with the restoration record or download the sections as CSV. See [sources and limits](atlas/supports/README.md).
 
 [Beneath the Rotunda](http://127.0.0.1:3000/rotunda.html) aligns 13 photographs with the model. Each view has a full-geometry render and a 24-pass ThreeRT comparison. Compare the drum, oculus and Edicule, follow a shared feature across photographs and inspect both estimates of its position with the 3D ruler. [Read about the cameras and the limits of the measurements.](atlas/rotunda/README.md)

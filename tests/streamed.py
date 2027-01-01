@@ -56,7 +56,7 @@ with sync_playwright() as pw:
         p.goto(target+'?portable&eco&reduced', wait_until='domcontentloaded')
         p.wait_for_selector('body.ready', state='attached')
         p.wait_for_function("()=>document.querySelector('#rendered').naturalWidth>1000")
-        assert p.evaluate("book.count===2276 && book.entries()>=book.inline")
+        assert p.evaluate("book.count===2277 && book.entries()>=book.inline")
         return p, count
     def model(p):
         assert p.evaluate('!!window.w && w.objects.length===2333 && !document.body.classList.contains("static")')
@@ -79,7 +79,14 @@ with sync_playwright() as pw:
     p.wait_for_function('()=>atlas.ctrl.state.id==="tomb"&&!atlas.ctrl.locked')
     p.evaluate('location.hash="panorama-north-roofs?tour=terraces"')
     p.wait_for_selector('.sphere.pan-ready[data-id=north-roofs][data-route=terraces]')
-    print('Courtyard, terraces, Rotunda, Tomb and panorama', len(count), 'requests by path')
+    p.evaluate('location.hash="measurements?site=women&a=0&b=4&view=1"')
+    p.wait_for_function('()=>document.querySelector(".lm-status")?.hidden')
+    assert p.locator('.lm-photo').evaluate('e=>e.naturalWidth>400')
+    assert 'data/landmarks.bin' not in count
+    p.click('[data-lm=launch]')
+    p.wait_for_function('()=>atlas.ctrl.ruler.active')
+    assert abs(float(p.locator('#ruler').get_attribute('data-metres'))-1.790)<.001
+    print('Courtyard, terraces, Rotunda, Tomb, panorama and registered measurements', len(count), 'requests by path')
     p.close()
     p, count = page('corrupt')
     model(p)

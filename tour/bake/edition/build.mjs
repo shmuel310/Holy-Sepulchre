@@ -56,9 +56,19 @@ function parse(filename,length,digest,edition){
      manifest=current.slice()
      extra=additions.map(key=>{
        const data=read(key)
-       payload(s=>{trailer+=s},manifest.length,data)
+       // The standalone trailer already contains the new packages. Record
+       // the base64 ranges once for Open tour instead of duplicating the bytes.
+       const ranges=[],checkHash=createHash('sha256')
+       payload(s=>{
+         const stop=s.indexOf(end,start.length)
+         check(s.startsWith(start)&&stop>start.length,'Unexpected payload block')
+         ranges.push(trailer.length+start.length,stop-start.length)
+         checkHash.update(Buffer.from(s.slice(start.length,stop),'base64'))
+         trailer+=s
+       },manifest.length,data)
+       check(checkHash.digest('hex')===sha(data),'Incorrect trailer entry '+key)
        manifest.push([[key],'application/octet-stream'])
-       return data.toString('base64')
+       return ranges
      })
      prelude=directory(manifest)
    }else check(JSON.stringify(current)===JSON.stringify(manifest.slice(0,oldCount)),'Different paths')

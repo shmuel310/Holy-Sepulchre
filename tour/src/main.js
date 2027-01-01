@@ -4,6 +4,7 @@ import {resource,bytes} from './engine.js'
 import {createController} from './controller.js'
 import {createGuide,toggle,durations} from './guide.js'
 import {createPanels} from './panels.js'
+import {fromAddress,sites} from './landmarkData.mjs'
 import {paintCard} from './appbar.js'
 import {stops,tours,byTour,byId} from './stops.mjs'
 import {station,sectionLevel,cuts,cutLabel,levelFor} from './studio.js'
@@ -165,6 +166,11 @@ function routeFromLink(first=false){
  else if(id==='photos')panels.archive()
  else if(id==='studies')panels.studyIndex()
  else if(id==='dimensions')panels.dimensions()
+ else if(id==='measurements'){
+   const pair=fromAddress(query)
+   panels.measurements(pair)
+   if(args.get('ruler')==='1')showMeasurement(pair)
+ }
  else if(id==='survey')panels.survey()
  else if(id==='vault')panels.vault()
  else if(id==='carvings'||id==='timber-door'||id==='stone-crosses'||id==='marble-relief')panels.carvings(({'timber-door':'door','stone-crosses':'crosses','marble-relief':'relief'})[id])
@@ -288,6 +294,40 @@ async function downloadDatabase(){
  let blob=URL.createObjectURL(new Blob([await bytes('data/quarter.json')],{type:'application/json'}))
  let a=document.createElement('a');a.download='jerusalem-footprints-ODbL.json';a.href=blob;a.click();setTimeout(()=>URL.revokeObjectURL(blob),45000)
 }
+function showMeasurement(pair){
+ const stop=sites[pair.k].stop
+ if(body.classList.contains('static')){choosePlace(stop);return}
+ if(!ctrl.world){
+   const button=$('.lm-launch')
+   if(button){
+     button.querySelector('span').textContent='Opening 3D…'
+     button.disabled=true
+     const observer=new MutationObserver(()=>{
+       if(!button.isConnected){observer.disconnect();return}
+       if(ctrl.waiting)return
+       observer.disconnect()
+       button.disabled=false
+       button.querySelector('span').textContent=ctrl.world?'See in 3D':'Visit this stop'
+       if(panels.active==='measurements')button.click()
+     })
+     observer.observe(body,{attributes:true,attributeFilter:['class'],subtree:false})
+     observer.observe($('#modal'),{childList:true,subtree:true})
+   }
+   return
+ }
+ const here=context.active===stop&&ctrl.state.id===stop
+ const running=guide.playing||guide.pending||panels.playing
+ ctrl.finishTravel()
+ if(!here)visit(stop,null,{initial:true})
+ else{
+   panels.close(false)
+   guide.pause()
+   ctrl.showStop(stop,{instant:true})
+ }
+ returnToGuide=here&&!!running
+ $('#toast').hidden=true
+ ctrl.ruler.start(pair)
+}
 function handle(key){
  switch(key){
   case 'arrive':ctrl.finishTravel();break
@@ -337,6 +377,7 @@ function handle(key){
   case 'plan':panels.showPlan();break
   case 'studies':panels.studyIndex();break
   case 'dimensions':panels.dimensions();break
+  case 'measurements':panels.measurements();break
   case 'survey':panels.survey();break
   case 'vault':panels.vault();break
   case 'carvings':panels.carvings();break
@@ -497,6 +538,13 @@ function main(){
  ctrl=createController(settings,{
    place(n){if($('#place')&&$('#place').textContent!==n)$('#place').textContent=n},
    notify,arrived,lightingChanged,update:refresh,
+   photos(pair){
+     const playing=returnToGuide
+     ctrl.ruler.stop(false)
+     ctrl.draw(false,true)
+     panels.measurements(pair)
+     if(playing)panels.resumeOnClose()
+   },
    measured(restore){
      if(restore&&returnToGuide&&!document.hidden&&!guide.ended)guide.play()
      returnToGuide=false
@@ -511,6 +559,7 @@ function main(){
    const apply=()=>{if(light)ctrl.openLight(light)}
    if(k==='advance')next()
    if(k==='visit'){visit(id,null,{light})}
+   if(k==='measurements')showMeasurement(id)
    if(k==='home'){home();apply()}
    if(k==='cutaway'){apply();section('edicule',true)}
  })
