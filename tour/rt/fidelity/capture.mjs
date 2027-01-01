@@ -91,6 +91,8 @@ async function emit(bytes){
 const m=mode==='fine'?fine:{nearby,selectBatches}
 const caption=path.join(out,key+'-'+mode+'.jsonl')
 fs.writeFileSync(caption,'')
+const densityFile=mode==='fine'&&process.env.RECORD_TEXTURES==='1'?path.join(out,key+'-density.jsonl'):null
+if(densityFile)fs.writeFileSync(densityFile,'')
 if(cameras.length!==156||new Set(cameras.map(v=>v.id)).size!==cameras.length)throw Error('Incomplete camera list')
 let serial=0
 for(const [slot,spec]of cameras.entries()){
@@ -103,6 +105,14 @@ for(const [slot,spec]of cameras.entries()){
  if(!choice.faces||choice.faces>current.budget||choice.shown>choice.seen)throw Error('Invalid geometry budget')
  const chosen=choice.selected.filter(it=>!skip(it.mat))
  const id=new Map(choice.model.details.map((e,i)=>[e,i]))
+ if(densityFile){
+   const rows=choice.selected.map(item=>[
+     id.get(item.entry),item.weight,
+     ...(item.density&&item.weight>0?[Array.from(item.density)]:[])
+   ])
+   const record={slot,id:spec.id,faces:choice.faces,aspect:spec.aspect,w:choice.width,h:choice.height,rows}
+   fs.appendFileSync(densityFile,JSON.stringify(record)+'\n')
+ }
  const dir=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion)
  const size=Math.tan(cam.fov*Math.PI/360)
  const x=new T.Vector3(size*spec.aspect,0,0).applyQuaternion(cam.quaternion)
@@ -113,6 +123,7 @@ for(const [slot,spec]of cameras.entries()){
  let sent=0,high=0
  for(const it of chosen){
    if(!it.fields||it.fields.length!==it.pos.length/3||it.norm.length!==it.pos.length||it.index.length%3)throw Error('Invalid selected faces')
+   if(it.density&&it.density.reduce((a,b)=>a+b,0)!==it.weight)throw Error('Unassigned samples')
    const n=it.take.reduce((a,b)=>a+b.last-b.first,0)
    sent+=n/3
    if(it.detail)high+=n/3

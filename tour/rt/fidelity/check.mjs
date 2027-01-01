@@ -6,6 +6,8 @@ import {createHash} from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
 import {canRefine,renderingLevel,automaticLevel} from '../../src/ray/detail.mjs'
 import {printLevel} from '../../src/ray/print.mjs'
+import {texturePlan,collectDensity} from '../../src/ray/texels.mjs'
+import dimensions from '../../src/mapSizes.json' with {type:'json'}
 import {stops} from '../../src/stops.mjs'
 
 const file=path=>readFileSync(new URL(path,import.meta.url))
@@ -60,6 +62,50 @@ for(const [name,budget] of [['desktop',400000],['print',460000],['large',720000]
  assert.ok(d.churchFine.beyond100mm<d.churchRegular.beyond100mm*.15)
  console.log(name,d.rays,'rays',d.improved,'improved',d.tied,'tied',d.worse,'worse')
 }
+// Recheck the actual allocator even when the large input records are absent.
+const atlas=load('texels.json')
+assert.equal(atlas.worker,worker)
+assert.equal(atlas.sources,Object.keys(dimensions).length)
+assert.equal(atlas.sources,424)
+for(const [name,changed,upgrades]of [['desktop',100,306],['cpu',28,54],['compact',28,55],['print',106,344],['large',133,503]]){
+ const {summary,texels,detail}=atlas.profiles[name]
+ assert.deepEqual(summary.map(r=>r[0]),ids)
+ assert.equal(summary.filter(r=>r[1]<r[2]).length,changed)
+ assert.equal(summary.reduce((n,r)=>n+r[5],0),upgrades)
+ for(const [id,initial,final,all,visible,count]of summary){
+   assert.ok([initial,final,all,visible,count].every(n=>Number.isInteger(n)&&n>=0))
+   assert.ok(final>=initial&&final<=Math.max(initial,texels))
+   assert.ok(visible<=all&&visible>=count)
+   assert.equal(final>initial,count>0)
+   if(!detail[id])continue
+   assert.equal(detail[id].length,count)
+   assert.equal(detail[id].reduce((n,r)=>n+r[3],0),visible)
+   for(const [key,base,side]of detail[id])assert.ok(side>base&&base>128&&side<=Math.max(...dimensions[key]))
+ }
+ const door=detail['myrrh-bearers'].find(r=>r[0]==='surface/angelDoor')
+ assert.deepEqual(door.slice(1,3),[1024,texels>=12800000&&atlas.profiles[name].long>2048?3036:2048])
+}
+{
+ const key='surface/angelDoor'
+ const chosen={width:1470,height:980,model:{names:[key],tile:128}}
+ function allocate(bin,override={}){
+   const e={key,mat:{art:true},pixels:18000}
+   for(const weight of [11000,7000]){
+     const density=new Uint32Array(17)
+     density[bin]=weight
+     collectDensity(e,{weight,density})
+   }
+   assert.equal(e.density[bin],e.pixels)
+   return texturePlan([e],chosen,{}, {...printLevel,...override})[0].side
+ }
+ assert.equal(allocate(1),1024)
+ assert.equal(allocate(13),3036)
+ assert.equal(allocate(13,{long:1600}),2048)
+ assert.equal(allocate(13,{long:450}),1024)
+ assert.equal(allocate(13,{texels:800000}),0)
+ assert.equal(allocate(13,{side:768}),768)
+}
+console.log('Verified 424 texture dimensions, five output settings and 780 camera allocations')
 const test={key:'studio',level:printLevel}
 assert.deepEqual(renderingLevel(test,false,true),{...printLevel,reflected:true})
 assert.deepEqual(renderingLevel(test,true,false),{...printLevel,reflected:false,architecture:true})

@@ -5,6 +5,7 @@ import * as THREE from 'three'
 import {ready,openMesh} from '../mesh.mjs'
 import {buffers,decode,retain} from './batches.js'
 import {keepRegion} from './choose.js'
+import dimensions from '../mapSizes.json' with {type:'json'}
 const {min,max,abs,ceil,sqrt,floor,log2,pow}=Math
 
 // The tour uses 200 for an inactive section plane. Some of the surrounding
@@ -39,6 +40,10 @@ function depthSelection(items,cam,spec,budget,model,detail,slab,work,estimate=fa
  const {eye,cut,crossCut}=spec
  const h=!estimate?min(1180,max(500,Math.round(sqrt(budget)*1.55))):min(460,max(256,Math.round(sqrt(budget)*.82))),w=ceil(h*cam.aspect)
  const depth=new Float32Array(w*h),patch=new Uint32Array(w*h)
+ // For each winning sample, estimate the long side needed to display
+ // one texel per screen pixel here. UV coordinates are per corner and
+ // can come from just one small region of a large photographic atlas.
+ const density=estimate?null:new Float32Array(w*h)
  const near=cam.near
  const m=new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).elements
  const clip=(i,x,y,z,q)=>x*m[i]+y*m[i+4]+z*m[i+8]+q*m[i+12]
@@ -55,6 +60,9 @@ function depthSelection(items,cam,spec,budget,model,detail,slab,work,estimate=fa
   const item=items[k]
   const {mat,entry}=item
   const glass=mat.clear||mat.plant
+  const extent=dimensions[mat.chart||mat.texture]
+  const long=extent?max(...extent):0
+  const format=!estimate&&long>256&&!glass?long**2/(extent[0]*extent[1])*entry.us**2:0
   if(estimate&&glass)continue
   const {index,packed}=decode(work,item,model,mask,detail)
   if(!index.length)continue
@@ -100,12 +108,23 @@ function depthSelection(items,cam,spec,budget,model,detail,slab,work,estimate=fa
     if(glass){touch++;continue}
     // Surfaces crossing the cut must not hide a room exposed by it.
     if((out[a]|out[b]|out[c])&96){touch++;continue}
+    let factor=0
+    if(format){
+      const i=a*8+4,j=b*8+4,k=c*8+4
+      const areaUV=abs((data[j]-data[i])*(data[k+1]-data[i+1])-(data[k]-data[i])*(data[j+1]-data[i+1]))
+      // Divide by the three vertex inverse depths here. Multiplication
+      // by the local inverse depth cubed corrects the perspective scale.
+      if(areaUV>0)factor=abs(signed)*format/(areaUV*z0*pz[b]*pz[c])
+    }
     for(let y=top;y<=bottom;y++){
       let u=(left-X)*bX+(y-Y)*bY,v=(left-X)*cX+(y-Y)*cY
       for(let x=left,k=w*y+left;x<=right;x++,k++,u+=bX,v+=cX){
         if(u<0||v<0||u+v>1)continue
         const z=z0+u*z1+v*z2
-        if(z>depth[k]){depth[k]=z;patch[k]=id}
+        if(z>depth[k]){
+          depth[k]=z;patch[k]=id
+          if(density)density[k]=factor*z*z*z
+        }
       }
     }
    }
@@ -161,9 +180,22 @@ function depthSelection(items,cam,spec,budget,model,detail,slab,work,estimate=fa
    item.weight+=coverage[id]
    faces+=size[id]
    shown+=coverage[id]
+   scores[id]=-1
  }
  const selected=items.filter(it=>it.take)
- for(const it of selected)it.take.sort((a,b)=>a.first-b.first)
+ for(const it of selected){
+   it.take.sort((a,b)=>a.first-b.first)
+   it.density=new Uint32Array(17)
+ }
+ // Two bins per doubling in linear resolution. The centre of bin eight
+ // represents a 1024 px texture in the selection raster.
+ for(let i=0;i<patch.length;i++){
+   const id=patch[i]
+   if(!id||scores[id]!==-1)continue
+   const s=density[i]
+   const bin=s>0?min(16,max(0,Math.round(log2(s))-12)):0
+   items[owner[id]].density[bin]++
+ }
  return {selected,inputs,faces,total,seen,shown,width:w,height:h}
 }
 

@@ -10,6 +10,26 @@ The choice lasts for the current tab. It also applies to automatic refinement at
 
 The CPU and WebGPU paths use the same geometry selection. Fine surfaces uses at least 400,000 triangles as its budget. This increases the allowance for a regular 320,000-face CPU fine still or a 280,000-face GPU still. CPU 4K and GPU 4K retain their own limits of 460,000 and 720,000. The equal-budget comparisons below isolate the effect of selection. Each setting draws from existing face indices. The stored geometry, photo calibrations and dimensions are unchanged.
 
+## Detail in close views
+
+The selected triangles also tell us how much of each source image is in view. For example, frame **The three women** (`#myrrh-bearers`) and look at the carved cloth, the red cross and the writing below the angels. The doorway photograph is 2,002 × 3,036 pixels. The standard allocator scales the long edge to 1,024. Fine surfaces can now use 2,048 pixels on this image in a CPU fine or Detailed still and all 3,036 in either 4K still. These are source image dimensions. The change cannot resolve an inscription beyond what the photograph records.
+
+The [allocator](../../src/ray/texels.mjs) counts only frontmost opaque samples retained by the selector. It estimates local scale from the ratio of projected triangle area to UV area, corrected by the cube of the interpolated inverse depth divided by the product of the three vertex inverse depths. The result is an area ratio, so the long-edge estimate uses its square root. It approximates the two directions by their geometric mean. Each group records the distribution in half-octave steps. Exposed parts of one image can span several mesh groups.
+
+The worker reserves the normal maps and colour images that the ordinary loader would request, at their existing minimum sizes. Some scenes already use the nominal allowance before the 128-pixel fallback tiles are counted. In those scenes the worker makes no increase. Otherwise it also charges the tiles, then spends the remaining allowance in steps of up to 64 pixels on the long edge. At each step it favours the largest gain in visible linear resolution per additional texel. This calculation estimates demand. It does not measure the photographic sharpness or the accuracy of any feature. It cannot compensate for motion blur or uncertain alignment.
+
+[Texture checks](texels.json) cover 424 source files and 156 cameras at each setting. The last column counts first-hit samples whose colour map was enlarged as a fraction of all visible, textured samples, summed over the 156 views. A sample can gain less than a pixel of output detail.
+
+| Setting | Views with larger maps | Map increases across views | Samples on larger maps |
+| --- | ---: | ---: | ---: |
+| CPU fine detail | 28 | 54 | 2.8% |
+| Detailed still, 1,536 px tier | 28 | 55 | 2.8% |
+| Detailed still, 2,048 px tier | 100 | 306 | 11.8% |
+| CPU 4K still | 106 | 344 | 12.1% |
+| WebGPU 4K still | 133 | 503 | 17.8% |
+
+The same image may be enlarged at several stops. No view loses a map, requests another URL or reduces any map size in these checks. Quick and matched previews, ordinary stills and the archived renderers retain their existing texture sizes.
+
 ## How closely do stills match the complete model?
 
 The reference has 16,110,299 triangles, including 16,062,337 tested as opaque. Each pair uses the same lens and rays for the full model and both selections. The 134 tour stops and 22 registered photographs give 13,415,852 pixel-centre rays at 244 pixels high. Photograph poses are approximate pinhole views. Glass and plants are omitted from both sides. There are 13,047,465 reference hits, including 12,852,008 on the church and its contents.
@@ -39,11 +59,13 @@ for key in desktop print large
 do
   for mode in regular fine
   do
-    node rt/fidelity/capture.mjs "$work" "$key" "$mode" |
+    RECORD_TEXTURES=1 node rt/fidelity/capture.mjs "$work" "$key" "$mode" |
       "$work/sight" "$work/reference.bin" > "$work/$key-$mode.txt"
   done
   python rt/fidelity/compare.py "$work" "$key" --out "$work/$key.json"
 done
+node rt/fidelity/texels.mjs "$work" "$work/texels.json"
+cmp "$work/texels.json" rt/fidelity/texels.json
 ```
 
 [Image comparisons](images.json) use 400,000 triangles at 450 × 300 pixels and four passes on the courtyard, Tomb and roofscape. Each CPU and WebGPU pair uses matching settings. The reflected courtyard also runs in five strips. Reassembly must be byte-identical to the corresponding single-band PNG on the same backend. GPU results can vary across drivers. For these six pairs the mean absolute difference was below 0.04 on a 0–255 channel scale.
@@ -69,4 +91,4 @@ done
 python rt/fidelity/images.py "$folder" --out "$folder/images.json"
 ```
 
-The [browser test](../../../tests/surfaces.py) uses the actual worker and pass counts at a reduced pixel size. It covers switching between lighting and surface comparisons, saving PNG settings, cancellation and small screens. [Automatic refinement](../../../tests/refine5.py) accepts `FINE_SURFACES=1` for the highest-tier test.
+The [full-size browser check](../../../tests/texels.py) renders a 1,600 × 1,067 CPU fine frame, with one pass for speed. It observes the actual source and destination sizes at the canvas draw call. Run `python tests/texels.py chromium` and `python tests/texels.py webkit` from the repository root. The [browser test](../../../tests/surfaces.py) uses the actual worker and pass counts at a reduced pixel size. It covers switching between lighting and surface comparisons, saving PNG settings, cancellation and small screens. [Automatic refinement](../../../tests/refine5.py) accepts `FINE_SURFACES=1` for the highest-tier test.
