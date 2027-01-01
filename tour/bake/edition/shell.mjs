@@ -1,6 +1,9 @@
 // Normal exports and the local updater must produce the same bytes.
 import {archive} from '../inline.mjs'
-export const additions=['data/rt/indirect.bin','data/rt/reflected.bin','data/inner-drum.bin','data/rt/print.bin','data/rt/studio.bin','data/landmarks.bin']
+import {groups,study} from '../../src/landmarkData.mjs'
+import {surfacePath} from '../../src/landmarkSurface.mjs'
+export const sight=groups.flatMap(k=>study(k).views.map((_,view)=>surfacePath({k,view})))
+export const additions=['data/rt/indirect.bin','data/rt/reflected.bin','data/inner-drum.bin','data/rt/print.bin','data/rt/studio.bin','data/landmarks.bin',...sight]
 export function shell(read){
  const text=p=>read(p).toString('utf8')
  const font=p=>'data:font/woff2;base64,'+read(p).toString('base64')

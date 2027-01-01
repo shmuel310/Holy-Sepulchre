@@ -83,7 +83,7 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         click('#open')
         p.wait_for_selector('#stage')
         p.wait_for_selector('body.ready,body.fail',state='attached',timeout=220000)
-        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2277')
+        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2286')
         print('opened',E('[location.href,document.body.className,atlas.ctrl.world.objects.length,book.entries()]'),flush=True)
         shot('home')
         click('[data-go=begin]')
@@ -218,7 +218,16 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         p.wait_for_function('()=>atlas.ctrl.ruler.active')
         click('.ru-compare')
         assert abs(float(p.locator('#ruler').get_attribute('data-metres'))-2.792)<.001
-        print('Photograph, 3D gate and model reference passed',flush=True)
+        click('.ru-source')
+        p.wait_for_function('()=>document.querySelector(".lm-status")?.hidden')
+        click('[data-lm=pick]')
+        p.wait_for_function('()=>document.querySelector(".lm-status")?.hidden')
+        click('[data-lm=project]')
+        assert p.locator('.lm-dot').count()==2
+        assert '83 mm' in p.locator('.lm-depths').inner_text()
+        click('[data-lm=launch]')
+        p.wait_for_function('()=>atlas.ctrl.ruler.active&&atlas.ctrl.ruler.pair?.cells?.length===2')
+        print('Photograph, 3D gate, model reference and full surface ruler passed',flush=True)
         check('complete')
         assert not failures,failures
     except Exception:

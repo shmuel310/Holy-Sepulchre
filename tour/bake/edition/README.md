@@ -6,7 +6,7 @@ Open the separate **visit.html** in a current desktop browser. Choose the origin
 
 **Save HTML** assembles a Blob using slices of the original and the new viewer. This preserves the original photographs, model, voices, plans and panoramas, including their image dimensions. The new HTML can be renamed. The study HTML files are separate optional downloads.
 
-The updater reuses the encoded trailer for both **Open tour** and **Save HTML**. The six additional packages include the [registered measurements](../landmarks/README.md). These can be opened even when the selected 5.1 file predates the measurement viewer. The updated tour has 2,277 resource names in 2,275 distinct payloads.
+The updater reuses the encoded trailer for both **Open tour** and **Save HTML**. The fifteen additional packages include the [registered measurements](../landmarks/README.md) and nine full-model surface grids. These can be opened even when the selected 5.1 file predates the measurement viewer. The updated tour has 2,286 resource names in 2,284 distinct payloads.
 
 ## A panoramic visit on its own
 

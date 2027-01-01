@@ -58,8 +58,11 @@ export function createController(settings,hooks){
    const safeH=max(46,bottom-top),safeW=max(72,w-86)
    // One frustum for both readings. Switching the source must leave the
    // architecture still so their displacement remains visible.
-   const mid=points.reduce((sum,p)=>sum.add(p),points[0].clone().set(0,0,0)).divideScalar(points.length)
-   v=pose(rulerView.view.eye,mid,58)
+   const eye=ruler.photoEye?points[0].clone().fromArray(ruler.photoEye):rulerView.view.eye
+   // Bisect the angular extent for a surface pair at unequal ranges.
+   const sum=points.reduce((s,p)=>s.add(p.clone().sub(eye).normalize()),points[0].clone().set(0,0,0))
+   const mid=sum.normalize().add(eye)
+   v=pose(eye,mid,58)
    setCamera(cam,v)
    const plane=points.map(p=>p.clone().applyMatrix4(cam.matrixWorldInverse))
    let scale=0

@@ -1,5 +1,6 @@
 import {Raycaster,Vector2,Vector3,Matrix4,Vector4} from 'three'
 import {icon} from './icons.js'
+import {surfaceReport} from './landmarkSurface.mjs'
 import {study,snapshot,stats,validPair} from './landmarkData.mjs'
 
 // Pick directly on the triangle buffers used for this frame. The architectural
@@ -104,6 +105,13 @@ export function createRuler(canvas,hooks){
  const compare=$('.ru-compare')
  function landmarks(){
    const {k,a,b}=pair,d=study(k)
+   if(pair.cells){
+     compare.hidden=true
+     root.classList.toggle('ru-sensitive',pair.points.some(p=>p.edge))
+     points=pair.points.map(q=>({p:new Vector3(...q.xyz),part:q.distance.toFixed(2)+' m from camera',
+       object:d.sources[d.views[pair.view].id].key+'.'+q.index,detail:'fine model'}))
+     return
+   }
    const records=[d.marks[a],d.marks[b]]
    const both=records.every(m=>m.model)
    if(!both)usingModel=false
@@ -135,11 +143,13 @@ export function createRuler(canvas,hooks){
     const s=spans(a.p,b.p)
     const display=n=>pair?n.toFixed(3)+' m':label(n)
     const rise=n=>pair?((n<-.0005?'−':n>=.0005?'+':'')+display(Math.abs(n))):signed(n)
+    const source=pair?.cells?(root.classList.contains('ru-sensitive')?'Model edge':'Model surface'):
+      usingModel?'Model references':root.classList.contains('ru-sensitive')?'Sensitive photo fit':'Photo estimates'
     html=`<div class="ru-data"><span><small>Distance</small><b>${display(s.distance)}</b></span><span><small>Horizontal</small><b>${display(s.plan)}</b></span><span><small>Rise A to B</small><b>${rise(s.rise)}</b></span></div>
-     <p><b>A</b> ${a.part} <span>·</span> <b>B</b> ${b.part}</p><small>${pair?(usingModel?'Model references':root.classList.contains('ru-sensitive')?'Sensitive photo fit':'Photo estimates')+' · Shown through surfaces':'Model estimate'+(points.some(q=>q.detail==='motion')?' · Preview mesh':'')+' · Straight line'}</small>`
+     <p><b>A</b> ${a.part} <span>·</span> <b>B</b> ${b.part}</p><small>${pair?source+' · Shown through surfaces':'Model estimate'+(points.some(q=>q.detail==='motion')?' · Preview mesh':'')+' · Straight line'}</small>`
    }
    root.classList.toggle('ru-registered',!!pair)
-   root.classList.toggle('ru-model',!!pair&&usingModel)
+   root.classList.toggle('ru-model',!!pair&&(!!pair.cells||usingModel))
    if(!pair){compare.hidden=true;root.classList.remove('ru-sensitive')}
    $('.ru-undo').hidden=!!pair
    $('.ru-steps').innerHTML=html
@@ -228,7 +238,8 @@ export function createRuler(canvas,hooks){
     notice:'Reconstruction estimate only. These coordinates and straight-line distances do not establish surveyed dimensions, clearance or an accessible path.',
     view:state.id||state.level||state.mode,
     ...(state.mode==='section'?{section:state.lengthwise?{z:state.depth}:{y:state.cut}}:{}),
-    ...(pair?{source:usingModel?'model reference':'photo estimate',evidence:snapshot(pair)}:{}),
+    ...(pair?.cells?{source:'model surface',evidence:surfaceReport(pair)}:
+        pair?{source:usingModel?'model reference':'photo estimate',evidence:snapshot(pair)}:{}),
     points:points.map(({p,...rest},i)=>({point:i?'B':'A',xyz:coord(p),...rest})),
     metres:Object.fromEntries(Object.entries(spans(...points.map(q=>q.p))).map(([k,v])=>[k,+v.toFixed(pair?6:4)]))}
    const a=document.createElement('a')
@@ -238,7 +249,7 @@ export function createRuler(canvas,hooks){
  }
  function start(input=null){
    if(enabled)return
-   pair=input&&validPair(input.k,input.a,input.b)?input:null;usingModel=false
+   pair=input&&validPair(input.k,input.a,input.b)&&(!input.cells||input.points?.length===2)?input:null;usingModel=false
    enabled=true
    points=[];aim=null;cross.hidden=true;msg.hidden=true
    body.classList.add('measuring')
@@ -265,8 +276,10 @@ export function createRuler(canvas,hooks){
  $('.ru-clear').onclick=()=>change(0)
  $('.ru-export').onclick=save
  $('.ru-exit').onclick=()=>stop()
- return {start,stop,key,place,show,get active(){return enabled},get pair(){return pair},get targets(){
+ return {start,stop,key,place,show,get active(){return enabled},get pair(){return pair},
+ get photoEye(){return pair?.cells?study(pair.k).views[pair.view].eye:null},get targets(){
    if(!pair)return null
+   if(pair.cells)return points.map(p=>p.p)
    const {k,a,b}=pair,m=study(k).marks
    const refs=[m[a],m[b]]
    const coords=refs.map(q=>q.p)

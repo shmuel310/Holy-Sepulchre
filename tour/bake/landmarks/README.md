@@ -6,6 +6,42 @@ Choose a suggested pair or any two enabled marks within one study. Swap A and B 
 
 Choose **See in 3D** to place both points at the relevant stop. Where the model provides two corresponding references, **Model** and **Photo** switch the points without moving the camera. **Photos** returns to the same pair and image. **Clear** restores the free ruler. The download includes the reference frame, source URLs, the two sets of coordinates where available and individual fixed-camera trials. The atlas link in the hosted version selects the original point IDs and frames the pair. The standalone companion uses adjacent files named `coverage-map.html` and `church-3d.html`. Ordinary links open the photographic study. Append `&ruler=1` to its hash query in the tour for direct 3D entry.
 
+## Visible model surfaces
+
+Switch from **ThreeRT** to **Full model** to compare a photograph with an image traced through the complete reconstruction. **Outlines** places the same edge map over both images. It uses changes in distance and surface direction. Colour changes, such as a painted line on a flat wall, may have no corresponding outline.
+
+Choose **Surface ruler**. Select A and B on either side of the divider or focus the image, move with the arrow keys and press Enter at each point. Hold Shift for single grid cells. Backspace removes the last point. Delete clears both. Use **Save data** to keep the points, camera, units, two distances from the camera, spacing, edge warnings, horizontal span and rise. Use **Link** for a repeatable address. Moving to another photograph starts a new measurement.
+
+Try **Check both landmarks** on the first view at the Stone of Unction. The fitted finial centres are approximately 2.477 m apart. The first surface at each projected position is about 40 mm and 51 mm closer to the camera, respectively. Their straight-line separation is approximately 2.456 m. The points on the near faces and the estimated centres answer different questions. A larger difference can also occur when something blocks the view or the reconstruction is incomplete.
+
+**See in 3D** preserves the registered eye point and both fixed coordinates. The live camera turns and changes its field of view to frame them. The viewer can simplify fine features while the data remain tied to the complete model. **Photos** returns to the same camera and cells. **Clear** restores the tour eye height and ordinary model ruler.
+
+### Surface data and checks
+
+Each `dist/data/sight/*.bin` packet contains an SGH1 header, a compressed SHS1 range and outline grid, and a WebP colour image. The nine packets total 4,989,275 bytes. The tour loads a packet when a visitor asks for the surface, the outlines or the full rendering. Both offline editions and the single-file study include all nine. A bad response can be retried. The ordinary landmarks remain available if a packet cannot open.
+
+- The renderer uses 16,110,299 triangles, the calibrated radial lens and the baked panorama materials. Colour uses 12 samples per pixel. The geometry pass uses the first visible hit at each grid centre, with the same transparent-material rules as the panoramas.
+- The grid has half the image width and half its height rounded up. Each unsigned range is the camera-to-point distance, rounded to millimetres. The browser inverts the lens at the grid centre to reconstruct XYZ. All 3,106,560 cells had a hit.
+- The record retains 96 face intersections per camera. The browser decoder and the stored hit positions agree within 0.51 mm at these 864 samples. This checks numerical transfer only. Camera fit, image sampling, object identification and model geometry all affect measurements of the building.
+- Near an image border, a missing sample or an adjacent distance change larger than both 85 mm and 3.25 local sample spacings, a warning advises checking the location. The spacing estimate assumes a surface perpendicular to the ray. An oblique surface can cover more ground. A mark behind another object has a visible projection on the nearer object.
+
+With Node.js 22 or newer run `node bake/landmarks/package.mjs --check` in `tour`. This checks the nine actual packets against the independent bake records, including all range and outline bytes. From the repository root use `python tests/surfaceRuler.py chromium` and `python tests/surfaceRuler.py webkit` for the viewer, camera transfer, invalid link, retry, keyboard, small screens and saved data.
+
+To repeat the bake use the [panorama build](../../../README.md) to prepare the scene buffers and material maps first. Install Embree 4, libwebp, NumPy and Pillow. Run the following from `tour` with a new writable directory. Retain `grids/grid.json` as a record of the new ray pass. The intermediate WebPs and grids are already included in the published packets.
+
+```sh
+folder=$(mktemp -d)
+mkdir -p "$folder/through"
+python bake/landmarks/optics.py "$folder/cameras.txt"
+g++ -std=c++17 -O3 -fopenmp -iquote bake ../atlas/rotunda/geometry.cpp -lembree4 -lwebp -o "$folder/geometry"
+g++ -std=c++17 -O3 -fopenmp -iquote bake ../atlas/rotunda/sight.cpp -lembree4 -lwebp -o "$folder/sight"
+"$folder/geometry" "$folder/cameras.txt" "$folder/through" 2
+"$folder/sight" "$folder/cameras.txt" "$folder/through" 1280 12 94
+python bake/landmarks/surfaces.py "$folder/through" bake/landmarks/grids
+node bake/landmarks/package.mjs
+node bake/landmarks/package.mjs --check
+```
+
 ## Scope
 
 | Location | Photos with marks | Observations | Marks | Eligible | Spans | With model points |

@@ -168,8 +168,9 @@ function routeFromLink(first=false){
  else if(id==='dimensions')panels.dimensions()
  else if(id==='measurements'){
    const pair=fromAddress(query)
-   panels.measurements(pair)
-   if(args.get('ruler')==='1')showMeasurement(pair)
+   const auto=args.get('ruler')==='1'
+   panels.measurements(pair,auto&&pair.cells?.length===2)
+   if(auto&&!pair.cells)showMeasurement(pair)
  }
  else if(id==='survey')panels.survey()
  else if(id==='vault')panels.vault()

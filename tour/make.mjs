@@ -1,4 +1,5 @@
 import * as fs from 'node:fs'
+import {resolve} from 'node:path'
 import {spheres} from './src/sphereStops.mjs'
 import {cues} from './src/cues.mjs'
 import {stops,byId,tours,narrated,readingTimes} from './src/stops.mjs'
@@ -45,7 +46,7 @@ fs.mkdirSync(out+'/data',{recursive:true})
 // Do not copy over an earlier snapshot through a shared inode. If the
 // candidate is already the same file there is no work to do. Detach all
 // other linked outputs before changing them, including on a local rebuild.
-if(!process.env.SKIP_ASSETS)fs.cpSync('assets',out+'/data',{recursive:true,filter(src,dest){
+function copyAsset(src,dest){
  const old=fs.statSync(dest,{throwIfNoEntry:false})
  if(!old?.isFile()||old.nlink<2)return true
  const next=fs.statSync(src)
@@ -54,7 +55,15 @@ if(!process.env.SKIP_ASSETS)fs.cpSync('assets',out+'/data',{recursive:true,filte
  fs.copyFileSync(src,tmp,fs.constants.COPYFILE_EXCL)
  fs.renameSync(tmp,dest)
  return false
-}})
+}
+if(!process.env.SKIP_ASSETS)fs.cpSync('assets',out+'/data',{recursive:true,filter:copyAsset})
+// Camera studies are published with the viewer. They also belong in a
+// separate BUILD_DIR when the large 5.1 collection is supplied separately.
+if(resolve(out)!==resolve('dist')){
+ for(const path of ['landmarks.bin','sight']){
+   fs.cpSync('dist/data/'+path,out+'/data/'+path,{recursive:true,filter:copyAsset})
+ }
+}
 fs.copyFileSync('src/tour.css',out+'/tour.css')
 fs.writeFileSync(out+'/pages.css',['pages','sphere','chapelStudy','roomViewer','lighting','comparison','landmarks'].map(key=>fs.readFileSync('src/'+key+'.css','utf8')).join('\n'))
 const entry=fs.readFileSync('src/index.html','utf8')

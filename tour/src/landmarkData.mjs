@@ -95,9 +95,26 @@ export function fromAddress(raw='',stop){
  const k=Object.hasOwn(sites,p.get('site'))?p.get('site'):areaFor(stop)||groups[0]
  const [a,b]=['a','b'].map(t=>/^\d{1,2}$/.test(p.get(t))?Number(p.get(t)):-1)
  const view=Number(p.get('view'))
- return {...(validPair(k,a,b)?{k,a,b}:spanFrom(k,0)),view:[0,1,2].includes(view)?view:0}
+ const idx=[0,1,2].includes(view)?view:0
+ const state={...(validPair(k,a,b)?{k,a,b}:spanFrom(k,0)),view:idx}
+ if(p.get('mesh')==='1')state.mesh=true
+ if(p.get('edges')==='1')state.edges=true
+ if(p.has('cells')){
+   const text=p.get('cells')
+   const ids=/^\d{1,6}(,\d{1,6})?$/.test(text)?text.split(',').map(Number):[]
+   const [w,h]=study(k).views[idx].size
+   state.cells=ids.every(i=>i<Math.ceil(w/2)*Math.ceil(h/2))&&new Set(ids).size===ids.length?ids:[]
+   state.mesh=true
+ }
+ return state
 }
-export const address=({k,a,b,view=0})=>'#measurements?'+new URLSearchParams({site:k,a,b,view})
+export function address({k,a,b,view=0,mesh,edges,cells}){
+ const p=new URLSearchParams({site:k,a,b,view})
+ if(mesh||cells)p.set('mesh','1')
+ if(edges)p.set('edges','1')
+ if(cells)p.set('cells',cells.join(','))
+ return '#measurements?'+p
+}
 export function atlasAddress(k,a,b){
  const [x,y]=[a,b].map(i=>study(k).marks[i]),p=x.p,q=y.p
  const mid=p.map((n,i)=>rounded((n+q[i])/2))

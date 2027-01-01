@@ -3,6 +3,7 @@ import {cues} from './cues.mjs'
 import {preparePanorama,spherePage} from './sphere.js'
 import {spheres} from './sphereStops.mjs'
 import {atlasHere} from './studyLinks.js'
+import {surfacePath} from './landmarkSurface.mjs'
 import {areaFor,fromAddress} from './landmarkData.mjs'
 import {measureLayout,prepareMeasurements} from './landmarkView.js'
 import {resource,bytes} from './engine.js'
@@ -234,13 +235,13 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    if(tab)tabs.scrollLeft=tab.offsetLeft-tabs.offsetLeft-(tabs.clientWidth-tab.offsetWidth)/2
    if(!k)modal.querySelector('.stop-row[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
  }
- function measurements(initial){
+ function measurements(initial,auto=false){
    const from={studies:'Studies',sources:'Measurements',credits:'Credits',script:'Stop notes',text:'Stop notes',dimensions:'Published dimensions'}
    const back=Object.hasOwn(from,selected)?selected==='text'?'script':selected:'studies'
    const spec=initial||fromAddress('',getContext().active)
    display('measurements',top('measurements','Measured in photographs',from[selected]||'Studies',back)+measureLayout())
    release=prepareMeasurements(modal,spec,{
-     images:()=>bytes('data/landmarks.bin'),
+     images:()=>bytes('data/landmarks.bin'),auto,surface:state=>bytes(surfacePath(state)),
      local:!!window.book,atlas:atlasHere()?'atlas.html':'',
      launch:pair=>onClose('measurements',pair)
    })

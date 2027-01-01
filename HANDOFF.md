@@ -8,6 +8,8 @@ See [README.md](README.md) for local setup and rebuild instructions. The Pages e
 
 ## Development checkpoint after Version 5.1
 
+Each registered view offers a **Full model** image, outlines and **Surface ruler**. The nine data/sight files contain 3,106,560 first intersections and the corresponding images. The saved cells can be reopened at the registered camera in 3D. The 5.1 architecture and routes remain unchanged. See [the rebuild notes](tour/bake/landmarks/README.md#visible-model-surfaces) and run `node bake/landmarks/package.mjs --check` in tour, then `python tests/surfaceRuler.py chromium` from the root. Compare the full geometry, ThreeRT and the photographs separately before editing model references.
+
 The [photo measurements](tour/bake/landmarks/README.md) link 42 usable marks at three locations to the actual 3D ruler and atlas. All 45 records are retained, including three single-image marks excluded from pairing. There are 23 examples. The current comparison pictures are four-pass ThreeRT previews. To resume full-size rendering, see the camera list and the build instructions in the link. Run both numerical checks and `tests/measurements.py` after replacing the plate packet. Preserve the registered JPEG hashes and independent coordinate sets.
 
 The [guided route update](tour/bake/CONNECTIONS.md) connects 173 of 178 transitions. Twenty additional walks and eight new flights include five connections between the ground and an aerial view. Check the **Skip** control and **Extended routes** setting with `python tests/approaches.py`. Use `?journeys=0` to start with the longer routes disabled. The compact **guided-cameras.zip** companion works alongside the original **church-model.zip**. The checksum and geometry of the original GLB are unchanged.

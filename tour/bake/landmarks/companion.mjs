@@ -4,6 +4,7 @@ import {resolve,dirname,join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import {build} from 'esbuild'
+import {sight} from '../edition/shell.mjs'
 import {openArchive} from '../../src/landmarkView.js'
 const root=dirname(fileURLToPath(import.meta.url))
 const tour=resolve(root,'../..')
@@ -20,6 +21,13 @@ for(const [id,pair]of map)for(const [i,image] of pair.entries()){
  const hash=sha(Buffer.from(await image.arrayBuffer()))
  if(hash!==manifest.reports[id].output[i]||full&&i===0&&hash!==manifest.reports[id].source)throw Error(id)
 }
+const grids=JSON.parse(fs.readFileSync(join(root,'surfaces.json'),'utf8'))
+const surfaceTags=sight.map(path=>{
+ const buf=fs.readFileSync(join(tour,'dist',path))
+ const key=path.split('/').at(-1).slice(0,-4)
+ if(sha(buf)!==grids[key].sha)throw Error('Unverified projection '+key)
+ return '<script type="application/octet-stream" id="surface-'+key+'">'+buf.toString('base64')+'</script>'
+}).join('\n')
 const code=await build({entryPoints:[join(root,'companion.js')],bundle:true,minify:true,write:false,target:'es2020',format:'iife'})
 const css=fs.readFileSync(join(tour,'src/landmarks.css'),'utf8')
 const font=id=>'data:font/woff2;base64,'+fs.readFileSync(join(tour,'dist/data',id+'.woff2')).toString('base64')
@@ -62,12 +70,13 @@ main{margin-top:23px}
 footer{display:flex;flex-wrap:wrap;gap:7px 22px;justify-content:space-between;padding:9px 0 30px;color:#6f614d;font-size:12px}
 footer a{text-decoration:underline}
 ${css}
-.page .lm-field{height:clamp(365px,44vw,535px)}
+.page .lm-field{height:clamp(296px,min(42vw,calc(100dvh - 386px)),560px)}
+.page .lm-picking .lm-field{height:clamp(264px,min(42vw,calc(100dvh - 418px)),528px)}
 .page .lm-left{top:16px}
 @media(max-width:805px){
  .intro{display:block}
  .intro .explain{margin-top:13px;max-width:630px;font-size:13px}
- .page .lm-field{height:clamp(238px,62vw,422px)}
+ .page .lm-field,.page .lm-picking .lm-field{height:clamp(230px,62vw,422px)}
  .brand{font-size:20px;gap:8px}
  .logo .ico{height:26px;width:26px}
  .return a{font-size:12px;padding:7px 13px}
@@ -79,7 +88,7 @@ ${css}
 @media(max-height:594px) and (orientation:landscape){
  .intro h1{font-size:30px}
  .intro .explain{display:none}
- .page .lm-field{height:clamp(171px,44vh,278px)}
+ .page .lm-field,.page .lm-picking .lm-field{height:clamp(171px,44vh,278px)}
  .page .lm-left{top:5px}
 }
 </style>
@@ -92,11 +101,12 @@ ${css}
 <div class="page">
 <div class="intro">
  <div><p>Church of the Holy Sepulchre · Jerusalem</p><h1>Measured in photographs</h1></div>
- <div class="explain">Drag the divider to compare the photograph and the model. Choose a pair of landmarks to see its estimated span and the photographs behind it.</div>
+ <div class="explain">Drag to compare a photograph with the model. Choose two landmarks or use the surface ruler to measure the model from this view.</div>
 </div>
 <main></main>
 <footer>Keep church-3d.html and coverage-map.html in the same folder to open linked views. Photo sources open online.<a href="coverage-map.html">Evidence atlas</a></footer>
 </div>
+${surfaceTags}
 <script type="application/octet-stream" id="images">${data.toString('base64')}</script>
 <script>${code.outputFiles[0].text.replaceAll(/<\/script/ig,'<\\/script')}</script>
 </body>

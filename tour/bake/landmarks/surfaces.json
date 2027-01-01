@@ -1,0 +1,56 @@
+{
+ "stoneT14": {
+  "sha": "3e832cbf450744670b97b8d359b33e8f6d70258f338d66be00fd4eac02608151",
+  "bytes": 505509,
+  "render": "6de18fe9be419a184fcd0f9461b00926712803ed0d659b4185d5fcfcd53f5ca9",
+  "count": 307200
+ },
+ "stoneT13": {
+  "sha": "534c2528d2a2c236c9faef186e5c026baeef3693cef637e02479dac62e60c43a",
+  "bytes": 498415,
+  "render": "a50b80e8de3bb07463eee6f784ddbeb29d5d5d935e42b9aff97ed3d59c6be7fc",
+  "count": 307200
+ },
+ "stoneT58": {
+  "sha": "2e039bceaf2c3fb01905f7207fecb4ffc78a339bf6c262f0dc6c49114a55dbd4",
+  "bytes": 472065,
+  "render": "63adfa5e8173be83ab87b115501d3d7c5cb6990fe9b281c8b24b74b1b0c4750a",
+  "count": 307200
+ },
+ "adamnew26": {
+  "sha": "2d0e4a47dcef70673070f83b7e09a50fbcc8301c45b282f82790d7724b0b235e",
+  "bytes": 418871,
+  "render": "f9980169d17dcd2703955086880f1ab3f2d1da2a5672ebd7c33c3e49f84f1c62",
+  "count": 273280
+ },
+ "adamnew16": {
+  "sha": "5535b74b96fc44fe7f21e4275513aebcb8b962465041682a4c0d565539d91428",
+  "bytes": 441849,
+  "render": "25652d166afb39b5531c5a1ec7c1bb16abbb6eaba3e87faf80100e906054e4d5",
+  "count": 273920
+ },
+ "adamnew25": {
+  "sha": "e956416a05512c105b048074091a6f97cd9355f6d26ce31b1ee130f30a824684",
+  "bytes": 432582,
+  "render": "3b4cdc77edad65f850e3621d9ba518d6f27278f923ee5f963a666ba365157fc2",
+  "count": 273280
+ },
+ "women22": {
+  "sha": "e2122aba29c8ca6bb98c9ed02a7ea7b2df9cb376aa3b52ff1d828a72df29604e",
+  "bytes": 908071,
+  "render": "9b849f4a60af305bbd4767bb0581b96291b1f81861d45e109378fd7e78d0e50a",
+  "count": 545920
+ },
+ "women14": {
+  "sha": "d8f44107efb55f964ec495c5c922fdb3d1273c02ca39894bc04801bfca0c4b26",
+  "bytes": 764309,
+  "render": "17ddff2ce88f3a2cfd1b754077da314745897c131fb4d55d78bb2b0b9351362c",
+  "count": 546560
+ },
+ "women29": {
+  "sha": "8347f94db5c2a0861a7167dff1f17e365bb0582b12040c7f8a71b06d457d709f",
+  "bytes": 547604,
+  "render": "81a5db53a777f87cfab93ef6e52664740b29952d9d0d977e785e17b2e8c77fa4",
+  "count": 272000
+ }
+}
