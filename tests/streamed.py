@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 import os
 from views import browser, root, sync_playwright
+from reader_assets import check_assets, check_doorway
 
 file = Path(os.environ['STREAM_HTML']).resolve()
 engine = os.getenv('ENGINE', 'chromium')
@@ -59,7 +60,7 @@ with sync_playwright() as pw:
         p.goto(target+'?portable&eco&reduced', wait_until='domcontentloaded')
         p.wait_for_selector('body.ready', state='attached')
         p.wait_for_function("()=>document.querySelector('#rendered').naturalWidth>1000")
-        assert p.evaluate("book.count===2288 && book.entries()>=book.inline")
+        check_assets(p, root)
         return p, count
     def model(p):
         assert p.evaluate('!!window.w && w.objects.length===2333 && !document.body.classList.contains("static")'), (
@@ -113,6 +114,8 @@ with sync_playwright() as pw:
     p.click('[data-sc=launch]')
     p.wait_for_function('()=>atlas.ctrl.ruler.active && atlas.ctrl.state.level==="edicule"')
     assert abs(float(p.locator('#ruler').get_attribute('data-metres'))-.473519)<.000003
+    check_doorway(p)
+    assert not any(k.startswith('data/doorway/') for k in count)
     print('Courtyard, terraces, Rotunda, Tomb, panorama, measured marks, visible surfaces and Edicule plans',len(count),'requests by path')
     p.close()
     p, count = page('corrupt')

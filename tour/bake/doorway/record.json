@@ -1,0 +1,428 @@
+{
+ "angel23": {
+  "id": "angel23",
+  "title": "Chapel of the Angel · angel23",
+  "mode": "4k",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "angel23",
+   "eye": [
+    1.209127511524,
+    1.623889612396,
+    -0.08051910421669
+   ],
+   "quat": [
+    -0.007337315351890769,
+    0.7380840678350976,
+    0.050841296854589484,
+    0.6727504999221966
+   ],
+   "fov": 54.42753884649029,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 6,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.7498535442296427,
+   "mood": 0
+  },
+  "level": {
+   "long": 3840,
+   "pixels": 11059200,
+   "count": 24,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 720000,
+   "depth": 38,
+   "bands": 5
+  },
+  "dimensions": [
+   2879,
+   3840
+  ],
+  "outputHash": "4274c3d89fe24166c21f630c1a9e4b1fe358b9c5a6016c76addf5e430dad22f9",
+  "assets": 19,
+  "bytes": 99836659,
+  "elapsedSeconds": 2654.591466403,
+  "margin": 17.266610896673228,
+  "maxError": 2.3828063797255887e-13,
+  "output": "65c70cc53a460313596b7b32fe9baaefb74149b4dbcc388554ee60b207635648",
+  "outputDimensions": [
+   1280,
+   1707
+  ]
+ },
+ "angel25": {
+  "id": "angel25",
+  "title": "Chapel of the Angel · angel25",
+  "mode": "4k",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "angel25",
+   "eye": [
+    0.4496085751813,
+    1.587805219677,
+    -0.3442311291846
+   ],
+   "quat": [
+    -0.009137014748525267,
+    0.8660957315796384,
+    -0.02296899554057914,
+    0.49926658604884927
+   ],
+   "fov": 56.127687263754346,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 6,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.3333333333333333,
+   "mood": 0
+  },
+  "level": {
+   "long": 3840,
+   "pixels": 11059200,
+   "count": 24,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 720000,
+   "depth": 33,
+   "bands": 5
+  },
+  "dimensions": [
+   3840,
+   2880
+  ],
+  "outputHash": "487e9abe5c641d9ff2831d6d568974d48ee721dd4a6ed924d341b983cc827a9f",
+  "assets": 18,
+  "bytes": 99151175,
+  "elapsedSeconds": 2427.966701378,
+  "margin": 13.219212343096387,
+  "maxError": 1.833513137528982e-13,
+  "output": "e74e6c20bebefc50ab572ab025a394ba30781b5080cfc37d363ada4b426acb9c",
+  "outputDimensions": [
+   1280,
+   960
+  ]
+ },
+ "angel14": {
+  "id": "angel14",
+  "title": "Chapel of the Angel · angel14",
+  "mode": "4k",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "angel14",
+   "eye": [
+    0.9958531601685,
+    1.598327591675,
+    -0.3888800472347
+   ],
+   "quat": [
+    0.04558057552999574,
+    0.7867972784820711,
+    -0.07536293402118456,
+    0.6108951480272854
+   ],
+   "fov": 43.96016754355625,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 6,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.336116910229645,
+   "mood": 0
+  },
+  "level": {
+   "long": 3840,
+   "pixels": 11059200,
+   "count": 24,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 720000,
+   "depth": 35,
+   "bands": 5
+  },
+  "dimensions": [
+   3840,
+   2874
+  ],
+  "outputHash": "027c0a1b343816b1029b6764eb15cc52ba20b1b59455992297a052dd733b2aa1",
+  "assets": 18,
+  "bytes": 99151175,
+  "elapsedSeconds": 2826.0491000909997,
+  "margin": 13.16976500881924,
+  "maxError": 1.7704831273215167e-13,
+  "output": "d49cf7d5fe09f462c9a780845f20fb7d0e490cc06ab5974e3268a64bf58bdd20",
+  "outputDimensions": [
+   1280,
+   958
+  ]
+ },
+ "angel17": {
+  "id": "angel17",
+  "title": "Chapel of the Angel · angel17",
+  "mode": "4k",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "angel17",
+   "eye": [
+    1.731021203505,
+    1.703060418345,
+    -1.008774537474
+   ],
+   "quat": [
+    0.025696128314139567,
+    0.8306351710467348,
+    -0.04345479515969092,
+    0.5545237617879455
+   ],
+   "fov": 35.47280263535364,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 6,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.1541929666366095,
+   "mood": 0
+  },
+  "level": {
+   "long": 3840,
+   "pixels": 11059200,
+   "count": 24,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 720000,
+   "depth": 34,
+   "bands": 5
+  },
+  "dimensions": [
+   3573,
+   3095
+  ],
+  "outputHash": "937b713caae07dadafd2fd517d5164cd6e3ffa2681f515f42fc593a1dc9a30ea",
+  "assets": 18,
+  "bytes": 99151175,
+  "elapsedSeconds": 2690.053733341,
+  "margin": 13.88270136851952,
+  "maxError": 2.464584695361577e-13,
+  "output": "4b95c95bc7b5197b1978f27b29eb78bb34916af17232051182be5eee44f8dc4e",
+  "outputDimensions": [
+   1280,
+   1109
+  ]
+ },
+ "angel21": {
+  "id": "angel21",
+  "title": "Chapel of the Angel · angel21",
+  "mode": "4k",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "angel21",
+   "eye": [
+    1.34654964996,
+    1.567531877063,
+    -0.01442464230529
+   ],
+   "quat": [
+    -0.15257254267285356,
+    0.7103589046014792,
+    0.1555216545103687,
+    0.6692718885879521
+   ],
+   "fov": 57.90690201712216,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 6,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.7498535442296427,
+   "mood": 0
+  },
+  "level": {
+   "long": 3840,
+   "pixels": 11059200,
+   "count": 24,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 720000,
+   "depth": 37,
+   "bands": 5
+  },
+  "dimensions": [
+   2879,
+   3840
+  ],
+  "outputHash": "9bcf58abdbb9f25de4e56cf8603c58587d255762f1a03a82d424fcb5c8b1de8e",
+  "assets": 19,
+  "bytes": 99773451,
+  "elapsedSeconds": 6443.703942094,
+  "margin": 12.713917391804898,
+  "maxError": 2.3849876245672245e-13,
+  "output": "8ce538ce236e2abefc7752f7df79576389d756ce40d23ac2152da6438214abbf",
+  "outputDimensions": [
+   1280,
+   1707
+  ]
+ },
+ "fac152": {
+  "id": "fac152",
+  "title": "Chapel of the Angel · fac152",
+  "mode": "4k",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "fac152",
+   "eye": [
+    6.395575646595,
+    1.795088727027,
+    0.3034942546587
+   ],
+   "quat": [
+    -0.018224367172825627,
+    0.6892126943321872,
+    0.012366246204490547,
+    0.7242242818128422
+   ],
+   "fov": 38.402396158247186,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6666666666666666,
+   "mood": 0
+  },
+  "level": {
+   "long": 3840,
+   "pixels": 11059200,
+   "count": 24,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 720000,
+   "depth": 34,
+   "bands": 5
+  },
+  "dimensions": [
+   2560,
+   3840
+  ],
+  "outputHash": "ccbaa9812f87b31e5815bbb01d4b09cfe3a4ff480b4f31a590311e3e81d84d89",
+  "assets": 23,
+  "bytes": 100611469,
+  "elapsedSeconds": 5373.793417998,
+  "margin": 11.415109647435656,
+  "maxError": 2.5595889053788973e-13,
+  "output": "4950ac8fc95d841d26fba07bdd7386fb65eab1044a2ea6c0923397c220f9abcd",
+  "outputDimensions": [
+   1280,
+   1920
+  ]
+ }
+}

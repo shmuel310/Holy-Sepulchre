@@ -1,11 +1,11 @@
 // Build a portable tour update from verified 5.1 standalone files. The two
 // downloads are inputs only. Do not write temporary copies of either.
 import {readFileSync,openSync,readSync,closeSync,statSync,writeFileSync,renameSync} from 'node:fs'
-import {resolve,dirname,join} from 'node:path'
+import {resolve,dirname,join,extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import {gzipSync} from 'node:zlib'
-import {shell,directory,payload,additions} from './shell.mjs'
+import {shell,directory,payload,additions,types} from './shell.mjs'
 const root=dirname(fileURLToPath(import.meta.url))
 const dist=process.env.BUILD_DIR||resolve(root,'../../dist')
 const folder=process.argv[2],dest=process.argv[3]
@@ -67,7 +67,9 @@ function parse(filename,length,digest,edition){
          trailer+=s
        },manifest.length,data)
        check(checkHash.digest('hex')===sha(data),'Incorrect trailer entry '+key)
-       manifest.push([[key],'application/octet-stream'])
+       const type=types[extname(key)]
+       check(type,'Unknown extension '+key)
+       manifest.push([[key],type])
        return ranges
      })
      prelude=directory(manifest)

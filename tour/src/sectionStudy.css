@@ -89,6 +89,9 @@
 .sc-aperture span{border-left:4px solid #83c8b4;padding-left:10px;display:grid;font-size:13px}
 .sc-aperture span+span{border-color:var(--pine)}
 .sc-aperture b{font:590 16px/1.42 var(--font);color:#143c33}
+.sc-height [data-sc=carving]{display:inline-flex;align-items:center;gap:7px;color:#17554c;font-weight:600;padding:11px 0 3px}
+.sc-height [data-sc=carving]:hover{text-decoration:underline;text-underline-offset:3px}
+.sc-height [data-sc=carving] .ico{width:17px;height:17px}
 .sc-room .sc-height p{font-size:13px;line-height:1.5}
 .sc-paper{margin-top:5px}
 .sc-paper a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a88451}

@@ -30,6 +30,7 @@ import {excavationPage,prepareExcavation,digState} from './excavation.js'
 import {excavationButton,epochButton,skylineButton,chapelButton} from './library.js'
 import {arcadePage,prepareArcade} from './arcades.js'
 import {vaultPage,prepareVault} from './vault.js'
+import {doorLayout,prepareDoorway,doorRequest} from './doorway/study.js'
 import {facadePage,prepareFacade,parvisPage,prepareParvis} from './facade.js'
 import licenses from './licenses.json'
 const $=s=>document.querySelector(s)
@@ -68,7 +69,8 @@ const studies=[
  ['arcade','arch-bays','Rotunda arcades','Match the columns and carved capitals to seven photographs.'],
  ['shrine','edicule','The Edicule entrance','Inspect the front of the shrine in a cloud of measured points.'],
  ['survey','above-edicule','Inside the Edicule','Look through the roof and compare the chambers with published plans.'],
- ['lowdoor','chapel-of-the-angel','The low doorway','Trace the marble surround of the passage into the Tomb.']
+ ['lowdoor','chapel-of-the-angel','The low doorway','Trace the marble surround of the passage into the Tomb.'],
+ ['doorway','myrrh-bearers','The carved doorway','Turn the marble, compare six photographs and measure the opening beneath the cross.']
 ]
 import {comparisonPage,startComparison} from './comparison.js'
 import plates from './proofs.json'
@@ -246,6 +248,37 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
      launch:pair=>onClose('measurements',pair)
    })
  }
+ function doorway(initial=null){
+   const returning=selected==='survey'&&modal.querySelector('.bar-text [data-go=doorway]')
+   if(!initial&&returning)initial={...doorRequest(),page:'section',cut:true,mm:+modal.querySelector('#sc-range').value}
+   const back=selected==='facade'?'lowdoor':selected==='script'||selected==='text'?'script':selected==='survey'&&!returning?'survey':'studies'
+   const from={lowdoor:'The low doorway',script:'Stop notes',survey:'Inside the Edicule',studies:'Studies'}
+   display('doorway',top('doorway','The carved doorway',from[back],back)+doorLayout())
+   let observer
+   const open=(pair,notice)=>{
+     if(ctrl.waiting){
+       const launch=modal.querySelector('[data-d-action=launch]')
+       notice('Opening the 3D tour…')
+       observer?.disconnect()
+       observer=new MutationObserver(()=>{
+         if(ctrl.waiting)return
+         observer.disconnect()
+         if(!launch.isConnected||launch.disabled)return
+         if(pair.data.link===launch.dataset.reading)launch.click()
+         else notice('The points changed. Choose See in 3D to open this reading.')
+       })
+       observer.observe(document.body,{attributes:true,attributeFilter:['class']})
+       return
+     }
+     if(!ctrl.world){notice('The 3D tour is unavailable. Save the reading or keep exploring this study.');return}
+     onClose('measurements',pair)
+   }
+   const leave=prepareDoorway(modal,initial,{
+     bytes,launch:open,visit:()=>onClose('visit','myrrh-bearers'),
+     plan:mm=>survey({id:'lip',h:mm>=1250?130:120,layer:'both',source:'model',profile:mm})
+   })
+   release=()=>{observer?.disconnect();leave()}
+ }
  function dimensions(){
    const from={studies:'Studies',sources:'Measurements',about:'About the model',script:'Stop notes',text:'Stop notes'}
    const back=Object.hasOwn(from,selected)?selected==='text'?'script':selected:'menu'
@@ -253,8 +286,8 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    prepareDimensions(modal)
  }
  function survey(initial=null){
-   let back=['sources','about','script','menu','studies'].includes(selected)?selected:selected==='text'?'script':'menu'
-   let over={script:'Stop notes',menu:'Menu',studies:'Studies',sources:'Measurements',about:'About the model'}[back]
+   let back=['sources','about','script','menu','studies','doorway'].includes(selected)?selected:selected==='text'?'script':'menu'
+   let over={script:'Stop notes',menu:'Menu',studies:'Studies',sources:'Measurements',about:'About the model',doorway:'The carved doorway'}[back]
    display('survey',top('survey','Inside the Edicule',over,back)+comparison())
    const s=ctrl.state
    let observer=null
@@ -277,6 +310,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
      onClose('section-pair',pair)
    }
    const leaveStudy=prepareStudy(modal,s?.mode==='section'&&s.level==='edicule'?s:null,initial,open)
+   modal.querySelector('[data-sc=carving]').onclick=()=>doorway({...doorRequest(),page:'section',cut:true,mm:+modal.querySelector('#sc-range').value})
    release=()=>{observer?.disconnect();leaveStudy()}
  }
  function parvis(){
@@ -481,6 +515,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
     ${s.speech?`<h3 class="blocktitle">A closer look</h3><p>${s.text}</p>`:''}
     ${hasDimension(s.id)?dimensionButton():''}
     ${areaFor(s.id)?measurementsButton():''}
+    ${['chapel-of-the-angel','myrrh-bearers'].includes(s.id)?`<button class="survey-link" data-go="doorway">${icon('ruler')}<span>The carved doorway<small>Inspect the marble and six photographs</small></span>${icon('next')}</button>`:''}
     ${s.id==='west-leaf'?carvingButton('door')+facadeButton():s.descent?helenaButton()+(['incised-crosses','saint-helena','north-altar'].includes(s.id)?carvingButton('crosses'):''):s.id==='rotunda'?vaultButton()+arcadeButton():s.arcade?arcadeButton()+(s.id==='gallery-vault'?vaultButton():''):s.id==='coptic-chapel'?vaultButton()+studyButton():s.id==='edicule'?eastButton()+studyButton():['chapel-of-the-angel','myrrh-bearers','tomb'].includes(s.id)?doorButton()+studyButton():s.shrine?studyButton():['portals','courtyard','ladder'].includes(s.id)?facadeButton()+(s.id==='portals'?carvingButton('door'):''):''}
     ${hasEpoch(s.id)?epochButton():''}
     ${chapels.hasEpoch(s.id)?chapelButton():''}
@@ -605,7 +640,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
  }
  modal.addEventListener('cancel',e=>{e.preventDefault();close()})
  modal.addEventListener('click',e=>{if(e.target===modal)close()})
- return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,measurements,survey,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
+ return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,measurements,survey,doorway,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
   get active(){return selected},get isOpen(){return modal.open},get level(){return level},get back(){return lastPage},
   resumeOnClose(){playing=true},get playing(){return playing}}
 }

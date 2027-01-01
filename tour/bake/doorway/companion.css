@@ -1,0 +1,56 @@
+:root{--font:Sans,Arial,sans-serif;--serif:Atlas,Georgia,serif;--sep:#4a3b242a;--pad:clamp(13px,3.7vw,50px)}
+*{box-sizing:border-box}
+body{margin:0;background:#faf7ef;color:#2c2821;font:420 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;border:0;gap:8px;background:none;padding:0;position:relative}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,details>summary:focus-visible,select:focus-visible{outline:2px solid #9d6e2e;outline-offset:2px}
+header{background:#26231e;color:#fff6dd}
+header>div,main{max-width:1460px;margin-inline:auto;padding-inline:var(--pad)}
+header>div{height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{display:inline-flex;align-items:center;gap:11px}
+.brand{font:26px var(--serif)}
+.brand svg{width:32px;color:#efd7a7}
+.return{font-size:13px;padding:8px 14px;border-radius:24px;border:1px solid #fff5dc66}
+.return span{font-size:18px;line-height:1}
+.return:hover{background:#ffffff22}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:9px 26px;padding:24px 0 18px}
+.eyebrow{color:#89602d;font-size:10px;font-weight:680;text-transform:uppercase;letter-spacing:.165em}
+.intro h1{font:400 clamp(41px,4vw,61px)/1.06 var(--serif);margin:4px 0 0}
+.intro p{max-width:420px;margin:0;color:#5e5246;font-size:14px;line-height:1.52}
+#doorway .dw{--dw-h:clamp(484px,calc(100dvh - 316px),830px)}
+#doorway .dw-left{top:12px}
+footer{border-top:1px solid var(--sep);margin-top:28px;padding:16px 0 30px;color:#6b5f4c;font-size:12.5px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+footer details{margin-top:10px}
+footer summary{cursor:pointer}
+footer pre{font:12px/1.5 var(--font);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1000px){
+ .intro p{max-width:39vw}
+ .intro{padding-block:18px 14px}
+ .intro h1{font-size:39px}
+}
+@media(max-width:870px){
+ .intro{align-items:flex-start;flex-direction:column;gap:7px}
+ .intro p{max-width:100%;font-size:13.5px}
+ #doorway .dw-left{top:0}
+ #doorway .dw{--dw-h:min(54dvh,700px)}
+}
+@media(max-width:570px){
+ .brand{font-size:21px;gap:6px}
+ .brand svg{width:26px}
+ .return{font-size:11.5px;gap:7px;padding:7px 10px}
+ header>div{height:52px}
+ .eyebrow{font-size:9px;letter-spacing:.12em}
+ .intro{padding:15px 0 13px;gap:6px}
+ .intro h1{font-size:35px}
+ .intro p{font-size:13px}
+ #doorway .dw{--dw-h:min(46dvh,106vw)}
+ footer{margin-top:8px}
+}
+@media(max-width:360px){.intro p{display:none}.intro h1{font-size:31px}}
+@media(orientation:landscape) and (max-height:540px){
+ .intro{padding:13px 0}
+ .intro h1{font-size:33px}
+ .intro p{display:none}
+}

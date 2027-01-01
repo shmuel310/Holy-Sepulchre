@@ -30,6 +30,8 @@ The [illustrated guide](tour/bake/illustrated/README.md) includes a searchable i
 
 ## Examine the evidence
 
+[Turn the carved doorway](http://127.0.0.1:3000/#doorway) between the Chapel of the Angel and the Tomb. Move the light across the winged head, then compare [the red cross and the crown](http://127.0.0.1:3000/#doorway?page=photos&view=angel23&layer=threert&pick=p0~p11) in the photographs and two renderings. The [cut through the opening](http://127.0.0.1:3000/#doorway?page=section&cut=1&mm=1200&pick=bt1200.0~bt1200.1) shows the two sightlines at 1.20 m. Choose two marks to measure, copy a view, save the readings or carry both points into the tour. See [methods, replay and checks](tour/bake/doorway/README.md).
+
 [Measure the Edicule](http://127.0.0.1:3000/#survey?height=120&span=middle&layer=both&source=model) at 1.20 and 1.30 m above the chapel floor. Choose from 19 examples, place two points, or follow the changing opening under the carved door. Select a number to see the corresponding line and open it in the cutaway. The [plan ruler notes](tour/bake/sections/README.md) explain the drawing scales, 53 readings and limits on accuracy.
 
 [Measured in photographs](http://127.0.0.1:3000/#measurements) compares the Stone of Unction, Chapel of Adam and Station of the Holy Women with nine matched 24-pass ThreeRT views. Each photograph uses the same JPEG as the camera study. Pick two landmarks or try a suggested pair. Compare the estimated length, horizontal distance and rise. Choose **See in 3D** to locate the points in the church, **Model** to compare the architectural references where available or **Photos** to return to the picture. [Measurements and checks](tour/bake/landmarks/README.md) explains the 330 available pairs and the sensitivity to individual cameras.
@@ -217,6 +219,8 @@ blender --background --factory-startup --python bake/prepare_blender.py -- --fil
 The default export uses embedded textures and baked colours with `KHR_materials_unlit`. Use `python bake/transfer.py --relight --out bake/export/relight.glb` for an experimental version with editable illumination. See `bake/transfer.py --help` for zone and draft options. The GLB excludes the interactive HTML interface and recorded audio. Use `--tour guide` instead of the stop pair to assemble the 13-stop introduction with its sequencer audio, captions and cuts. Add `--seated` for the lower viewpoint. The camera script reads the MP3s and captions from the export folder. See [the Blender instructions](MODEL.md).
 
 ## Browser checks
+
+[Doorway checks](tour/bake/doorway/README.md#verify-or-build-an-offline-copy) cover six photo registrations, marks saved in different views, transfers to the 3D ruler, links between both studies and the offline worker fallback.
 
 The [movement comparison](tour/bake/MOVEMENT.md) tests both rendering levels against the original model, including all 19 visibility regions. Run `node bake/movement.mjs` from `tour` and `python tests/movement.py` from the project root.
 

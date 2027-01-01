@@ -6,6 +6,7 @@ Set SAVE=1 to check the actual download in the chosen temporary directory.
 from pathlib import Path
 import hashlib,json,os,sys,tempfile
 from playwright.sync_api import sync_playwright
+from reader_assets import check_assets, check_doorway
 
 launcher,original=(Path(p).resolve()for p in sys.argv[1:3])
 engine=sys.argv[3]if len(sys.argv)>3 else 'chromium'
@@ -83,7 +84,8 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         click('#open')
         p.wait_for_selector('#stage')
         p.wait_for_selector('body.ready,body.fail',state='attached',timeout=220000)
-        assert E('!!window.atlas?.ctrl?.world && window.book?.count===2288')
+        assert E('!!window.atlas?.ctrl?.world && !!window.book')
+        check_assets(p, Path(__file__).resolve().parents[1] / 'tour/dist')
         print('opened',E('[location.href,document.body.className,atlas.ctrl.world.objects.length,book.entries()]'),flush=True)
         shot('home')
         click('[data-go=begin]')
@@ -242,6 +244,7 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         p.wait_for_selector('.sc-room:not(.sc-pending) .sc-live')
         assert p.locator('.sc-menu select').input_value()=='door'
         print('Edicule plan, second height, cutaway and return passed',flush=True)
+        check_doorway(p)
         check('complete')
         assert not failures,failures
     except Exception:

@@ -6,7 +6,7 @@ Open the separate **visit.html** in a current desktop browser. Choose the origin
 
 **Save HTML** assembles a Blob using slices of the original and the new viewer. This preserves the original photographs, model, voices, plans and panoramas, including their image dimensions. The new HTML can be renamed. The study HTML files are separate optional downloads.
 
-The updater reuses the encoded trailer for both **Open tour** and **Save HTML**. The seventeen additional packages include the [registered measurements](../landmarks/README.md), nine full-model surface grids, the [Edicule plan ruler](../sections/README.md) and the [Fine surfaces](../../rt/fidelity/README.md) renderer. These can be opened even when the selected 5.1 file predates the measurement viewer. The updated tour has 2,288 resource names in 2,286 distinct payloads.
+The updater reuses the encoded trailer for both **Open tour** and **Save HTML**. The additional packages include the [registered measurements](../landmarks/README.md), nine full-model surface grids, the [Edicule plan ruler](../sections/README.md), the [carved doorway and its six camera views](../doorway/README.md) and the [Fine surfaces](../../rt/fidelity/README.md) renderer. These can be opened even when the selected 5.1 file predates the measurement viewer. The [browser checks](../../../tests/reader_assets.py) compare the number of available resources with the current distribution, check the packaged doorway files byte for byte and open a ThreeRT view with a measured span. See [shell.mjs](shell.mjs) for the shared list of additions.
 
 ## A panoramic visit on its own
 

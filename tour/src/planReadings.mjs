@@ -2,6 +2,9 @@
 // Coordinates stay in Edicule-local metres until handoff to the 3D ruler.
 import {register120,register130,asMetres,inShrine,chapelDatum} from '../model/measures.mjs'
 export const sectionPath='data/slices.bin'
+// Limits of the two sightlines measured in generate.mjs, metres east of
+// the local origin. Both the plan and the isolated carving show these spans.
+export const sightlines={lip:[-.07,.28],through:[-1.12,.28]}
 export const registrations={120:register120,130:register130}
 export const imagePoint=([x,z],h)=>{
  const r=registrations[h]
@@ -79,10 +82,10 @@ export const examples=[
   build:(c,t)=>({model:c.middle,plan:t.middle})},
  {id:'lip',label:'Under the carving',feature:'Passage',close:5.4,origin:[-.06,.035],
   explain:'The widest straight band that passes beneath the carved lip, viewed from the chapel. The bracket is drawn at the front of that band. The carving is estimated from photographs.',
-  build:c=>({model:across(.28,c.lip),band:[-.07,.28]})},
+  build:c=>({model:across(sightlines.lip[1],c.lip),band:sightlines.lip})},
  {id:'through',label:'Line of sight through both ends',feature:'Passage',close:3.9,origin:[-.42,.04],
   explain:'Looking west along the passage, the angled far wall hides part of the opening. The band marks the widest unbroken view from the chapel into the Tomb. It does not describe a walking route.',
-  build:c=>({model:across(.28,c.through),band:[-1.12,.28]})},
+  build:c=>({model:across(sightlines.through[1],c.through),band:sightlines.through})},
  {id:'front',label:'Chapel end on the plan',feature:'Passage',close:4.1,origin:[-.39,.04],
   explain:'The two corners on the chapel side of the published plan. The drawing simplifies the carved face. Compare the orange line with the dark outline of the reconstructed carving.',
   build:(c,t)=>({plan:t.front})},
@@ -148,15 +151,18 @@ export function sectionRequest(args){
  const id=args?.get('span')
  const layer=['plan','model','both'].includes(args?.get('layer'))?args.get('layer'):'both'
  const source=args?.get('source')==='plan'?'plan':'model'
+ const profile=Number(args?.get('profile'))
+ const aperture=Number.isInteger(profile)&&profile>=960&&profile<=1310&&profile%5===0?{profile}:{}
  if(id==='custom'){
    const value=args.get('points')||''
    const valid=value.length<=64&&/^-?\d+(?:\.\d+)?(?:,-?\d+(?:\.\d+)?){3}$/.test(value)
    const q=valid?value.split(',').map(Number):[]
    const pts=[q.slice(0,2),q.slice(2)]
    if(q.length===4&&
-      pts.every(p=>within(p,h))&&span(pts)>.0005)return {id,h,layer,source,pts}
+      pts.every(p=>within(p,h))&&span(pts)>.0005)return {id,h,layer,source,pts,...aperture}
  }
- return example(id)?{id,h,layer,source}:null
+ if(!example(id))return null
+ return {id,h,layer,source,...aperture}
 }
 export function address(state){
  const {h,id,layer,source,pts}=state

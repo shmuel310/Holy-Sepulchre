@@ -6,6 +6,7 @@ import {createGuide,toggle,durations} from './guide.js'
 import {createPanels} from './panels.js'
 import {fromAddress,sites} from './landmarkData.mjs'
 import {sectionRequest} from './planReadings.mjs'
+import {doorRequest} from './doorway/records.mjs'
 import {paintCard} from './appbar.js'
 import {stops,tours,byTour,byId} from './stops.mjs'
 import {station,sectionLevel,cuts,cutLabel,levelFor} from './studio.js'
@@ -199,6 +200,7 @@ function routeFromLink(first=false){
  else if(id==='threert'||id.startsWith('threert-'))panels.proofs(id.slice(8),args)
  else if(id==='facade'||id==='façade')panels.facade()
  else if(id==='shrine')panels.facade(true)
+ else if(id==='doorway')panels.doorway(doorRequest(args))
  else if(id==='lowdoor')panels.facade('lowdoor')
  else if(!first)home()
 }
@@ -306,7 +308,7 @@ async function downloadDatabase(){
  let a=document.createElement('a');a.download='jerusalem-footprints-ODbL.json';a.href=blob;a.click();setTimeout(()=>URL.revokeObjectURL(blob),45000)
 }
 function showMeasurement(pair){
- const stop=sites[pair.k].stop
+ const stop=pair.doorway?(pair.state.key==='fac152'?'edicule':'myrrh-bearers'):sites[pair.k].stop
  if(body.classList.contains('static')){choosePlace(stop);return}
  if(!ctrl.world){
    const button=$('.lm-launch')
@@ -412,6 +414,7 @@ function handle(key){
   case 'parvis-night':panels.parvis();break
   case 'facade':panels.facade();break
   case 'shrine':panels.facade(true);break
+  case 'doorway':panels.doorway();break
   case 'lowdoor':panels.facade('lowdoor');break
   case 'plus':ctrl.zoom(-.187);break
   case 'minus':ctrl.zoom(.187);break
@@ -553,7 +556,8 @@ function main(){
      const playing=returnToGuide
      ctrl.ruler.stop(false)
      ctrl.draw(false,true)
-     if(pair.section)panels.survey(pair.state)
+     if(pair.doorway)panels.doorway(pair.state)
+     else if(pair.section)panels.survey(pair.state)
      else panels.measurements(pair)
      if(playing)panels.resumeOnClose()
    },

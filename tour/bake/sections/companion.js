@@ -25,6 +25,7 @@ root.addEventListener('click',e=>{
    const view=b.dataset.height?'?height='+selection:b.hasAttribute('data-clear')?'?clear=1':''
    location.assign(tour+'#cutaway-'+name+view)
  }
+ if(b.dataset.sc==='carving')location.assign('doorway.html#doorway?page=section&cut=1&mm='+root.querySelector('#sc-range').value)
  if(b.dataset.sc==='back'||b.id==='sc-open')window.scrollTo(0,0)
 })
 window.addEventListener('hashchange',show)

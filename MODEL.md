@@ -5,6 +5,8 @@ Use **church.glb** for 3D editing. Use the separate HTML tour for the interactiv
 
 ### Evidence atlas
 
+[The carved doorway](tour/bake/doorway/README.md) isolates 332,534 triangles from the detailed chapel mesh, including the floor and passage for horizontal cuts. It preserves the existing vertex positions, texture coordinates and surfaces. A hatch closes the drawing of a cut but has no measurable depth. The frontal sample grid and photographic control points remain separate data. For each local position `[north, up, east]`, the stored church position is `[east − 0.79, up, −north]`. Subtract 0.112 m from `up` for a height above the chapel floor.
+
 The [Edicule section study](tour/bake/sections/README.md) uses a chapel datum 0.112 m above the main floor. It derives two plans and a doorway profile from the released geometry. You can transfer any measured span to the scene using the exported world coordinates. The printed passage outlines and the reconstructed soffit differ. No mesh vertices were changed to make them match.
 
 The [landmark study](tour/bake/landmarks/README.md) retains the marked pixels and the fitted cameras for three locations. The tour can place the 42 eligible points on the original 3D scene. Of the 330 distances, 139 have corresponding reference spans from the model construction. The model and the photo fit share inputs. Compare those readings in the same view, especially before interpreting apparent differences of millimetres.

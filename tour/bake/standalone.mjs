@@ -4,11 +4,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 import {createHash} from 'node:crypto'
-import {shell,directory,payload,additions} from './edition/shell.mjs'
+import {shell,directory,payload,additions,types} from './edition/shell.mjs'
 import {spheres,globePath} from '../src/sphereStops.mjs'
 import {narrated,stops} from '../src/stops.mjs'
 const root=process.env.BUILD_DIR||'dist'
-const types={'.bin':'application/octet-stream','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json','.woff2':'font/woff2','.wasm':'application/wasm'}
 // Optional smaller gallery and panoramic images. Require matching
 // source hashes and never change a file used as a model texture.
 const compact=process.env.GALLERY_DIR,smallerWorlds=process.env.PANORAMA_DIR

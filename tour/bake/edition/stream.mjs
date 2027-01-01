@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {join,resolve,extname} from 'node:path'
 import {readFileSync,readdirSync,openSync,closeSync,writeFileSync,statSync} from 'node:fs'
-import {shell,additions,payload} from './shell.mjs'
+import {shell,additions,payload,types as mime} from './shell.mjs'
 import {archive} from '../inline.mjs'
 import {streamReader} from './streamReader.mjs'
 
@@ -20,7 +20,6 @@ const fixed=new Set([...additions,...[
  'motion.wasm','light.webp','materials.webp','ridge.webp','sky.webp','plans/carving.wasm',
  'rt/tree.bin','rt/still.bin','rt/worker.bin','rt/processor.bin'
 ].map(p=>'data/'+p)])
-const mime={'.webp':'image/webp','.bin':'application/octet-stream','.wasm':'application/wasm','.mp3':'audio/mpeg','.json':'application/json'}
 const local=[],remote=[]
 const checks=new Map(readFileSync(join(tour,'../SHA256SUMS'),'utf8').trim().split('\n').map(line=>[line.slice(66),line.slice(0,64)]))
 for(const p of files){

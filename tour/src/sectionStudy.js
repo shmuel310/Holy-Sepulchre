@@ -70,10 +70,11 @@ export function sectionLayout(){
     <div class="sc-diagram"></div>
     <div class="sc-height">
      <div><label for="sc-range">Above the chapel floor</label><output for="sc-range"></output></div>
-     <input type="range" min="960" max="1300" step="5" id="sc-range">
-     <div><span>0.96 m</span><span>1.30 m</span></div>
+     <input type="range" min="960" max="1310" step="5" id="sc-range">
+     <div><span>0.96 m</span><span>1.31 m</span></div>
      <div class="sc-aperture"><span>Under the lip <b></b></span><span>Straight through <b></b></span></div>
      <p>Face west from the chapel. The pale band shows the opening under the carved lip. The darker band shows the part still visible through the far end. Each row samples the model at a different height.</p>
+     ${scButton('carving','door','See the cut at this height')}
     </div>
    </div>
   </details>
@@ -88,7 +89,7 @@ function drawProfile(room,report){
  const line=room.querySelector('#sc-range')
  const svg=room.querySelector('.sc-diagram')
  const data=report.profile
- const row=v=>38+(1300-v)*.63
+ const row=v=>38+(1310-v)*.61
  // Facing west from the chapel, north is on the right of the page.
  const px=z=>174-z*350
  const bands=(k,ink)=>data.map(d=>d[k]?`<path d="M${px(d[k][1])} ${row(d.mm)}H${px(d[k][0])}" stroke="${ink}" stroke-width="3.4"/>`:'').join('')
@@ -368,7 +369,8 @@ export function prepareSections(modal,drawings,launch,back,{resource,bytes}){
  button('link').onclick=async()=>{
    if(!active||!live)return
    const file=location.protocol==='file:'
-   const value=(file?'':location.href.split('#')[0])+active.data.link
+   const profile=$('.sc-door').open?'&profile='+$('#sc-range').value:''
+   const value=(file?'':location.href.split('#')[0])+active.data.link+profile
    const message=file?'Append the link to this file’s address.':'Measurement link copied.'
    try{
      await navigator.clipboard.writeText(value);announce(message)

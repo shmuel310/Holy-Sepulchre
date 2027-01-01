@@ -64,3 +64,69 @@ The two existing fits, `inner/lintel.npz` and `inner/axial.npz`, supply the five
 Each of the 54 manual marks stores the observed pixel and projection residual, and the fitted position with that camera omitted. The original fit stays available. The diagnostic refit uses equal pixel weights and no architectural priors. Clustered angles or an uncertain identification can make a mark very unstable. The shift of a single endpoint can be much larger than the resulting change in a span. This test does not vary the cameras or scale.
 
 See [photographs and licences](../../../studies/edicule/CREDITS.md) and [the low doorway source list](../../src/lowdoor.json). Keep attribution with the textures and their derivatives.
+
+## Visiting and sharing
+
+* [The carving](http://127.0.0.1:3000/#doorway) opens with the view west from the Chapel of the Angel. Switch to raking light to distinguish surface relief from the colour of the marble. Try the [vessels and birds](http://127.0.0.1:3000/#doorway?detail=6&mode=stone&light=85&pick=p4~p5).
+* [Facing the arch](http://127.0.0.1:3000/#doorway?page=photos&view=angel23&layer=threert&pick=p0~p11) shows the red cross and the crown of the opening. Compare the six photographs with the full model or a second-bounce ThreeRT render. Use **Fitted marks** for the numbered controls, **Matches** for repeated photographic features and **Edges** for the first-surface outlines. The far view includes both doorways. It was registered separately and does not contribute points to the five-view fit.
+* [The cut at 1.20 m](http://127.0.0.1:3000/#doorway?page=section&cut=1&mm=1200&pick=bt1200.0~bt1200.1) highlights sightlines at that height. They run 0.35 m under the lip and 1.40 m across the passage. The profile ends at 1.31 m. The model loses the last direct sightline between 1.240 and 1.245 m. A [published plan at 1.30 m](http://127.0.0.1:3000/#survey?height=130&span=middle&layer=both&profile=1300) still shows the passage. Treat the reconstructed top of the opening as uncertain. No reading is a physical clearance.
+
+Drag to turn, hold Shift to pan, pinch or scroll to zoom, and tap twice on distinct features to measure. With the drawing focused, use arrows, Shift with arrows, +, −, 0 and Enter. With the split focused, use arrows to move it or Home and End to see either side. **Copy link** includes the view, light, selected marks and overlays. A local file copies only its fragment. **Save** exports the reading, source information, metre coordinates and link as JSON. **See in 3D** carries both marks to the church ruler. The endpoint positions remain fixed even when they are hidden from a particular angle. **Doorway** returns to the study.
+
+### Interpreting the ruler
+
+A mark on the carved surround uses the visible pixel of the full-resolution orthographic depth buffer. Temporary movement previews never supply a coordinate. A mark on a photograph or either comparison image uses the same full-model first hit at the nearest cell centre. Near edges, a small displacement may select a completely different part of the model. The calibration cannot remove visitors or changes to the building between photographs. Marking a numbered control or a small match instead uses its fitted location. A hollow ring denotes a projection or a mark away from the visible surface. The shaded sightlines and hatched infill are illustrative. A projected width uses a bracket drawn 0.28 m east of the local origin, with coordinates in the same frame as [the plan ruler](../sections/README.md).
+
+In the link, `p` selects a control, `f` a track, `s` a camera and depth cell, and `r` a rendered pixel and its bounded drawing parameters. The two bracket codes start with `bl` and `bt`. Each point is recomputed from the packet when a link opens. A link never supplies world coordinates directly.
+
+## Rebuild the camera images
+
+From `tour/`, prepare the [full panorama scene](../../../README.md#stills-and-panoramas) with the same geometry, lighting and material files. These commands require Embree 4, OpenMP and libwebp. The two renderers read the same radial camera list. Run in a scratch directory for intermediate results. The list of views is deliberately independent of the order in which ThreeRT finishes.
+
+```sh
+work="$(mktemp -d)"
+mkdir -p "$work/photos"
+python bake/doorway/register.py --check
+g++ -std=c++17 -O3 -fopenmp -iquote bake ../atlas/rotunda/sight.cpp -lembree4 -lwebp -o "$work/sight"
+g++ -std=c++17 -O3 -fopenmp -iquote bake ../atlas/rotunda/geometry.cpp -lembree4 -lwebp -o "$work/geometry"
+OMP_NUM_THREADS=3 "$work/sight" bake/doorway/cameras.txt "$work/photos" 1280 12 92
+OMP_NUM_THREADS=3 "$work/geometry" bake/doorway/cameras.txt "$work/raw" 2
+python bake/doorway/register.py --directory "$work" --source "$work/raw" --out "$work/photos/surfaces"
+cmp "$work/photos/edges.json" bake/doorway/edges.json
+cmp "$work/photos/witness.json" bake/doorway/witness.json
+```
+
+For the full-model images, each pixel averages 12 rays through the complete scene of 16,110,299 triangles. Independent of the image filtering, the surface files hold 2,676,480 first hits at a two-pixel interval. The 576 check rays include unrounded positions. The largest difference after storing the ray distance in integer millimetres is less than 0.51 mm. This is a check of encoding and projection.
+
+The second set of images uses the compact [ThreeRT](../../rt/README.md) worker in a local Dawn WebGPU environment. It uses the fine geometry setting and second bounce, with a 4K long side and 24 passes. Reprojection applies the fitted radial distortion and samples the result at the study photograph's dimensions. The 4K originals remain in the scratch folder.
+
+```sh
+(cd rt/plates && npm ci)
+cd bake/doorway
+for id in angel23 angel25 angel14 angel17 angel21 fac152; do
+  node ../../rt/plates/render.mjs --cameras rt-cameras.json --id "$id" --mode 4k --passes 24 --backend vulkan --architecture --reflected --out "$work/registered/$id"
+  node ../../../atlas/rotunda/project_plates.mjs --architecture --tour ../.. --input "$work/registered" --out "$work/photos" --record "$work/photos/record.json" "$id"
+done
+node pictures.mjs "$work/photos" "$work/staged"
+cd ../..
+```
+
+Review the staged results before updating the distribution. A different WebGPU backend or WebP library can produce different bytes. Check that [the report](record.json) matches the worker, lens, image sizes and passes. To publish, run `node bake/doorway/pictures.mjs "$work/photos"`. The packer checks that each original JPEG, depth, projected plate and thumbnail belongs to the same camera. The **Full model** and **ThreeRT** images are separate from the photograph.
+
+### Verify or build an offline copy
+
+With the committed packets present these commands use no new rendering or source datasets. Run from `tour/`.
+
+```sh
+node bake/sections/check.mjs
+node bake/doorway/pack.mjs --check
+node bake/doorway/pictures.mjs --check
+node bake/doorway/companion.mjs "$work/doorway.html"
+node bake/sections/companion.mjs "$work/edicule.html"
+cd ..
+python tests/doorway.py chromium
+DOOR_HTML="$work/doorway.html" python tests/doorway.py webkit
+DOOR_HTML="$work/doorway.html" DOOR_LOCAL=1 python tests/doorway.py chromium
+```
+
+Each HTML file opens independently. Keep both files beside `church-3d.html` to follow the optional links between studies and into the larger 3D tour.

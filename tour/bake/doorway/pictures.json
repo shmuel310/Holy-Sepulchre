@@ -1,0 +1,51 @@
+{
+ "sha256": "89cd0f424a391d6e0a9453090b95f4bd8e9abb8e856e160680ac560c22c89ae2",
+ "total": 6399253,
+ "hits": 2676480,
+ "samples": 576,
+ "manual": 54,
+ "images": {
+  "angel23": {
+   "sha256": "d2e25205e6670ea0428c47cf4fd36e858dec5227a40ab6a3d86a81a73af820a9",
+   "bytes": 1300747,
+   "model": "d962ca42e09131fa3722e80fbc1875414628f6d9a4e741a795695dde1e4f110d",
+   "developed": "65c70cc53a460313596b7b32fe9baaefb74149b4dbcc388554ee60b207635648",
+   "photo": "49330a9e7982b540d0819defaa37f3e32aa88d21a6d96962658e984dc5d90d3a"
+  },
+  "angel14": {
+   "sha256": "8233f700c1ecb8fd71ba5a76261cdf2a5930722e16f666563a495bb1acccedf0",
+   "bytes": 885531,
+   "model": "9cfefd98f57c54ac7ffbc914ebcd88544cd974a2347dfe0a57912501dab4729c",
+   "developed": "d49cf7d5fe09f462c9a780845f20fb7d0e490cc06ab5974e3268a64bf58bdd20",
+   "photo": "c96fc6814963326dada91b7092be65fd629d8622655c520c54158555ee49ff12"
+  },
+  "angel25": {
+   "sha256": "054691a0d5b628a02f9e983d3165c2bdcc77df58c57a750d48b51a74a7fb8eee",
+   "bytes": 893732,
+   "model": "522260f8f0cbd1f5c022096c014da650a46eaa2e56d16c2bca360d8755af537f",
+   "developed": "e74e6c20bebefc50ab572ab025a394ba30781b5080cfc37d363ada4b426acb9c",
+   "photo": "cc4f35cbe6bdac96858ad3ee3daec3ea5069c2145266e09cdabd59473b4d9132"
+  },
+  "angel17": {
+   "sha256": "4736fac37c698f151136c55707b4303e1141399bd3446e436fdc6bdb20ca1e87",
+   "bytes": 876217,
+   "model": "c74b5839a7ae548353a454ad95a6231e47b4173a9051470ff780b92fd4be4e79",
+   "developed": "4b95c95bc7b5197b1978f27b29eb78bb34916af17232051182be5eee44f8dc4e",
+   "photo": "9bccee046edd054e381079f1cf73f440c3548a08e78774f742abe04aea4a832e"
+  },
+  "angel21": {
+   "sha256": "7e7f56468c3b3389a20d85d719bcc31254bfafaa7a15b39d6df35e29abde19f0",
+   "bytes": 974013,
+   "model": "e6f946e5a662ead8c3ca3f35b8e32ae692115cef944ed0396e4c7e4d9f5d4bae",
+   "developed": "8ce538ce236e2abefc7752f7df79576389d756ce40d23ac2152da6438214abbf",
+   "photo": "43e00cc6a246e4005d648f14f00413eb65213175e164234658a867ba93cd65f9"
+  },
+  "fac152": {
+   "sha256": "408f7e8ca79482309af34f4d423d50f0af46ebbbe0dd43abb428adf57eef868e",
+   "bytes": 1436431,
+   "model": "4ec1ae3e35c0fd9f6dd020cde22c6ea320cc0b453b375c4f4c897ab36ee2271f",
+   "developed": "4950ac8fc95d841d26fba07bdd7386fb65eab1044a2ea6c0923397c220f9abcd",
+   "photo": "868342786b2f0244ddd456123d572d35a82f99beb83f36b6387b52ab1161e7ae"
+  }
+ }
+}

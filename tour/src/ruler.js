@@ -104,6 +104,12 @@ export function createRuler(canvas,hooks){
  let points=[],timer,oldLabel,aim,enabled=false,pair=null,usingModel=false
  const compare=$('.ru-compare')
  function landmarks(){
+   if(pair.doorway){
+     compare.hidden=true
+     root.classList.toggle('ru-sensitive',pair.points.some(p=>p.edge||p.drift>=.05))
+     points=pair.points.map(q=>({p:new Vector3(...q.xyz),part:q.name,object:q.code,detail:q.type}))
+     return
+   }
    if(pair.section){
      compare.hidden=true
      root.classList.remove('ru-sensitive')
@@ -150,13 +156,13 @@ export function createRuler(canvas,hooks){
     const s=spans(a.p,b.p)
     const display=n=>pair?n.toFixed(3)+' m':label(n)
     const rise=n=>pair?((n<-.0005?'−':n>=.0005?'+':'')+display(Math.abs(n))):signed(n)
-    const source=pair?.section?'Edicule · '+(pair.state.h/100).toFixed(2)+' m above chapel floor':pair?.cells?(root.classList.contains('ru-sensitive')?'Model edge':'Model surface'):
+    const source=pair?.doorway?'Doorway · '+pair.data.method:pair?.section?'Edicule · '+(pair.state.h/100).toFixed(2)+' m above chapel floor':pair?.cells?(root.classList.contains('ru-sensitive')?'Model edge':'Model surface'):
       usingModel?'Model references':root.classList.contains('ru-sensitive')?'Sensitive photo fit':'Photo estimates'
     html=`<div class="ru-data"><span><small>Distance</small><b>${display(s.distance)}</b></span><span><small>Horizontal</small><b>${display(s.plan)}</b></span><span><small>Rise A to B</small><b>${rise(s.rise)}</b></span></div>
      <p><b>A</b> ${a.part} <span>·</span> <b>B</b> ${b.part}</p><small>${pair?source+' · Shown through surfaces':'Model estimate'+(points.some(q=>q.detail==='motion')?' · Preview mesh':'')+' · Straight line'}</small>`
    }
    root.classList.toggle('ru-registered',!!pair)
-   root.classList.toggle('ru-model',!!pair&&(!!pair.cells||usingModel||pair.section&&pair.data.source==='model'))
+   root.classList.toggle('ru-model',!!pair&&(pair.doorway&&pair.data.method!=='photo fit'||!!pair.cells||usingModel||pair.section&&pair.data.source==='model'))
    if(!pair){compare.hidden=true;root.classList.remove('ru-sensitive')}
    $('.ru-undo').hidden=!!pair
    $('.ru-steps').innerHTML=html
@@ -245,7 +251,8 @@ export function createRuler(canvas,hooks){
     notice:'Reconstruction estimate only. These coordinates and straight-line distances do not establish surveyed dimensions, clearance or an accessible path.',
     view:state.id||state.level||state.mode,
     ...(state.mode==='section'?{section:state.lengthwise?{z:state.depth}:{y:state.cut}}:{}),
-    ...(pair?.section?{source:pair.data.source==='plan'?'published plan':'model section',evidence:pair.data}:
+    ...(pair?.doorway?{source:'doorway · '+pair.data.method,evidence:pair.data}:
+        pair?.section?{source:pair.data.source==='plan'?'published plan':'model section',evidence:pair.data}:
         pair?.cells?{source:'model surface',evidence:surfaceReport(pair)}:
         pair?{source:usingModel?'model reference':'photo estimate',evidence:snapshot(pair)}:{}),
     points:points.map(({p,...rest},i)=>({point:i?'B':'A',xyz:coord(p),...rest})),
@@ -258,10 +265,11 @@ export function createRuler(canvas,hooks){
  function start(input=null){
    if(enabled)return
    const fromPlan=input?.section===true&&input.data?.points?.length===2&&input.data.points.every(p=>p.xyz.length===3&&p.xyz.every(Number.isFinite))
-   pair=fromPlan||input&&validPair(input.k,input.a,input.b)&&(!input.cells||input.points?.length===2)?input:null;usingModel=false
+   const fromDoor=input?.doorway===true&&input.points?.length===2&&input.points.every(p=>p.xyz.length===3&&p.xyz.every(Number.isFinite))
+   pair=fromDoor||fromPlan||input&&validPair(input.k,input.a,input.b)&&(!input.cells||input.points?.length===2)?input:null;usingModel=false
    const back=$('.ru-source')
-   back.innerHTML=fromPlan?icon('layers')+' Plan':icon('photo')+' Photos'
-   back.title=fromPlan?'Return to this measurement on the plan':'Measured in photographs'
+   back.innerHTML=fromDoor?icon('door')+' Doorway':fromPlan?icon('layers')+' Plan':icon('photo')+' Photos'
+   back.title=fromDoor?'Return to the carved doorway':fromPlan?'Return to this measurement on the plan':'Measured in photographs'
    enabled=true
    points=[];aim=null;cross.hidden=true;msg.hidden=true
    body.classList.add('measuring')
@@ -289,9 +297,9 @@ export function createRuler(canvas,hooks){
  $('.ru-export').onclick=save
  $('.ru-exit').onclick=()=>stop()
  return {start,stop,key,place,show,get active(){return enabled},get pair(){return pair},
- get photoEye(){return pair?.cells?study(pair.k).views[pair.view].eye:null},get targets(){
+ get photoEye(){return pair?.doorway?pair.eye:pair?.cells?study(pair.k).views[pair.view].eye:null},get targets(){
    if(!pair)return null
-   if(pair.section||pair.cells)return points.map(p=>p.p)
+   if(pair.doorway||pair.section||pair.cells)return points.map(p=>p.p)
    const {k,a,b}=pair,m=study(k).marks
    const refs=[m[a],m[b]]
    const coords=refs.map(q=>q.p)

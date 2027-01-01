@@ -70,7 +70,8 @@ export const facadePage=(east=false)=>{
     <p class="facade-byline">3D data &nbsp;·&nbsp; ${link('CC BY-SA 4.0',study.license)}</p>
    </div>
    <div class="study-links">
-    ${low?`<button data-place="chapel-of-the-angel">${icon('walk')}Chapel of the Angel${icon('next')}</button>
+    ${low?`<button data-go="doorway">${icon('ruler')}Measure the carving${icon('next')}</button>
+    <button data-place="chapel-of-the-angel">${icon('walk')}Chapel of the Angel${icon('next')}</button>
     <button data-go="survey">${icon('compare')}Survey plans${icon('next')}</button>`:east?`<button data-place="edicule">${icon('walk')}Visit the Edicule${icon('next')}</button>
     <button data-go="survey">${icon('compare')}Survey plans${icon('next')}</button>`:`<button data-place="portals">${icon('walk')}Visit the portals${icon('next')}</button>
     <button data-go="parvis-night">${icon('lamplight')}The parvis at night${icon('next')}</button>

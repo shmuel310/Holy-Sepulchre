@@ -10,6 +10,10 @@ See [README.md](README.md) for local setup and rebuild instructions. The Pages e
 
 ## Development checkpoint after Version 5.1
 
+[The carved doorway](tour/bake/doorway/README.md) links the inner chapel, six camera views, a sectional model and the plan ruler. Try `#doorway?page=section&cut=1&mm=1200&pick=bt1200.0~bt1200.1`. At this height the model admits a 15.2 cm view under the lip and a 10.9 cm view through both ends. The published plan and the reconstructed opening differ near the top. Use the evidence colours to distinguish the 159,594 retained frontal samples from the regions filled using symmetry or other estimates.
+
+The study reads `data/doorway/detail.bin`, `views.webp`, six image packets, the existing chapel textures and `data/slices.bin` on demand. All model picks use the full surface for the requested view. Test the tour with `python tests/doorway.py chromium` and the [offline files](tour/bake/doorway/README.md#verify-or-build-an-offline-copy) with `DOOR_HTML` set. Preserve the two photo sets, 13 fitted marks, 497 photographic matches and 576 ray checks on rebuilds.
+
 Fine surfaces also uses the [visible portion of each texture](tour/rt/fidelity/README.md#detail-in-close-views) to spend spare memory on close details. Try **The three women** (`#myrrh-bearers`) with **G** and **CPU fine detail**, then compare the folds of the carved cloth and the letters below the red cross. The doorway source now reaches 2,048 pixels in CPU fine detail and 3,036 in 4K. The [texture audit](tour/rt/fidelity/texels.json) covers 780 combinations of camera and output size. The scene data, measurements and ordinary renderers are unchanged.
 
 The [Edicule plan ruler](tour/bake/sections/README.md) is in **Inside the Edicule**. The drawings, 3D section cuts and 71-height profile share the established chapel datum. Keep reconstructed openings distinct from the masonry diagrams. If the shrine is rebaked, check the registered plans against the new geometry and run the independent triangle test before updating the cuts. The offline updater includes `data/slices.bin`. The 3D viewer and the standalone study share the same ruler and drawing code.
