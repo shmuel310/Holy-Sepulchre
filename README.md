@@ -24,6 +24,8 @@ For a smaller initial download with internet access, open **church-3d.html**. Th
 
 If you have a 5.1 HTML download, the [offline updater](tour/bake/edition/README.md) can open the revised viewer with that file or save a separate updated copy. The original stays intact.
 
+The [illustrated guide](tour/bake/illustrated/README.md) includes a searchable index of the 134 viewpoints. Keep **illustrated-guide.html** beside **church-3d.html** or **church-360.html** and choose the matching tour format. The guide itself works offline.
+
 ## Examine the evidence
 
 [The Rotunda arcade](http://127.0.0.1:3000/supports.html) lets you turn ten columns and six piers, isolate a carved capital and measure the released geometry. Compare two shaft profiles with the restoration record or download the sections as CSV. See [sources and limits](atlas/supports/README.md).
