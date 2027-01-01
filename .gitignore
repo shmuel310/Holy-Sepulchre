@@ -63,3 +63,4 @@ __pycache__/
 /atlas/rotunda/coverage-map.html
 /atlas/rotunda/audit-*.json
 /tour/dist/*.working
+/atlas/rotunda/raw/

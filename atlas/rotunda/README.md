@@ -55,3 +55,22 @@ node project_plates.mjs onion17
 ```
 
 Re-rendered bytes can depend on device, driver and image library. Retain the corresponding manifest and run the build against the new images together. Keep the original archived nine camera pairs separate from these research cameras.
+
+## Geometry overlays and model measurements
+
+Choose **Outlines** to project the model edges over the photograph. The same lens and unmodified full geometry supply the outlines on both sides of the split, even when a ThreeRT image is selected. The outlines mark changes of depth and surface normal. A pigment boundary on flat plaster has no geometric edge. Very thin features can be missed. Glass and alpha-tested materials follow the panorama renderer.
+
+Choose **Measure** to place two endpoints. Use the mouse or tap a visible surface. With the image focused, move the crosshair with the arrow keys and press Enter to set each point. Backspace undoes a point. Use **Details** to inspect and download the model coordinates. Measurements are 3D chords between visible model surfaces. Switching cameras clears the span. Saved links include the selected grid cells. The separate **Shared features** tool still uses measured image observations and the two reconstruction networks.
+
+Each surface file has a depth grid sampled at cell centres at roughly two image pixels per step. A 16-bit integer stores the Euclidean distance from the camera in millimetres. The depth grid uses lossless horizontal and vertical differences, zigzag encoding and separate low and high byte planes. A separate 8-bit mask records edge strengths at the full image resolution. The gzip payload begins with SHS1 and four little-endian unsigned 16-bit dimensions for the image and grid. All 6,278,400 depth cells have a hit. The nearest-hit field is sampled, so zooming does not increase geometric resolution. Coordinates are recovered through the original radial lens. The browser warns if any adjacent ray differs in range by more than the larger of 85 mm or 3.25 estimated sample spacings, or when the neighbourhood is incomplete. The warning is a heuristic. A ray can land on a different feature without triggering it.
+
+Reproduce the grids after preparing the same full panorama scene as above. Use the two-pixel setting when packaging. Use a separate output directory to compare a new generation with the original. The cross-check verifies the saved first-hit positions with an independent inverse lens calculation. Those tests concern encoding and projection, not accuracy of the building dimensions.
+
+```sh
+g++ -std=c++17 -O3 -fopenmp -iquote ../../tour/bake geometry.cpp -lembree4 -lwebp -o geometry
+here="$PWD"
+(cd ../../tour && OMP_NUM_THREADS=2 "$here/geometry" "$here/cameras.txt" "$here/raw" 2)
+python geometry.py --source raw --out assets
+python build.py --tour ../../tour --out ../../tour/dist/rotunda.html
+python crosscheck.py
+```

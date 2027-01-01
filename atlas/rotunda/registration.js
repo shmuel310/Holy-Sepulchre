@@ -28,7 +28,7 @@ const dist=n=>integer(Math.round(n*1000))+' mm'
 const note=s=>id('announce').textContent=s
 const bind=(k,fn)=>id(k).addEventListener('click',fn)
 const fmt=(v,n=4)=>Number(v.toFixed(n))
-const base=()=>({key:names[0],marks:false,pick:null,split:50,z:1,x:.5,y:.5,trace:false})
+const base=()=>({key:names[0],marks:false,pick:null,split:50,z:1,x:.5,y:.5,trace:false,edges:false,gauge:false,ends:[]})
 const marksPalette=['#72efcd','#ffda70','#fa8b79']
 const legend='<ul class="legend">'+['Under 0.10 m','0.10–0.40 m','Over 0.40 m'].map((s,i)=>'<li><i style="background:'+marksPalette[i]+'"></i>'+s+'</li>').join('')+'</ul>'
 let v=base(),frame,features,camera,chosen=[],inverse=[],token=0,loaded=false,saveTime=0
@@ -77,6 +77,7 @@ function decode(code){
   const k=Number(args.get('feature'))-1
   if(inverse[k]?.includes(value.key))value.pick=k
  }
+ surfaceState(args,value)
  return value
 }
 function code(){
@@ -85,6 +86,8 @@ function code(){
  if(v.split!==50)a.set('split',v.split)
  if(v.marks){a.set('marks',1);if(v.pick!==null)a.set('feature',v.pick+1)}
  if(v.trace)a.set('render','rt')
+ if(v.edges)a.set('edges',1)
+ if(v.gauge)a.set('span',v.ends.join(','))
  return '#view?'+a
 }
 function write(){
@@ -132,6 +135,8 @@ function paint(){
  if(canvas.height!==Math.round(H*dpr))canvas.height=Math.round(H*dpr)
  ctx.setTransform(dpr,0,0,dpr,0,0)
  ctx.clearRect(0,0,W,H)
+ id('mount').classList.remove('overBefore','overAfter','overHandle')
+ if(v.gauge)paintRuler()
  if(!v.marks)return
  const r=clamp(1.9*Math.sqrt(v.z),1.8,3.35)
  ctx.lineWidth=1.15
@@ -260,9 +265,24 @@ function choose(key,follow=null){
  const resetZoom=same?Math.max(3,v.z):1
  const pt=same&&features.photos[key].matches.find(row=>row[0]===follow)
  const [w,h]=cfg.images[key].size
- const next={...base(),key,split:v.split,trace:v.trace&&!!cfg.rt[key],marks:v.marks,
+ const next={...base(),key,split:v.split,edges:v.edges,gauge:v.gauge,trace:v.trace&&!!cfg.rt[key],marks:v.marks,
   pick:same?follow:null,z:resetZoom,x:pt?pt[1]/w:.5,y:pt?pt[2]/h:.5}
  openCamera(next)
+}
+async function plate(name,path,alt){
+ // Wait for the new resource's own load event. Some browsers can decode the
+ // previous cached source for one turn when replacing a hidden image.
+ const shown=id(name)
+ if(shown.getAttribute('src')===path&&shown.complete&&shown.naturalWidth>0)return shown
+ const img=new Image()
+ img.id=name;img.alt=alt;img.draggable=false
+ await new Promise((resolve,reject)=>{
+   img.onload=resolve;img.onerror=()=>reject(Error('Missing image'))
+   img.src=path
+ })
+ img.onload=img.onerror=null
+ try{await img.decode()}catch(e){if(!img.complete||!img.naturalWidth)throw e}
+ return img
 }
 async function openCamera(next){
  if(!features)return
@@ -270,6 +290,7 @@ async function openCamera(next){
  pointers.clear();pinch=null;action=null;delete stage.dataset.drag
  const request=++token
  loaded=false
+ if(v.key!==next.key||!next.gauge)aim=null
  camera=features.photos[next.key];v=next
  const k=v.key,num=cameraIndex(k),[w,h]=camera.size
  const [label,words]=descriptions[k]
@@ -294,19 +315,17 @@ async function openCamera(next){
  id('handle').style.visibility='hidden'
  renderPanel()
  renderExtras()
+ ensureSurface()
  imageFit()
  banner('Opening '+padded(num)+' / 13…')
  try{
-  const images=['drawing','photo'].map((name,i)=>{
-   const image=id(name)
-   image.alt=i?title.replace(/\.jpg$/i,'')+', '+owner+', '+date:label+' · '+(v.trace?'ThreeRT':'full geometry')+' from the registered camera'
-   const s=src(k+(i?'.jpg':v.trace?'-rt.webp':'.webp'))
-   if(image.getAttribute('src')!==s)image.src=s
-   return image
-  })
-  await Promise.all(images.map(img=>img.decode()))
+  const images=await Promise.all([
+    plate('drawing',src(k+(v.trace?'-rt.webp':'.webp')),label+' · '+(v.trace?'ThreeRT':'full geometry')+' from the registered camera'),
+    plate('photo',src(k+'.jpg'),title.replace(/\.jpg$/i,'')+', '+owner+', '+date)
+  ])
   if(token!==request)return
   if(images.some(a=>a.naturalWidth!==w||a.naturalHeight!==h))throw Error('Plate dimensions')
+  for(const image of images)if(id(image.id)!==image)id(image.id).replaceWith(image)
   loaded=true;plane.hidden=false;canvas.hidden=false
   id('handle').style.visibility=''
   imageFit()
@@ -331,6 +350,8 @@ function readGuide(){
  modal('Read the comparison','<div class="guide"><h3>Start at the drum</h3>'+
  '<p>The model is on the left. The photograph is on the right. Move the white handle or the slider below the picture. Press <b>Model</b> or <b>Photo</b> to see one image alone. Reset the split with the circular arrow.</p>'+
  '<p>Use the wheel, pinch or zoom buttons for a closer view. Drag to pan. With the image focused, use +, −, 0 and the arrow keys. The expand button opens a larger comparison. Press Escape to return.</p>'+
+ '<h3>Trace the model</h3><p>Turn on <b>Outlines</b> to see the model’s edges in turquoise over either image. They trace changes in depth and surface direction. Fine painted decoration and changes of colour have no line unless the shape also changes.</p>'+
+ '<p>Choose <b>Measure</b>, then mark two points. The ruler records the full model’s surfaces, even over the photograph. Use arrow keys and Enter for precise placement. Choose <b>Details</b> for the coordinates, sampling information and CSV. Changing photographs starts a new span.</p>'+
  '<h3>Follow a feature</h3><p>Switch on <b>Shared features</b>. A mark records a place in the photograph, such as a stone edge, a painted star or a lamp. Marks do not move to fit the model. Choose a mark and follow its number to other camera views. The feature arrows step through the same marks without a mouse.</p>'+legend+
  '<p>The colours refer to the distance between two reconstructions of a feature. A point near an edge can have a poor position in depth even if each photograph appears to line up. The nearest model surface may be the wrong object.</p>'+
  '<h3>What is held fixed</h3><p>Both renderings and photographs use the camera estimated by the 21-view group, including radial lens distortion. The model has no adjustment to force a match. Illumination, movable objects and building repairs can differ between years.</p>'+
@@ -427,6 +448,7 @@ stage.addEventListener('pointermove',e=>{
  if(!loaded)return
  const [x,y]=local(e)
  if(!pointers.has(e.pointerId)){
+   if(measuring()&&v.ends.length<2){aim=nearestCell(x,y);paint()}
    stage.dataset.near=String(nearest(x,y)!==null)
    return
  }
@@ -450,6 +472,7 @@ stage.addEventListener('pointermove',e=>{
 })
 function finish(e){
  if(!pointers.delete(e.pointerId))return
+ if(action&&e.type==='pointerup'&&!action.drag&&measuring())addCell(nearestCell(...local(e)))
  if(action&&e.type==='pointerup'&&!action.drag&&v.marks){
    const matched=nearest(...local(e))
    if(matched!==null)pick(matched)
@@ -462,9 +485,10 @@ stage.addEventListener('wheel',e=>{
  e.preventDefault()
  zoom(v.z*Math.exp(clamp(-e.deltaY*(e.deltaMode===1?.026:.0019),-.82,.82)),...local(e))
 },{passive:false})
-stage.addEventListener('dblclick',e=>{if(loaded)zoom(v.z>=11?1:v.z*1.78,...local(e))})
+stage.addEventListener('dblclick',e=>{if(loaded&&!v.gauge)zoom(v.z>=11?1:v.z*1.78,...local(e))})
 stage.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||!frame)return
+ if(keyboardSurface(e)){e.preventDefault();return}
  if(e.key==='+'||e.key==='=')zoom(v.z*1.4)
  else if(e.key==='-')zoom(v.z/1.4)
  else if(e.key==='0'||e.key==='Home')reset()
@@ -500,7 +524,8 @@ function initialise(){
  bind('previous',()=>choose(names[(names.indexOf(v.key)+names.length-1)%names.length]))
  bind('next',()=>choose(names[(names.indexOf(v.key)+1)%names.length]))
  bind('close',()=>dialog.close())
- bind('marks',()=>{v.marks=!v.marks;v.pick=null;renderPanel();paint();write()})
+ bindSurface()
+ bind('marks',()=>{if(v.gauge){v.gauge=false;v.ends=[];surfaceControl()}v.marks=!v.marks;v.pick=null;renderPanel();paint();write()})
  bind('expand',expand);bind('reset',reset)
  bind('plus',()=>loaded&&zoom(v.z*1.5));bind('minus',()=>loaded&&zoom(v.z/1.5))
  bind('modelOnly',()=>updateSplit(100));bind('photoOnly',()=>updateSplit(0));bind('split',()=>updateSplit(50))

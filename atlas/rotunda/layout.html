@@ -34,10 +34,11 @@
  <div id="work">
   <section id="viewer" aria-label="Compare the photograph and model">
    <div id="mount">
-    <div id="stage" tabindex="0" role="group" aria-label="Image comparison. Use plus and minus for zoom, arrow keys to pan and zero to fit.">
+    <div id="stage" tabindex="0" role="group" aria-label="Image comparison. Use plus and minus for zoom, arrow keys to pan and zero to fit. With Measure active, use the arrow keys to move the crosshair and Enter to mark an endpoint.">
      <div id="plane">
       <img draggable="false" id="drawing" alt="Model drawn from the registered camera">
       <div id="curtain"><img draggable="false" id="photo" alt="Rotunda photograph"></div>
+      <canvas id="contours" aria-hidden="true" hidden></canvas>
       <div id="seam"></div>
      </div>
      <canvas id="dots" aria-hidden="true"></canvas>
@@ -60,7 +61,23 @@
     <button id="photoOnly">Photo</button>
     <button id="split" data-i="reset" aria-label="Equal split" title="Equal split"></button>
    </div>
-   <div id="extra"></div>
+   <div class="tools">
+    <div id="extra"></div>
+    <div role="group" aria-label="Model tools" id="surfaceTools">
+     <button id="edges" aria-pressed="false" data-i="layers" title="Overlay outlines from the full 3D geometry">Outlines</button>
+     <button id="gauge" data-i="ruler" aria-pressed="false" aria-controls="reading">Measure</button>
+    </div>
+   </div>
+   <div id="surfaceHelp" role="status" hidden></div>
+   <section id="reading" aria-label="Model measurement" hidden>
+    <div class="gaugeRow">
+     <strong id="gaugeResult" aria-live="polite"></strong>
+     <button id="gaugeUndo" data-i="undo" aria-label="Undo endpoint" title="Undo endpoint"></button>
+     <button id="gaugeClear">Clear</button>
+     <button id="gaugeInfo" aria-label="Read measurement details" title="Read measurement details" data-i="book">Details</button>
+    </div>
+    <p id="gaugeNote"></p>
+   </section>
   </section>
   <aside id="side" aria-labelledby="caption">
    <div class="description">

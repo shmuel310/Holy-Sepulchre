@@ -67,5 +67,143 @@
    1280,
    854
   ]
+ },
+ "onion18": {
+  "id": "onion18",
+  "title": "Anastasis · onion18",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion18",
+   "eye": [
+    5.5873203,
+    1.7993351,
+    8.971806
+   ],
+   "quat": [
+    0.34484484470313026,
+    0.2617382124178749,
+    -0.07655715726773868,
+    0.8981726687631126
+   ],
+   "fov": 76.96199704180913,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6677099634846114,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 32,
+   "bands": 2
+  },
+  "dimensions": [
+   1467,
+   2198
+  ],
+  "outputHash": "38ee96b3a960389ed9df8da5bf20963287a8ef558fb972e5bad7a032bedd44e2",
+  "assets": 40,
+  "bytes": 132250981,
+  "elapsedSeconds": 1250.6201416290003,
+  "margin": 6.225588985590321,
+  "maxError": 2.555386475169375e-13,
+  "output": "419a59075f401bf9d2380982f4bc487bcce08c88a78073bb26e63b3321958869",
+  "outputDimensions": [
+   1280,
+   1917
+  ]
+ },
+ "onion23": {
+  "id": "onion23",
+  "title": "Anastasis · onion23",
+  "mode": "study",
+  "script": "9104f1ecb9a7292c712b79029d8184c8877bcba8bd6e5e078ed7f608a9ba4711",
+  "camera": {
+   "id": "onion23",
+   "eye": [
+    -10.548008,
+    1.9933003,
+    0.1649125
+   ],
+   "quat": [
+    -0.2465693994374603,
+    0.6636010754452863,
+    -0.29326383089440144,
+    -0.64252118207733
+   ],
+   "fov": 62.893217249771546,
+   "ev": 1.334,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6677099634846114,
+   "mood": 0
+  },
+  "level": {
+   "long": 2198,
+   "pixels": 3225000,
+   "count": 24,
+   "side": 1280,
+   "budget": 550000,
+   "lights": 72,
+   "texels": 15500000,
+   "extra": 460000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 1690000
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 550000,
+   "depth": 31,
+   "bands": 2
+  },
+  "dimensions": [
+   1467,
+   2198
+  ],
+  "outputHash": "6299b22395d9be64031d333365b972fab941e563208541a65379a89dfcb2259a",
+  "assets": 33,
+  "bytes": 122240005,
+  "elapsedSeconds": 1465.0796331450001,
+  "margin": 14.80776210178874,
+  "maxError": 3.6977482306540146e-13,
+  "output": "bc8cbd9c431c2d4ca8d5ff46513684af2014a38954589f303b4f8b4c5a62016d",
+  "outputDimensions": [
+   1280,
+   1917
+  ]
  }
 }

@@ -46,6 +46,9 @@ def build(tour,target,local=False):
     config['credits']=emit('sources.bin',gzip.compress((here.parent/'CREDITS.txt').read_bytes(),mtime=0))
     rt=parse(here/'rt.json') if (here/'rt.json').exists()else{}
     assert set(rt)<=set(data['photos'])
+    surfaces=parse(here/'edges.json')
+    assert set(surfaces)==set(data['photos'])
+    config['surface']={}
     poses={p[0]:dict(p[4],id=p[0],mood=p[1])for p in parse(here/'rt-cameras.json')}
     assert set(poses)==set(data['photos'])
     if rt:worker=dig(gzip.decompress((tour/'dist/data/rt/worker.bin').read_bytes()))
@@ -65,6 +68,17 @@ def build(tour,target,local=False):
                     im.save(buf,'WEBP',quality=80,method=4)
                     config['thumbs'][key]='data:image/webp;base64,'+b64(buf.getvalue())
             emit(name,raw)
+        control=surfaces[key]
+        name=key+'-surface.bin'
+        assert control['file']==name and tuple(control['camera'][:2])==sizes
+        grid=read(name)
+        assert dig(grid)==control['sha'] and control['checked']==96 and control['maxMetres']<.00053
+        assert control['rays']==control['valid']==((sizes[0]+1)//2)*((sizes[1]+1)//2)
+        raw=gzip.decompress(grid)
+        assert raw[:4]==b'SHS1' and len(raw)==12+sizes[0]*sizes[1]+2*control['rays']
+        assert dig(raw[12+2*control['rays']:])==control['edges']
+        emit(name,grid)
+        config['surface'][key]=dict(camera=control['camera'],file=name,count=control['rays'])
         if key in rt:
             record=rt[key]
             assert record['script']==worker and record['id']==key and record['mode']=='study'
@@ -88,7 +102,7 @@ def build(tour,target,local=False):
     labels={'mark':brand,'media':'\n'.join(assets.values()),'kind':'standalone' if local else 'hosted',
             'tour':tourlink,'atlas':'coverage-map.html' if local else 'atlas.html',
             'config':safe(config),'css':(here/'registration.css').read_text(),
-            'main':(here/'registration.js').read_text(),'icons':(here.parent/'icons.js').read_text()}
+            'main':(here/'surface.js').read_text()+'\n'+(here/'registration.js').read_text(),'icons':(here.parent/'icons.js').read_text()}
     for key in ['display','sans']:labels[key]=b64((tour/'dist/data'/(key+'.woff2')).read_bytes())
     source=(here/'layout.html').read_text()
     for key in ['main','icons','config']:assert '</script'not in labels[key].lower()

@@ -229,3 +229,44 @@ body:has(dialog[open]){overflow:hidden}
  footer{flex-wrap:wrap}
  footer button{padding-left:0}
 }
+/* Full-model outlines and depth measurements share the same calibrated plane. */
+#contours{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage.measuring:not([data-drag]){cursor:crosshair}
+.tools,#surfaceTools,.gaugeRow{display:flex;align-items:center;gap:7px}
+.tools{justify-content:center;flex-wrap:wrap;gap:7px 17px}
+#extra:not(:empty)+#surfaceTools{position:relative}
+#surfaceTools button,.gaugeRow button,#surfaceHelp button{font-size:12px;min-height:33px;padding:6px 10px;background:#fffefa;border:1px solid #c8d0c5}
+#surfaceTools button:hover,.gaugeRow button:hover{background:var(--pale)}
+#surfaceTools button[aria-pressed=true]{background:#193e37;color:white;border-color:#193e37}
+#surfaceTools button[aria-pressed=true] svg{color:#8ff2d2}
+#surfaceTools .i,.gaugeRow .i{width:15px;height:15px}
+#surfaceHelp{font-size:13px;color:var(--green);text-align:center;margin:7px auto 0}
+#reading{margin-top:10px;padding:9px 14px 11px;border-left:3px solid #396e64;background:#e9efe7;border-radius:0 9px 9px 0}
+.gaugeRow strong{font-size:15px;color:var(--dark);margin-right:auto}
+#gaugeUndo{min-width:34px;padding:5px}
+#gaugeNote{font-size:12px;margin-top:3px;color:#39534b}
+#gaugeNote.risk{color:#873717}
+body.large #mount{min-height:110px}
+@media(max-width:1130px){
+ #extra span{display:none}
+}
+@media(max-width:630px){
+ #extra button,#surfaceTools button{font-size:11.5px;padding:5px 7px;gap:5px}
+ .tools{gap:6px 8px}
+ #extra,#surfaceTools,.gaugeRow{gap:5px}
+ #reading{padding:8px 9px}
+ .gaugeRow strong{font-size:13px}
+ .gaugeRow button{padding:5px 7px}
+ #gaugeInfo .i{display:none}
+}
+@media(max-width:385px){
+ .gaugeRow{flex-wrap:wrap}
+ .gaugeRow strong{width:100%}
+ #gaugeNote{font-size:11.5px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ body.large .tools{display:none}
+ body.large #reading{margin-top:0;padding-block:4px}
+ body.large #gaugeNote{font-size:11px}
+}
+#mount.overBefore #before,#mount.overAfter #after,#mount.overHandle #handle{visibility:hidden!important}

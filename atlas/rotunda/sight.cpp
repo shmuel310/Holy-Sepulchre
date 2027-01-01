@@ -54,6 +54,7 @@ void render(const Lens &l,string out,int width,int samples,int quality){
  filesystem::rename(name+".tmp",name);
  cerr<<l.label<<" "<<width<<"x"<<h<<" "<<bytes<<" B, "<<omp_get_wtime()-start<<" s"<<endl;
 }
+#ifndef STUDY_GEOMETRY
 int main(int argc,char**argv){
  if(argc!=6){cerr<<"sight cameras.txt destination width samples quality"<<endl;return 2;}
  int w=atoi(argv[3]),spp=atoi(argv[4]),q=atoi(argv[5]);
@@ -72,3 +73,4 @@ int main(int argc,char**argv){
  }
  rtcReleaseScene(world);
 }
+#endif
