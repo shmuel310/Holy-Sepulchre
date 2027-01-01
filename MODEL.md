@@ -5,6 +5,8 @@ Use **church.glb** for 3D editing. Use the separate HTML tour for the interactiv
 
 ### Evidence atlas
 
+The [St Helena study](tour/bake/surveyRoom/README.md) uses the same 183 chapel groups and 1,204,011 triangles as the visit. Each of the four shafts has a section at 1 mm intervals from 810 to 2,380 mm above the chapel floor. The sections follow the changing centre of the shaft. A 551 mm east–west chord through the northwest column at 1.4 m is an example of a model reading. Neither the interval between sections nor the displayed precision is a survey tolerance. The two source clouds helped shape the model.
+
 [The carved doorway](tour/bake/doorway/README.md) isolates 332,534 triangles from the detailed chapel mesh, including the floor and passage for horizontal cuts. It preserves the existing vertex positions, texture coordinates and surfaces. A hatch closes the drawing of a cut but has no measurable depth. The frontal sample grid and photographic control points remain separate data. For each local position `[north, up, east]`, the stored church position is `[east − 0.79, up, −north]`. Subtract 0.112 m from `up` for a height above the chapel floor.
 
 The [Edicule section study](tour/bake/sections/README.md) uses a chapel datum 0.112 m above the main floor. It derives two plans and a doorway profile from the released geometry. You can transfer any measured span to the scene using the exported world coordinates. The printed passage outlines and the reconstructed soffit differ. No mesh vertices were changed to make them match.

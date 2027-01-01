@@ -6,7 +6,7 @@ Set SAVE=1 to check the actual download in the chosen temporary directory.
 from pathlib import Path
 import hashlib,json,os,sys,tempfile
 from playwright.sync_api import sync_playwright
-from reader_assets import check_assets, check_doorway
+from reader_assets import check_assets, check_doorway, check_helena
 
 launcher,original=(Path(p).resolve()for p in sys.argv[1:3])
 engine=sys.argv[3]if len(sys.argv)>3 else 'chromium'
@@ -43,7 +43,9 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
     def shot(k):p.screenshot(path=out/(engine+'-'+title+'-'+k+'.jpg'),quality=90,timeout=30000)
     def check(stage):print(engine,title,stage,E('document.title'),failures,flush=True)
     try:
-        p.goto(uri+'?portable&eco&reduced')
+        # The fixture can be tens of megabytes. Allow for copying it
+        # through the browser control pipe on a busy test host.
+        p.goto(uri+'?portable&eco&reduced',wait_until='domcontentloaded',timeout=260000)
         p.wait_for_selector('#select')
         E('document.fonts.ready')
         shot('landing')
@@ -245,10 +247,17 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         assert p.locator('.sc-menu select').input_value()=='door'
         print('Edicule plan, second height, cutaway and return passed',flush=True)
         check_doorway(p)
+        check_helena(p)
         check('complete')
         assert not failures,failures
     except Exception:
-        print('failure',p.url,p.title(),failures,E('document.body?.className'),flush=True)
-        shot('error')
+        # A failed navigation may have destroyed the JavaScript context.
+        # Keep the original exception even when a diagnostic cannot run.
+        print('failure',p.url,failures,flush=True)
+        try:
+            print('document',p.title(),E('document.body?.className'),flush=True)
+            shot('error')
+        except Exception as error:
+            print('Page diagnostics unavailable',str(error)[:120],flush=True)
         raise
     finally:b.close()

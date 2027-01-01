@@ -288,11 +288,15 @@ function measurePanel(){
   html+='<p class="intro">'+(points.length?'Choose the second point on the map.':'Tap a coloured mark on the figure. The ruler selects a 3D record within 11 screen pixels.')+' Zoom or turn the cloud to separate overlapping marks.</p>'
  }
  if(points.length)html+='<div class="endCards">'+points.map(measureCard).join('')+'</div>'
+ const chapelOnly=points.length&&points.every(p=>p.k==='lidar'||p.k==='stereo')
+ if(chapelOnly)html+='<p><a id="toHelena" target="_blank" rel="noopener" hidden></a>'+
+   (hosted?'':'<br><small>Keep st-helena.html beside the atlas for this optional link.</small>')+'</p>'
  let warn=points.some(singleMark)?'An endpoint has a single camera. Its depth relies on constraints. ':''
  if(points[1]&&points[0].k!==points[1].k)warn+='This span crosses two study alignments. '
  html+='<p>'+warn+'Measurements use rounded points in the local church frame. Plotting through walls can select a different surface. The straight span is neither a walking distance nor a certified site dimension.</p>'+
  '<div class="bar">'+btn('landmarks','Choose landmarks')+btn('clearLength','New measurement')+btn('endRuler','End measurement')+'</div>'
  dialog(ex?ex[3]:points.length===2?'Point to point':'3D ruler',html,'wide','Measurement · Metres')
+ if(chapelOnly)chapelReading(el('toHelena'),[...points])
 }
 function measureCSV(){
  const pts=measure.points

@@ -1,0 +1,156 @@
+{
+ "origin": [
+  68.328,
+  -5.006,
+  5.622
+ ],
+ "columns": [
+  [
+   -2.921,
+   -2.825,
+   0.286,
+   2.627,
+   3.899
+  ],
+  [
+   -2.947,
+   2.833,
+   0.308,
+   2.696,
+   3.91
+  ],
+  [
+   2.991,
+   -2.877,
+   0.309,
+   2.494,
+   3.926
+  ],
+  [
+   2.965,
+   2.834,
+   0.3,
+   2.489,
+   3.905
+  ]
+ ],
+ "flanks": [
+  [
+   0.659,
+   0.274,
+   0.276,
+   0.027,
+   0.018,
+   -0.002,
+   0.013,
+   0.001
+  ],
+  [
+   0.467,
+   0.318,
+   0.295,
+   0.032,
+   -0.01,
+   -0.004,
+   -0.013,
+   0.002
+  ],
+  [
+   0.656,
+   0.318,
+   0.284,
+   -0.002,
+   -0.014,
+   -0.008,
+   -0.033,
+   0.001
+  ],
+  [
+   0.656,
+   0.31,
+   0.267,
+   -0.002,
+   0.019,
+   -0.009,
+   0.027,
+   0.001
+  ]
+ ],
+ "materialCounts": {
+  "sienna": 512,
+  "shellstone": 1680,
+  "oldcut": 512,
+  "coquina": 5216,
+  "helShaft": 11776,
+  "easternred": 784,
+  "helReturn": 44512,
+  "helWell": 9216,
+  "helLeaf": 127616,
+  "greenstone": 784,
+  "luna": 1568
+ },
+ "shafts": [
+  39504,
+  41232,
+  61264,
+  62176
+ ],
+ "faces": 1204011,
+ "vertices": 985146,
+ "mask": "8d678bbad81812125dbc05b4069f79fd88649509a4f96e88a54a3f680f0e20b3",
+ "digests": {
+  "stone.bin": "b00237c48bb2ec0e87e05c0269aed7827cf3e4eec1e197e430b90982f27d297e",
+  "zones/chapel.bin": "fca78e6593422c7af0ca1db59867d2f80c626f1630a9b539266540971710953f",
+  "floor.webp": "cae14b4b62f118c20c8df268f8ae99adf10aeba89631768623865d9b4eb01019",
+  "grain.webp": "27c72550b9bcb98d75824d8e3b2f0318ec65c7140139dcf70bd087f4c8e41a1b",
+  "wash.webp": "4e22bd1a063bb68bf5283694e3806ff192a683a0192c7abef7cba59b14bd78cd",
+  "block.webp": "13ed8344faa8f7ccd69c239ad2c1278ae7617e4e501d50ad365f65230c307f85",
+  "wood.webp": "97b1f7f0b60a67ab806c566b66b955070055e5bf4cdbc86cbf7da8e8adcf4266",
+  "surface/descent.webp": "27e083bcafdc5b0021a1a3df26957b79040cc62cad044c348310b5963924e610",
+  "bronzed.webp": "6a2b737266a09f1ce1daa1e05d7c7085d664eba6447ca53626eaee95f9e8dc46",
+  "surface/crosscut.webp": "f9eeb944208dc1fdc77776689b49b158702b7f69678b353459947554174c50c7",
+  "surface/pilgrimcut.webp": "4e290b722d82480946a4ef20953144bcec42bd08aa5ab610c2026dd7de2f5d58",
+  "surface/centurion.webp": "ee8f0b6d20f5056f93334d5b08c0ef5188c7ee6eebb7aaf4fe0068ea952c1f28",
+  "surface/relic.webp": "f0f1b56dc2251e1e3dd5a831c0791cf6a73829eddb9c5907b04d4ed0d58b7038",
+  "old.webp": "9efe67875639c9492c0510bad49532659f7a60f8a438dc0cc2afd6d4615ca533",
+  "era.webp": "96166357596dc611794d5e15cf04b27daec9270309a968554b0a0964c6ab8e76",
+  "metal.webp": "4e4e3cef9829711bd4645e51ab219e0a43df85b215f671113b0de05332d0c641",
+  "rubble.webp": "4217327bd5392425603b9eed3080956cd8a02b3c3343e7f88393a222a6ed2619",
+  "marble.webp": "69d8c0590c4294079cd68abd7a7565d559934ce4158ad89e76b9cb74785f565f",
+  "gateField.webp": "ca2c5e2da7825b8c38d20612e18e30fe597fa391d13c2d913e8bb6afc87c2590",
+  "tesserae.webp": "8e3835adce9350d6f6a7114f62255c43b321d315b4ddf0c6d679ca60d7b4534e",
+  "shaftstone.webp": "96e117db9690b73179e0ee8285db71c185ea25a5a2f1d14a76d5fb2f16b792cd",
+  "burn.webp": "3dbc6c99f876c0ac1851bf52760f2eecef4ea80fb6a30f11ed9a50111560224f",
+  "surface/hdome.webp": "4f20a55a19b5dd4c0a3db110053bc52234b29c60e5e28e75c0a2b667f5d148cd",
+  "surface/hapse.webp": "f31e01f71d09c87657cb56b9d805b5ac2534ebe4a4e52c990a1e2d85a9e67b8a",
+  "surface/hlight.webp": "a4ceda8c72674af3a68d418577ff09aff9f12691afc9bef37e01f77dfa201708",
+  "ash.webp": "619ec470497439b582cdd6c97ee2a24f471497f8deb6aa0a68b55667c0d23ef7",
+  "cupola.webp": "9013cca42b230d434e8d22d0a9d1a84effb05fe909c2a926cd3ca067fbf30b0c",
+  "surface/lionh.webp": "27ecd121306f4170ee78eba7a6867b8cbd3d5213e7fec77ea4e54b4c19c7d026",
+  "rock.webp": "05f05c1189eef45193da4ace6ad741309bc458a867e4f53bbdd1b41840f32a7b",
+  "surface/river.webp": "3e820ad27e14e3b20d702606701e1ef62bbc46beeb163b9aa210df12743ed09e",
+  "surface/hcorner.webp": "f82a92d46f10b07085a167f4ff15d5acfabb2ce4a494390e294ac727b357400a",
+  "surface/hdoor.webp": "7bb0974257b1c127758066cc6ebb742b95d865b89fb8249676d9d2e37f2b0b95",
+  "pitted.webp": "ace0ba159bc1c75ee1382a8fecfe85f5318c5a9037291bdf2b6064d999db9ea2",
+  "surface/hnorth.webp": "2d9a3f57e3cbe4ef7b7a14d10879ff208e381f08c82d5373c761298fb05dbbad",
+  "surface/inscriptionH.webp": "83b979b3cceee3be0366f3e24da4f01bfedd46d3603790ba1e205fecb522dbd6",
+  "surface/procession.webp": "a98b377098166e67c830a3437a0a6cd3a452d8687fe43ccb165d108b29443cdb",
+  "surface/hking.webp": "43bd5994e86ef81198e544d80bb19e565c94da232725c976175a1a60966447cc",
+  "surface/vesper.webp": "15ea8e1d0d9e5d94f1441f1acf37e9060005e5df858058dfc22469926430f35e",
+  "veneer.webp": "2f59e973dba897543d4945057b2f1d4bb39a2edf04492d5dbffe06b41bf53cfa",
+  "crossStone.webp": "2619fcae963dceef0b7f53ba9862f250137707273b302488c7d61f37327d28f1",
+  "surface/sidealtar.webp": "fa8ddad7b1c99217fbf6d1ec4b8f73495f551cf7188142ce7cba519c804f2d37",
+  "surface/htwo.webp": "a74763be811a51b80290303a8b222b16ab5e7302d5dec6df17edced25b47a10f",
+  "surface/habside.webp": "6ec48c4af13f05d2f0e93050a83a82d17429a23daea8158b6f6c8985b4e13753",
+  "surface/stairDetail.webp": "46ebddecaf5ee2a6c4cc34c0749e3fb859e14db649170f470160bea7e3e57e73",
+  "stairSaint.webp": "14594b41d2d361b4684e711b16d47bbaabf4c11d36abb091d08634232a440035",
+  "surface/hmain.webp": "ad1d65cdc057deb1673108d32645464e07f7292fd6d466669ceadab39acca916",
+  "surface/hlittle.webp": "3e9f78e86d844cdf53472ae1cb16b115182980164045281e5fbfeebe7be02529",
+  "caveApse.webp": "b5d394dd55b0633516599e92e710ab82d95a335c3ecde138cceedf12f30d097a",
+  "surface/donation.webp": "dffcf4a4ddb7bdfd73fa27bf27dac3a579be8b13ea18e43924b2d003f94b02b8",
+  "surface/helen.webp": "d22bdd82568b1b0e46b0aef635fdb9a65d732d414d2e0ca266236429ca6d62e2",
+  "grottoPaint.webp": "627e1301edb1f933830029865739b55ea6ddfe35020b0990b72b04ab81feb212",
+  "surface/nailstone.webp": "532e512432fffd759441f6532ff0e14ef07d32019cd2a10ee52fa6bf60f22ab5",
+  "surface/cavePanels.webp": "ce029f0ed581786954e216dbd37f15f51d7c23085bfb0de8b833a38b46fd252f"
+ }
+}

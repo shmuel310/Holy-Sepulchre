@@ -6,7 +6,8 @@ import {atlasHere} from './studyLinks.js'
 import {surfacePath} from './landmarkSurface.mjs'
 import {areaFor,fromAddress} from './landmarkData.mjs'
 import {measureLayout,prepareMeasurements} from './landmarkView.js'
-import {resource,bytes} from './engine.js'
+import {resource,bytes,roomStreams} from './engine.js'
+import {roomLayout,prepareRoom} from './surveyRoom/study.js'
 import {detailLinks,detailPage,guideDetail} from './details.js'
 import {dimensionPage,prepareDimensions,hasDimension} from './dimensions.js'
 import {icon} from './icons.js'
@@ -60,6 +61,7 @@ const studies=[
  ['dimensions','twin-shafts','Published dimensions','Compare six parts of the model with published measurements.'],
  ['measurements','stone-of-unction','Measured in photographs','Compare the marble setting, chapel gate and canopy in nine photographs and matching ThreeRT views.'],
  ['helena','saint-helena','St Helena scans','Move through two scans and slice the chapel to compare profiles.'],
+ ['st-helena','floor-mosaic','Inside St Helena','Turn the chapel and its four columns, reveal the registered scans and measure the stone.'],
  ['traces','grotto-stair','Two scans, one stair','Isolate the overlapping stair and shaft profiles in the mobile record.'],
  ['carvings','west-leaf','Wood and stone','Turn the timber door, carved crosses and marble relief in 3D.'],
  ['facade','portals','The south entrance','See where the twin arches align with the photographic record.'],
@@ -340,6 +342,34 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    const shaft=which==='shaft'||(!which&&getContext().active==='north-altar')
    display('traces',top('traces','Two scans of St Helena',title,back)+tracePage())
    release=prepareTraces(modal,shaft?'shaft':'flight')
+ }
+ function roomStudy(initial=null){
+   const back=selected==='script'||selected==='text'?'script':selected==='helena'?'helena':'studies'
+   const title={helena:'St Helena scans',script:'Stop notes',studies:'Studies'}[back]
+   display('st-helena',top('st-helena','Inside St Helena',title,back)+roomLayout())
+   let observer
+   const launch=(pair,notice)=>{
+     const open=modal.querySelector('[data-hr=launch]')
+     if(ctrl.waiting){
+       notice('Opening the 3D tour…')
+       observer?.disconnect()
+       observer=new MutationObserver(()=>{
+         if(ctrl.waiting)return
+         observer.disconnect()
+         if(!open.isConnected||open.disabled)return
+         if(open.dataset.reading===pair.data.link)open.click()
+         else notice('The reading changed. Choose Open in 3D tour to continue.')
+       })
+       observer.observe(document.body,{attributes:true,attributeFilter:['class']})
+       return
+     }
+     if(!ctrl.world){notice('The 3D tour is unavailable. You can still explore and save the reading.');return}
+     onClose('measurements',pair)
+   }
+   const leave=prepareRoom(modal,initial,{
+     bytes,base:roomStreams,atlas:atlasHere()?'atlas.html':'',visit:id=>onClose('visit',id),launch,retry:roomStudy
+   })
+   release=()=>{observer?.disconnect();leave()}
  }
  function helena(){
    const back=['sources','about','script','menu','studies','credits'].includes(selected)?selected:selected==='text'?'script':selected==='traces'?'studies':'menu'
@@ -640,7 +670,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
  }
  modal.addEventListener('cancel',e=>{e.preventDefault();close()})
  modal.addEventListener('click',e=>{if(e.target===modal)close()})
- return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,measurements,survey,doorway,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
+ return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,measurements,survey,doorway,roomStudy,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
   get active(){return selected},get isOpen(){return modal.open},get level(){return level},get back(){return lastPage},
   resumeOnClose(){playing=true},get playing(){return playing}}
 }

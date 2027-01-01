@@ -10,7 +10,15 @@ Start the tour with `node tour/serve.mjs` at the repository root. Visit [the atl
 
 [The drum measurements](drum/README.md) record a separate photographic study of the twenty arches directly below the lining of the dome. Thirty-seven comparisons in nine bays and three supplementary comparisons in two more bays define a candidate profile. The south-west doorway is analysed separately.
 
-Choose the Rotunda or dome in the atlas to open the related camera and wall studies. With the hosted tour, select **Photos** in the virtual bay controls to inspect that same bay with the selected arch profile. Keep the four study downloads together in one folder for linked use offline. A separate offline tour works by itself and omits links to the studies.
+Choose the Rotunda or dome in the atlas to open the related camera and wall studies. With the hosted tour, select **Photos** in the virtual bay controls to inspect that same bay with the selected arch profile. For linked use offline, keep the atlas and its study downloads in one folder. The integrated offline tour omits links to the separate atlas.
+
+## From a scan point to the stone
+
+In the atlas, select **St Helena** and choose the 3D ruler. Pick one or two points from photogrammetry, LiDAR or both. **Open in St Helena** carries the original point IDs to a cropped view of the same area. Turn the view to check depth. Choose **Nearest surface** with one point marked to measure the distance to the closest model triangle, including furnishings. With two points selected, undo the second pick first. **Show context** restores the surrounding architecture.
+
+In [Inside St Helena](http://127.0.0.1:3000/#st-helena?at=nw&layer=compare&scan=lidar&both=1&all=1&pick=s1n7w~lhg9t&frame=1), **Evidence atlas** follows scan picks in the other direction. This example spans about 487 mm. The two scans have different sampling densities and alignments. Comparing two records does not establish how far a surface moved.
+
+Keep `st-helena.html` beside `coverage-map.html` for offline transfers between the two studies. The optional [3D tour](http://127.0.0.1:3000/) also accepts the two endpoints and links back to their section. See the [study notes](../tour/bake/surveyRoom/README.md) for the frame, index conversion and calculation checks.
 
 ## What the drawings show
 

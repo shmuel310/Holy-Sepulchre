@@ -60,12 +60,12 @@ if(!process.env.SKIP_ASSETS)fs.cpSync('assets',out+'/data',{recursive:true,filte
 // Camera studies are published with the viewer. They also belong in a
 // separate BUILD_DIR when the large 5.1 collection is supplied separately.
 if(resolve(out)!==resolve('dist')){
- for(const path of ['landmarks.bin','sight','slices.bin','doorway']){
+ for(const path of ['landmarks.bin','sight','slices.bin','doorway','helena-reader.bin']){
    fs.cpSync('dist/data/'+path,out+'/data/'+path,{recursive:true,filter:copyAsset})
  }
 }
 fs.copyFileSync('src/tour.css',out+'/tour.css')
-fs.writeFileSync(out+'/pages.css',['pages','sphere','chapelStudy','roomViewer','lighting','comparison','landmarks','sectionStudy','doorway/doorway'].map(key=>fs.readFileSync('src/'+key+'.css','utf8')).join('\n'))
+fs.writeFileSync(out+'/pages.css',['pages','sphere','chapelStudy','roomViewer','lighting','comparison','landmarks','sectionStudy','doorway/doorway','surveyRoom/room'].map(key=>fs.readFileSync('src/'+key+'.css','utf8')).join('\n').trimEnd()+'\n')
 const entry=fs.readFileSync('src/index.html','utf8')
 const keys=stops.map(s=>s.id)
 if(!keys.every(k=>/^[a-z0-9-]+$/.test(k)))throw Error('Use a simple stop id for the initial frame')

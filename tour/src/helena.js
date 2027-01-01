@@ -75,6 +75,7 @@ export function helenaPage(){
    ${pair('edition','Model to compare',['0','Earlier model'],['1','Revised model'])}
    <button class="hl-load" data-hl="load"></button>
    <div class="study-links"><button class="hl-enter" data-visit="saint-helena">${icon('walk')} Visit in 3D ${icon('next')}</button>
+   <button data-go="st-helena">${icon('orbit')} Measure the chapel in 3D ${icon('next')}</button>
    <button data-go="then-and-now">${icon('photo')} St Helena in old photographs ${icon('next')}</button>
    <button data-go="traces">${icon('compare')} Compare both scans ${icon('next')}</button>
    <button data-go="stone-crosses">${icon('layers')} Crosses in stone ${icon('next')}</button>

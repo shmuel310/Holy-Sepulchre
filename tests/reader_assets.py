@@ -9,6 +9,7 @@ def check_assets(page, root):
              if file.is_file() and file.suffix != '.woff2'}
     study = {key for key in files if key.startswith('data/doorway/')}
     assert len(study) == 8
+    study.add("data/helena-reader.bin")
     counts = page.evaluate('[book.count, book.entries(), book.inline ?? 0]')
     assert counts[0] == len(files) and counts[1] >= counts[2], (counts, len(files))
     assert page.evaluate("""async () => {
@@ -38,3 +39,20 @@ def check_doorway(page):
     page.wait_for_selector('.dw-canvas[data-ready="true"]')
     assert page.locator('[data-d-input=layer]').input_value() == 'threert'
     print('Verified packaged doorway, 65 mm reference, ruler and return', flush=True)
+
+
+def check_helena(page):
+    page.evaluate('location.hash="st-helena?page=section&column=nw&mm=1400&beam=ew&scan=stereo"')
+    page.wait_for_selector('.hr[data-ready="yes"][data-height="1400"]')
+    page.locator('[data-hr=measure]').first.click()
+    page.wait_for_function('()=>document.querySelectorAll(".hr-point").length===2')
+    assert page.locator('.hr [data-id=span]').first.inner_text() == '551 mm'
+    page.locator('[data-hr=launch]').first.click()
+    page.wait_for_function('()=>atlas.ctrl.ruler.active && atlas.ctrl.ruler.pair?.chapel')
+    distance = float(page.locator('#ruler').get_attribute('data-metres'))
+    assert .551 < distance < .552, distance
+    page.click('.ru-source')
+    page.wait_for_selector('.hr[data-ready="yes"][data-view=section][data-height="1400"]')
+    page.wait_for_function('()=>document.querySelectorAll(".hr-point").length===2')
+    assert page.locator('.hr [data-id=span]').first.inner_text() == '551 mm'
+    print('Verified the 1,400 mm section, shaft reading and return', flush=True)

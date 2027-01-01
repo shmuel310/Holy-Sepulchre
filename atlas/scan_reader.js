@@ -1,7 +1,42 @@
-// Hosted full resolution only. The quick blocks and the standalone atlas
-// retain their existing packet format. Build the 25 large blocks directly
+// Share the same record index offline and on the site. On the site, build the 25 large blocks directly
 // from the same St Helena packets already shipped with the browser tour.
-const scanJobs=new Map()
+const scanJobs=new Map(),studyIndices=new Map()
+function chapelIndex(k){
+ let job=studyIndices.get(k)
+ if(!job){
+   job=(async()=>{
+     const rec=meta[k],data=rec.shared
+     const skip=await bytes('skip_'+k)
+     if(skip.byteLength!==data.bytes)throw Error('Missing scan index')
+     await verifyScan(skip,data.sha)
+     const gaps=new Uint8Array(await ungzip(skip))
+     if(gaps.length!==rec.low)throw Error('Incomplete scan index')
+     return scanIndex(k,rec.count,gaps)
+   })().catch(e=>{studyIndices.delete(k);throw e})
+   studyIndices.set(k,job)
+ }
+ return job
+}
+async function chapelReading(anchor,points){
+ try{
+   const tokens=await Promise.all(points.map(async p=>{
+     const index=await chapelIndex(p.k)
+     return p.k[0]+index.decode(p.name,p.id).toString(36)
+   }))
+   if(!anchor.isConnected)return
+   const mixed=points.length===2&&points[0].k!==points[1].k
+   const args=new URLSearchParams({at:'descent',layer:'compare',all:1,cut:0,
+      scan:points.at(-1).k,pick:tokens.join('~'),frame:1})
+   if(mixed)args.set('both','1')
+   anchor.href=(hosted?liveSite:'st-helena.html')+'#st-helena?'+args
+   anchor.innerHTML='Open in St Helena '+icon('leave')
+   anchor.hidden=false
+ }catch(e){
+   anchor.removeAttribute('href')
+   anchor.textContent='Open the ruler again to retry the St Helena link.'
+   anchor.hidden=false
+ }
+}
 async function verifyScan(bytes,hash){
  // Some local HTTP servers are not secure contexts. The gzip trailer,
  // payload header, offsets and point counts are also checked below.
@@ -27,19 +62,9 @@ async function scanDataset(k){
  const partial=new Map()
  const blocks=rec.blocks.filter(b=>b[2])
  const channels=[0,1,2,5,3]
- const skip=await bytes('skip_'+k)
- if(skip.byteLength!==data.bytes)throw Error('Missing scan index')
- await verifyScan(skip,data.sha)
- const gaps=new Uint8Array(await ungzip(skip))
- if(gaps.length!==rec.low)throw Error('Incomplete scan index')
- // Each stratum contributed one sample to the preview. The remaining
- // records appear in their original order, with the same stable IDs.
+ const {preview}=await chapelIndex(k)
  const omit=new Uint8Array(rec.count)
- for(let i=0;i<gaps.length;i++){
-   const id=Math.floor(i*rec.count/gaps.length)+gaps[i]
-   if(id>=Math.floor((i+1)*rec.count/gaps.length))throw Error('Bad scan index')
-   omit[id]=1
- }
+ for(const id of preview)omit[id]=1
  let consumed=0,entry=null,all=null,offset=0,block=0
  for(const part of data.parts){
    const result=await fetch(part.src,{credentials:'same-origin'})

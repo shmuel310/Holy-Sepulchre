@@ -14,7 +14,7 @@ def labels(n,amount):
     assert np.array_equal(indices,offsets+bounds[:-1])
     return indices,offsets
 
-def inspect(directory,meta,k):
+def inspect(directory,meta,k,export=None):
     pieces=[]
     parts=[]
     for part in ['preview','rest']:
@@ -37,7 +37,7 @@ def inspect(directory,meta,k):
     selected=np.r_[idx,np.flatnonzero(mask)]
     start=0;chunks={}
     for name,length,large,size in meta[k]['blocks']:
-        ref=here/'packed'/(name+'.bin')
+        ref=(export or here/'packed')/(name+'.bin')
         if not ref.exists():ref=directory/'atlas'/('b_'+name+'.bin')
         buf=ref.read_bytes()
         assert len(buf)==size
@@ -51,9 +51,9 @@ def inspect(directory,meta,k):
     print(k,n,len(chunks),'identical blocks, sample map',len(mask),'B',flush=True)
     return dict(parts=parts,total=n,low=len(idx),chunks=chunks,sha=sha(mask),bytes=len(mask)),mask
 
-def generate(tour,meta):
+def generate(tour,meta,export=None):
     for k in ('stereo','lidar'):
-        config,mask=inspect(tour/'dist',meta,k)
+        config,mask=inspect(tour/'dist',meta,k,export)
         yield k,config,mask
 
 if __name__=='__main__':

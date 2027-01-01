@@ -45,3 +45,11 @@ The local site test `python tests/evidence.py` follows the southern dome photo i
 Verified all 5,711,072 records with their original coordinates, distance and colour. The hosted atlas reads the original quick blocks, then on demand loads the photographic and LiDAR files already used in the 3D tour. The reader restores the full blocks in the same order after skipping the preview samples. The two new compressed skip tables occupy 151,001 bytes. The 25 duplicate full blocks removed from the hosted directory occupy 30,239,563 bytes. The original blocks remain under packed for the standalone edition and independent verification.
 
 Chromium and WebKit recovered from a truncated photographic transfer and confirmed the checksums for every typed channel in all 27 preview and full blocks. Concurrent measurements shared one request per source file. The production build displayed all 7,064,568 atlas entries. The menu links, 134 positions, source lists, lighting links and support studies passed the Chromium integration test.
+
+## Carrying ruler points into St Helena
+
+The viewer and the evidence atlas select different quick samples of the same two full clouds. `node tour/bake/surveyRoom/index-check.mjs` checks the reversible conversion for all 5,711,072 records. It uses the addresses in `packed/register.json`, the coverage masks shipped in the atlas, and the tour's preview and remainder counts.
+
+Run `python tests/helenaAtlas.py chromium` and repeat with `webkit`. A pick on each acquisition travels from the St Helena study through the atlas and back. The test compares both IDs, both sets of church coordinates, the archived distances of 44 and 0 mm and the 486.515 mm span. It checks that the local crop can be removed and the first observation can be measured to face 289,954 on the northwest shaft. For the two single-file versions, put `st-helena.html` and `coverage-map.html` together and set `HELENA_BOOKS` to their directory.
+
+The selected face is about 44.36 mm from the first rounded point. Coordinates and subtraction can be replayed much more precisely than the acquisition and reconstruction. See [the calculation notes](../tour/bake/surveyRoom/README.md) for independent numerical checks and interpretation.

@@ -9,6 +9,7 @@ import {createPortable} from './portable.js'
 import {manager} from './stream.js'
 import {horizon,air,createSky,createGlows} from './air.js'
 import {detailedZones,selectedFaces} from './movingDetails.mjs'
+import {chapelBase} from './surveyRoom/prefix.mjs'
 import {ready,openMesh,firstLevel,fineLevel,roomIndex} from './mesh.mjs'
 import {drumPackage,drumVisible,isOriginal} from './innerDrum.mjs'
 export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
@@ -693,10 +694,30 @@ function previewTable(image,names,tile,columns){
 const pause=()=>new Promise(fn=>setTimeout(fn,1))
 let drumStudy=null
 export function currentDrum(){return drumStudy}
+// The orthographic study needs only the chapel's initial mesh streams.
+// Keep a compact copy before the world releases its compressed source.
+let chapelStreams,initialMesh
+function sourceMesh(){
+ // Opening a study from a link can precede the first frame of the
+ // tour. Closing that panel must not cancel the world's download.
+ return initialMesh??=unpack('data/stone.bin').catch(e=>{
+   initialMesh=null
+   throw e
+ })
+}
+export async function roomStreams(signal){
+ if(chapelStreams)return chapelStreams
+ const source=location.search.includes('stills')
+   ?await unpack('data/stone.bin',signal):await sourceMesh()
+ if(signal?.aborted)throw new DOMException('Closed chapel study','AbortError')
+ return chapelStreams??=chapelBase(openMesh(source))
+}
 async function loadModel(scene,progress){
  performance.mark('geometry-start')
  const sheet=loadSurfaceImage('data/materials.webp')
- const model=openMesh(await unpack('data/stone.bin'))
+ const model=openMesh(await sourceMesh())
+ initialMesh=null
+ chapelStreams??=chapelBase(model)
  // Start the optional packet only once the main model has arrived.
  // Transfer it while decoding the original geometry and its materials.
  const stopDrum=new AbortController()

@@ -6,6 +6,7 @@ import {createGuide,toggle,durations} from './guide.js'
 import {createPanels} from './panels.js'
 import {fromAddress,sites} from './landmarkData.mjs'
 import {sectionRequest} from './planReadings.mjs'
+import {roomRequest} from './surveyRoom/views.mjs'
 import {doorRequest} from './doorway/records.mjs'
 import {paintCard} from './appbar.js'
 import {stops,tours,byTour,byId} from './stops.mjs'
@@ -188,6 +189,7 @@ function routeFromLink(first=false){
  else if(id==='carvings'||id==='timber-door'||id==='stone-crosses'||id==='marble-relief')panels.carvings(({'timber-door':'door','stone-crosses':'crosses','marble-relief':'relief'})[id])
  else if(id==='traces'||id==='shaft-traces')panels.traces(id==='shaft-traces'?'shaft':'flight')
  else if(id==='helena')panels.helena()
+ else if(id==='st-helena')panels.roomStudy(roomRequest(args))
  else if(['excavation','ship','drum','quarry-plan'].includes(id))panels.excavation(id)
  else if(id==='drawings'||id.startsWith('drawing-'))panels.drawings(id.slice(8))
  else if(id==='chapel-points'||id==='points-john'||id==='points-james')panels.network(id==='points-james'?'james':'john')
@@ -308,7 +310,7 @@ async function downloadDatabase(){
  let a=document.createElement('a');a.download='jerusalem-footprints-ODbL.json';a.href=blob;a.click();setTimeout(()=>URL.revokeObjectURL(blob),45000)
 }
 function showMeasurement(pair){
- const stop=pair.doorway?(pair.state.key==='fac152'?'edicule':'myrrh-bearers'):sites[pair.k].stop
+ const stop=pair.chapel?pair.stop:pair.doorway?(pair.state.key==='fac152'?'edicule':'myrrh-bearers'):sites[pair.k].stop
  if(body.classList.contains('static')){choosePlace(stop);return}
  if(!ctrl.world){
    const button=$('.lm-launch')
@@ -397,6 +399,7 @@ function handle(key){
   case 'timber-door':panels.carvings('door');break
   case 'stone-crosses':panels.carvings('crosses');break
   case 'helena':panels.helena();break
+  case 'st-helena':panels.roomStudy();break
   case 'traces':panels.traces();break
   case 'shaft-traces':panels.traces('shaft');break
   case 'dig-detail':panels.digDetail();break
@@ -556,7 +559,8 @@ function main(){
      const playing=returnToGuide
      ctrl.ruler.stop(false)
      ctrl.draw(false,true)
-     if(pair.doorway)panels.doorway(pair.state)
+     if(pair.chapel)panels.roomStudy(pair.state)
+     else if(pair.doorway)panels.doorway(pair.state)
      else if(pair.section)panels.survey(pair.state)
      else panels.measurements(pair)
      if(playing)panels.resumeOnClose()

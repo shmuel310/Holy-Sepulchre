@@ -3,30 +3,73 @@ STREAM_HTML=/absolute/path/church-3d.html python tests/streamed.py
 """
 from collections import Counter
 from pathlib import Path
-import os
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os, shutil, threading
 from views import browser, root, sync_playwright
-from reader_assets import check_assets, check_doorway
+from reader_assets import check_assets, check_doorway, check_helena
 
 file = Path(os.environ['STREAM_HTML']).resolve()
 engine = os.getenv('ENGINE', 'chromium')
 base = 'http://127.0.0.1:4781/'
 public = 'https://shmuel310.github.io/Holy-Sepulchre/'
 errors = []
-with sync_playwright() as pw:
+@contextmanager
+def fixture():
+    # Avoid base64-encoding the complete HTML and mesh over the Python
+    # control pipe on every navigation. Serve only the explicitly selected
+    # viewer and data files on loopback. Public URLs stay intercepted.
+    class Fixture(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+        def do_GET(self):
+            if self.path == '/viewer':
+                f = file
+            elif self.path.startswith('/data/'):
+                f = (root/self.path[1:]).resolve()
+                if not f.is_relative_to((root/'data').resolve()) or not f.is_file():
+                    self.send_error(404)
+                    return
+            else:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header('Content-Length', str(f.stat().st_size))
+            self.end_headers()
+            with f.open('rb') as source:
+                shutil.copyfileobj(source, self.wfile, 256*1024)
+    with ThreadingHTTPServer(('127.0.0.1',0), Fixture) as server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield 'http://127.0.0.1:%d/' % server.server_port
+        finally:
+            server.shutdown()
+            thread.join()
+
+with fixture() as local, sync_playwright() as pw:
     executable = os.getenv('PLAYWRIGHT_'+engine.upper())
     b = browser(pw) if engine == 'chromium' else getattr(pw, engine).launch(executable_path=executable)
     def page(mode='local', width=1366, height=850):
         p = b.new_page(viewport={'width': width, 'height': height})
-        p.set_default_timeout(int(os.getenv('STREAM_TIMEOUT_MS', '55000')))
+        poll_limit = int(os.getenv('STREAM_TIMEOUT_MS', '55000'))
+        p.set_default_timeout(poll_limit)
         p.on('pageerror', lambda e: errors.append(str(e)))
         if os.getenv('STREAM_VERBOSE'):
             p.on('console', lambda m: print('browser', m.type, m.text[:180], flush=True))
             p.on('requestfailed', lambda r: print('failed', r.url[:150], r.failure, flush=True))
         count = Counter()
+        def respond(route, path, headers):
+            response = p.request.get(local+path, max_redirects=0, timeout=poll_limit)
+            try:
+                assert response.status == 200, (path, response.status)
+                route.fulfill(response=response, headers=headers)
+            finally:
+                response.dispose()
         def serve(route):
             url = route.request.url
             if url.startswith(base+'church-3d.html') and route.request.resource_type == 'document':
-                route.fulfill(path=file, content_type='text/html')
+                respond(route, 'viewer', {'Content-Type': 'text/html'})
                 return
             if not url.startswith(public+'data/'):
                 errors.append('Unexpected URL '+url[:160])
@@ -53,7 +96,7 @@ with sync_playwright() as pw:
                 body = f.read_bytes()
                 route.fulfill(body=body[:-1]+bytes([body[-1]^1]), headers=headers)
                 return
-            route.fulfill(path=f, headers=headers)
+            respond(route, name, headers)
         p.route('http://**/*', serve)
         p.route('https://**/*', serve)
         target = (file.as_uri() if engine != 'chromium' else base+'church-3d.html')
@@ -115,6 +158,8 @@ with sync_playwright() as pw:
     p.wait_for_function('()=>atlas.ctrl.ruler.active && atlas.ctrl.state.level==="edicule"')
     assert abs(float(p.locator('#ruler').get_attribute('data-metres'))-.473519)<.000003
     check_doorway(p)
+    check_helena(p)
+    assert 'data/helena-reader.bin' not in count
     assert not any(k.startswith('data/doorway/') for k in count)
     print('Courtyard, terraces, Rotunda, Tomb, panorama, measured marks, visible surfaces and Edicule plans',len(count),'requests by path')
     p.close()

@@ -8,7 +8,7 @@ import {surfacePath} from '../../src/landmarkSurface.mjs'
 export const types={'.bin':'application/octet-stream','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json','.woff2':'font/woff2','.wasm':'application/wasm'}
 export const sight=groups.flatMap(k=>study(k).views.map((_,view)=>surfacePath({k,view})))
 const doorFiles=['detail',...doorways].map(id=>'data/doorway/'+id+'.bin').concat('data/doorway/views.webp')
-export const additions=['data/rt/indirect.bin','data/rt/reflected.bin','data/inner-drum.bin','data/rt/print.bin','data/rt/studio.bin','data/landmarks.bin',...sight,'data/rt/architecture.bin','data/slices.bin',...doorFiles]
+export const additions=['data/rt/indirect.bin','data/rt/reflected.bin','data/inner-drum.bin','data/rt/print.bin','data/rt/studio.bin','data/landmarks.bin',...sight,'data/rt/architecture.bin','data/slices.bin',...doorFiles,'data/helena-reader.bin']
 export function shell(read){
  const text=p=>read(p).toString('utf8')
  const font=p=>'data:font/woff2;base64,'+read(p).toString('base64')

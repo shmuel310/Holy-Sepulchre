@@ -1,0 +1,21 @@
+{
+ "count": 462,
+ "sources": {
+  "stereo": {
+   "count": 231,
+   "medianMm": 0.248017,
+   "maxMm": 0.947729
+  },
+  "lidar": {
+   "count": 231,
+   "medianMm": 0.186581,
+   "maxMm": 1.044621
+  }
+ },
+ "far": 67,
+ "glass": 0,
+ "maxArchive": 1.044621,
+ "maxReplay": 0.000001,
+ "checkedByEmbree": 462,
+ "embreeMm": 0.001137
+}
