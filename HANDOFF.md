@@ -8,6 +8,8 @@ See [README.md](README.md) for local setup and rebuild instructions. The Pages e
 
 ## Development checkpoint after Version 5.1
 
+To try the revised viewer without first downloading 5.1, open **church-3d.html** with internet access. The [build and browser checks](tour/bake/edition/README.md#open-a-smaller-download-with-internet) use the checked-in assets. The standalone viewer fetches its original model from the published site. Keep a self-contained edition available for visits without a reliable connection.
+
 The local tour and offline updater add five [guided routes](README.md#choose-a-route) to reach every viewpoint. There are 16 routes, 33 recorded stops, 101 timed readings, 413 captions and 397 close-ups. **The complete visit** still follows just the 33 recordings. The 32 new readings add 11 minutes 35 seconds of text. Open a reading to see all three details and the longer historical note. **V** follows the same sequence in a panorama.
 
 The additional stops use the original cameras and reference views. The full-resolution sight test places each of the 96 new points on a surface and checks visibility at the lower eye height. The original 301 markers and target rays are unchanged. Edit the readings and route order in [fieldGuide.mjs](tour/src/fieldGuide.mjs), edit the matching photo links and 450 × 300 reference coordinates in [details.txt](tour/bake/details.txt), then run `node bake/details.mjs` from `tour` with the full scene and `bake/sight` available. Use [the browser checks](tests/readings.py) after rebuilding.

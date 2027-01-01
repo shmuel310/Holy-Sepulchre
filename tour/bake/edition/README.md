@@ -32,3 +32,19 @@ python3 tests/edition.py visit.html edition5/holy-sepulchre-small.html webkit
 ```
 
 The test rejects an unrelated HTML, cancels a real file check and rejects a sparse file with the correct size and altered content. It visits the model, checks guides, map, gallery and light study. SAVE requires additional temporary space. AUDIO decodes all 33 voice tracks independently of the guide controls. RENDER invokes the actual CPU worker twice. PRINT=1 also exercises both additional 4K print binaries at reduced resolution and pass count. Chromium receives just the launch HTML through a Playwright route because the managed browser blocks direct file navigation. Firefox and WebKit use the file path. All runs block external requests. The headless Firefox test host reported audio sink errors, which exercised the guide's timed fallback. Audio playback and independent decoding were checked in Chromium.
+
+## Open a smaller download with internet
+
+Open **church-3d.html** in a current browser with internet access. The 14.4 MB file includes the updated interface, both opening images, the courtyard, its recording, the texture atlas and the local rendering tools. The first 3D view downloads a further 24.8 MB for the mesh. Other rooms, high-resolution surfaces, panoramas, reference photographs and recordings load as you explore. The low-power setting keeps the first mesh and requests fewer textures. To compare the bay with matched photographs, open **drum.html** separately and select the same bay number.
+
+The file reads from the project's public GitHub Pages site. It checks the size and SHA-256 of model, lighting, audio, panorama and texture downloads before use. Display-only images such as gallery thumbnails load through the browser's image loader. The Pages site must remain reachable and its files must match the export. A broken or incomplete mesh download triggers a retry, then offers a reload. Use the full or compact offline edition above to avoid this dependency.
+
+From the repository root with the committed distribution and checksums, build and exercise the starter with
+
+```sh
+node tour/bake/edition/stream.mjs church-3d.html
+STREAM_HTML="$PWD/church-3d.html" python3 tests/streamed.py
+ENGINE=webkit STREAM_HTML="$PWD/church-3d.html" python3 tests/streamed.py
+```
+
+The browser tests serve the checked-in assets for the Pages URLs. They interrupt the first mesh transfer and change one byte of a lighting file to exercise verification. The generated HTML belongs outside the published site.

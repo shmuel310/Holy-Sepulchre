@@ -20,6 +20,8 @@ Open [the church](http://127.0.0.1:3000/), [the list of tours](http://127.0.0.1:
 
 For a visit without a server, open a separately supplied single-file HTML in a current browser. The full and compact editions contain identical 3D surfaces. The compact edition uses smaller gallery images and 360° panoramas. The smaller 360° edition moves between fixed viewpoints. Choose the hosted version on a phone if the operating system treats downloaded HTML as a text file or disables scripts in its file preview.
 
+For a smaller initial download with internet access, open **church-3d.html**. This [single-file viewer](tour/bake/edition/README.md#open-a-smaller-download-with-internet) loads the model and photographs from the public GitHub Pages site while you explore.
+
 If you have a 5.1 HTML download, the [offline updater](tour/bake/edition/README.md) can open the revised viewer with that file or save a separate updated copy. The original stays intact.
 
 ## Examine the evidence
