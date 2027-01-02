@@ -321,6 +321,8 @@ export function prepareEast(host,initial,api){
     clearTimeout(timer)
     control.abort()
     stopMetal?.()
+    // Release the thumbnail references before their object URL.
+    root.style.removeProperty('--ee-strip')
     drawer.close()
     files.close()
  }

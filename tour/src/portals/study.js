@@ -415,6 +415,9 @@ export function preparePortals(host,initial,api){
    root.removeEventListener('input',input)
    root.removeEventListener('change',input)
    window.removeEventListener('keydown',key,true)
+   // A layout read can still occur before the panel is removed. Detach
+   // its CSS sprite before revoking the URL, especially for file: in WebKit.
+   root.style.removeProperty('--pv-images')
    picture.close();files.close()
  }
 }

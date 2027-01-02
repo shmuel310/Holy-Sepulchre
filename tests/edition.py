@@ -59,7 +59,12 @@ with launcher_url() as uri,tempfile.TemporaryDirectory(prefix='tour-check-')as t
     p.set_default_timeout(90000)
     failures=[]
     p.on('pageerror',lambda e:failures.append(str(e)[:220]))
-    p.on('console',lambda m:print('console',m.type,m.text[:167],flush=True)if m.type in ('error','warning')else None)
+    def console(message):
+        if message.type in ('error','warning'):
+            print('console',message.type,message.text[:167],flush=True)
+        if message.type=='error' and 'Not allowed to load local resource: blob:' in message.text:
+            failures.append(message.text[:167])
+    p.on('console',console)
     def block(r):
         url=r.request.url
         if url.startswith(('blob:','data:'))or url.partition('?')[0]==uri:r.continue_()
