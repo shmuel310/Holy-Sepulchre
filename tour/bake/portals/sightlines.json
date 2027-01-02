@@ -1,0 +1,104 @@
+{
+ "front165": {
+  "near": 0.045,
+  "count": 1011,
+  "blockedAtDefault": 0,
+  "closestM": 27.459
+ },
+ "front164": {
+  "near": 0.045,
+  "count": 1011,
+  "blockedAtDefault": 0,
+  "closestM": 27.314
+ },
+ "front163": {
+  "near": 0.045,
+  "count": 1011,
+  "blockedAtDefault": 0,
+  "closestM": 27.277
+ },
+ "front160": {
+  "near": 0.75,
+  "count": 1011,
+  "blockedAtDefault": 1011,
+  "closestM": 30.095
+ },
+ "front161": {
+  "near": 1.0,
+  "count": 1011,
+  "blockedAtDefault": 1011,
+  "closestM": 30.287
+ },
+ "front162": {
+  "near": 0.75,
+  "count": 1011,
+  "blockedAtDefault": 1011,
+  "closestM": 30.103
+ },
+ "front46": {
+  "near": 0.045,
+  "count": 1011,
+  "blockedAtDefault": 0,
+  "closestM": 25.912
+ },
+ "gate14": {
+  "near": 0.045,
+  "count": 658,
+  "blockedAtDefault": 0,
+  "closestM": 25.221
+ },
+ "gate15": {
+  "near": 0.045,
+  "count": 658,
+  "blockedAtDefault": 0,
+  "closestM": 25.762
+ },
+ "front189": {
+  "near": 0.045,
+  "count": 658,
+  "blockedAtDefault": 0,
+  "closestM": 11.245
+ },
+ "front191": {
+  "near": 0.045,
+  "count": 658,
+  "blockedAtDefault": 0,
+  "closestM": 13.09
+ },
+ "front192": {
+  "near": 0.045,
+  "count": 658,
+  "blockedAtDefault": 0,
+  "closestM": 13.163
+ },
+ "front197": {
+  "near": 0.045,
+  "count": 658,
+  "blockedAtDefault": 0,
+  "closestM": 21.529
+ },
+ "front58": {
+  "near": 0.045,
+  "count": 353,
+  "blockedAtDefault": 0,
+  "closestM": 24.54
+ },
+ "front186": {
+  "near": 0.045,
+  "count": 353,
+  "blockedAtDefault": 0,
+  "closestM": 26.232
+ },
+ "front187": {
+  "near": 0.35,
+  "count": 353,
+  "blockedAtDefault": 353,
+  "closestM": 29.307
+ },
+ "front188": {
+  "near": 0.045,
+  "count": 353,
+  "blockedAtDefault": 0,
+  "closestM": 28.36
+ }
+}

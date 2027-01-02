@@ -7,11 +7,10 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import os, shutil, threading
 from views import browser, root, sync_playwright
-from reader_assets import check_assets, check_doorway, check_helena, check_lamp_views
+from reader_assets import check_assets, check_doorway, check_entrances, check_helena, check_lamp_views
 
 file = Path(os.environ['STREAM_HTML']).resolve()
 engine = os.getenv('ENGINE', 'chromium')
-base = 'http://127.0.0.1:4781/'
 public = 'https://shmuel310.github.io/Holy-Sepulchre/'
 errors = []
 @contextmanager
@@ -23,7 +22,7 @@ def fixture():
         def log_message(self, *args):
             pass
         def do_GET(self):
-            if self.path == '/viewer':
+            if self.path.partition('?')[0] == '/church-3d.html':
                 f = file
             elif self.path.startswith('/data/'):
                 f = (root/self.path[1:]).resolve()
@@ -34,6 +33,8 @@ def fixture():
                 self.send_error(404)
                 return
             self.send_response(200)
+            if f == file:
+                self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', str(f.stat().st_size))
             self.end_headers()
             with f.open('rb') as source:
@@ -68,8 +69,9 @@ with fixture() as local, sync_playwright() as pw:
                 response.dispose()
         def serve(route):
             url = route.request.url
-            if url.startswith(base+'church-3d.html') and route.request.resource_type == 'document':
-                respond(route, 'viewer', {'Content-Type': 'text/html'})
+            if url.partition('?')[0] == local+'church-3d.html' and route.request.resource_type == 'document':
+                # Stream the HTML directly instead of marshalling 100 MB through CDP.
+                route.continue_()
                 return
             if not url.startswith(public+'data/'):
                 errors.append('Unexpected URL '+url[:160])
@@ -99,7 +101,7 @@ with fixture() as local, sync_playwright() as pw:
             respond(route, name, headers)
         p.route('http://**/*', serve)
         p.route('https://**/*', serve)
-        target = (file.as_uri() if engine != 'chromium' else base+'church-3d.html')
+        target = (file.as_uri() if engine != 'chromium' else local+'church-3d.html')
         p.goto(target+'?portable&eco&reduced', wait_until='domcontentloaded')
         p.wait_for_selector('body.ready', state='attached')
         p.wait_for_function("()=>document.querySelector('#rendered').naturalWidth>1000")
@@ -159,6 +161,7 @@ with fixture() as local, sync_playwright() as pw:
     assert abs(float(p.locator('#ruler').get_attribute('data-metres'))-.473519)<.000003
     check_doorway(p)
     check_helena(p)
+    check_entrances(p)
     check_lamp_views(p)
     assert not any(k.startswith('data/elevation/') for k in count)
     assert 'data/helena-reader.bin' not in count

@@ -22,7 +22,7 @@ export function bounds(pillar,region){
 }
 export function frameFor(view,w,h){
  const {center,az,tilt,span,pillar=0,region='chapel'}=view
- const box=bounds(pillar,region)
+ const box=view.extent?[...view.extent]:bounds(pillar,region)
  if(view.crop)for(let i=0;i<3;i++){
    box[i]=Math.max(box[i],view.crop[i])
    box[i+3]=Math.min(box[i+3],view.crop[i+3])
@@ -56,10 +56,13 @@ export function readToken(str=''){
 }
 // Allocate permanent geometry, colour atlases and survey packets at the
 // bottom of a single arena. Reuse the high end for each frame.
-export async function renderer(binary){
+export async function renderer(binary,area){
+ // The camera, label and depth buffers use the same format at both
+ // sites. Only the source area, survey frame and sample type differ.
+ const spec=area?.spec??release
  const {instance}=await WebAssembly.instantiate(binary,{})
  const wasm=instance.exports,mem=wasm.memory
- const profile=profileStore()
+ const profile=area?null:profileStore()
  const groups=[],textures=new Map(),scans=[]
  let free=align(Number(wasm.__heap_base.value)),mask,scratch,largest=0
  const pixels=()=>new Uint8Array(mem.buffer)
@@ -78,11 +81,11 @@ export async function renderer(binary){
    if(w<2||h<2||data.length!==w*h*4)throw Error('Invalid colour map')
    if(!textures.has(key))textures.set(key,{ptr:store(data),w,h})
  }
- async function mesh(stone,chapel,flags){
+ async function mesh(stone,detail,flags){
    if(groups.length)throw Error('Mesh already loaded')
    mask=store(flags)
-   for await(const {e,t,packed,index,first,center,support,coarse} of triangles(stone,chapel,flags)){
-     profile.addGeometry({e,t,packed,index,first,center},flags)
+   for await(const {e,t,packed,index,first,center,support,coarse} of triangles(stone,detail,flags,spec,area?.key)){
+     profile?.addGeometry({e,t,packed,index,first,center},flags)
      const vertices=store(packed),indices=store(index.BYTES_PER_ELEMENT===4?index:Uint32Array.from(index))
      const key=keyOf(t),mean=neutral[key]
      const colour=t.rgb.map((x,i)=>t.art?x*1.05:x*232/(mean?.[i]||200))
@@ -101,7 +104,7 @@ export async function renderer(binary){
  }
  function scan({q,n,k,part,start}){
    if(!scans.some(x=>x.k===k&&x.part===part)){
-     profile.addCloud({q,n,k,start})
+     profile?.addCloud({q,n,k,start})
      scans.push({p:store(q),n,k,part,start})
    }
  }
@@ -115,10 +118,11 @@ export async function renderer(binary){
  }
  function resolve(id,position,weights){
    if(!id)return
-   if(id>release.faces){
+   if(id>spec.faces){
      const s=scans.find(s=>id>=s.start&&id<s.start+s.n)
      if(!s)return
      const q=new Int16Array(mem.buffer,s.p,s.n*6)
+     if(area)return area.observation(q,s.n,id-s.start,s.part)
      return point(q,s.n,id-s.start,s.k,id-cloudStart[s.k])
    }
    const f=face(id)
@@ -201,7 +205,7 @@ export async function renderer(binary){
        else wasm.group(g.vertices,g.e.count,g.indices,g.e.ic,g.material,tex?.ptr||0,pass,g.first,mask+g.first-1)
      }
      if(!draft)wasm.finish()
-     if(axis===2&&!slab&&!view.crop)for(let n=0;n<4;n++){
+     if(profile&&axis===2&&!slab&&!view.crop)for(let n=0;n<4;n++){
        if(pillar&&pillar!==n+1)continue
        if(level<release.flanks[n][0]+.054||level>release.columns[n][3]-.054)continue
        const edges=section(profile.pillars[n].polygons,level)

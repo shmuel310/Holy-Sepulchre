@@ -9,7 +9,7 @@ import {createPortable} from './portable.js'
 import {manager} from './stream.js'
 import {horizon,air,createSky,createGlows} from './air.js'
 import {detailedZones,selectedFaces} from './movingDetails.mjs'
-import {chapelBase} from './surveyRoom/prefix.mjs'
+import {areaBase} from './surveyRoom/prefix.mjs'
 import {ready,openMesh,firstLevel,fineLevel,roomIndex} from './mesh.mjs'
 import {placeLamps} from './mountLive.js'
 import {drumPackage,drumVisible,isOriginal} from './innerDrum.mjs'
@@ -696,9 +696,10 @@ const pause=()=>new Promise(fn=>setTimeout(fn,1))
 let drumStudy=null,mounted=null
 export function currentMount(){return mounted}
 export function currentDrum(){return drumStudy}
-// The orthographic study needs only the chapel's initial mesh streams.
-// Keep a compact copy before the world releases its compressed source.
-let chapelStreams,initialMesh
+// Retain just the prefix streams for these studies before releasing
+// the original compressed geometry. A study may also be opened first.
+const studies=new Map()
+let initialMesh
 function sourceMesh(){
  // Opening a study from a link can precede the first frame of the
  // tour. Closing that panel must not cancel the world's download.
@@ -707,19 +708,25 @@ function sourceMesh(){
    throw e
  })
 }
-export async function roomStreams(signal){
- if(chapelStreams)return chapelStreams
+async function studyStreams(area,signal){
+ if(studies.has(area))return studies.get(area)
  const source=location.search.includes('stills')
    ?await unpack('data/stone.bin',signal):await sourceMesh()
- if(signal?.aborted)throw new DOMException('Closed chapel study','AbortError')
- return chapelStreams??=chapelBase(openMesh(source))
+ if(signal?.aborted)throw new DOMException('Closed architectural study','AbortError')
+ if(!studies.has(area))studies.set(area,areaBase(openMesh(source),area))
+ return studies.get(area)
 }
+export const roomStreams=signal=>studyStreams('helena',signal)
+export const portalStreams=signal=>studyStreams('facade',signal)
+export const ediculeStreams=signal=>studyStreams('edicule',signal)
 async function loadModel(scene,progress){
  performance.mark('geometry-start')
  const sheet=loadSurfaceImage('data/materials.webp')
  const model=openMesh(await sourceMesh())
  initialMesh=null
- chapelStreams??=chapelBase(model)
+ for(const area of ['helena','facade','edicule']){
+   if(!studies.has(area))studies.set(area,areaBase(model,area))
+ }
  // Start the optional packet only once the main model has arrived.
  // Transfer it while decoding the original geometry and its materials.
  const stopDrum=new AbortController()
@@ -1095,7 +1102,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
  performance.mark('renderer-ready')
  progress(.95)
  const liveCamera=camera
- function render({mood=0,cut=200,walk=0,exposure=1,fast=false,context=true,cpu=false,scale=1,captureCamera=null,onlyShrine=false,archDetail=false,uncapped=false,cleared=false,roomsOnly=false,crossCut=200,enhanced=false}={}){
+ function render({mood=0,cut=200,walk=0,exposure=1,fast=false,context=true,cpu=false,scale=1,captureCamera=null,rulerNear=0,onlyShrine=false,archDetail=false,uncapped=false,cleared=false,roomsOnly=false,crossCut=200,enhanced=false}={}){
   const camera=captureCamera||liveCamera,pos=camera.position
   if(!lightingData)mood=0
   const low=mood===1
@@ -1123,6 +1130,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
   sky.visible=context&&!open&&(!walk||pos.z>14||terrace)
   halo.visible=walk>.1&&!open&&!terrace
   camera.near=walk?.045:Math.max(.074,Math.min(3,(pos.distanceTo(V(14,8,6))-58)*.066))
+  if(rulerNear>camera.near)camera.near=rulerNear
   if(captureCamera?.userData.clip)camera.near=captureCamera.userData.clip
   matrices.radial.value=captureCamera?.userData.warp||0
   camera.updateProjectionMatrix()

@@ -3,6 +3,12 @@
 
 Use **church.glb** for 3D editing. Use the separate HTML tour for the interactive visit, narration, photo comparisons, section planes and walking routes. The model combines contemporary photographs with earlier surveys and conservation records. It represents several dates. Measurements describe a reconstruction and cannot be used as field control.
 
+### Measuring the two entrances
+
+The [Edicule study](tour/bake/elevation/README.md) uses a local origin of (3.258, 0, 0). The [south façade](tour/bake/portals/README.md) uses (20, 0, 24.165). Both viewers use the church axes east, up and south. Exported readings store local and church coordinates in metres. Fine and coarse photographic samples can share inputs. Only the reference camera ray yields the recorded depth difference. A nearest point on the mesh can lie on a different surface.
+
+The registered comparisons retain the original mesh and texture. Use the optional [lamp fitting](tour/bake/fittings/README.md) to inspect one interpretation of the July 2018 arrangement. It is separate from the main GLB.
+
 ### Detail cameras in the HTML tour
 
 When **Frame detail** is active, the exported PNG records the full position and orientation plus the reduced vertical field of view and off-axis shift. To project a point on the saved frame back into the original study, let (x, y) be image fractions from the upper left. Look up `detail` in the Description field. The corresponding fractions are `u + side × (x − 0.5)` and `v + side × (y − 0.5)`. The [lens notes](tour/rt/fidelity/README.md#framing-a-detail) give the conventions for using the optional wider source lens. Image resolution cannot establish the accuracy of a depicted object.

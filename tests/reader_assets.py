@@ -9,6 +9,13 @@ def check_assets(page, root):
              if file.is_file() and file.suffix != '.woff2'}
     study = {key for key in files if key.startswith('data/doorway/')}
     assert len(study) == 8
+    for name, blocks in (('portico', 5), ('eastface', 2)):
+        for block in range(blocks):
+            path = f'atlas/b_{name}{block}.bin'
+            assert (root / path).is_file()
+            files.add(path)
+            study.add(path)
+    study.update(path for path in files if path.startswith(('data/portals/', 'data/elevation/')))
     study.add("data/helena-reader.bin")
     study.update(["data/elevation/metal-reader.bin", "data/elevation/metalwork.webp"])
     study.update(["data/elevation/mounted.bin", "data/elevation/relief.webp", "data/rt/lamplight.bin"])
@@ -78,3 +85,25 @@ def check_helena(page):
     page.wait_for_function('()=>document.querySelectorAll(".hr-point").length===2')
     assert page.locator('.hr [data-id=span]').first.inner_text() == '551 mm'
     print('Verified the 1,400 mm section, shaft reading and return', flush=True)
+
+
+def check_entrances(page):
+    """Both lighting modes and atlas blocks remain available in a single file."""
+    def open_study(query, canvas, attr, key):
+        page.evaluate('q=>location.hash=q', query)
+        page.wait_for_selector(f'{canvas}[data-quality=full][data-{attr}="{key}"]')
+    east = '.ee-stage canvas'
+    open_study('east-study?page=photos&view=fac43&render=threert', east, 'view', 'fac43')
+    assert page.locator(east).get_attribute('data-render') == 'threert'
+    assert '4 passes' in page.locator('[data-ee-block=photoBody]').inner_text()
+    open_study('east-study?page=survey&points=high&style=depth&pick=eastface0.205',
+               east, 'view', 'high')
+    page.wait_for_selector('.ee[data-compared="eastface0.205"]')
+    assert 'missed' in page.locator('[data-ee-block=points]').inner_text()
+    south = '.pv-stage canvas'
+    open_study('portals-study?page=photos&view=front165&light=rt', south, 'layer', 'front165')
+    assert '24 passes' in page.locator('[data-pv-text=method]').inner_text()
+    open_study('portals-study?page=stone&finish=depth&frame=1&pick=portico0.7~portico4.115406',
+               south, 'layer', 'depth')
+    page.wait_for_function('()=>document.querySelectorAll(".pv-end").length===2')
+    print('Verified both entrances, atlas addresses, a missing ray and both ThreeRT presets', flush=True)

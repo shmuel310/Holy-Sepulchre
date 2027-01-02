@@ -72,9 +72,11 @@ export const facadePage=(east=false)=>{
    <div class="study-links">
     ${low?`<button data-go="doorway">${icon('ruler')}Measure the carving${icon('next')}</button>
     <button data-place="chapel-of-the-angel">${icon('walk')}Chapel of the Angel${icon('next')}</button>
-    <button data-go="survey">${icon('compare')}Survey plans${icon('next')}</button>`:east?`<button data-go="metalwork">${icon('focus')}The arch of lamps${icon('next')}</button>
+    <button data-go="survey">${icon('compare')}Survey plans${icon('next')}</button>`:east?`<button data-go="east-study">${icon('orbit')}Study the entrance in 3D${icon('next')}</button>
+    <button data-go="metalwork">${icon('focus')}The arch of lamps${icon('next')}</button>
     <button data-place="edicule">${icon('walk')}Visit the Edicule${icon('next')}</button>
     <button data-go="survey">${icon('compare')}Survey plans${icon('next')}</button>`:`<button data-place="portals">${icon('walk')}Visit the portals${icon('next')}</button>
+    <button data-go="portals-study">${icon('orbit')}Explore the façade in 3D${icon('next')}</button>
     <button data-go="parvis-night">${icon('lamplight')}The parvis at night${icon('next')}</button>
     <button data-place="ladder">${icon('zoom')}See the ladder${icon('next')}</button>`}
    </div>

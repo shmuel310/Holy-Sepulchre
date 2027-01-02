@@ -1,0 +1,157 @@
+[
+ [
+  "front165",
+  0,
+  "South façade · Twin portals",
+  "Entrance camera registration",
+  {
+   "eye": [
+    19.663113566,
+    2.564714973,
+    51.142425184
+   ],
+   "quat": [
+    0.11734951780608852,
+    -0.012437329721512465,
+    -0.002165839488866913,
+    0.9930104292701992
+   ],
+   "fov": 44.24657231227082,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.8080808080808081
+  }
+ ],
+ [
+  "front91",
+  0,
+  "South façade · The 2018 check",
+  "Entrance camera registration",
+  {
+   "eye": [
+    20.951444723,
+    4.04205143,
+    48.797751703
+   ],
+   "quat": [
+    0.11063161481625204,
+    0.018779678900972575,
+    0.0021145623784007,
+    0.9936817891505675
+   ],
+   "fov": 53.2494129966247,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5005861664712778
+  }
+ ],
+ [
+  "front191",
+  0,
+  "South façade · From the steps",
+  "Entrance camera registration",
+  {
+   "eye": [
+    30.349538622,
+    1.526220987,
+    35.880246138
+   ],
+   "quat": [
+    0.24834434977064304,
+    0.22311204751168895,
+    -0.060225534832473955,
+    0.9407013251538879
+   ],
+   "fov": 53.26287852105579,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.3333333333333333
+  }
+ ],
+ [
+  "gate27",
+  0,
+  "South façade · The sealed entrance",
+  "Entrance camera registration",
+  {
+   "eye": [
+    22.035425602,
+    1.693018,
+    33.901050412
+   ],
+   "quat": [
+    0.20924052623979733,
+    -0.01545864369322134,
+    0.008770798592002374,
+    0.9777026672798419
+   ],
+   "fov": 26.7315907634202,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5005861664712778
+  }
+ ],
+ [
+  "front58",
+  0,
+  "South façade · Upper windows",
+  "Entrance camera registration",
+  {
+   "eye": [
+    22.115681865,
+    2.438315796,
+    47.968429151
+   ],
+   "quat": [
+    0.22069136228072447,
+    0.04781680765993616,
+    -0.003284962815569425,
+    0.9741653271078738
+   ],
+   "fov": 15.71978431523389,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.3333333333333333
+  }
+ ]
+]

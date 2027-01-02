@@ -1,10 +1,11 @@
-// Keep only the chapel's 183 initial geometry streams. The bytes come
-// from the already-loaded church. No recompression or second transfer.
-export function chapelBase(model){
+// Keep the initial geometry streams for one area of the church.
+// Use the already-loaded mesh without recompression or another request.
+export const chapelBase=model=>areaBase(model,'helena')
+export function areaBase(model,selection){
  let cursor=0
  const ranges=[],textures={},details=[]
  for(const e of model.details){
-   if(e.area!=='helena')continue
+   if(e.area!==selection)continue
    const {area,part,m,center,scale,us,count,ic,initial,lc,packet,offset,faces,stop}=e
    const range=model.body.subarray(e.start,e.end),start=cursor,split=cursor+e.split-e.start
    ranges.push(range)

@@ -6,7 +6,8 @@ import {atlasHere} from './studyLinks.js'
 import {surfacePath} from './landmarkSurface.mjs'
 import {areaFor,fromAddress} from './landmarkData.mjs'
 import {measureLayout,prepareMeasurements} from './landmarkView.js'
-import {resource,bytes,roomStreams} from './engine.js'
+import {resource,bytes,roomStreams,portalStreams,ediculeStreams} from './engine.js'
+import {eastLayout,prepareEast} from './elevation/study.js'
 import {metalLayout,prepareMetal,parseMetal} from './elevation/gallery.js'
 import {roomLayout,prepareRoom} from './surveyRoom/study.js'
 import {detailLinks,detailPage,guideDetail} from './details.js'
@@ -32,6 +33,7 @@ import {excavationPage,prepareExcavation,digState} from './excavation.js'
 import {excavationButton,epochButton,skylineButton,chapelButton} from './library.js'
 import {arcadePage,prepareArcade} from './arcades.js'
 import {vaultPage,prepareVault} from './vault.js'
+import {portalLayout,preparePortals} from './portals/study.js'
 import {doorLayout,prepareDoorway,doorRequest} from './doorway/study.js'
 import {facadePage,prepareFacade,parvisPage,prepareParvis} from './facade.js'
 import licenses from './licenses.json'
@@ -65,11 +67,13 @@ const studies=[
  ['st-helena','floor-mosaic','Inside St Helena','Turn the chapel and its four columns, reveal the registered scans and measure the stone.'],
  ['traces','grotto-stair','Two scans, one stair','Isolate the overlapping stair and shaft profiles in the mobile record.'],
  ['carvings','west-leaf','Wood and stone','Turn the timber door, carved crosses and marble relief in 3D.'],
+ ['portals-study','courtyard','The south façade','Compare five photographs, turn the stonework and measure the twin portals.'],
  ['facade','portals','The south entrance','See where the twin arches align with the photographic record.'],
  ['parvis-night','courtyard','The parvis at night','Compare the colour of the arches with a 2006 photograph of the closed doors.'],
  ['vault','rotunda','The Rotunda dome','Compare the ribs and rays from two points on the floor.'],
  ['arch-study','gallery-vault','Twenty arches below the dome','See the south-west doorway and compare two reconstructions at arch height.'],
  ['arcade','arch-bays','Rotunda arcades','Match the columns and carved capitals to seven photographs.'],
+ ['east-study','edicule','The Edicule entrance','Compare seven views, measure the canopy and cut through the entrance in 3D.'],
  ['metalwork','edicule','The arch of lamps','Turn the gilded frames and silver lamps above the door to the Edicule.'],
  ['shrine','edicule','The Edicule entrance','Inspect the front of the shrine in a cloud of measured points.'],
  ['survey','above-edicule','Inside the Edicule','Look through the roof and compare the chambers with published plans.'],
@@ -264,6 +268,46 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    if(!document.body.classList.contains('static')&&!ctrl.state.lamp)
      modal.querySelector('.mt-nav').insertAdjacentHTML('beforebegin',
        `<div class="mt-nav"><button data-go="lamp-study">${icon('lamplight')} Inspect in the church</button></div>`)
+ }
+ function portalStudy(initial=null){
+   const back=selected==='script'||selected==='text'?'script':selected==='facade'?'facade':'studies'
+   if(!initial&&back==='script'&&getContext().active==='ladder'){
+     initial={page:'detail',subject:'ladder',detail:'front165',key:'front58'}
+   }
+   const title={facade:'The south entrance',script:'Stop notes',studies:'Studies'}[back]
+   display('portals-study',top('portals-study','The south façade',title,back)+portalLayout())
+   registeredStudy(preparePortals,portalStreams,initial,'.pv [data-pv=launch]')
+ }
+ function eastStudy(initial=null){
+   const back=selected==='facade'?'shrine':['script','text'].includes(selected)?'script':'studies'
+   const from={shrine:'The Edicule entrance',script:'Stop notes',studies:'Studies'}
+   display('east-study',top('east-study','The Edicule entrance',from[back],back)+
+     '<div class="modal-scroll">'+eastLayout()+'</div>')
+   registeredStudy(prepareEast,ediculeStreams,initial,'.ee [data-ee=launch]')
+ }
+ function registeredStudy(prepare,base,initial,button){
+   let observer
+   const launch=(pair,notice)=>{
+     if(ctrl.waiting){
+       notice('Opening the 3D tour…')
+       observer?.disconnect()
+       observer=new MutationObserver(()=>{
+         if(ctrl.waiting)return
+         observer.disconnect()
+         const open=modal.querySelector(button)
+         if(open?.dataset.reading===pair.data.link)open.click()
+         else notice('The points changed. Open the current reading again.')
+       })
+       observer.observe(document.body,{attributes:true,attributeFilter:['class']})
+       return
+     }
+     if(!ctrl.world){notice('The tour is unavailable. You can still save this reading.');return}
+     onClose('measurements',pair)
+   }
+   const leave=prepare(modal,initial,{
+     bytes,base,atlas:atlasHere()?'atlas.html':null,visit:id=>onClose('visit',id),launch
+   })
+   release=()=>{observer?.disconnect();leave()}
  }
  function doorway(initial=null){
    const returning=selected==='survey'&&modal.querySelector('.bar-text [data-go=doorway]')
@@ -560,7 +604,9 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
     ${s.speech?`<h3 class="blocktitle">A closer look</h3><p>${s.text}</p>`:''}
     ${hasDimension(s.id)?dimensionButton():''}
     ${areaFor(s.id)?measurementsButton():''}
+    ${['edicule','chapel-of-the-angel','myrrh-bearers'].includes(s.id)?`<button class="survey-link" data-go="east-study">${icon('ruler')}<span>The Edicule entrance<small>Measure the stonework in seven photographs</small></span>${icon('next')}</button>`:''}
     ${s.id==='edicule'?`<button class="survey-link" data-go="metalwork">${icon('focus')}<span>The arch of lamps<small>Turn the metalwork above the entrance</small></span>${icon('next')}</button>`:''}
+    ${['portals','courtyard','ladder'].includes(s.id)?`<button class="survey-link" data-go="portals-study">${icon('ruler')}<span>${s.id==='ladder'?'The Immovable Ladder<small>Compare eleven views across four dates</small>':'The south façade<small>Explore the entrance and compare five photographs</small>'}</span>${icon('next')}</button>`:''}
     ${['chapel-of-the-angel','myrrh-bearers'].includes(s.id)?`<button class="survey-link" data-go="doorway">${icon('ruler')}<span>The carved doorway<small>Inspect the marble and six photographs</small></span>${icon('next')}</button>`:''}
     ${s.id==='west-leaf'?carvingButton('door')+facadeButton():s.descent?helenaButton()+(['incised-crosses','saint-helena','north-altar'].includes(s.id)?carvingButton('crosses'):''):s.id==='rotunda'?vaultButton()+arcadeButton():s.arcade?arcadeButton()+(s.id==='gallery-vault'?vaultButton():''):s.id==='coptic-chapel'?vaultButton()+studyButton():s.id==='edicule'?eastButton()+studyButton():['chapel-of-the-angel','myrrh-bearers','tomb'].includes(s.id)?doorButton()+studyButton():s.shrine?studyButton():['portals','courtyard','ladder'].includes(s.id)?facadeButton()+(s.id==='portals'?carvingButton('door'):''):''}
     ${hasEpoch(s.id)?epochButton():''}
@@ -692,7 +738,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
  }
  modal.addEventListener('cancel',e=>{e.preventDefault();close()})
  modal.addEventListener('click',e=>{if(e.target===modal)close()})
- return {lampHint,menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,metalwork,measurements,survey,doorway,roomStudy,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
+ return {lampHint,menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,metalwork,measurements,survey,doorway,eastStudy,portalStudy,roomStudy,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
   get active(){return selected},get isOpen(){return modal.open},get level(){return level},get back(){return lastPage},
   resumeOnClose(){playing=true},get playing(){return playing}}
 }

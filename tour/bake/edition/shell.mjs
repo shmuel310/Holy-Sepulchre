@@ -7,9 +7,13 @@ import {surfacePath} from '../../src/landmarkSurface.mjs'
 // a thumbnail strip needs a decodable WebP blob in the offline reader.
 export const types={'.bin':'application/octet-stream','.webp':'image/webp','.mp3':'audio/mpeg','.json':'application/json','.woff2':'font/woff2','.wasm':'application/wasm'}
 export const sight=groups.flatMap(k=>study(k).views.map((_,view)=>surfacePath({k,view})))
+const eastFiles=['reader','high','low','fac161','fac46','fac43','fac31','fac109','fac50','fac163'].map(id=>'data/elevation/'+id+'.bin')
+ .concat('data/elevation/views.webp','atlas/b_eastface0.bin','atlas/b_eastface1.bin')
 const metalFiles=['metal-reader.bin','metalwork.webp'].map(id=>'data/elevation/'+id)
+const portalFiles=['reader','ties','details','front165','front91','front191','gate27','front58'].map(id=>'data/portals/'+id+'.bin')
+ .concat('data/portals/views.webp',...[0,1,2,3,4].map(i=>'atlas/b_portico'+i+'.bin'))
 const doorFiles=['detail',...doorways].map(id=>'data/doorway/'+id+'.bin').concat('data/doorway/views.webp')
-export const additions=['data/rt/indirect.bin','data/rt/reflected.bin','data/inner-drum.bin','data/rt/print.bin','data/rt/studio.bin','data/landmarks.bin',...sight,'data/rt/architecture.bin','data/rt/lamplight.bin','data/elevation/mounted.bin','data/elevation/relief.webp','data/slices.bin',...metalFiles,...doorFiles,'data/helena-reader.bin']
+export const additions=['data/rt/indirect.bin','data/rt/reflected.bin','data/inner-drum.bin','data/rt/print.bin','data/rt/studio.bin','data/landmarks.bin',...sight,'data/rt/architecture.bin','data/rt/lamplight.bin','data/elevation/mounted.bin','data/elevation/relief.webp','data/slices.bin',...metalFiles,...eastFiles,...doorFiles,'data/helena-reader.bin',...portalFiles]
 export function shell(read){
  const text=p=>read(p).toString('utf8')
  const font=p=>'data:font/woff2;base64,'+read(p).toString('base64')

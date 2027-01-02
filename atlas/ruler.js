@@ -45,8 +45,24 @@ async function tracksFor(k){
  trackCache.set(k,cameraRows)
  return cameraRows
 }
+// The two elevation studies accept the atlas block and row IDs directly.
+// Keep the original values, particularly where two points coincide.
+function entranceReading(points){
+ if(!points.length)return ''
+ if(points.every(p=>p.k==='eastface')){
+   const query=new URLSearchParams({page:'survey',points:'high',style:'depth',
+     pick:points.map(pointCode).join('~')})
+   const path=hosted?liveSite:'edicule-entrance.html'
+   return '<a id="toEast" target="_blank" rel="noopener" href="'+path+'#east-study?'+query+'">Study the Edicule entrance '+icon('leave')+'</a>'
+ }
+ if(!points.every(p=>p.k==='portico'))return ''
+ const query=new URLSearchParams({page:'stone',pose:'front',finish:'depth',frame:'1',
+   pick:points.map(pointCode).join('~')})
+ const path=hosted?liveSite:'portals.html'
+ return '<a id="toEntrance" target="_blank" rel="noopener" href="'+path+'#portals-study?'+query+'">Inspect the façade '+icon('leave')+'</a>'
+}
 function pointLinks(p){
- return '<div class="pointLinks">'+btn('pointStart',icon('ruler')+' Measure from here','text')+(p.method==='sparse'?btn('pointRefs','Photos ('+p.support+')','text'):'')+choose('row',p.k,'Study details','text')+'</div>'
+ return '<div class="pointLinks">'+btn('pointStart',icon('ruler')+' Measure from here','text')+(p.method==='sparse'?btn('pointRefs','Photos ('+p.support+')','text'):'')+choose('row',p.k,'Study details','text')+entranceReading([p])+'</div>'
 }
 async function trackList(p){
  if(!p)return
@@ -288,6 +304,11 @@ function measurePanel(){
   html+='<p class="intro">'+(points.length?'Choose the second point on the map.':'Tap a coloured mark on the figure. The ruler selects a 3D record within 11 screen pixels.')+' Zoom or turn the cloud to separate overlapping marks.</p>'
  }
  if(points.length)html+='<div class="endCards">'+points.map(measureCard).join('')+'</div>'
+ const portal=entranceReading(points)
+ if(portal){
+   const page=points[0].k==='eastface'?'edicule-entrance.html':'portals.html'
+   html+='<p>'+portal+(hosted?'':'<br><small>Keep '+page+' beside the atlas for this optional link.</small>')+'</p>'
+ }
  const chapelOnly=points.length&&points.every(p=>p.k==='lidar'||p.k==='stereo')
  if(chapelOnly)html+='<p><a id="toHelena" target="_blank" rel="noopener" hidden></a>'+
    (hosted?'':'<br><small>Keep st-helena.html beside the atlas for this optional link.</small>')+'</p>'

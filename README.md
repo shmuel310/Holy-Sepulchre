@@ -1,14 +1,14 @@
 # Church of the Holy Sepulchre · Sacred Atlas
 
-**Development edition after 5.1 · Jerusalem**
+**Edition 5.2 · Jerusalem**
 
 Walk through the south entrance, visit both chambers of the Edicule, look down from the Rotunda gallery and follow the stairways to St Helena. The tour includes 134 viewpoints with individual panoramas, sixteen guided routes, twelve plan views and 689 photographic records. [HANDOFF.md](HANDOFF.md) describes the evidence, measurements and known limitations.
 
 ![The domes and surrounding buildings of the church in the model](tour/dist/data/views/roofscape.webp)
 
-[Open the published 5.1 tour on GitHub Pages](https://shmuel310.github.io/Holy-Sepulchre/)
+[Open the tour](https://shmuel310.github.io/Holy-Sepulchre/) · [Explore the Edicule entrance](https://shmuel310.github.io/Holy-Sepulchre/#east-study?page=photos&view=fac43&render=threert) · [Explore the south façade](https://shmuel310.github.io/Holy-Sepulchre/#portals-study?view=front165&light=rt) · [Start a guided tour](https://shmuel310.github.io/Holy-Sepulchre/#tours)
 
-For a detailed rendering of any view in this development edition, press **G** and select [Fine surfaces](tour/rt/fidelity/README.md) on a supported desktop. Compare the two settings from the same position or save a 4K still. To study one small feature such as a carved capital, choose **Inspect**, zoom in and drag the feature into the outline. **[Frame detail](tour/rt/fidelity/README.md#framing-a-detail)** lets ThreeRT spend the entire output resolution on that area. **Full frame** takes you back to the original composition.
+For a detailed rendering of any view, press **G** and select [Fine surfaces](tour/rt/fidelity/README.md) on a supported desktop. Compare the two settings from the same position or save a 4K still. To study one small feature such as a carved capital, choose **Inspect**, zoom in and drag the feature into the outline. **[Frame detail](tour/rt/fidelity/README.md#framing-a-detail)** lets ThreeRT spend the entire output resolution on that area. **Full frame** takes you back to the original composition.
 
 ## Start the tour
 
@@ -29,6 +29,10 @@ If you have a 5.1 HTML download, the [offline updater](tour/bake/edition/README.
 The [illustrated guide](tour/bake/illustrated/README.md) includes a searchable index of the 134 viewpoints. Keep **illustrated-guide.html** beside **church-3d.html** or **church-360.html** and choose the matching tour format. The guide itself works offline.
 
 ## Examine the evidence
+
+Open the [Edicule entrance](http://127.0.0.1:3000/#east-study) to compare seven photographs taken from 2008 to 2022. Try **Lamps and silverwork** with **ThreeRT light**. Drag the divider, then select two points. **See in 3D** carries the reading into the church. The [study guide](tour/bake/elevation/README.md) explains camera alignment, the two depth grids and the limits of these estimates.
+
+Open the [south façade](http://127.0.0.1:3000/#portals-study) for five camera comparisons, the twin portals in 3D and an examination of the Immovable Ladder across four dates. Use the [façade guide](tour/bake/portals/README.md) to follow the photographic evidence. Both studies can open selected points in the evidence atlas.
 
 [Step inside St Helena](http://127.0.0.1:3000/#st-helena?at=nw&detail=capital) to turn the carved capital in raking light. Switch to **Section** and slide the cut down a shaft. **Read diameter** measures the model. The coloured dots show where photographs and iPad LiDAR cover the stone. [Follow the same points into the evidence atlas](tour/bake/surveyRoom/README.md) or open a pair in the tour’s 3D ruler.
 
@@ -52,7 +56,7 @@ Use **Full model** to see all the reconstructed geometry from each photographic 
 
 [Open the drum in section](http://127.0.0.1:3000/drum.html) to turn a three-bay segment, inspect its exterior or explore the full ring. Use **Compare 3D** to slide between the photograph and either wall profile in each of the 35 details. Select **Show evidence** to see which bays have depth estimates and which borrow the common profile. [Read about the measurements](atlas/drum/README.md).
 
-The development edition adds an [interactive evidence atlas](http://127.0.0.1:3000/atlas.html). Choose **Evidence atlas** in the menu for the current stop or open it from a ThreeRT comparison to keep your camera framing. Inspect 16 studies, 44 architectural drawings, 12 levels and plans, 45 hand-marked landmarks and up to 7,064,568 sample records. Compare observations with visible model surfaces and export measured spans. [Build and interpretation notes](atlas/README.md) explain coverage and limitations.
+The tour includes an [interactive evidence atlas](http://127.0.0.1:3000/atlas.html). Choose **Evidence atlas** in the menu for the current stop or open it from a ThreeRT comparison to keep your camera framing. Inspect 16 studies, 44 architectural drawings, 12 levels and plans, 45 hand-marked landmarks and up to 7,064,568 sample records. Compare observations with visible model surfaces and export measured spans. [Build and interpretation notes](atlas/README.md) explain coverage and limitations.
 
 ## Choose a route
 
@@ -107,7 +111,7 @@ Try the [entrance by lamplight](http://127.0.0.1:3000/#courtyard?light=lamps), [
 
 **Render with ThreeRT** traces rays through the current view. Start with **CPU preview** for a single image on a device without WebGPU. The processor uses extra battery power and memory. On a compatible WebGPU desktop try **Quick preview**. **Refine the tour when I stop** runs the compact renderer only when you pause at a view. The largest optional still uses a 3,840-pixel long side and up to 64 passes. The 64-pass 4K still and automatic refinement require hardware WebGPU and a compatible browser on HTTPS or localhost. Supported desktops without WebGPU can use **CPU 4K still** for a 16-pass image. This can take hours. You can save the first pass while the rest renders. Rendering times and memory use vary widely. See the [graphics guide](tour/rt/README.md) for limits, software versions and reproduction steps.
 
-In the development build, [Second bounce](tour/rt/reflected/README.md) adds a further reflected or diffuse path and close shadows. Finish a Standard preview, select Second bounce and render again to compare the same lens. The option works in the interior, aerial views, exterior and sections. The default light is unchanged.
+[Second bounce](tour/rt/reflected/README.md) adds a further reflected or diffuse path and close shadows. Finish a Standard preview, select Second bounce and render again to compare the same lens. The option works in the interior, aerial views, exterior and sections. The default light is unchanged.
 
 Open [nine finished comparisons](http://127.0.0.1:3000/#threert) on a device without WebGPU. Inspect the silver in [the burial chamber](http://127.0.0.1:3000/#threert-tomb) and the light at the top of [the Rotunda](http://127.0.0.1:3000/#threert-rotunda). Use **Copy link** to share the position of the divider and the magnified detail, as in this [close view of the domes](http://127.0.0.1:3000/#threert-roofscape?split=24&zoom=1.63&x=0.54908&y=0.57975). [The parvis at night](http://127.0.0.1:3000/#parvis-night) compares the model with a photograph and shows how individual points were aligned. The lighting is interpretive.
 
@@ -225,6 +229,8 @@ blender --background --factory-startup --python bake/prepare_blender.py -- --fil
 The default export uses embedded textures and baked colours with `KHR_materials_unlit`. Use `python bake/transfer.py --relight --out bake/export/relight.glb` for an experimental version with editable illumination. See `bake/transfer.py --help` for zone and draft options. The GLB excludes the interactive HTML interface and recorded audio. Use `--tour guide` instead of the stop pair to assemble the 13-stop introduction with its sequencer audio, captions and cuts. Add `--seated` for the lower viewpoint. The camera script reads the MP3s and captions from the export folder. See [the Blender instructions](MODEL.md).
 
 ## Browser checks
+
+Run `python tests/elevation.py chromium` and `python tests/portals.py chromium` from the repository root to check the entrance studies, lighting switches, measurements, exports and return links. Both accept `webkit` in place of `chromium`. The [Edicule](tour/bake/elevation/README.md) and [south façade](tour/bake/portals/README.md) guides explain how to reproduce the geometric comparisons and portable HTML files.
 
 [Doorway checks](tour/bake/doorway/README.md#verify-or-build-an-offline-copy) cover six photo registrations, marks saved in different views, transfers to the 3D ruler, links between both studies and the offline worker fallback.
 

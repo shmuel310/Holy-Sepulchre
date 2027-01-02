@@ -16,7 +16,7 @@ const proxies=new Map()
 const filename=p=>proxies.get(p)||path.join(root,p)
 const read=p=>fs.readFileSync(filename(p))
 const collect=(p)=>fs.readdirSync(path.join(root,p),{withFileTypes:true}).flatMap(d=>d.isDirectory()?collect(p+'/'+d.name):[p+'/'+d.name])
-const data=collect('data')
+const data=collect('data').concat([0,1,2,3,4].map(i=>'atlas/b_portico'+i+'.bin'),'atlas/b_eastface0.bin','atlas/b_eastface1.bin')
 const bytes=zlib.gunzipSync(read('data/stone.bin'))
 const meta=JSON.parse(bytes.toString('utf8',4,4+bytes.readUInt32LE(0)))
 const display=new Set(['data/jerusalem.webp','data/vertical.webp'])
@@ -141,4 +141,3 @@ console.log(dest,n,'payloads for',priority.length,'resources',Math.round(fs.stat
 }
 
 }
-

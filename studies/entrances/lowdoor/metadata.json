@@ -1,0 +1,247 @@
+{
+ "study": "Low door to the burial chamber, Chapel of the Angel, Church of the Holy Sepulchre, Jerusalem",
+ "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "sources": [
+  [
+   "angel23",
+   "Holy-sepulchre entry.jpg",
+   "Stebunik",
+   "2009",
+   "https://commons.wikimedia.org/wiki/File:Holy-sepulchre_entry.jpg",
+   "CC BY 3.0",
+   "https://creativecommons.org/licenses/by/3.0/"
+  ],
+  [
+   "angel25",
+   "Jerusalem's Old City (4159493117).jpg",
+   "Alistair from Montreal, Canada",
+   "2009",
+   "https://commons.wikimedia.org/wiki/File:Jerusalem%27s_Old_City_%284159493117%29.jpg",
+   "CC BY-SA 2.0",
+   "https://creativecommons.org/licenses/by-sa/2.0/"
+  ],
+  [
+   "angel14",
+   "Chapel of the angel in the Church of the Holy Sepulchre.jpg",
+   "Victoria Rachitzky",
+   "2006",
+   "https://commons.wikimedia.org/wiki/File:Chapel_of_the_angel_in_the_Church_of_the_Holy_Sepulchre.jpg",
+   "CC BY 2.0",
+   "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  [
+   "angel17",
+   "Church of the Holy Sepulchre (25264124304).jpg",
+   "Konrad Summers from Santa Clarita (Valencia) , California, USA",
+   "2016",
+   "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre_%2825264124304%29.jpg",
+   "CC BY-SA 2.0",
+   "https://creativecommons.org/licenses/by-sa/2.0/"
+  ],
+  [
+   "angel21",
+   "Entrance to Jesus' Tomb.jpg",
+   "amanderson2",
+   "2008",
+   "https://commons.wikimedia.org/wiki/File:Entrance_to_Jesus%27_Tomb.jpg",
+   "CC BY 2.0",
+   "https://creativecommons.org/licenses/by/2.0/"
+  ],
+  [
+   "fac152",
+   "Tomb of Jesus, Church of the Holy Sepulchre, Jerusalem1.jpg",
+   "Diego Delso, delso.photo",
+   "2011",
+   "https://commons.wikimedia.org/wiki/File:Tomb_of_Jesus%2C_Church_of_the_Holy_Sepulchre%2C_Jerusalem1.jpg",
+   "CC BY-SA 3.0",
+   "https://creativecommons.org/licenses/by-sa/3.0/"
+  ]
+ ],
+ "registered": 5,
+ "method": "Five views tied approximately to a published plan through the jambs, nearby pedestal and flanking supports. Plane sweeps, occlusion masks and agreement between at least two reference depth maps. All passing bins included before the modelling stage. Colour from the masked photographs with approximate exposure adjustments. Estimated scale. No independent control.",
+ "sparse": 497,
+ "total": 193232,
+ "chosen": 193232,
+ "strong": 159873,
+ "retained": 159594,
+ "step": 0.002,
+ "agreement": 0.0115,
+ "sweepViews": 5,
+ "frameOriginInChurch": [
+  -0.79,
+  0,
+  0
+ ],
+ "studyToChurch": [
+  [
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   -1,
+   0,
+   0
+  ]
+ ],
+ "ref": {
+  "centre": [
+   0.08051910421669113,
+   1.6238896123955882,
+   1.999127511523678
+  ],
+  "width": 1536,
+  "height": 2048,
+  "R": [
+   [
+    0.9938389284971803,
+    0.057575904627406,
+    -0.09470585731575387
+   ],
+   [
+    0.06517793725074991,
+    -0.9947226526751406,
+    0.0792381268750602
+   ],
+   [
+    -0.08964385477718718,
+    -0.08492266753503805,
+    -0.9923467739854951
+   ]
+  ],
+  "params": [
+   2153.5073870826022,
+   764.5805691207053,
+   1015.2643145575697,
+   -0.14502731103134883
+  ]
+ },
+ "areas": [
+  [
+   "left bird",
+   5454,
+   0.11499,
+   0.1382,
+   0.15084,
+   158,
+   314,
+   341,
+   476
+  ],
+  [
+   "left vessel",
+   15200,
+   0.09819,
+   0.10619,
+   0.11677,
+   136,
+   459,
+   364,
+   728
+  ],
+  [
+   "left figures",
+   15367,
+   0.1022,
+   0.12497,
+   0.13525,
+   169,
+   899,
+   344,
+   1216
+  ],
+  [
+   "fronds",
+   12353,
+   0.17315,
+   0.18996,
+   0.21294,
+   366,
+   428,
+   614,
+   641
+  ],
+  [
+   "figure above the arch",
+   9893,
+   0.22875,
+   0.24519,
+   0.27139,
+   621,
+   317,
+   804,
+   593
+  ],
+  [
+   "winged head",
+   9699,
+   0.17162,
+   0.18936,
+   0.19508,
+   579,
+   665,
+   818,
+   823
+  ],
+  [
+   "folded scroll",
+   8041,
+   0.08816,
+   0.1089,
+   0.13366,
+   363,
+   908,
+   577,
+   1051
+  ],
+  [
+   "right fronds",
+   8284,
+   0.17642,
+   0.19092,
+   0.20728,
+   818,
+   421,
+   992,
+   633
+  ],
+  [
+   "cross",
+   1118,
+   0.20438,
+   0.2063,
+   0.2089,
+   653,
+   847,
+   706,
+   930
+  ],
+  [
+   "left pedestal",
+   1516,
+   0.13255,
+   0.14298,
+   0.14525,
+   162,
+   1216,
+   371,
+   1263
+  ],
+  [
+   "right vessel",
+   5421,
+   0.11676,
+   0.1257,
+   0.13859,
+   1007,
+   459,
+   1244,
+   710
+  ]
+ ]
+}

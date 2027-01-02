@@ -1,0 +1,499 @@
+{
+ "fac161": {
+  "id": "fac161",
+  "title": "Edicule · The entrance",
+  "mode": "gallery",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "fac161",
+   "eye": [
+    11.231649203,
+    1.64226894,
+    0.099206389
+   ],
+   "quat": [
+    0.023401737420965688,
+    0.7051201656674507,
+    -0.02195431903684157,
+    0.7083614321308126
+   ],
+   "fov": 62.92616586051974,
+   "ev": 1.13,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.75,
+   "mood": 0
+  },
+  "level": {
+   "long": 1920,
+   "pixels": 2116800,
+   "count": 4,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 4,
+   "faces": 720000,
+   "depth": 33,
+   "bands": 1
+  },
+  "dimensions": [
+   1260,
+   1680
+  ],
+  "outputHash": "b38a9d34fb3122b8d7ba593e7c1c8acacb5d7dd1d39bb0000043cf4b489e4678",
+  "assets": 41,
+  "bytes": 115476424,
+  "elapsedSeconds": 150.278825145,
+  "margin": 15.469070118971558,
+  "maxError": 4.088853975182266e-13,
+  "output": "ad32f6760a9631b560434fb2fd2a48fd82de7e33ef1a409f0f71a4d486b17c7f",
+  "outputDimensions": [
+   1512,
+   2016
+  ]
+ },
+ "fac46": {
+  "id": "fac46",
+  "title": "Edicule · From the south",
+  "mode": "gallery",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "fac46",
+   "eye": [
+    10.526199193,
+    1.541314507,
+    3.116203734
+   ],
+   "quat": [
+    0.07547401738788102,
+    0.552220817572009,
+    -0.06051800014955769,
+    0.828066068014705
+   ],
+   "fov": 65.99482893858058,
+   "ev": 1.15,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.75,
+   "mood": 0
+  },
+  "level": {
+   "long": 1920,
+   "pixels": 2116800,
+   "count": 4,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 4,
+   "faces": 720000,
+   "depth": 34,
+   "bands": 1
+  },
+  "dimensions": [
+   1260,
+   1680
+  ],
+  "outputHash": "907c8db34478588d07bba99afc9c33c253a88a6d9acbf398af46337858ae916b",
+  "assets": 45,
+  "bytes": 115030418,
+  "elapsedSeconds": 164.46238148799998,
+  "margin": 21.944459041320897,
+  "maxError": 4.1453011744416466e-13,
+  "output": "6c961ae07f133fcf9beeb2d655c461035cc41c6fef095d011ea7fd761399a6c1",
+  "outputDimensions": [
+   1512,
+   2016
+  ]
+ },
+ "fac43": {
+  "id": "fac43",
+  "title": "Edicule · Lamps and silverwork",
+  "mode": "gallery",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "fac43",
+   "eye": [
+    8.367270873,
+    1.443448116,
+    0.07517204
+   ],
+   "quat": [
+    0.10708270962906836,
+    0.6904314652004209,
+    -0.10772451425822731,
+    0.7072715986009376
+   ],
+   "fov": 25.317730991705297,
+   "ev": 1.16,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5,
+   "mood": 0
+  },
+  "level": {
+   "long": 1920,
+   "pixels": 2116800,
+   "count": 4,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 4,
+   "faces": 720000,
+   "depth": 32,
+   "bands": 1
+  },
+  "dimensions": [
+   1782,
+   1188
+  ],
+  "outputHash": "3eeaeb3f958512f07b1b4465870b56da3aa18340f4a2c7a1e04e8f3b23b64392",
+  "assets": 23,
+  "bytes": 99174997,
+  "elapsedSeconds": 160.27096017500003,
+  "margin": 13.915166895502125,
+  "maxError": 2.822115873647463e-13,
+  "output": "0c3b48de20f1e9594eb88400745394d8500410850325784e805197c45eaa61c4",
+  "outputDimensions": [
+   1500,
+   1000
+  ]
+ },
+ "fac31": {
+  "id": "fac31",
+  "title": "Edicule · Above the canopy",
+  "mode": "gallery",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "fac31",
+   "eye": [
+    7.849335256,
+    1.936549759,
+    -0.314429538
+   ],
+   "quat": [
+    0.22498482401300499,
+    0.6549558372915352,
+    -0.22491834784401563,
+    0.6854388499090927
+   ],
+   "fov": 75.15546627128481,
+   "ev": 1.13,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6675531914893617,
+   "mood": 0
+  },
+  "level": {
+   "long": 1920,
+   "pixels": 2116800,
+   "count": 4,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 4,
+   "faces": 720000,
+   "depth": 33,
+   "bands": 1
+  },
+  "dimensions": [
+   1189,
+   1781
+  ],
+  "outputHash": "844ca2807b9f0df8a3a1b015d4bba8fc33b401011226eaab8af6ef03b8ffcc6f",
+  "assets": 33,
+  "bytes": 114187122,
+  "elapsedSeconds": 204.722910232,
+  "margin": 5.16718229903563,
+  "maxError": 2.005025436583293e-13,
+  "output": "df65962db644663ae1a2769180af814d736f0b609ed3050cee9abdf999791ab6",
+  "outputDimensions": [
+   1004,
+   1504
+  ]
+ },
+ "fac109": {
+  "id": "fac109",
+  "title": "Edicule · The hanging lamps",
+  "mode": "gallery",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "fac109",
+   "eye": [
+    6.251388391,
+    0.98053822,
+    0.180098664
+   ],
+   "quat": [
+    0.2300550892081108,
+    0.655052314199094,
+    -0.22947421112442606,
+    0.6821456648111764
+   ],
+   "fov": 29.100373346377864,
+   "ev": 1.14,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.191806331471136,
+   "mood": 0
+  },
+  "level": {
+   "long": 1920,
+   "pixels": 2116800,
+   "count": 4,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 4,
+   "faces": 720000,
+   "depth": 33,
+   "bands": 1
+  },
+  "dimensions": [
+   1588,
+   1333
+  ],
+  "outputHash": "aac838cc2b1af8a4f6471cc91b9cef618eb0169c1fa2eef8daba8d80831a322e",
+  "assets": 19,
+  "bytes": 98777289,
+  "elapsedSeconds": 201.34985447999998,
+  "margin": 5.756804567746144,
+  "maxError": 1.85271525520072e-13,
+  "output": "ab0f65c8d1320c1bee631808cdb67a28dfd27e74bdc21398cca38614b8be4349",
+  "outputDimensions": [
+   1280,
+   1074
+  ]
+ },
+ "fac50": {
+  "id": "fac50",
+  "title": "Edicule · From the north",
+  "mode": "gallery",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "fac50",
+   "eye": [
+    10.642776421,
+    1.628280429,
+    -3.58069893
+   ],
+   "quat": [
+    0.08809172037351908,
+    0.823508589930982,
+    -0.08057422552744603,
+    0.5546000768952092
+   ],
+   "fov": 56.93095930676322,
+   "ev": 1.15,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.7498535442296427,
+   "mood": 0
+  },
+  "level": {
+   "long": 1920,
+   "pixels": 2116800,
+   "count": 4,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 4,
+   "faces": 720000,
+   "depth": 32,
+   "bands": 1
+  },
+  "dimensions": [
+   1260,
+   1680
+  ],
+  "outputHash": "77a29da222eb7aeccecd7cd87613ae1e727ce1209a6d7e1ecaf15c5cccce683a",
+  "assets": 41,
+  "bytes": 114480514,
+  "elapsedSeconds": 141.54465043899998,
+  "margin": 19.247088252241042,
+  "maxError": 3.4018184841540576e-13,
+  "output": "6541d007667a5c89c40fdd28f5aad54091c906a191bdda3500bb8ef11af94f92",
+  "outputDimensions": [
+   1280,
+   1707
+  ]
+ },
+ "fac163": {
+  "id": "fac163",
+  "title": "Edicule · The marble in 2008",
+  "mode": "gallery",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "fac163",
+   "eye": [
+    10.552155382,
+    1.089594589,
+    1.738725465
+   ],
+   "quat": [
+    0.08732152641435667,
+    0.6219706658399862,
+    -0.09948854249947793,
+    0.7717703491133621
+   ],
+   "fov": 54.830512342861496,
+   "ev": 1.16,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6663196251952108,
+   "mood": 0
+  },
+  "level": {
+   "long": 1920,
+   "pixels": 2116800,
+   "count": 4,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 4,
+   "faces": 720000,
+   "depth": 35,
+   "bands": 1
+  },
+  "dimensions": [
+   1188,
+   1782
+  ],
+  "outputHash": "466ed72d263e9fe4be5388d677e80c9c6a8ab60543604593cc00dba36e46c977",
+  "assets": 36,
+  "bytes": 114577456,
+  "elapsedSeconds": 159.037914387,
+  "margin": 5.373227654181164,
+  "maxError": 2.55897339792709e-13,
+  "output": "86a06f97ec8aad491acc9ae00ab84ef21cf35bca108f9bf8fc7cb47cb579c267",
+  "outputDimensions": [
+   1280,
+   1921
+  ]
+ }
+}

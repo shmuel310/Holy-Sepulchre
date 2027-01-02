@@ -1,0 +1,163 @@
+{
+ "rays": 3781880,
+ "valid": 3781880,
+ "samples": 672,
+ "worst": 0.0004999079063469049,
+ "images": {
+  "fac161": {
+   "photo": "e94114061014d691cf3f59f5d91e1441f85fd4d299767293355a023a396ff4cf",
+   "surface": "af222646a7f16eeb2a29a04dedc8da80e602ab92f7dbb02f7dcd88f2dfeb5eeb",
+   "full": "0c2bd13d2138c53528ff5cd393ac10fc119729a3eebffd12d9d296bcd43f9424",
+   "light": "ad32f6760a9631b560434fb2fd2a48fd82de7e33ef1a409f0f71a4d486b17c7f"
+  },
+  "fac46": {
+   "photo": "d1c44c04f5367ad8f1f9cfd958121a220368b3a27fb4663d76c23fb087d4bc38",
+   "surface": "1cc477b4788f15e5265f064f4b37f3b7175332e10e572a03ac3bcf892ba7fc45",
+   "full": "d1118e4974b076f6900c0cd0685b18809bf9c9e0abd82a7abe6c36d9e1ad705e",
+   "light": "6c961ae07f133fcf9beeb2d655c461035cc41c6fef095d011ea7fd761399a6c1"
+  },
+  "fac43": {
+   "photo": "a16a55b1e781559251a980391ce8efa79d9e0798b29afef000fad1bf28f447a5",
+   "surface": "fbecc6d8a6f10ad4479ee64a9c5bd40bbc4d6a64ce66ccfe08ba3b8188d4e586",
+   "full": "a548aefc7af95fcd6df57e20757bf4fb6430cd8ebcdcf9e0632b02f4e5fad849",
+   "light": "0c3b48de20f1e9594eb88400745394d8500410850325784e805197c45eaa61c4"
+  },
+  "fac31": {
+   "photo": "d6469ae0e6262181dc7c2970b99bc36558242926e768cab5a6f20e5f47e5d8f9",
+   "surface": "62707ef3f35cce5f07ae919e877a6d5732967253a997064e422f69bd4e8be997",
+   "full": "5fc4d6c858cd726afc5761a5e1a5d73b666d4baf5378f645703190ac1809306b",
+   "light": "df65962db644663ae1a2769180af814d736f0b609ed3050cee9abdf999791ab6"
+  },
+  "fac109": {
+   "photo": "7938dd932c3e52fcff928c891c6ef4ba092e53b1e14b6651ed8b83d9f2c20579",
+   "surface": "0e1635be370e02472d89e7b1eade61e1b34938338a8d70006c005a0468a877ea",
+   "full": "f23e9eb46e6317ce0ea1d4b7f945e3004fadab5fe16e95c0c603e8cdc613a33e",
+   "light": "ab0f65c8d1320c1bee631808cdb67a28dfd27e74bdc21398cca38614b8be4349"
+  },
+  "fac50": {
+   "photo": "9fea7d98c9f8ae38afa042d45f7cf6c7990293468aaf2356fb36f402d0f83930",
+   "surface": "8469503772894da040b86712e3b80be468ffe1b5e9f6c128ca75828a3dbec637",
+   "full": "ee9c3922e9b2ead20da7d59cc5b6153fb2d0b10ce28298ded5caefc6a7ea8049",
+   "light": "6541d007667a5c89c40fdd28f5aad54091c906a191bdda3500bb8ef11af94f92"
+  },
+  "fac163": {
+   "photo": "534bf8bba787beedbc945c59174752e2b09087371f1c348fe9fb24c9dcdec5ce",
+   "surface": "fc72e1a8c137cbceec3259e0abfb5936efd33f04e6860d681a89d88a6a50d2b4",
+   "full": "743c45c83260c9e63c86477b7c2e0f6c3c928c986f69bbee9ec130e6ddb9acae",
+   "light": "86a06f97ec8aad491acc9ae00ab84ef21cf35bca108f9bf8fc7cb47cb579c267"
+  }
+ },
+ "index": {
+  "fac161.bin": {
+   "bytes": 3664466,
+   "sha": "2997dff04f816a542492ed041cc81c6a7677fb60ee9170cf0007915b81b27c56"
+  },
+  "fac46.bin": {
+   "bytes": 3250366,
+   "sha": "a996ad13619dd232e14b0b1d3e6199036b76404d904aa41fb1daf0dfcb02f60e"
+  },
+  "fac43.bin": {
+   "bytes": 1922996,
+   "sha": "666baa8f5a5181e6b4b55178b92e1415d1768b9a4e351978ec1172ad090f7f59"
+  },
+  "fac31.bin": {
+   "bytes": 1929538,
+   "sha": "6770fade4e241467693ed1b6b74d0e1f2f08fd5eda54ac43ef6c2fc841c40837"
+  },
+  "fac109.bin": {
+   "bytes": 1583802,
+   "sha": "35967e718fe183ad3fadab3c65f7af6911386c63332b5c03d3cb5b2c76bab3a1"
+  },
+  "fac50.bin": {
+   "bytes": 1989641,
+   "sha": "0707ff6ef2098ef504a96ae65b94765c758a64a1a69fcbe9945b70822a9dca2f"
+  },
+  "fac163.bin": {
+   "bytes": 2175808,
+   "sha": "1006586fec65ffec9df564d1a4375615396dffd4ff017a5a83d65423ce1f050f"
+  },
+  "views.webp": {
+   "bytes": 66214,
+   "sha": "7f0602c0d9b3bc93fc49b2b594321c285b8dbf4dfaeeb31e9fc58b01123f7026"
+  },
+  "high.bin": {
+   "bytes": 113962,
+   "sha": "15e7bb0a8a30dab43c7a64c8d47d3e3dbfa0076c47bd8c8ff48fb04341c72c1e"
+  },
+  "low.bin": {
+   "bytes": 147183,
+   "sha": "174470a1682176d34100b0fae44a2bca53f931495ecf5a42e0363db4d49b079c"
+  },
+  "reader.bin": {
+   "bytes": 822038,
+   "sha": "792c0c0cd85b599bd54017d6b308b5b6dd8e9ae5b483fe3a19a46b1c30494200"
+  },
+  "metal-reader.bin": {
+   "bytes": 26547,
+   "sha": "5926f9785c896391eaca1ad6c1420564c3a6e6a09a63e0e9c98ac1eceb38e152"
+  },
+  "metalwork.webp": {
+   "bytes": 2707400,
+   "sha": "d19defed313579dc4eeecd1f4ddef191d4c6e3c9a3e99c1625b868ce4f18c36b"
+  }
+ },
+ "lighting": {
+  "fac161": {
+   "passes": 4,
+   "pixels": [
+    1260,
+    1680
+   ],
+   "faces": 720000
+  },
+  "fac46": {
+   "passes": 4,
+   "pixels": [
+    1260,
+    1680
+   ],
+   "faces": 720000
+  },
+  "fac43": {
+   "passes": 4,
+   "pixels": [
+    1782,
+    1188
+   ],
+   "faces": 720000
+  },
+  "fac31": {
+   "passes": 4,
+   "pixels": [
+    1189,
+    1781
+   ],
+   "faces": 720000
+  },
+  "fac109": {
+   "passes": 4,
+   "pixels": [
+    1588,
+    1333
+   ],
+   "faces": 720000
+  },
+  "fac50": {
+   "passes": 4,
+   "pixels": [
+    1260,
+    1680
+   ],
+   "faces": 720000
+  },
+  "fac163": {
+   "passes": 4,
+   "pixels": [
+    1188,
+    1782
+   ],
+   "faces": 720000
+  }
+ },
+ "threeRT": true
+}

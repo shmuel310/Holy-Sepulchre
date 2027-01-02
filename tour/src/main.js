@@ -9,6 +9,8 @@ import {fromAddress,sites} from './landmarkData.mjs'
 import {sectionRequest} from './planReadings.mjs'
 import {roomRequest} from './surveyRoom/views.mjs'
 import {parseMetal} from './elevation/galleryData.mjs'
+import {eastRequest} from './elevation/records.mjs'
+import {portalRequest} from './portals/records.mjs'
 import {doorRequest} from './doorway/records.mjs'
 import {paintCard} from './appbar.js'
 import {stops,tours,byTour,byId} from './stops.mjs'
@@ -247,7 +249,9 @@ function routeFromLink(first=false){
  else if(id==='threert'||id.startsWith('threert-'))panels.proofs(id.slice(8),args)
  else if(id==='facade'||id==='façade')panels.facade()
  else if(id==='shrine')panels.facade(true)
+ else if(id==='east-study')panels.eastStudy(eastRequest(args))
  else if(id==='metalwork')panels.metalwork(parseMetal(args))
+ else if(id==='portals-study')panels.portalStudy(portalRequest(args))
  else if(id==='doorway')panels.doorway(doorRequest(args))
  else if(id==='lowdoor')panels.facade('lowdoor')
  else if(!first)home()
@@ -357,7 +361,7 @@ async function downloadDatabase(){
  let a=document.createElement('a');a.download='jerusalem-footprints-ODbL.json';a.href=blob;a.click();setTimeout(()=>URL.revokeObjectURL(blob),45000)
 }
 function showMeasurement(pair){
- const stop=pair.chapel?pair.stop:pair.doorway?(pair.state.key==='fac152'?'edicule':'myrrh-bearers'):sites[pair.k].stop
+ const stop=pair.east?'edicule':pair.portals?'portals':pair.chapel?pair.stop:pair.doorway?(pair.state.key==='fac152'?'edicule':'myrrh-bearers'):sites[pair.k].stop
  if(body.classList.contains('static')){choosePlace(stop);return}
  if(!ctrl.world){
    const button=$('.lm-launch')
@@ -475,7 +479,9 @@ function handle(key){
   case 'parvis-night':panels.parvis();break
   case 'facade':panels.facade();break
   case 'shrine':panels.facade(true);break
+  case 'east-study':panels.eastStudy();break
   case 'metalwork':panels.metalwork();break
+  case 'portals-study':panels.portalStudy();break
   case 'doorway':panels.doorway();break
   case 'lowdoor':panels.facade('lowdoor');break
   case 'plus':ctrl.zoom(-.187);break
@@ -622,7 +628,9 @@ function main(){
      const playing=returnToGuide
      ctrl.ruler.stop(false)
      ctrl.draw(false,true)
-     if(pair.chapel)panels.roomStudy(pair.state)
+     if(pair.east)panels.eastStudy(pair.state)
+     else if(pair.portals)panels.portalStudy(pair.state)
+     else if(pair.chapel)panels.roomStudy(pair.state)
      else if(pair.doorway)panels.doorway(pair.state)
      else if(pair.section)panels.survey(pair.state)
      else panels.measurements(pair)

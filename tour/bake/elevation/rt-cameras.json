@@ -1,0 +1,219 @@
+[
+ [
+  "fac161",
+  0,
+  "Edicule · The entrance",
+  "East elevation camera registration",
+  {
+   "eye": [
+    11.231649203,
+    1.64226894,
+    0.099206389
+   ],
+   "quat": [
+    0.023401737420965688,
+    0.7051201656674507,
+    -0.02195431903684157,
+    0.7083614321308126
+   ],
+   "fov": 62.92616586051974,
+   "ev": 1.13,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.75
+  }
+ ],
+ [
+  "fac46",
+  0,
+  "Edicule · From the south",
+  "East elevation camera registration",
+  {
+   "eye": [
+    10.526199193,
+    1.541314507,
+    3.116203734
+   ],
+   "quat": [
+    0.07547401738788102,
+    0.552220817572009,
+    -0.06051800014955769,
+    0.828066068014705
+   ],
+   "fov": 65.99482893858058,
+   "ev": 1.15,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.75
+  }
+ ],
+ [
+  "fac43",
+  0,
+  "Edicule · Lamps and silverwork",
+  "East elevation camera registration",
+  {
+   "eye": [
+    8.367270873,
+    1.443448116,
+    0.07517204
+   ],
+   "quat": [
+    0.10708270962906836,
+    0.6904314652004209,
+    -0.10772451425822731,
+    0.7072715986009376
+   ],
+   "fov": 25.317730991705297,
+   "ev": 1.16,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5
+  }
+ ],
+ [
+  "fac31",
+  0,
+  "Edicule · Above the canopy",
+  "East elevation camera registration",
+  {
+   "eye": [
+    7.849335256,
+    1.936549759,
+    -0.314429538
+   ],
+   "quat": [
+    0.22498482401300499,
+    0.6549558372915352,
+    -0.22491834784401563,
+    0.6854388499090927
+   ],
+   "fov": 75.15546627128481,
+   "ev": 1.13,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6675531914893617
+  }
+ ],
+ [
+  "fac109",
+  0,
+  "Edicule · The hanging lamps",
+  "East elevation camera registration",
+  {
+   "eye": [
+    6.251388391,
+    0.98053822,
+    0.180098664
+   ],
+   "quat": [
+    0.2300550892081108,
+    0.655052314199094,
+    -0.22947421112442606,
+    0.6821456648111764
+   ],
+   "fov": 29.100373346377864,
+   "ev": 1.14,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.191806331471136
+  }
+ ],
+ [
+  "fac50",
+  0,
+  "Edicule · From the north",
+  "East elevation camera registration",
+  {
+   "eye": [
+    10.642776421,
+    1.628280429,
+    -3.58069893
+   ],
+   "quat": [
+    0.08809172037351908,
+    0.823508589930982,
+    -0.08057422552744603,
+    0.5546000768952092
+   ],
+   "fov": 56.93095930676322,
+   "ev": 1.15,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.7498535442296427
+  }
+ ],
+ [
+  "fac163",
+  0,
+  "Edicule · The marble in 2008",
+  "East elevation camera registration",
+  {
+   "eye": [
+    10.552155382,
+    1.089594589,
+    1.738725465
+   ],
+   "quat": [
+    0.08732152641435667,
+    0.6219706658399862,
+    -0.09948854249947793,
+    0.7717703491133621
+   ],
+   "fov": 54.830512342861496,
+   "ev": 1.16,
+   "walk": true,
+   "near": 0.045,
+   "region": 5,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.6663196251952108
+  }
+ ]
+]

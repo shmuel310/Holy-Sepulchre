@@ -1,14 +1,22 @@
 # Church of the Holy Sepulchre · Jerusalem
 
-**Edition 5.1 · 31 December 2026**
+**Edition 5.2 · 2 January 2027**
 
-**Development update · 1 January 2027** — [Fine surfaces](tour/rt/fidelity/README.md) is an optional ThreeRT detail setting for supported CPU and WebGPU stills and top-tier automatic refinement at rest. Use **G** to find it. The selector and tests live in `tour/src/ray/architecture.mjs` and `tour/rt/fidelity/`. After changing it, rebuild the worker, regenerate the camera comparisons and run `tests/surfaces.py` with Chromium and WebKit. The model file and registered camera positions did not change.
+[Fine surfaces](tour/rt/fidelity/README.md) is an optional ThreeRT detail setting for supported CPU and WebGPU stills and top-tier automatic refinement at rest. Use **G** to find it. The selector and tests live in `tour/src/ray/architecture.mjs` and `tour/rt/fidelity/`. After changing it, rebuild the worker, regenerate the camera comparisons and run `tests/surfaces.py` with Chromium and WebKit. The model file and registered camera positions did not change.
 
 [Open the tour](https://shmuel310.github.io/Holy-Sepulchre/) · [Inside the Edicule](https://shmuel310.github.io/Holy-Sepulchre/#edicule?tour=inside) · [Below the church](https://shmuel310.github.io/Holy-Sepulchre/#eastern-stair?tour=below) · [The two chambers in section](https://shmuel310.github.io/Holy-Sepulchre/#cutaway-lengthwise) · [Nine lighting comparisons](https://shmuel310.github.io/Holy-Sepulchre/#threert) · [The parvis at night](https://shmuel310.github.io/Holy-Sepulchre/#parvis-night)
 
-See [README.md](README.md) for local setup and rebuild instructions. The Pages edition includes the full geometry and gallery, with smaller panoramic images. The evidence atlas is included on the development branch. Separate research archives and downloads are outside this repository.
+See [README.md](README.md) for local setup and rebuild instructions. The Pages edition includes the full geometry and gallery, with smaller panoramic images. The [evidence atlas](https://shmuel310.github.io/Holy-Sepulchre/atlas.html) is included with the tour. Separate research archives and downloads are outside this repository.
 
-## Development checkpoint after Version 5.1
+## Entrance studies in Edition 5.2
+
+Open [the Edicule entrance](https://shmuel310.github.io/Holy-Sepulchre/#east-study) from Studies or from the stop notes. [Seven registered photographs](tour/bake/elevation/README.md) lead to the 3D stonework, paired depth estimates, 14 study areas and the lamp arch. Each point retains its source when switching images or lighting. A saved pair opens in the church and returns to the study with its settings.
+
+Open [the south façade](https://shmuel310.github.io/Holy-Sepulchre/#portals-study) to inspect the two approaches, compare five cameras and follow measurements from the courtyard into the [ladder and capital details](tour/bake/portals/README.md). Both elevation studies share their block and row IDs with the evidence atlas. The 3D visit, depth grids and camera comparisons use the inherited 5.1 mesh.
+
+The registered ThreeRT images use Fine surfaces and reflected light. Each has a budget of 720,000 triangles and 84 lights. Three south façade views use the 4K preset with 24 passes. Two closer views and all seven Edicule views use the gallery preset with four passes. [South](tour/bake/portals/record.json) and [east](tour/bake/elevation/record.json) records retain the actual input and output dimensions, exposure, camera and digest. The limited lighting geometry supplies no ruler positions. No independent survey or physical accuracy guarantee is implied.
+
+## Other changes since 5.1
 
 Open [The arch of lamps](tour/bake/elevation/METAL.md) from the Edicule stop notes, the entrance study or `#metalwork?part=7&finish=compare&marks=1`. The study uses `metal-reader.bin` and `metalwork.webp` under `tour/dist/data/elevation`. The editable GLB and separate offline HTML use the same geometry. The 73 primary image matches improve the positions of the paintings in the photographs. Keep the interpretation separate from the original surface and its ruler.
 
@@ -54,7 +62,7 @@ The [moving view](tour/bake/MOVEMENT.md) uses the original detailed surfaces for
 
 For a 5.1 HTML download, see [the offline updater](tour/bake/edition/README.md). It can open the tour using the old download as a local data file, or save a new standalone edition without changing the original.
 
-The development build includes [Second bounce](tour/rt/reflected/README.md) for both WebGPU and CPU compact rendering. The original light remains the default. New binaries load only on demand. The 3D geometry, registered poses, fixed photographs, standard renderers and published reference pairs are unchanged. When rebuilding the offline book, keep both new renderer files in its asset list. The nine-camera diagnostic records lighting differences at fixed settings. The match test used software WebGPU on Vulkan.
+The tour includes [Second bounce](tour/rt/reflected/README.md) for both WebGPU and CPU compact rendering. The original light remains the default. New binaries load only on demand. The 3D geometry, registered poses, fixed photographs, standard renderers and published reference pairs are unchanged. When rebuilding the offline book, keep both new renderer files in its asset list. The nine-camera diagnostic records lighting differences at fixed settings. The match test used software WebGPU on Vulkan.
 
 Press **G** or choose **Light study** from the menu. Use **Daylight** to see the original model, **Low sun** for longer shadows or **Lamplight** for the nighttime interpretation. Adjust the exposure, then close the panel to walk through the church in the same light. A shared stop link and a saved place include these choices. Panoramas and photographs have their own lighting.
 

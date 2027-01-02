@@ -1,0 +1,119 @@
+{
+ "rays": 2034560,
+ "valid": 1939807,
+ "samples": 480,
+ "worst": 0.0004992015937534347,
+ "images": {
+  "front165": {
+   "photo": "a6014dc278861d4e44c91a711ec6f2021f58dc026f0bc42442e4d97121bd2d2e",
+   "surface": "868ba39ad55798d3a8621f09b2e2edadcec521c4974099fca52743f81164d473",
+   "full": "f8b9255ba2513d6c7c64a56ee70967650724c847c627b3dafabdebeae742a36c",
+   "light": "97c53b3ad744beb36c0eca1c11d2248a249133339dec8acd3dbae58b7f39f7a7"
+  },
+  "front91": {
+   "photo": "85431c5edde482bafd9fbbf3d90945c0fc4defda1f2a07b2db4ea3ff56862814",
+   "surface": "3c4d232b23380a29e05b1d22b4b344cdd68b6db3b7e3f48e761726aeb97360ee",
+   "full": "8e384ed65968fe69e489a6166da79cb160d4e14186edeca1cc4b5fef8d5cd90b",
+   "light": "d9b3dcdc73130066de02df57fdb559fa10f389bb7ad88059c4a395f2137a8308"
+  },
+  "front191": {
+   "photo": "121cb63b03e64de8337901b49d1f19103fab6075bf11ddb67c6f71773e507c70",
+   "surface": "f53489e119cb4d0e0f40e55cac4100b140cc1e68d787d164d7fd4a44a30c35b3",
+   "full": "c1d47a11bcbff26370aa2be2e47e8de68040cf45c3cc33564f8d0eb54a89ca1c",
+   "light": "27f26f8b59443859b9c4e58111a38e21307d47e5c3c2a5bd4660388841d66ef2"
+  },
+  "gate27": {
+   "photo": "351da2aed06a96035ae4659dde1986d4d75c5a1f14c9ae51670e4030699414d8",
+   "surface": "690f908db2639153fc58937392386a6d5688ba827934524c65d44d9756eb9fd7",
+   "full": "c48be580699868209cb4798597312cee4e19cf06480d02293147998fe1401858",
+   "light": "48f87d3a645c43eaab08b7c2e3584061c3c5430328322176f96b5458b5bb5d44"
+  },
+  "front58": {
+   "photo": "e13f6cf4fb41b2aabe8cd7b4738514ab9eca6e295e1f07c9553f82efdb8144ae",
+   "surface": "254b3c830acff4ddc1769cc7609ad8edf5cc2e37057e86a76e304ee884245a95",
+   "full": "29e2b7ec6393f028493dbc3a787cf15dd5533ec8e02268225030afcf4c59e4d2",
+   "light": "e068eae49fbbe239fa58024e97a28e8f384cd4670ef0abbec47e9b01a7f381a2"
+  }
+ },
+ "index": {
+  "front165.bin": {
+   "bytes": 4441230,
+   "sha": "f0eb77c6f6bd4366da52830db9b8b04347518a0c279bfe7f2bcbbb5d11d38fb7"
+  },
+  "front91.bin": {
+   "bytes": 1341209,
+   "sha": "12e6db6ad2472e9331f0c99a1d78228c41aa0b1ae445343bdce2b5e355b1bd4e"
+  },
+  "front191.bin": {
+   "bytes": 1557534,
+   "sha": "4d95ce5e97b89786e5b6e0c7738dc2d7726c049a747871c1d60964021b4d9338"
+  },
+  "gate27.bin": {
+   "bytes": 1178497,
+   "sha": "4f33ad9073990e6f80625934188375317a85f46f3cee7c868ad2cdfc781ca6d0"
+  },
+  "front58.bin": {
+   "bytes": 1078390,
+   "sha": "7be97a0e9724aecab8823e8f4225110a3522ad2fb7330b39cb75fd178e02ff43"
+  },
+  "views.webp": {
+   "bytes": 41404,
+   "sha": "d0bf15ee57a22249332eacec67bb4af410557e7bd2858335cea0193dbb118afc"
+  },
+  "ties.bin": {
+   "bytes": 112970,
+   "sha": "bb6f73d83106e56b1f25f02fced28ac2210a8b68d4b2cd4a727dc12bf7beb03d"
+  },
+  "details.bin": {
+   "bytes": 1227010,
+   "sha": "6f93260976d82ecedbdaecd23a4ef95d76b1f9311fd2ad3155a4ba5aa81a4894"
+  },
+  "reader.bin": {
+   "bytes": 653423,
+   "sha": "b5711f495d0f5bbaedd778ecb0cea33a1ac7ca21e2d32da0c130f3a48a75e881"
+  }
+ },
+ "lighting": {
+  "front165": {
+   "passes": 24,
+   "pixels": [
+    2989,
+    3699
+   ],
+   "faces": 720000
+  },
+  "front91": {
+   "passes": 24,
+   "pixels": [
+    3840,
+    2559
+   ],
+   "faces": 720000
+  },
+  "front191": {
+   "passes": 24,
+   "pixels": [
+    3840,
+    2880
+   ],
+   "faces": 720000
+  },
+  "gate27": {
+   "passes": 4,
+   "pixels": [
+    1782,
+    1188
+   ],
+   "faces": 720000
+  },
+  "front58": {
+   "passes": 4,
+   "pixels": [
+    1680,
+    1260
+   ],
+   "faces": 720000
+  }
+ },
+ "threeRT": true
+}

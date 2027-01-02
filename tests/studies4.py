@@ -36,7 +36,7 @@ with production() as url,sync_playwright() as pw:
     p.wait_for_function("[...document.querySelectorAll('.research-link img')].every(e=>e.naturalWidth>0)")
     at('studies');fit();screen('top')
     keys=p.evaluate("[...document.querySelectorAll('.research-link')].map(e=>e.dataset.go)")
-    assert keys==["skyline","chapel-views","chapel-points","then-and-now","drawings","excavation","dimensions","measurements","helena","st-helena","traces","carvings","facade","parvis-night","vault","arcade","metalwork","shrine","survey","lowdoor","doorway"],keys
+    assert keys==["skyline","chapel-views","chapel-points","then-and-now","drawings","excavation","dimensions","measurements","helena","st-helena","traces","carvings","portals-study","facade","parvis-night","vault","arcade","east-study","metalwork","shrine","survey","lowdoor","doorway"],keys
     for k in keys if i in (0,3) else keys[-1:]:
         selector='.research-link[data-go="'+k+'"]'
         click(selector)

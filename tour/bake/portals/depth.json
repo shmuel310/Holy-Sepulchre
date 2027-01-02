@@ -1,0 +1,18 @@
+{
+ "areas": {
+  "façade": 924988,
+  "abutments": 6061,
+  "bell tower": 39
+ },
+ "maxSnapMm": 0.852022,
+ "maxClampedMm": 0.882908,
+ "sha": "c4f279d9755ebe97287424e85d6efe6e94fc2b0601bf5d7d9d2965c027249765",
+ "points": 931088,
+ "distinctFaces": 78519,
+ "collisions": 0,
+ "medianAbsMm": 21.4,
+ "medianRayMm": 23.031288,
+ "maxPointMm": 0.861644,
+ "maxShiftMm": 0.050021,
+ "maxRestoredHitMm": 0.893184
+}

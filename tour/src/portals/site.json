@@ -1,0 +1,106 @@
+{
+ "origin": [
+  20,
+  0,
+  24.165
+ ],
+ "ref": {
+  "width": 3360,
+  "height": 4158,
+  "params": [
+   5533.488380838366,
+   1703.0878794329328,
+   2210.9151705657214,
+   -0.03217859943356693
+  ],
+  "centre": [
+   -0.336886434,
+   2.564714973,
+   26.977425184
+  ],
+  "R": [
+   [
+    0.9996812439,
+    -0.0072204317,
+    0.0241924758
+   ],
+   [
+    -0.0013823731,
+    -0.9724487996,
+    -0.2331124646
+   ],
+   [
+    0.0252091167,
+    0.2330047156,
+    -0.972148807
+   ]
+  ]
+ },
+ "clouds": [
+  {
+   "path": "atlas/b_portico0.bin",
+   "k": "portico0",
+   "n": 54800,
+   "sha": "86cd213149e0194bb1d668e7bca8cc14d285dc3e8eb90c5ebcb952501dd68101"
+  },
+  {
+   "path": "atlas/b_portico1.bin",
+   "k": "portico1",
+   "n": 225000,
+   "sha": "39a8892eb66e8169e805230f4cff50ac9a598b06b1acd9d772eef56b89c8340d"
+  },
+  {
+   "path": "atlas/b_portico2.bin",
+   "k": "portico2",
+   "n": 225000,
+   "sha": "180221411da6b532371359c1e7574d7a99662688e74b620d6cef0d388d1f111f"
+  },
+  {
+   "path": "atlas/b_portico3.bin",
+   "k": "portico3",
+   "n": 225000,
+   "sha": "ad3789a7958a95a89939fd308aca3425134abbc2b39641f4b9cd9b6d4f659463"
+  },
+  {
+   "path": "atlas/b_portico4.bin",
+   "k": "portico4",
+   "n": 201288,
+   "sha": "e70e4d454e197e4aa3734526446dc77ad9c34dc2e878449f41c1256850a810cb"
+  }
+ ],
+ "stats": {
+  "count": 931088,
+  "registered": 32,
+  "average": 0.0967,
+  "maximum": 0.16078
+ },
+ "faces": 493262,
+ "vertices": 459846,
+ "clear": 0,
+ "textures": {
+  "old": "9efe67875639c9492c0510bad49532659f7a60f8a438dc0cc2afd6d4615ca533",
+  "wash": "4e22bd1a063bb68bf5283694e3806ff192a683a0192c7abef7cba59b14bd78cd",
+  "era": "96166357596dc611794d5e15cf04b27daec9270309a968554b0a0964c6ab8e76",
+  "surface/southface": "e79cdd49df20f92c541d9f9dffc73ff2f9abdecc3ee5e4c61db0274f2b27b679",
+  "ash": "619ec470497439b582cdd6c97ee2a24f471497f8deb6aa0a68b55667c0d23ef7",
+  "ancient": "4512de4a7509b436c91105b75d69ee2fb536c883d35177e7c0640180b7914c42",
+  "grain": "27c72550b9bcb98d75824d8e3b2f0318ec65c7140139dcf70bd087f4c8e41a1b",
+  "metal": "4e4e3cef9829711bd4645e51ab219e0a43df85b215f671113b0de05332d0c641",
+  "rubble": "4217327bd5392425603b9eed3080956cd8a02b3c3343e7f88393a222a6ed2619",
+  "rock": "05f05c1189eef45193da4ace6ad741309bc458a867e4f53bbdd1b41840f32a7b",
+  "surface/carvedarch": "18f1661a3c3408ddc2ac5517d7b8abcbddbd9d3e8258c9c1da3d472c4fe656ff",
+  "marble": "69d8c0590c4294079cd68abd7a7565d559934ce4158ad89e76b9cb74785f565f",
+  "surface/portalshaft": "f170936f7d3d946bd1430d022a1a13439265d62fbf229cd27865ef07ddcff702",
+  "surface/acanthus": "3449fb09c02cba95f21e7e8d0cee998cda40ef888601ea8fe2f57bcd6782f959",
+  "vintage": "fbfab71479b905452d6bbcb22ae10de319004d755898d001b92d4df3c1f71eff",
+  "portaldoor": "062e41b7b53e0a6706cc0b42e364c0aa20376875b674e7770040c3aed67595cf",
+  "doorLeaf": "636f938eb04b2cccf64d65d91d3c75d05144927f742f62976bbf2148fd804cec",
+  "surface/eggdart": "5d5297a773d57f95ccf85930d909dbba449b3692d2b1f545d6f8678d20d7c984",
+  "limestonePaving": "dde2a343700c30e4ea74e517b6d4c3319b796f6df7d57844c112bc29352e718b",
+  "surface/courtyardface": "d8919f856db14a636eb09fa85ac1e1723a3e02953adfdba1e95436273b8ce61c",
+  "jerusalemStone": "cddc60d631af83d5feef77a47ed7a3ba05c9e1c5648c04484866ff8bb256fce0",
+  "surface/courtwest": "942258eff2170d83284b207a6d2c2a87807f8f4e1db9f207bb01282495c21dad"
+ },
+ "prefix": "4f83753e1acb5040d94e86065655f78b38a13f1e88649a195e3cdced0aa52ec8",
+ "zone": "a7b04a38d52b2131200db51c8c144d6837062d3d4ad1c79f167ccab652d377a8"
+}

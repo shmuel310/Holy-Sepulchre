@@ -49,17 +49,17 @@ export function point(q,n,j,k,ordinal){
    rgb565:q[j+3*n]&65535,previous:q[j+4*n],mm:q[j+5*n]}
 }
 export const keyOf=t=>t.chart||(t.texture==='plain'?'grain':t.texture)
-export async function* triangles(stone,detail,mask){
+export async function* triangles(stone,detail,mask,spec=release,selection='helena'){
  await ready
  const model=openMesh(stone)
- if(mask.byteLength!==release.faces)throw Error('Wrong chapel triangle mask')
+ if(mask.byteLength!==spec.faces)throw Error('Wrong triangle mask')
  let first=1,count=0,checks=[0,0,0,0,0]
  for(const e of model.details){
-   if(e.area!=='helena')continue
+   if(e.area!==selection)continue
    const coarse=firstLevel(e,model.body)
    const {packed,index}=fineLevel(e,detail,coarse.packed)
-   if(index.length!==e.ic||packed.length!==e.count*16)throw Error('Incomplete chapel mesh')
-   const center=subtract(e.center,release.origin),t=model.textures[e.m]
+   if(index.length!==e.ic||packed.length!==e.count*16)throw Error('Incomplete area mesh')
+   const center=subtract(e.center,spec.origin),t=model.textures[e.m]
    let support=false
    for(let i=0;i<e.ic/3;i++){
      const flag=mask[first-1+i]
@@ -71,8 +71,8 @@ export async function* triangles(stone,detail,mask){
    first+=e.ic/3
    count+=e.count
  }
- if(first-1!==release.faces||count!==release.vertices||release.shafts.some((n,i)=>checks[i+1]!==n))
-   throw Error('The chapel is from a different edition')
+ if(first-1!==spec.faces||count!==spec.vertices||spec.shafts?.some((n,i)=>checks[i+1]!==n))
+   throw Error('The mesh is from a different edition')
 }
 export function vertex(packed,i,center,scale){
  const p=new Int16Array(packed.buffer,packed.byteOffset+16*i,3)

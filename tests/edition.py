@@ -4,9 +4,11 @@ python tests/edition.py visit.html path/to/holy-sepulchre-small.html
 Set SAVE=1 to check the actual download in the chosen temporary directory.
 """
 from pathlib import Path
-import hashlib,json,os,sys,tempfile
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import hashlib,json,os,shutil,sys,tempfile,threading
 from playwright.sync_api import sync_playwright
-from reader_assets import check_assets, check_doorway, check_helena
+from reader_assets import check_assets, check_doorway, check_entrances, check_helena
 
 launcher,original=(Path(p).resolve()for p in sys.argv[1:3])
 engine=sys.argv[3]if len(sys.argv)>3 else 'chromium'
@@ -14,7 +16,39 @@ out=Path(os.getenv('OUT','tests/ui/edition'))
 out.mkdir(parents=True,exist_ok=True)
 full=original.stat().st_size>1_000_000_000
 title='Full'if full else 'Compact'
-with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()as pw:
+@contextmanager
+def launcher_url():
+    # WebKit can exercise the file directly. For managed Chromium profiles,
+    # serve just the launcher on loopback. Never serve the selected 5.1 file.
+    if engine != 'chromium' and not os.getenv('INLINE'):
+        yield launcher.as_uri()
+        return
+
+    class Launcher(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_GET(self):
+            if self.path.partition('?')[0] != '/offline.html':
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header('Content-Type','text/html; charset=utf-8')
+            self.send_header('Content-Length',str(launcher.stat().st_size))
+            self.end_headers()
+            with launcher.open('rb') as src:
+                shutil.copyfileobj(src,self.wfile,256*1024)
+
+    with ThreadingHTTPServer(('127.0.0.1',0),Launcher) as server:
+        thread=threading.Thread(target=server.serve_forever,daemon=True)
+        thread.start()
+        try:
+            yield 'http://127.0.0.1:%d/offline.html'%server.server_port
+        finally:
+            server.shutdown()
+            thread.join()
+
+with launcher_url() as uri,tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()as pw:
     options=dict(downloads_path=temp)
     if engine=='chromium':
         options.update(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=[
@@ -26,14 +60,9 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
     failures=[]
     p.on('pageerror',lambda e:failures.append(str(e)[:220]))
     p.on('console',lambda m:print('console',m.type,m.text[:167],flush=True)if m.type in ('error','warning')else None)
-    # Some managed Chromium builds prohibit opening file: URLs. Supply the
-    # launch document directly, with no listener and no other local routes.
-    local='http://127.0.0.1:4781/offline.html'
-    uri=local if engine=='chromium' or os.getenv('INLINE') else launcher.as_uri()
     def block(r):
         url=r.request.url
-        if url.partition('?')[0]==local:r.fulfill(path=launcher,content_type='text/html; charset=utf-8')
-        elif url.startswith(('blob:','data:'))or url.partition('?')[0]==launcher.as_uri():r.continue_()
+        if url.startswith(('blob:','data:'))or url.partition('?')[0]==uri:r.continue_()
         else:
             failures.append(url[:120])
             r.abort()
@@ -43,8 +72,6 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
     def shot(k):p.screenshot(path=out/(engine+'-'+title+'-'+k+'.jpg'),quality=90,timeout=30000)
     def check(stage):print(engine,title,stage,E('document.title'),failures,flush=True)
     try:
-        # The fixture can be tens of megabytes. Allow for copying it
-        # through the browser control pipe on a busy test host.
         p.goto(uri+'?portable&eco&reduced',wait_until='domcontentloaded',timeout=260000)
         p.wait_for_selector('#select')
         E('document.fonts.ready')
@@ -248,6 +275,7 @@ with tempfile.TemporaryDirectory(prefix='tour-check-')as temp,sync_playwright()a
         print('Edicule plan, second height, cutaway and return passed',flush=True)
         check_doorway(p)
         check_helena(p)
+        check_entrances(p)
         check('complete')
         assert not failures,failures
     except Exception:

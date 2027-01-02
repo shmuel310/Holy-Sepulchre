@@ -6,6 +6,12 @@ Add `--architecture` to a supported preview, study or 4K render for the optional
 
 [The render register](../rendered-views.json) contains the actual camera, worker digest, triangle counts, settings and image checksums. The dome pair precedes the adjustment to the silver and bronze response. The other eight pairs use that adjustment. The interactive renderer has since gained a banded output mode for large images. The two small source overlays in `archive/` keep the comparison workers reproducible. `archive.mjs` verifies both compiled byte sequences. Optional new renders need no further downloads once installed.
 
+## Registered entrance lighting
+
+The [Edicule entrance](../../bake/elevation/README.md) and [south façade](../../bake/portals/README.md) use the original photo lenses. Use `--mode gallery --passes 4 --architecture --reflected` for the seven Edicule and two closer courtyard images. This limits the long axis to 1,920 px and the image to 2,116,800 pixels. All three wider courtyard comparisons use `--mode 4k --passes 24 --architecture --reflected`. Both presets budget 720,000 triangles, three geometry packets and 84 lights.
+
+Run [project_plates.mjs](../../../atlas/rotunda/project_plates.mjs) with the matching camera tables. Use `--architecture --gallery` for a gallery plate or `--architecture` for a 4K plate. It verifies the render report and camera, then inverts the radial distortion and resamples the rendered pixels in linear light. The original photograph stays separate. The full-resolution ray grid always drives picking, even when the lighting worker omitted a small feature to fit its budget.
+
 ## Prepare local tools
 
 Start with the extracted project, Node.js 24, Python 3.11 or later and a suitable graphics driver for GPU tests. The CPU modes run without a GPU driver. Run the following from the top of the project, alongside the `tour` and `tests` directories. The second package install is only for this optional rendering utility. The tour itself does not use native Node graphics bindings.

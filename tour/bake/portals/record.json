@@ -1,0 +1,357 @@
+{
+ "front165": {
+  "id": "front165",
+  "title": "South façade · Twin portals",
+  "mode": "4k",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "front165",
+   "eye": [
+    19.663113566,
+    2.564714973,
+    51.142425184
+   ],
+   "quat": [
+    0.11734951780608852,
+    -0.012437329721512465,
+    -0.002165839488866913,
+    0.9930104292701992
+   ],
+   "fov": 44.24657231227082,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 0.8080808080808081,
+   "mood": 0
+  },
+  "level": {
+   "long": 3840,
+   "pixels": 11059200,
+   "count": 24,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 720000,
+   "depth": 31,
+   "bands": 5
+  },
+  "dimensions": [
+   2989,
+   3699
+  ],
+  "outputHash": "2a70e3f616c71b3e20aeca98a1b999281bae0667abbd67c6fa1eaa46c9b7f68c",
+  "assets": 58,
+  "bytes": 122903865,
+  "elapsedSeconds": 8343.488264362,
+  "margin": 16.419421891439697,
+  "maxError": 3.094941787563287e-13,
+  "output": "97c53b3ad744beb36c0eca1c11d2248a249133339dec8acd3dbae58b7f39f7a7",
+  "outputDimensions": [
+   1680,
+   2079
+  ]
+ },
+ "front91": {
+  "id": "front91",
+  "title": "South façade · The 2018 check",
+  "mode": "4k",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "front91",
+   "eye": [
+    20.951444723,
+    4.04205143,
+    48.797751703
+   ],
+   "quat": [
+    0.11063161481625204,
+    0.018779678900972575,
+    0.0021145623784007,
+    0.9936817891505675
+   ],
+   "fov": 53.2494129966247,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5005861664712778,
+   "mood": 0
+  },
+  "level": {
+   "long": 3840,
+   "pixels": 11059200,
+   "count": 24,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 720000,
+   "depth": 31,
+   "bands": 5
+  },
+  "dimensions": [
+   3840,
+   2559
+  ],
+  "outputHash": "349f9feec01fd8bc1a1eae28c20c3fec28d30752e8d4da61b338e0395bb56bf2",
+  "assets": 48,
+  "bytes": 121630515,
+  "elapsedSeconds": 5539.845488907,
+  "margin": 11.768192883197116,
+  "maxError": 1.7060333422083967e-13,
+  "output": "d9b3dcdc73130066de02df57fdb559fa10f389bb7ad88059c4a395f2137a8308",
+  "outputDimensions": [
+   1280,
+   853
+  ]
+ },
+ "front191": {
+  "id": "front191",
+  "title": "South façade · From the steps",
+  "mode": "4k",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "front191",
+   "eye": [
+    30.349538622,
+    1.526220987,
+    35.880246138
+   ],
+   "quat": [
+    0.24834434977064304,
+    0.22311204751168895,
+    -0.060225534832473955,
+    0.9407013251538879
+   ],
+   "fov": 53.26287852105579,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.3333333333333333,
+   "mood": 0
+  },
+  "level": {
+   "long": 3840,
+   "pixels": 11059200,
+   "count": 24,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 24,
+   "faces": 720000,
+   "depth": 32,
+   "bands": 5
+  },
+  "dimensions": [
+   3840,
+   2880
+  ],
+  "outputHash": "40c55df103f65632b6b407f6986cc99a5305a66e987e4bf53d9d07c671a9a767",
+  "assets": 48,
+  "bytes": 115007423,
+  "elapsedSeconds": 7694.9192760920005,
+  "margin": 13.242519232363065,
+  "maxError": 1.7713616186165302e-13,
+  "output": "27f26f8b59443859b9c4e58111a38e21307d47e5c3c2a5bd4660388841d66ef2",
+  "outputDimensions": [
+   1280,
+   960
+  ]
+ },
+ "gate27": {
+  "id": "gate27",
+  "title": "South façade · The sealed entrance",
+  "mode": "gallery",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "gate27",
+   "eye": [
+    22.035425602,
+    1.693018,
+    33.901050412
+   ],
+   "quat": [
+    0.20924052623979733,
+    -0.01545864369322134,
+    0.008770798592002374,
+    0.9777026672798419
+   ],
+   "fov": 26.7315907634202,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.5005861664712778,
+   "mood": 0
+  },
+  "level": {
+   "long": 1920,
+   "pixels": 2116800,
+   "count": 4,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 4,
+   "faces": 720000,
+   "depth": 31,
+   "bands": 1
+  },
+  "dimensions": [
+   1782,
+   1188
+  ],
+  "outputHash": "fa79f766f4906cbca59a0f21caccce181337ffb4b8226f96b2eb88b4252f30ed",
+  "assets": 33,
+  "bytes": 102849618,
+  "elapsedSeconds": 252.107041451,
+  "margin": 5.145668810673669,
+  "maxError": 1.7029541932496762e-13,
+  "output": "48f87d3a645c43eaab08b7c2e3584061c3c5430328322176f96b5458b5bb5d44",
+  "outputDimensions": [
+   1280,
+   853
+  ]
+ },
+ "front58": {
+  "id": "front58",
+  "title": "South façade · Upper windows",
+  "mode": "gallery",
+  "script": "60015f9fbd59643d94bf35b3f235c64c14e5a1888de75b20e797ef410042b6fb",
+  "camera": {
+   "id": "front58",
+   "eye": [
+    22.115681865,
+    2.438315796,
+    47.968429151
+   ],
+   "quat": [
+    0.22069136228072447,
+    0.04781680765993616,
+    -0.003284962815569425,
+    0.9741653271078738
+   ],
+   "fov": 15.71978431523389,
+   "ev": 1.03,
+   "walk": true,
+   "near": 0.045,
+   "region": 1,
+   "context": true,
+   "onlyShrine": false,
+   "cut": 200,
+   "crossCut": 200,
+   "adjust": 0,
+   "cleared": false,
+   "aspect": 1.3333333333333333,
+   "mood": 0
+  },
+  "level": {
+   "long": 1920,
+   "pixels": 2116800,
+   "count": 4,
+   "side": 1024,
+   "budget": 720000,
+   "lights": 84,
+   "texels": 16900000,
+   "extra": 640000,
+   "normals": true,
+   "skySize": 2048,
+   "packets": 3,
+   "tilePixels": 2250000,
+   "reflected": true,
+   "architecture": true
+  },
+  "result": {
+   "phase": "complete",
+   "frames": 4,
+   "faces": 720000,
+   "depth": 31,
+   "bands": 1
+  },
+  "dimensions": [
+   1680,
+   1260
+  ],
+  "outputHash": "5adc7a2f5f4b14d96e8f5e84300c9b2d1ba378fc64b51d9fe445fd1c5e055edb",
+  "assets": 31,
+  "bytes": 84347709,
+  "elapsedSeconds": 224.844292315,
+  "margin": 10.138137070851826,
+  "maxError": 1.765589215419182e-13,
+  "output": "e068eae49fbbe239fa58024e97a28e8f384cd4670ef0abbec47e9b01a7f381a2",
+  "outputDimensions": [
+   1280,
+   960
+  ]
+ }
+}

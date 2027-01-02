@@ -47,6 +47,7 @@ export function createController(settings,hooks){
  let pressed=new Set(),held=new Set(),pointers=new Map(),turn=[0,0],pan=[0,0],dragged=false,pinched=false,scroll=0
  let lastMove=0,startKey=0,marching=false,stick=[0,0],stickId,border=0,frameCounter=0,cutSlider=false
  let rulerView=null
+ const registeredPair=()=>ruler.pair?.portals||ruler.pair?.east
  // Frame the two 3D references in the space between the top and bottom
  // controls. Keep the actual stop position and seated/standing eye height.
  function fitPair(){
@@ -68,7 +69,9 @@ export function createController(settings,hooks){
    const plane=points.map(p=>p.clone().applyMatrix4(cam.matrixWorldInverse))
    let scale=0
    for(const p of plane)scale=max(scale,2*abs(p.x)/safeW/-p.z,2*abs(p.y)/safeH/-p.z)
-   v.fov=clamp(2*Math.atan(h*.5*scale*1.21)*deg,18,119)
+   // Small details can subtend less than one degree at the recorded
+   // lens position. Keep both ends legible without moving the eye.
+   v.fov=clamp(2*Math.atan(h*.5*scale*1.21)*deg,registeredPair()?3:18,119)
    v.lift=(h-top-bottom)/(2*h)
    state.exact=false
  }
@@ -530,6 +533,9 @@ export function createController(settings,hooks){
      flags.cleared=state.cleared
      if(state.lengthwise){flags.cut=50;flags.crossCut=state.depth}
    }
+   // A few archival positions lie just inside the approximated buildings
+   // opposite the entrance. Keep the lens centre and clip only this view.
+   if(ruler.pair?.portals)flags.rulerNear=ruler.pair.data.near
    world.render(flags)
    if(!fast&&(observer||refine&&!ruler.active&&!moving))lightingView(flags)
    if(ruler.active)ruler.show()
@@ -581,7 +587,7 @@ export function createController(settings,hooks){
     if(!stick[0]&&!stick[1]&&(!held.size||[...held].every(k=>k.startsWith('Shift'))))marching=false
   }
   if(turn[0]||turn[1]){
-   let speed=walking()||onFlight()?clamp(v.fov*rad/innerHeight,.00085,.00345):3.61/(innerWidth+innerHeight*.51)
+   let speed=walking()||onFlight()?clamp(v.fov*rad/innerHeight,registeredPair() ? .00005 : .00085,.00345):3.61/(innerWidth+innerHeight*.51)
    if(!walking()&&!onFlight())speed=max(.002,min(.006,speed*1.6))
    v.yaw+=turn[0]*speed*(walking()||onFlight()?1:-1);v.pitch+=turn[1]*speed*(walking()||onFlight()?-1:1)
    turn=[0,0];didChange=true
@@ -595,7 +601,8 @@ export function createController(settings,hooks){
    pan=[0,0];didChange=true
   }
   if(scroll){
-    if(walking())v.fov=clamp(v.fov*exp(scroll),id==='masons-marks'?9:22,103)
+    if(registeredPair())v.fov=clamp(v.fov*exp(scroll),2,119)
+    else if(walking())v.fov=clamp(v.fov*exp(scroll),id==='masons-marks'?9:22,103)
     else if(onFlight())v.fov=clamp(v.fov*exp(scroll),9,106)
     else if(inFrame()&&['ladder','bell','lead-roofs','cupola'].includes(id))v.fov=clamp(v.fov*exp(scroll),14,88)
     else{v.range*=exp(scroll);if(!section()&&v.range<55){v.fov=clamp(v.fov*exp(scroll*.5),15,63)}}

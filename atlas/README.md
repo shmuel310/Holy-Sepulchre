@@ -12,6 +12,12 @@ Start the tour with `node tour/serve.mjs` at the repository root. Visit [the atl
 
 Choose the Rotunda or dome in the atlas to open the related camera and wall studies. With the hosted tour, select **Photos** in the virtual bay controls to inspect that same bay with the selected arch profile. For linked use offline, keep the atlas and its study downloads in one folder. The integrated offline tour omits links to the separate atlas.
 
+## From a photograph to the model
+
+In the atlas, choose a point or two endpoints from the same entrance study. **Study the Edicule entrance** opens the fine grid and its signed model differences. **Inspect the façade** opens the corresponding points on the south façade. The links carry the original block and row IDs so two records in the same rounded position remain distinguishable. Select **Open in atlas** from an eligible reading to come back.
+
+The [Edicule entrance](https://shmuel310.github.io/Holy-Sepulchre/#east-study) has seven photographic views and two related estimates of depth. The [south façade](https://shmuel310.github.io/Holy-Sepulchre/#portals-study) has five photographic views and a separate study of the ladder and capitals. Both use the released church model for measurements. For offline links keep `edicule-entrance.html`, `portals.html` and `coverage-map.html` in the same folder.
+
 ## From a scan point to the stone
 
 In the atlas, select **St Helena** and choose the 3D ruler. Pick one or two points from photogrammetry, LiDAR or both. **Open in St Helena** carries the original point IDs to a cropped view of the same area. Turn the view to check depth. Choose **Nearest surface** with one point marked to measure the distance to the closest model triangle, including furnishings. With two points selected, undo the second pick first. **Show context** restores the surrounding architecture.

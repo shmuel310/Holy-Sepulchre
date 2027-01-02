@@ -14,7 +14,7 @@ const host='https://shmuel310.github.io/Holy-Sepulchre/'
 const read=p=>readFileSync(join(tour,'dist',p))
 const collect=dir=>readdirSync(join(tour,'dist',dir),{withFileTypes:true}).flatMap(d=>
  d.isDirectory()?collect(dir+'/'+d.name):[dir+'/'+d.name])
-const files=collect('data').filter(p=>!p.endsWith('.woff2')).sort()
+const files=collect('data').concat(additions.filter(p=>p.startsWith('atlas/'))).filter(p=>!p.endsWith('.woff2')).sort()
 const fixed=new Set([...additions,...[
  'jerusalem.webp','vertical.webp','postcards.webp','views/courtyard.webp','voice/courtyard.mp3',
  'motion.wasm','light.webp','materials.webp','ridge.webp','sky.webp','plans/carving.wasm',
@@ -24,7 +24,7 @@ const local=[],remote=[]
 const checks=new Map(readFileSync(join(tour,'../SHA256SUMS'),'utf8').trim().split('\n').map(line=>[line.slice(66),line.slice(0,64)]))
 for(const p of files){
  const type=mime[extname(p)]
- if(!type||!/^data\/[\w./-]+$/.test(p)||p.includes('..'))throw Error('Invalid file '+p)
+ if(!type||!/^(?:data\/[\w./-]+|atlas\/b_(?:portico[0-4]|eastface[01])\.bin)$/.test(p)||p.includes('..'))throw Error('Invalid file '+p)
  const data=read(p)
  const hash=createHash('sha256').update(data).digest()
  if(hash.toString('hex')!==checks.get('tour/dist/'+p))throw Error('Review the distribution checksums for '+p)
