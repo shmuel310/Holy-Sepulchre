@@ -2,10 +2,12 @@
 // every visible index, lighting offset and shadow caster untouched.
 import {Mesh} from 'three'
 import {firstLevel} from './mesh.mjs'
-import {frameFile,photoFile,sourceName,openMount} from './mount.mjs'
+import {frameFile,photoFile,sourceName,openMount,backSource,backFile} from './mount.mjs'
 
 export async function placeLamps({objects,glows,unpack,loadSurfaceImage,initial,surface,shader,portable,mobile,renderer,pause}){
- const [mount,image]=await Promise.all([unpack(frameFile).then(openMount),loadSurfaceImage(photoFile)])
+ const [mount,image,relief]=await Promise.all([
+   unpack(frameFile).then(openMount),loadSurfaceImage(photoFile),loadSurfaceImage(backFile)
+ ])
  const {fine,draft,keep}=mount
  mount.checkHalo(glows)
  const fail=()=>{throw Error('The lamp study requires the matching church edition.')}
@@ -16,7 +18,13 @@ export async function placeLamps({objects,glows,unpack,loadSurfaceImage,initial,
    mount.verify(e,objects[slot].low.array,true)
    if(objects[slot].fine)mount.verify(e,objects[slot].high.array,false)
  }
- if(image.image.width!==4210||image.image.height!==1910)fail()
+ if(image.image.width!==4210||image.image.height!==1910||
+    relief.image.width!==1738||relief.image.height!==1334)fail()
+ const silver=objects[keep.get('medallions')?.slot]
+ const original=silver?.shaders[0].uniforms.img
+ if(original?.key!==backSource||!silver.shaders.every(m=>m.uniforms.img===original))fail()
+ const backing={key:backFile.slice(5,-5),value:relief}
+ relief.name=backing.key;relief.anisotropy=4
  const photo={key:sourceName,value:image},placed=[]
  const slot=(key,repeat)=>key===sourceName?photo:initial(key,repeat)
  // Keep the full composition on a phone, within its texture size limit.
@@ -56,10 +64,18 @@ export async function placeLamps({objects,glows,unpack,loadSurfaceImage,initial,
    placed.push(mesh)
    if(performance.now()-last>12){await pause();last=performance.now()}
  }
- portable?.addLamps(placed,photo)
+ const switchPortable=portable?.addLamps(placed,photo,silver,backing)
+ // The original slot remains in the texture queue, with its own mips.
+ // A delayed upgrade or eviction can never replace the fitted chart.
+ mount.showBacking=active=>{
+   for(const s of silver.shaders)s.uniforms.img=active?backing:original
+   switchPortable?.(active)
+ }
  if(!renderer){
    image.dispose()
    photo.value=null
+   relief.dispose()
+   backing.value=null
  }
  return {mount,placed}
 }

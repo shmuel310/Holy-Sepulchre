@@ -44,7 +44,7 @@ with production() as site, sync_playwright() as pw:
             issues.append('external '+url[:110])
             return route.abort()
         path = url.removeprefix(site)
-        if path in ('data/elevation/mounted.bin','data/elevation/metalwork.webp','data/rt/lamplight.bin'):
+        if path in ('data/elevation/mounted.bin','data/elevation/metalwork.webp','data/elevation/relief.webp','data/rt/lamplight.bin'):
             access.append(path)
         if path=='data/elevation/mounted.bin' and mode=='retry':
             n=access.count(path)
@@ -85,6 +85,15 @@ with production() as site, sync_playwright() as pw:
                             True, expected,True,True,str(enabled).lower()],value
         if enabled:assert value[8:]==[16,16 if fine else 0],value
         assert ev("""fitted=>{
+          const silver=w.objects.find(m=>m.entry.m==='medallions')
+          const texture=silver.shaders[0].uniforms.img
+          if(!silver.shaders.every(s=>s.uniforms.img===texture))return false
+          if(texture.key!==(fitted?'elevation/relief':'surface/medallions'))return false
+          if(fitted&&w.renderer&&texture.value.image.width!==1738)return false
+          if(!fitted){
+            if(window.silver&&window.silver!==texture)return false
+            window.silver=texture
+          }
           const bloom=w.scene.children.find(b=>b.geometry?.attributes?.lampColor)
           const p=bloom.geometry.attributes.position
           const ref=fitted?[3.519,2.3083914,.0810383]:[3.598,2.238,.043]
@@ -149,6 +158,7 @@ with production() as site, sync_playwright() as pw:
         inspect(1,True)
         assert initial==camera()
         assert access.count('data/elevation/mounted.bin')==(3 if mode=='retry' else 1),access
+        assert 'data/elevation/relief.webp' in access,access
         shot('front')
         click('lamp-original')
         inspect(1,False)

@@ -1,4 +1,4 @@
-import {openMount} from '../tour/src/mount.mjs'
+import {openMount,fittedFile,backFile,backSource} from '../tour/src/mount.mjs'
 import {openMesh,firstLevel,fineLevel,roomIndex,ready} from '../tour/src/mesh.mjs'
 import {drumPackage,replaceDrum} from '../tour/src/innerDrum.mjs'
 import {detailedZones,selectedFaces} from '../tour/src/movingDetails.mjs'
@@ -10,6 +10,13 @@ import {get,digest} from '../tour/bake/fittings/base.mjs'
 
 const [packet='tour/dist/data/elevation/mounted.bin',out]=process.argv.slice(2)
 await ready
+const originalBack='data/'+backSource+'.webp'
+assert.equal(fittedFile(originalBack),backFile)
+assert.equal(fittedFile(backFile),backFile)
+assert.equal(digest(readFileSync(join('tour/dist',originalBack))),'3a5e71cdde7bf7be6bf5798c9b139e80bd84a8049bdd78e1714082e0be386142')
+assert.equal(digest(readFileSync(join('tour/dist',backFile))),'83ed6fcf36503ce87a33f877d24342429888862ed9c483f264ee247233fd1d6f')
+for(const name of ['data/materials.webp','data/surface/gatepainting.webp','data/rt/lamps.bin'])
+  assert.equal(fittedFile(name),name)
 const src=readFileSync(packet)
 console.log('mount',src.length,digest(src))
 const optional=await openMount(gunzipSync(src))

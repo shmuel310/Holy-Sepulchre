@@ -5,6 +5,13 @@ import {openMesh,firstLevel,ready} from './mesh.mjs'
 export const frameFile='data/elevation/mounted.bin'
 export const photoFile='data/elevation/metalwork.webp'
 export const sourceName='elevation/metalwork'
+export const backSource='surface/medallions'
+export const backFile='data/elevation/relief.webp'
+// Select the private chart before looking in the worker's byte cache.
+// Its texture dimensions, coordinates and material are unchanged.
+export function fittedFile(name){
+ return name==='data/'+backSource+'.webp'?backFile:name
+}
 const sum=(a,b)=>{
  const bytes=new Uint8Array(a.length+b.length)
  bytes.set(a);bytes.set(b,a.length)

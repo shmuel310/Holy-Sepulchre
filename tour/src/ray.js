@@ -3,6 +3,7 @@
 import {estimate,fit} from '../rt/vendor/packages/three/src/start.ts'
 import {bytes,currentDrum,currentMount} from './engine.js'
 import {printLevel} from './ray/print.mjs'
+import {fittedFile} from './mount.mjs'
 import {replaceDrum} from './innerDrum.mjs'
 const GiB=2**30,MiB=2**20
 const levels=[
@@ -153,7 +154,8 @@ export async function develop(spec,{level},signal,hooks,cache=resourcePool()){
           if(!assetPath.test(m.name))return fail('Unknown scene resource.')
           try{
             const name=reflected&&cpu&&m.name==='data/rt/still.bin'?'data/rt/reflected.bin':m.name
-            const bare=replaceDrum(name,await cache.read(name,controller.signal),drum)
+            const file=mount?fittedFile(name):name
+            const bare=replaceDrum(name,await cache.read(file,controller.signal),drum)
             const copy=mount?mount.replace(name,bare,level.budget>=400000):bare
             if(signal.aborted||!worker)return
             worker.postMessage({phase:'asset',i:m.i,buffer:copy},[copy.buffer])

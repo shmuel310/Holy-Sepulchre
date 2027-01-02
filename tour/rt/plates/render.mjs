@@ -2,7 +2,7 @@
 // as the church tour. The WebGPU surfaces use Dawn and a Node canvas.
 // This tool runs only local, trusted project code. No network is needed.
 import fs from 'node:fs'
-import {frameFile,photoFile,openMount} from '../../src/mount.mjs'
+import {frameFile,photoFile,openMount,backFile,fittedFile} from '../../src/mount.mjs'
 import {printLevel} from '../../src/ray/print.mjs'
 import {renderingLevel} from '../../src/ray/detail.mjs'
 import path from 'node:path'
@@ -109,7 +109,7 @@ console.log('Adapter',adapter.info.description)
 fs.mkdirSync(out,{recursive:true})
 const setup={id:key,title,mode:args.mode,script:checksum(worker),camera:spec,level}
 if(mount)setup.fittings={study:checksum(layer),photo:checksum(fs.readFileSync(path.join(dist,photoFile))),
-  level:level.budget>=400000?'fine':'motion'}
+  relief:checksum(fs.readFileSync(path.join(dist,backFile))),level:level.budget>=400000?'fine':'motion'}
 if(level.strips)setup.portable=checksum(fs.readFileSync(path.join(dist,'data/rt/studio.bin')))
 else if(cpu&&args.reflected)setup.portable=checksum(fs.readFileSync(path.join(dist,'data/rt/reflected.bin')))
 fs.writeFileSync(path.join(out,'setup.json'),JSON.stringify(setup,null,2)+'\n')
@@ -156,7 +156,7 @@ let frames=0,outputHash,dimensions
 const get=k=>{
  if(cpu&&!level.strips&&args.reflected&&k==='data/rt/still.bin')k='data/rt/reflected.bin'
  if(!/^data\/[a-zA-Z0-9_.\/-]+$/.test(k)||k.includes('..'))throw Error('invalid '+k)
- const bytes=fs.readFileSync(path.join(dist,k))
+ const bytes=fs.readFileSync(path.join(dist,mount?fittedFile(k):k))
  const source=new Uint8Array(bytes[0]===31&&bytes[1]===139?gunzipSync(bytes):bytes)
  return mount?mount.replace(k,source,level.budget>=400000):source
 }

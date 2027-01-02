@@ -886,6 +886,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
      for(let j=0;j<4;j++)p.setXYZ(index*4+j,...xyz)
      p.needsUpdate=true
      portable?.positionGlow(index,xyz)
+     study.showBacking(active)
      fittings=active
      shadowsReady=false
    }

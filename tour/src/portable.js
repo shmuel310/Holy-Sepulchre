@@ -38,7 +38,8 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
  const boxes=reserve(Math.ceil(maxIndex/144)*24),cache=new WeakMap()
  // Leave the last address range untouched until the visitor requests
  // the lamp study. Growing the memory later would detach the shared arrays.
- const lampBytes=28*(165450+406748)+16*80+mipSize(mobile?10:11,mobile?9:10)
+ const silverPower=mobile?9:10
+ const lampBytes=28*(165450+406748)+17*80+mipSize(mobile?10:11,mobile?9:10)+mipSize(silverPower,silverPower)
  const lampBase=reserve(lampBytes)
  memory.grow(Math.ceil((top-memory.buffer.byteLength)/65536))
  // Reserve one address range, committing the detail pages as each group arrives.
@@ -133,7 +134,7 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
   new Int32Array(buffer,b.mat+40,1)[0]=b.tex.power
  }
  for(const [mesh,b] of batches)setupMesh(mesh,b)
- function addLamps(placed,photo){
+ function addLamps(placed,photo,silver,backing){
    let pos=lampBase
    function block(bytes){
      const at=pos
@@ -143,6 +144,12 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
    }
    const x=mobile?10:11,y=x-1,len=mipSize(x,y)
    const picture={x,y,len,at:block(len),used:0,kind:3,mats:[]}
+   const size=mipSize(silverPower,silverPower),mat=block(44)
+   const relief={x:silverPower,y:silverPower,len:size,at:block(size),used:0,kind:3,mats:[mat]}
+   const base=batches.get(silver),old=base.mat,texture=base.tex
+   // Copy only the first ten floats. Each material keeps a private
+   // texture address and mip key even while other maps are streaming.
+   new Uint8Array(buffer,mat,40).set(new Uint8Array(buffer,old,40))
    const pending=placed.map(mesh=>{
      const {count,initial,ic,lc}=mesh.entry
      const img=mesh.shaders[0].uniforms.img
@@ -151,11 +158,13 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
        throw Error('Unsupported lamp study.')
      return [mesh,{mat:block(44),coarse:block(initial*28),fine:block(count*28),tex}]
    })
-   // Decode the photograph before publishing any new materials.
+   // Decode both images before publishing any new materials.
    const before=committed
    textures.set(photo,picture)
-   try{paint(photo)}catch(e){
+   textures.set(backing,relief)
+   try{paint(photo);paint(backing)}catch(e){
      textures.delete(photo)
+     textures.delete(backing)
      committed=before
      throw e
    }
@@ -166,6 +175,10 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
       upload(mesh,mesh.fine)
    }
    committed=before+pos-lampBase
+   return active=>{
+     base.mat=active?mat:old
+     base.tex=active?relief:texture
+   }
  }
  const bin=new Float32Array(buffer,boxes,Math.ceil(maxIndex/144)*6)
  const matrix=new Matrix4(),frustum=new Frustum(),vpArray=new Float32Array(buffer,vp,16),indices=new Uint32Array(buffer,idx,maxIndex)

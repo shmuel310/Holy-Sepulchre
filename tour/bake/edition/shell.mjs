@@ -9,7 +9,7 @@ export const types={'.bin':'application/octet-stream','.webp':'image/webp','.mp3
 export const sight=groups.flatMap(k=>study(k).views.map((_,view)=>surfacePath({k,view})))
 const metalFiles=['metal-reader.bin','metalwork.webp'].map(id=>'data/elevation/'+id)
 const doorFiles=['detail',...doorways].map(id=>'data/doorway/'+id+'.bin').concat('data/doorway/views.webp')
-export const additions=['data/rt/indirect.bin','data/rt/reflected.bin','data/inner-drum.bin','data/rt/print.bin','data/rt/studio.bin','data/landmarks.bin',...sight,'data/rt/architecture.bin','data/rt/lamplight.bin','data/elevation/mounted.bin','data/slices.bin',...metalFiles,...doorFiles,'data/helena-reader.bin']
+export const additions=['data/rt/indirect.bin','data/rt/reflected.bin','data/inner-drum.bin','data/rt/print.bin','data/rt/studio.bin','data/landmarks.bin',...sight,'data/rt/architecture.bin','data/rt/lamplight.bin','data/elevation/mounted.bin','data/elevation/relief.webp','data/slices.bin',...metalFiles,...doorFiles,'data/helena-reader.bin']
 export function shell(read){
  const text=p=>read(p).toString('utf8')
  const font=p=>'data:font/woff2;base64,'+read(p).toString('base64')
