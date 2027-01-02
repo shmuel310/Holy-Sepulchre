@@ -271,7 +271,7 @@ function soffitIcon(){
  }
 }
 const rise=x=>1.157*(sqrt(max(0,1-(x/1.26)**2))-1)
-function medallions(){
+export function medallions(){
  const faceUV=[[260,588],[311,552],[363,525],[421,499],[483,479],[541,466],[606,454],[669,466],[733,478],[788,496],[845,522],[898,555],[948,584]]
  const arc=x=>[mid+x,2.681+rise(x),.114+.022*cos(x*PI*.79)]
  let W=.984
@@ -341,6 +341,9 @@ function medallions(){
 // Traces of raised figures, burial slab and laurel wreath on the metal sheet.
 // Smooth height variations follow the relief. The artist's pixels preserve
 // fine modelling that cannot be independently recovered from the cameras.
+export function spandrelBlocks(){
+ for(let i=-5;i<=5;i++)box('chased',mid+i*.053,3.071,.153,.041,.024,.043)
+}
 function silverPanel(){
  let knobs=[
   [612,135,43,47,.048],[612,197,41,63,.041],[555,241,27,46,.019],
@@ -401,7 +404,7 @@ function silverPanel(){
     leafScroll(m,p[0],p[1]-.074,p[2]-.009,.16,.059,-f*.311,.58*f)
    }
  }
- for(let i=-5;i<=5;i++)box('chased',mid+i*.053,3.071,.153,.041,.024,.043)
+ spandrelBlocks()
 
  for(let s of [0,1]){
    let h0=Q(s,0),h1=Q(s,1)
@@ -798,4 +801,3 @@ export function outerEntry(){
   lamp(0,2.42,.854,.241,.481,[1,.458,.221])
  })
 }
-

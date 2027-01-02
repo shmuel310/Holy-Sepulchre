@@ -48,7 +48,7 @@ export function pickSurface(world,x,y,width,height){
  if(!result)return
  const isCap=result===cap
  const detail=isCap?'cut':result.geometry===result.coarse?'motion':'full'
- const part=isCap?'Section plane':stationNames[result.userData.area]||'Church'
+ const part=isCap?'Section plane':result.entry.fittings?'Lamps · 2018 estimate':stationNames[result.userData.area]||'Church'
  return {p:P.clone(),part,detail,object:isCap?'section':result.name}
 }
 export function spans(a,b){
@@ -256,10 +256,11 @@ export function createRuler(canvas,hooks){
    if(points.length<2)return
    const state=hooks.state()
    const coord=p=>p.toArray().map(x=>+x.toFixed(pair?6:4))
-   const data={site:'Church of the Holy Sepulchre, Jerusalem',edition:pair?'5.1+':4,
+   const data={site:'Church of the Holy Sepulchre, Jerusalem',edition:pair||state.lamp||hooks.world()?.fittings?'5.1+':4,
     units:'metres',frame:'Rotunda centre, main pavement. X along church to sanctuary, Y up, Z towards entrance court.',
     notice:'Reconstruction estimate only. These coordinates and straight-line distances do not establish surveyed dimensions, clearance or an accessible path.',
-    view:state.id||state.level||state.mode,
+    view:state.lamp?'lamp-'+state.lamp:state.id||state.level||state.mode,
+    ...(hooks.world()?.fittings?{fittings:'2018 estimate · Edicule arch'}:{}),
     ...(state.mode==='section'?{section:state.lengthwise?{z:state.depth}:{y:state.cut}}:{}),
     ...(pair?.chapel?{source:'St Helena · '+pair.data.method,evidence:pair.data}:
         pair?.doorway?{source:'doorway · '+pair.data.method,evidence:pair.data}:

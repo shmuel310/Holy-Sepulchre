@@ -1,3 +1,4 @@
+import {lampViews} from './lamps.mjs'
 import {atlasHere,drumDetail} from './studyLinks.js'
 import {spheres} from './sphereStops.mjs'
 import {resource} from './engine.js'
@@ -19,7 +20,7 @@ export function paintCard(ctrl,guide,{active,tour,saved,minimized,free},settings
  document.body.classList.toggle('guided',!!itinerary)
  document.body.classList.toggle('free',free)
  document.body.classList.toggle('tiny-card',minimized)
- document.body.classList.toggle('bay-view',!!state.bay)
+ document.body.classList.toggle('bay-view',!!(state.bay||state.lamp))
  section.hidden=state.mode!=='section'
  if(!section.hidden){
    const key=state.level,special=key==='edicule',long=!!state.lengthwise
@@ -40,7 +41,26 @@ export function paintCard(ctrl,guide,{active,tour,saved,minimized,free},settings
  const resume=saved?`<button class="pill resume" data-go="resume">${icon('play')}Return to tour</button>`:''
  now.hidden=true
  now.className=''
- if(state.bay){
+ if(state.lamp){
+   now.hidden=false
+   now.className='bay-bar lamp-bar glass'
+   const label=ctrl.pendingFittings?'Loading…':'2018 estimate'
+   now.innerHTML=`<div class="bay-nav">
+     ${button('lamp-prev','Previous detail · [','prev')}
+     <div class="bay-title"><span>Edicule · ${padded(state.lamp)} / ${padded(lampViews.length)}</span>
+       <strong>${lampViews[state.lamp-1].title}</strong></div>
+     ${button('lamp-next','Next detail · ]','next')}
+   </div>
+   <div class="bay-options" role="group" aria-label="Metalwork study">
+     <button data-go="lamp-original" aria-pressed="${!state.estimate}">5.1</button>
+     <button data-go="lamp-estimate" aria-pressed="${state.estimate}" aria-busy="${!!ctrl.pendingFittings}">${label}</button>
+   </div>
+   <div class="bay-tools">
+     ${button('metalwork','Compare with the photograph','compare')}
+     ${button('lighting','Light study · G','daylight')}
+     ${button('lamp-return',saved?'Return to tour · Esc':'Return to the Edicule · Esc','close')}
+   </div>`
+ }else if(state.bay){
    now.hidden=false
    now.className='bay-bar glass'
    const title=state.bay===18?'South-west doorway':'Rotunda arches'

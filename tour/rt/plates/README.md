@@ -39,6 +39,8 @@ node tour/rt/plates/render.mjs --id roofscape --mode 4k --out print-domes
 | 4k | 3,840 × 2,560 | 64 | Current compact, five bands |
 | full | 384 × 256 | 12 | Upstream renderer, experimental |
 
+Use `--fittings` on a new Edicule view for the [estimated 2018 lamp arrangement](../../bake/fittings/README.md). The receipt includes the source crop and model digests. Without the flag all historical comparisons still use the original entrance. To reproduce the original plate, leave the flag off.
+
 The `elevation` preset keeps the 4K selection of 720,000 faces, 84 lamps, three detail packets and 16.9 million texture samples. It limits the source image to 5,017,600 pixels and a band to about 1.85 million pixels. This allows a camera fit to be resolved beyond the size of its reference crop. For registered plates add `--architecture --reflected` and pass the camera file with `--cameras`. The [projection tool](../../../atlas/rotunda/project_plates.mjs) accepts `--architecture --elevation` for these 24-pass results. The original 4K procedure remains available with `--architecture` alone at the projection step.
 
 See [CPU reproduction and comparison](../portable/README.md) for the WebAssembly path. Omit the backend parameter for all CPU modes. Use `--passes 2` for a quick trial. `--test-bands` divides a preview frame to check boundary handling. Keep the default pass count for an exhibition pair. The software Vulkan tests were slow. Even the small full-engine diagnostic took about 32 minutes and approximately 12 GiB of peak process memory on a shared four-core machine. Allow ample time and memory for a complete series.

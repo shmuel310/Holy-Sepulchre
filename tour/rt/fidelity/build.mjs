@@ -49,17 +49,35 @@ const architecture={
    })
  }
 }
+// Keep the reference worker byte-stable. The optional fitted lamps are
+// the only material outside the original map register. This specialised
+// worker includes the photograph in the same screen-space texel budget.
+const fitted={
+ name:'lamp-archive',
+ setup(builder){
+   builder.onLoad({filter:/[/\\]mapSizes\.json$/},async({path:file})=>{
+     const maps=JSON.parse(await readFile(file,'utf8'))
+     maps['elevation/metalwork']=[4210,1910]
+     return {contents:JSON.stringify(maps),loader:'json'}
+   })
+ }
+}
 export async function publishArchitecture(dest){
+ await emit(dest,'architecture')
+ await emit(dest,'lamplight')
+}
+async function emit(dest,id){
  const out=path.join(dest,'data/rt')
  await mkdir(out,{recursive:true})
  const result=await build({absWorkingDir:root,entryPoints:['rt/fidelity/worker.js'],bundle:true,write:false,format:'iife',
    minify:true,metafile:true,platform:'browser',target:'es2022',loader:{'.wgsl':'text'},alias:{three:'three-rt'},
-   define:{'import.meta.url':'self.location.href'},plugins:[architecture]})
+   define:{'import.meta.url':'self.location.href'},plugins:id==='lamplight'?[fitted,architecture]:[architecture]})
  const code=result.outputFiles[0]
  const modules=Object.values(result.metafile.outputs)[0].inputs
  if(!modules['src/ray/texels.mjs']||!modules['src/ray/architecture.mjs']||!code.text.includes('P.eye.w>.5')||
     !code.text.includes('data/rt/studio.bin'))throw Error('Incomplete architectural renderer')
- const file=path.join(out,'architecture.bin')
+ if(code.text.includes('elevation/metalwork')!==(id==='lamplight'))throw Error('Incorrect source register')
+ const file=path.join(out,id+'.bin')
  await writeFile(file+'.new',gzipSync(code.contents,{level:9}))
  await rename(file+'.new',file)
 }

@@ -347,6 +347,10 @@ body.raw{background:linear-gradient(#acc4d8,#e9ddca 55%,#f3e5cf)}
  .bay-view .bay-tools{margin-left:auto}
  .bay-view .bay-nav button{background:#fff1}
 }
+@media(max-width:361px){
+ .bay-view #now.lamp-bar .bay-options button{padding:0 8px;font-size:12px;min-width:38px}
+ .bay-view #now.lamp-bar .bay-tools button{min-width:42px}
+}
 @media(max-height:510px) and (min-width:527px){
  .bay-view #interface #now.bay-bar{display:flex;bottom:max(8px,env(safe-area-inset-bottom));border-radius:35px;gap:3px;padding:4px;max-width:calc(100% - 12px)}
  .bay-view .bay-title{width:168px}

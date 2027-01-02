@@ -261,6 +261,9 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
      files:(name,signal)=>bytes('data/elevation/'+name,signal),
      url:q=>location.href.split('#')[0]+'#metalwork?'+q
    })
+   if(!document.body.classList.contains('static')&&!ctrl.state.lamp)
+     modal.querySelector('.mt-nav').insertAdjacentHTML('beforebegin',
+       `<div class="mt-nav"><button data-go="lamp-study">${icon('lamplight')} Inspect in the church</button></div>`)
  }
  function doorway(initial=null){
    const returning=selected==='survey'&&modal.querySelector('.bar-text [data-go=doorway]')
@@ -638,6 +641,10 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
    display('lighting',top('lighting','Light study','Sacred Atlas')+studyPage(settings))
    release=lightStudy(modal,ctrl,settings)
  }
+ function lampHint(){
+   return ctrl.pendingFittings?'Opening the 2018 lamp study…':
+     'Estimate from photographs of the east entrance. The original model stays in panoramas and survey comparisons.'
+ }
  function settingsPanel(autofocus){
   display('settings',top('settings','Viewing options','Visitor guide')+`<div class="modal-scroll options">
     <div class="subtext">Guide</div>
@@ -654,6 +661,8 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
     ${document.body.classList.contains('static')?'':`<button class="study-setting" data-go="lighting">${icon('daylight')}Light study <small>${settings.trace?'ThreeRT · ':''}${['Daylight','Low sun','Lamplight'][settings.mood]}</small>${icon('next')}</button>`}
     ${document.body.classList.contains('static')?'':option('drum','Rotunda arch study',ctrl.state.bay?ctrl.state.estimate:settings.drum,ctrl.world&&!ctrl.world.hasDrum?'The study file is unavailable. The original arches remain visible.':'Try a shallower, pointed profile and the south-west door in the live 3D view. Based on photographs. Panoramas retain the original model.')}
     ${document.body.classList.contains('static')?'':`<button class="study-setting" data-go="arch-study">${icon('orbit')}View the arches <small>20 bays</small>${icon('next')}</button>`}
+    ${document.body.classList.contains('static')?'':option('lamps','Edicule lamps · 2018',ctrl.state.lamp?ctrl.state.estimate:settings.fittings,lampHint())}
+    ${document.body.classList.contains('static')?'':`<button class="study-setting" data-go="lamp-study">${icon('lamplight')}Inspect the arch <small>5 views</small>${icon('next')}</button>`}
     ${option('context','Show the Old City',settings.context,'Surrounding streets and buildings are approximate.')}
     <label for="quality">Model detail</label>
     <div class="quality" id="quality">${Object.entries({eco:'Low power',auto:'Adaptive',full:'Full detail'}).map(([k,v])=>`<button data-quality="${k}" aria-pressed="${k===settings.quality}">${v}</button>`).join('')}</div>
@@ -683,7 +692,7 @@ export function createPanels(settings,ctrl,guide,getContext,onClose){
  }
  modal.addEventListener('cancel',e=>{e.preventDefault();close()})
  modal.addEventListener('click',e=>{if(e.target===modal)close()})
- return {menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,metalwork,measurements,survey,doorway,roomStudy,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
+ return {lampHint,menu,proofs,lighting,parvis,panoramas,studyIndex,routes,viewList,refreshTravel,showPlan,dimensions,metalwork,measurements,survey,doorway,roomStudy,facade,vault,arcade,epochs,network,matchRoom,previousPair,drawings,excavation,digDetail:()=>detail(detailIndex),helena,traces,carvings,archive,photo,photoStep,script,detail,detailStep,help,settingsPanel,doc,finish,close,
   get active(){return selected},get isOpen(){return modal.open},get level(){return level},get back(){return lastPage},
   resumeOnClose(){playing=true},get playing(){return playing}}
 }

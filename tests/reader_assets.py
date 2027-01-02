@@ -11,6 +11,7 @@ def check_assets(page, root):
     assert len(study) == 8
     study.add("data/helena-reader.bin")
     study.update(["data/elevation/metal-reader.bin", "data/elevation/metalwork.webp"])
+    study.update(["data/elevation/mounted.bin", "data/rt/lamplight.bin"])
     counts = page.evaluate('[book.count, book.entries(), book.inline ?? 0]')
     assert counts[0] == len(files) and counts[1] >= counts[2], (counts, len(files))
     assert page.evaluate("""async () => {
@@ -25,6 +26,22 @@ def check_assets(page, root):
             return Array.from(new Uint8Array(hash), x => x.toString(16).padStart(2,'0')).join('')
         }""", path)
         assert actual == expected, path
+
+
+def check_lamp_views(page):
+    page.evaluate('location.hash="lamp-2?profile=original"')
+    page.wait_for_function('()=>atlas.ctrl.state.lamp===2&&!atlas.ctrl.locked&&!w.fittings')
+    camera = 'w.camera.position.toArray().concat(w.camera.quaternion.toArray(),w.camera.fov)'
+    eye = page.evaluate(camera)
+    page.click('[data-go=lamp-estimate]')
+    page.wait_for_function('()=>w.fittings&&!atlas.ctrl.pendingFittings')
+    assert page.evaluate(camera) == eye
+    assert page.evaluate('w.objects.filter(x=>x.entry.fittings&&x.visible).length') == 16
+    page.click('[data-go=lamp-original]')
+    page.wait_for_function('()=>!w.fittings')
+    assert page.evaluate(camera) == eye
+    assert page.evaluate('!w.objects.some(x=>x.entry.fittings&&x.visible)')
+    print('Packaged lamp study and same-camera comparison passed', flush=True)
 
 
 def check_doorway(page):

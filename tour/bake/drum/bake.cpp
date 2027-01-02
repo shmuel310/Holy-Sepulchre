@@ -1,4 +1,4 @@
-// Irradiance for a replacement set of Rotunda batches. Include the entire
+// Irradiance for proposed replacement batches. Include the entire
 // church in the acceleration structure but sample only the new vertices.
 // The light model and field encoding follow light.cpp and daylight.cpp.
 #include "trace.h"
@@ -17,7 +17,10 @@ static float localShare(const Light& l){
  return t*t*(3-2*t)*r*r*(3-2*r);
 }
 int main(int argc,char**argv){
- if(argc!=6){cerr<<"Run in tour with prefix, first face, last face, sample count and threads\n";return 1;}
+ if(argc!=6&&argc!=7){
+   cerr<<"Run in tour with prefix, first face, last face, sample count, threads [omission mask]\n";
+   return 1;
+ }
  const string dir=argv[1];
  const size_t start=stoul(argv[2]),stop=stoul(argv[3]);
  const int count=stoi(argv[4]),threads=stoi(argv[5]);
@@ -35,7 +38,25 @@ int main(int argc,char**argv){
  auto lights=read<Light>("bake/scene.light");
  auto opaque=[&](Tri f){int id=verts[f.a].mode;return id!=2&&id!=4;};
  size_t n=0;
- for(size_t j=0;j<walls.size();j++)if((j<start||j>=stop)&&opaque(walls[j]))walls[n++]=walls[j];
+ // The Rotunda replaces a contiguous range. Interleaved furnishings
+ // need a per-face mask to retain the wall and adjacent lamps.
+ vector<unsigned char> omit;
+ if(argc==7){
+   omit=read<unsigned char>(argv[6]);
+   if(omit.size()!=stop-start||!all_of(omit.begin(),omit.end(),[](unsigned k){return k<=1;}))
+     throw runtime_error("Invalid mask for replacement geometry");
+   // The fitted vigil has a different position in the photograph. Only
+   // move its light for the new layer. Keep the original wattage and hue.
+   auto point=read<v>((dir+".centre").c_str());
+   if(point.size()!=1||lights.size()!=783||
+     (lights[585].p-v{3.598f,2.238f,.043f}).size()>.00001f||
+     (point[0]-lights[585].p).size()>.18f)throw runtime_error("Vigil lamp not found");
+   lights[585].p=point[0];
+ }
+ for(size_t j=0;j<walls.size();j++){
+   if(j>=start&&j<stop&&(omit.empty()||omit[j-start]))continue;
+   if(opaque(walls[j]))walls[n++]=walls[j];
+ }
  walls.resize(n);
  vector<v> shifts(size);
  vector<float> weights(size);
@@ -67,8 +88,10 @@ int main(int argc,char**argv){
  vector<unsigned char> sunlight(size),fields(size);
  #pragma omp parallel for schedule(dynamic,128) num_threads(threads)
  for(unsigned i=0;i<size;i++){
+   if(!omit.empty()&&!weights[i])continue;
    const Vertex &a=added[i];
-   v N=a.n,p=a.p+shifts[i]*(1.f/max(1.f,weights[i]))+N*.0075f;
+   // Gold wires are often only a few mm thick.
+   v N=a.n,p=a.p+shifts[i]*(1.f/max(1.f,weights[i]))+N*(omit.empty()?.0075f:.0012f);
    v u=N.cross(fabs(N.x)<.8?v{1,0,0}:v{0,0,1}).unit(),e=N.cross(u);
    float ao=0,reach=0,phase=hashN(i+60)*6.2831853f;
    v color={};

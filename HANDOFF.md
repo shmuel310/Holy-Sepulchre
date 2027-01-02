@@ -10,7 +10,9 @@ See [README.md](README.md) for local setup and rebuild instructions. The Pages e
 
 ## Development checkpoint after Version 5.1
 
-Open [The arch of lamps](tour/bake/elevation/METAL.md) from the Edicule stop notes, the entrance study or `#metalwork?part=7&finish=compare&marks=1`. The two files under `tour/dist/data/elevation` contain the optional reader and source crop. The editable GLB and separate offline HTML use the same geometry. The 73 primary image matches improve the positions of the paintings in the photographs. Keep the interpretation separate from the original surface and its ruler.
+Open [The arch of lamps](tour/bake/elevation/METAL.md) from the Edicule stop notes, the entrance study or `#metalwork?part=7&finish=compare&marks=1`. The study uses `metal-reader.bin` and `metalwork.webp` under `tour/dist/data/elevation`. The editable GLB and separate offline HTML use the same geometry. The 73 primary image matches improve the positions of the paintings in the photographs. Keep the interpretation separate from the original surface and its ruler.
+
+Open the [five lamp views](http://127.0.0.1:3000/#lamp-1) to compare the optional 2018 arrangement in place. The switch applies only to these five views. Use `?fittings=1#edicule` to walk with the estimate. The default church, original mesh packets and original ThreeRT worker are unchanged. Preserve the 31,022-face selection, separate motion indices and dome toggle when revising the optics. See the [rebuild and verification instructions](tour/bake/fittings/README.md) for `mounted.bin`, `lamplight.bin` and the tests.
 
 The light study now has a [detail lens](tour/rt/fidelity/README.md#framing-a-detail). Press **G**, choose **Inspect**, zoom and pan, then choose **Frame detail**. Try this at the [twin portals](http://127.0.0.1:3000/#portals) and trace the stones at the base of the left arch. A second framing can isolate just one joint. **Back** restores the previous framing, including the last saved-in-memory render when the light and camera still match. Use **Full frame** to reset. Save PNGs you want to keep before closing the light study.
 

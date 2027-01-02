@@ -2,6 +2,7 @@
 // as the church tour. The WebGPU surfaces use Dawn and a Node canvas.
 // This tool runs only local, trusted project code. No network is needed.
 import fs from 'node:fs'
+import {frameFile,photoFile,openMount} from '../../src/mount.mjs'
 import {printLevel} from '../../src/ray/print.mjs'
 import {renderingLevel} from '../../src/ray/detail.mjs'
 import path from 'node:path'
@@ -15,12 +16,12 @@ const tour=path.resolve(here,'../..'),dist=path.join(tour,'dist')
 const {values:args}=parseArgs({options:{
   cameras:{type:'string'},id:{type:'string'},out:{type:'string'},mode:{type:'string',default:'preview'},
   passes:{type:'string'},backend:{type:'string'},list:{type:'boolean'},
-  'test-bands':{type:'boolean'},reflected:{type:'boolean'},architecture:{type:'boolean'},help:{type:'boolean'}
+  'test-bands':{type:'boolean'},reflected:{type:'boolean'},architecture:{type:'boolean'},fittings:{type:'boolean'},help:{type:'boolean'}
 }})
 const source=args.cameras?path.resolve(args.cameras):path.join(tour,'src/proofs.json')
 const plates=JSON.parse(fs.readFileSync(source,'utf8'))
 if(args.help||args.list||!args.id||!args.out){
- console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|elevation|4k|full|cpu|cpu-fine|cpu-match|cpu-study|cpu-4k] [--cameras poses.json] [--passes N] [--reflected] [--architecture] [--backend vulkan]')
+ console.log('Run node render.mjs --id courtyard --out /new/directory [--mode preview|plate|study|elevation|4k|full|cpu|cpu-fine|cpu-match|cpu-study|cpu-4k] [--cameras poses.json] [--passes N] [--reflected] [--architecture] [--fittings] [--backend vulkan]')
  console.table(plates.map(([id,m,title])=>({id,title,light:['Daylight','Low sun','Lamplight'][m]})))
  process.exit(args.help||args.list?0:2)
 }
@@ -28,10 +29,17 @@ const plate=plates.find(row=>row[0]===args.id)
 if(!plate)throw Error('Unknown viewpoint. Use --list to see the names.')
 const [key,mood,title,note,geometry]=plate
 if(args.cameras&&args.mode==='plate')throw Error('Historic plates use the archived camera list.')
+if(args.fittings&&args.mode==='plate')throw Error('The historic plate requires the original lamp work.')
 const spec={id:key,...geometry,mood}
+if(args.fittings)spec.fittings=true
+else delete spec.fittings
 if(args.cameras){
+ // Explicitly default to unadjusted exposure. An omitted adjustment
+ // would otherwise propagate NaN to the shader and produce black frames.
+ spec.adjust??=0
  const finite=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite)
  if(spec.id!==key||!finite(spec.eye,3)||!finite(spec.quat,4)||Math.abs(Math.hypot(...spec.quat)-1)>.00001||
+   !Number.isFinite(spec.ev)||spec.ev<=0||!Number.isFinite(spec.adjust)||Math.abs(spec.adjust)>1.5||
    ![0,1,2].includes(mood)||!Number.isFinite(spec.fov)||spec.fov<=1||spec.fov>=165||
    !Number.isFinite(spec.aspect)||spec.aspect<.28||spec.aspect>3.56)throw Error('Invalid camera geometry')
 }
@@ -75,9 +83,11 @@ if(args['test-bands']){
 }
 const out=path.resolve(args.out)
 if(fs.existsSync(out))throw Error('Choose a fresh output directory')
+const layer=args.fittings?fs.readFileSync(path.join(dist,frameFile)):null
+const mount=layer&&await openMount(gunzipSync(layer))
 const worker=args.mode==='plate'?
  Buffer.from(await (await import('./archive.mjs')).archived(key==='roofscape'?'roofscape':'standard')):
- gunzipSync(fs.readFileSync(path.join(dist,args.architecture?'data/rt/architecture.bin':level.strips?'data/rt/print.bin':cpu?'data/rt/processor.bin':args.reflected?'data/rt/indirect.bin':'data/rt/worker.bin')))
+ gunzipSync(fs.readFileSync(path.join(dist,args.architecture?(mount?'data/rt/lamplight.bin':'data/rt/architecture.bin'):level.strips?'data/rt/print.bin':cpu?'data/rt/processor.bin':args.reflected?'data/rt/indirect.bin':'data/rt/worker.bin')))
 const checksum=b=>createHash('sha256').update(b).digest('hex')
 const script=new TextDecoder().decode(worker)
 const {createCanvas,ImageData,loadImage}=await import('@napi-rs/canvas')
@@ -98,6 +108,8 @@ console.log('Adapter',adapter.info.description)
 }else console.log('Portable ThreeRT worker · CPU')
 fs.mkdirSync(out,{recursive:true})
 const setup={id:key,title,mode:args.mode,script:checksum(worker),camera:spec,level}
+if(mount)setup.fittings={study:checksum(layer),photo:checksum(fs.readFileSync(path.join(dist,photoFile))),
+  level:level.budget>=400000?'fine':'motion'}
 if(level.strips)setup.portable=checksum(fs.readFileSync(path.join(dist,'data/rt/studio.bin')))
 else if(cpu&&args.reflected)setup.portable=checksum(fs.readFileSync(path.join(dist,'data/rt/reflected.bin')))
 fs.writeFileSync(path.join(out,'setup.json'),JSON.stringify(setup,null,2)+'\n')
@@ -145,7 +157,8 @@ const get=k=>{
  if(cpu&&!level.strips&&args.reflected&&k==='data/rt/still.bin')k='data/rt/reflected.bin'
  if(!/^data\/[a-zA-Z0-9_.\/-]+$/.test(k)||k.includes('..'))throw Error('invalid '+k)
  const bytes=fs.readFileSync(path.join(dist,k))
- return new Uint8Array(bytes[0]===31&&bytes[1]===139?gunzipSync(bytes):bytes)
+ const source=new Uint8Array(bytes[0]===31&&bytes[1]===139?gunzipSync(bytes):bytes)
+ return mount?mount.replace(k,source,level.budget>=400000):source
 }
 let bytes=0,read=0
 self.postMessage=m=>{

@@ -1,5 +1,6 @@
 import {shrineWest,inShrine} from '../model/measures.mjs'
 import {PerspectiveCamera,Vector3} from 'three'
+import {lampViews,lampPose} from './lamps.mjs'
 import {createWorld,resource,V,visibility} from './engine.js'
 import {pose,frameIntro,station,stopView,exposure,cloneView,locate,setCamera,project,deg,rad,trueNorth,wrap,guidedPath,interpolate,sectionView,sectionLevel,cuts,exteriorView,landmarks,portrait,opening,upright} from './studio.js'
 import {eyeAt,clamp,ease,lerp,moveFeet,levelName} from './navigation.mjs'
@@ -95,16 +96,17 @@ export function createController(settings,hooks){
       const r=img.getBoundingClientRect()
       return [r.left+r.width*item.x/450,r.top+r.height*item.y/300]
     }
-    if(!world||state.bay||settings.height<1.5&&item.obscured)return
+    if(!world||fixedEye()||settings.height<1.5&&item.obscured)return
     const [x,y,depth]=project(cam,item.p)
     if(depth>=0&&depth<=1)return [x,y]
  })
- const walking=()=>state.mode==='interior'&&!state.bay
+ const fixedEye=()=>!!(state.bay||state.lamp)
+ const walking=()=>state.mode==='interior'&&!fixedEye()
  const section=()=>state.mode==='section'
  const inFrame=()=>state.id&&station(state.id)?.type==='orbit'&&!section()
- const onFlight=()=>!!state.bay||inFrame()&&station(state.id)?.flight
+ const onFlight=()=>fixedEye()||inFrame()&&station(state.id)?.flight
  const markerData={
-   ...Object.fromEntries([...vartanStops,...passageStops,...westernStops].map(s=>[s.id,s.focus.slice()])), 
+   ...Object.fromEntries([...vartanStops,...passageStops,...westernStops].map(s=>[s.id,s.focus.slice()])),
    'arch-bays':[5.019,4.684,8.769],'pier-cross':[-7.303,.803,-7.261],'leaf-capital':[-7.602,5.817,-7.201],'twin-shafts':[5.059,3.832,-9.119],
    'above-edicule':[9.196,10.424,6.787],'gallery-vault':[3.859,10.624,10.629],
    courtyard:[17.93,1.28,32.1],portals:[21.871,3.84,24.65],'west-leaf':[16.271,1.044,22.33],ladder:[22.536,11.46,24.469],
@@ -201,7 +203,7 @@ export function createController(settings,hooks){
  }
  function stillKey(){
   if(state.intro)return portrait()?'upright':'intro'
-  if(state.bay)return null
+  if(fixedEye()||world?.fittings&&Math.hypot(v.eye.x-3.43,v.eye.z)<17.7)return null
   if(world?.drum&&Math.hypot(v.eye.x,v.eye.z)<17.7)return null
   if(state.exact&&state.id&&settings.height===1.67&&!section())return state.id
   return null
@@ -228,7 +230,7 @@ export function createController(settings,hooks){
   credit();hooks.update(state);layout.recalculate()
  }
  function credit(){
-   let show=!section()&&!state.bay&&(!walking()||v.eye.z>17.36||v.eye.x>54&&v.eye.y>3.5)&&settings.context
+   let show=!section()&&!fixedEye()&&(!walking()||v.eye.z>17.36||v.eye.x>54&&v.eye.y>3.5)&&settings.context
    $('#credit').hidden=!show
  }
  function updateCompass(){
@@ -380,7 +382,7 @@ export function createController(settings,hooks){
  function mark(visible=true){
    marker.schedule()
    updateCompass()
-   if(state.bay||ruler.active||!visible||!settings.labels||locked||moving||body.classList.contains('raw')||!world&&!state.intro){
+   if(fixedEye()||ruler.active||!visible||!settings.labels||locked||moving||body.classList.contains('raw')||!world&&!state.intro){
      marks.hidden=true;return
    }
    const w=innerWidth,h=innerHeight
@@ -483,11 +485,13 @@ export function createController(settings,hooks){
    const source=canvas&&canvas.style.display!=='none'?canvas:world.renderer?.domElement
    if(!source)return
    const {walk,cut,context,onlyShrine=false,cleared=false,crossCut=200}=flags
-   const name=state.bay?'Rotunda · Bay '+String(state.bay).padStart(2,'0'):state.id?station(state.id).title:section()?cuts[state.level]?.title||'Cutaway':'Church of the Holy Sepulchre'
+   const name=state.lamp?lampViews[state.lamp-1].title+' · Edicule':state.bay?'Rotunda · Bay '+String(state.bay).padStart(2,'0'):state.id?station(state.id).title:section()?cuts[state.level]?.title||'Cutaway':'Church of the Holy Sepulchre'
    const spec={eye:cam.position.toArray(),quat:cam.quaternion.toArray(),near:cam.near,far:cam.far,
     fov:cam.fov,region:visibility(cam.position,walk,cut<100),walk,cut,context,onlyShrine,cleared,crossCut,
     ev:exposure(v,walk,state.cut),mood:flags.mood,adjust:settings.adjust,aspect:cam.aspect,
-    name:world.drum?name+' · Estimated drum':name,drum:world.drum||undefined,id:state.id||(section()?'section-'+state.level:state.intro?'overview':'exterior')}
+    name:name+(world.drum?' · Estimated drum':'')+(world.fittings?' · 2018 lamp study':''),
+    fittings:world.fittings||undefined,drum:world.drum||undefined,
+    id:state.lamp?'lamp-'+state.lamp:state.id||(section()?'section-'+state.level:state.intro?'overview':'exterior')}
    if(observer)observer({source,spec})
    else{
      const p=cam.projectionMatrix.elements
@@ -499,14 +503,16 @@ export function createController(settings,hooks){
  function draw(fast=false,rest=false,force=false){
    if(!world||body.classList.contains('raw'))return
    world.useDrum(state.bay?state.estimate:settings.drum)
+   // Explicit survey transfers always read the unaltered entrance.
+   world.useFittings(wantsFittings()&&!ruler.pair)
    setCamera(cam,observer?{...v,shift:0,lift:0}:v)
    observer?.frame?.(cam)
    const refine=refinement.active()
    if(fast||ruler.active||observer)refinement.reset()
    if(ruler.active||observer||refine||settings.mood||settings.adjust)force=true
-   if(!ruler.active&&!observer&&!state.intro&&!section()&&!state.bay)layout.applyCamera(cam,v,state.id,state.exact&&!locked)
+   if(!ruler.active&&!observer&&!state.intro&&!section()&&!fixedEye())layout.applyCamera(cam,v,state.id,state.exact&&!locked)
    world.stream.detail(settings.quality)
-   let still=stillKey(),walk=+(v.walk??(walking()||!!state.bay)),cpu=world.software&&!!world.portable&&(!world.renderer||settings.quality!=='full')
+   let still=stillKey(),walk=+(v.walk??(walking()||fixedEye())),cpu=world.software&&!!world.portable&&(!world.renderer||settings.quality!=='full')
    if(!force&&!fast&&rest&&still&&settings.context&&displayStill(still)){
      if(!state.intro)world.prepare({cut:state.cut,walk})
      mark(true);return
@@ -517,7 +523,7 @@ export function createController(settings,hooks){
    let scale=settings.quality==='eco'?.69:1
    if(fast&&!world.software)scale*=settings.quality==='full'?.92:.719
    if(scale!==activeScale){world.resize(scale);activeScale=scale}
-   let flags={cut:state.cut,walk,fast,mood:settings.mood,exposure:exposure(v,walk,state.cut)*Math.pow(2,settings.adjust),cpu,scale,context:settings.context,
+   let flags={cut:state.cut,archDetail:!!state.lamp,walk,fast,mood:settings.mood,exposure:exposure(v,walk,state.cut)*Math.pow(2,settings.adjust),cpu,scale,context:settings.context,
      enhanced:settings.quality==='full'||settings.quality==='auto'&&!world.software}
    if(section()&&state.level==='edicule'){
      flags.onlyShrine=true
@@ -659,9 +665,9 @@ export function createController(settings,hooks){
    // geometry is streaming or when the renderer is unavailable.
    pending=null
    if(!world){
-     if(next.bay||next.mode==='section'||!next.exact){
+     if(next.bay||next.lamp||next.mode==='section'||!next.exact){
        if(!body.classList.contains('static')){
-         pending=()=>next.bay?showBay(next.bay,next.estimate,{...options,instant:true}):navigate(next,target,{...options,instant:true})
+         pending=()=>next.lamp?showLamp(next.lamp,next.estimate,{...options,instant:true}):next.bay?showBay(next.bay,next.estimate,{...options,instant:true}):navigate(next,target,{...options,instant:true})
          hooks.notify('Opening the 3D view when it’s ready')
        }
        return
@@ -682,7 +688,9 @@ export function createController(settings,hooks){
    const smooth=options.glide&&prior.mode===next.mode&&!state.intro
    const ms=options.instant||settings.reduced?0:path?path.ms:smooth?510:420
    function apply(){
-    state=next;v=cloneView(target);state.exact=state.exact??true;updateUi()
+    state=next;v=cloneView(target);state.exact=state.exact??true
+    ensureFittings()
+    updateUi()
     if(ms&&!smooth&&!path)draw(false,true)
    }
    function complete(){
@@ -756,7 +764,41 @@ export function createController(settings,hooks){
    navigate({mode:'interior',bay,estimate,id:'rotunda',intro:false,cut:200,exact:options.keep?state.exact:true},
      target,{glide:!!state.bay,instant:!!options.keep,...options})
  }
+ function wantsFittings(){return state.lamp?state.estimate:settings.fittings}
+ let pendingFittings=false
+ async function ensureFittings(){
+   if(!world||!wantsFittings()||world.hasFittings||pendingFittings)return
+   pendingFittings=true
+   let error
+   try{await world.loadFittings()}catch(e){error=e}
+   pendingFittings=false
+   if(!wantsFittings())return
+   if(error){
+     if(state.lamp)state.estimate=false
+     else settings.fittings=false
+     hooks.notify('The lamp study could not load. Version 5.1 is visible. Select the estimate to try again.',6000)
+   }
+   refinement.reset()
+   if(!locked&&!moving)draw(false,true)
+   hooks.fitted(error)
+ }
+ function fittingChange(on){
+   if(state.lamp)state.estimate=on
+   else settings.fittings=on
+   refinement.reset()
+   ruler.stop(false)
+   ensureFittings()
+   draw(false,true)
+   hooks.fitted()
+ }
+ function lampView(index){return lampPose(index,innerWidth,innerHeight,pose)}
+ function showLamp(lamp,estimate=true,options={}){
+   if(!Number.isInteger(lamp)||!lampViews[lamp-1]||body.classList.contains('static'))return
+   navigate({mode:'interior',lamp,estimate,id:'edicule',intro:false,cut:200,exact:true},
+     lampView(lamp),options)
+ }
  function reset(options={}){
+  if(state.lamp)return showLamp(state.lamp,state.estimate,options)
   if(state.bay)return showBay(state.bay,state.estimate,options)
   const next={...state,exact:true}
   let target=state.intro?frameIntro():section()?sectionView(state.level||sectionLevel(state.cut),state.lengthwise,state.saved):state.id?stopView(state.id,settings.height):exteriorView()
@@ -900,7 +942,7 @@ export function createController(settings,hooks){
      world.resize(activeScale)
      if(ruler.pair)fitPair()
      else if(state.exact){
-       v=state.bay?bayView(state.bay):state.intro?frameIntro():section()?sectionView(state.level||sectionLevel(state.cut),state.lengthwise,state.saved):state.id?stopView(state.id,settings.height):exteriorView()
+       v=state.lamp?lampView(state.lamp):state.bay?bayView(state.bay):state.intro?frameIntro():section()?sectionView(state.level||sectionLevel(state.cut),state.lengthwise,state.saved):state.id?stopView(state.id,settings.height):exteriorView()
      }else if(section()&&state.level==='edicule'){
        const frame=sectionView('edicule',state.lengthwise,state.saved)
        v.shift=frame.shift
@@ -949,6 +991,7 @@ export function createController(settings,hooks){
     settings.drum=world.useDrum(settings.drum)
     cam=world.camera
     window.w=world
+    if(!pending)ensureFittings()
     window.view=(p=[54,50,82],target=[11,11.5,6],fov=37,cut=200,walk=0,exposure=1,fast=false)=>{
       body.classList.add('raw');cancel()
       let q=pose(p,target,fov)
@@ -961,7 +1004,7 @@ export function createController(settings,hooks){
     if(pendingLight)openLight(pendingLight)
    }catch(e){
     console.warn('Using fixed views.',e.message)
-    settings.drum=false
+    settings.drum=settings.fittings=false
     body.classList.add('static')
     cancelLight()
     hooks.fallback()
@@ -971,7 +1014,7 @@ export function createController(settings,hooks){
    if(pending&&world){let action=pending;pending=null;action()}
    else{hooks.arrived(state);mark(true)}
  }
- return {openLight,cancelLight,lightingChanged:hooks.lightingChanged,get lightState(){const {mood,adjust}=pendingLight||settings;return {mood,adjust}},studyFrames,refinement,annotate:marker.annotate,ruler,boot,reframe,overview,showStop,showBay,selectLevel,reset,sectionCut,furnishings,north,zoom,keyDown,freeze,mark,draw,
+ return {showLamp,fittingChange,get pendingFittings(){return pendingFittings&&wantsFittings()},openLight,cancelLight,lightingChanged:hooks.lightingChanged,get lightState(){const {mood,adjust}=pendingLight||settings;return {mood,adjust}},studyFrames,refinement,annotate:marker.annotate,ruler,boot,reframe,overview,showStop,showBay,selectLevel,reset,sectionCut,furnishings,north,zoom,keyDown,freeze,mark,draw,
  finishTravel(){finishTravel?.()},get view(){return v},get world(){return world},get state(){return state},get locked(){return locked},get waiting(){return !world&&!body.classList.contains('static')},get location(){return levelName(v.eye.x,v.eye.y,v.eye.z)},move(x,z){if(locked||!walking())return false;let ok=moveFeet(v.eye,x,z,settings.height);if(ok){state.exact=false;hooks.moved()};locate(v,true);draw();return ok},
  changeEye(){
    if(walking()){

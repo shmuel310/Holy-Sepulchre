@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import os, shutil, threading
 from views import browser, root, sync_playwright
-from reader_assets import check_assets, check_doorway, check_helena
+from reader_assets import check_assets, check_doorway, check_helena, check_lamp_views
 
 file = Path(os.environ['STREAM_HTML']).resolve()
 engine = os.getenv('ENGINE', 'chromium')
@@ -159,6 +159,8 @@ with fixture() as local, sync_playwright() as pw:
     assert abs(float(p.locator('#ruler').get_attribute('data-metres'))-.473519)<.000003
     check_doorway(p)
     check_helena(p)
+    check_lamp_views(p)
+    assert not any(k.startswith('data/elevation/') for k in count)
     assert 'data/helena-reader.bin' not in count
     assert not any(k.startswith('data/doorway/') for k in count)
     print('Courtyard, terraces, Rotunda, Tomb, panorama, measured marks, visible surfaces and Edicule plans',len(count),'requests by path')

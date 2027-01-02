@@ -36,9 +36,13 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
  const capSpace=reserve(4*9*16384),capTexture=reserve((1024+256+64+16)*4)
  const clip=reserve(maxVertex*40),idx=reserve(maxIndex*4),tileZ=reserve((Math.ceil(limit/64)+32768)*8)
  const boxes=reserve(Math.ceil(maxIndex/144)*24),cache=new WeakMap()
+ // Leave the last address range untouched until the visitor requests
+ // the lamp study. Growing the memory later would detach the shared arrays.
+ const lampBytes=28*(165450+406748)+16*80+mipSize(mobile?10:11,mobile?9:10)
+ const lampBase=reserve(lampBytes)
  memory.grow(Math.ceil((top-memory.buffer.byteLength)/65536))
  // Reserve one address range, committing the detail pages as each group arrives.
- let committed=top
+ let committed=lampBase
  for(const m of objects)committed-=m.entry.count*28
  for(const t of textures.values())committed-=t.len-initialBytes
  const buffer=memory.buffer,courtField=new Uint8Array(buffer,courtSpace,maxVertex*2)
@@ -121,12 +125,47 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
   g.setAttribute('normal',new InterleavedBufferAttribute(new InterleavedBuffer(norm,4),3,0,true))
   g.direct=null
  }
- for(let [mesh,b] of batches){
+ function setupMesh(mesh,b){
   upload(mesh,mesh.coarse)
   const {baseColor,mult,kind,metal,glow,edge}=mesh.shaders[0].uniforms
   const tr=kind.value>0&&kind.value<2.95?[1.6092,1.6092,1.6092]:mult.value.toArray()
   new Float32Array(buffer,b.mat,10).set([...baseColor.value.toArray(),metal.value,glow.value,...tr,edge.value,mesh.material.transparent?-1:mesh.material.defines.OPAL_GLASS?-.5:kind.value])
   new Int32Array(buffer,b.mat+40,1)[0]=b.tex.power
+ }
+ for(const [mesh,b] of batches)setupMesh(mesh,b)
+ function addLamps(placed,photo){
+   let pos=lampBase
+   function block(bytes){
+     const at=pos
+     pos=(pos+bytes+15)&~15
+     if(pos>top)throw Error('The lamp study exceeds the motion buffer.')
+     return at
+   }
+   const x=mobile?10:11,y=x-1,len=mipSize(x,y)
+   const picture={x,y,len,at:block(len),used:0,kind:3,mats:[]}
+   const pending=placed.map(mesh=>{
+     const {count,initial,ic,lc}=mesh.entry
+     const img=mesh.shaders[0].uniforms.img
+     const tex=img===photo?picture:textures.get(img)
+     if(!tex||Math.max(count,initial)>maxVertex||Math.max(ic,lc)>maxIndex)
+       throw Error('Unsupported lamp study.')
+     return [mesh,{mat:block(44),coarse:block(initial*28),fine:block(count*28),tex}]
+   })
+   // Decode the photograph before publishing any new materials.
+   const before=committed
+   textures.set(photo,picture)
+   try{paint(photo)}catch(e){
+     textures.delete(photo)
+     committed=before
+     throw e
+   }
+   for(const [mesh,b] of pending){
+      b.tex.mats.push(b.mat)
+      batches.set(mesh,b)
+      setupMesh(mesh,b)
+      upload(mesh,mesh.fine)
+   }
+   committed=before+pos-lampBase
  }
  const bin=new Float32Array(buffer,boxes,Math.ceil(maxIndex/144)*6)
  const matrix=new Matrix4(),frustum=new Frustum(),vpArray=new Float32Array(buffer,vp,16),indices=new Uint32Array(buffer,idx,maxIndex)
@@ -200,5 +239,6 @@ export async function createPortable(canvas,objects,wasm,primary,clouds,ridge,gl
    out.putImageData(frame,0,0)
    return {triangles,draws,width,height,submitted}
  }
- return {draw,upload,paint,get memory(){return committed},get capacity(){return top},canvas,checks}
+ function positionGlow(i,xyz){glowData.set(xyz,i*8)}
+ return {draw,upload,paint,addLamps,positionGlow,get memory(){return committed},get capacity(){return top},canvas,checks}
 }

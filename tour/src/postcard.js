@@ -33,7 +33,7 @@ export async function saveView(canvas,view,light,trace){
  if(!png||png.size<45)throw Error('Image unavailable')
  const label=view.name+' · '+light+(trace?' · ThreeRT':'')
  const data={
-   id:view.id,name:view.name,drum:view.drum?'Photographic profile · estimate':undefined,lighting:light,mood:view.mood,exposure:view.adjust,ev:view.ev,
+   id:view.id,name:view.name,fittings:view.fittings?'2018 lamp study · estimate':undefined,drum:view.drum?'Photographic profile · estimate':undefined,lighting:light,mood:view.mood,exposure:view.adjust,ev:view.ev,
    eye:view.eye,orientation:view.quat,fov:view.fov,cut:view.cut,crossCut:view.crossCut,
    onlyShrine:view.onlyShrine,cleared:view.cleared,context:view.context,near:view.near,far:view.far,
    walk:view.walk,region:view.region,aspect:view.aspect,sourceLens:view.sourceLens,

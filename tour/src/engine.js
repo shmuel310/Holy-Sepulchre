@@ -11,6 +11,7 @@ import {horizon,air,createSky,createGlows} from './air.js'
 import {detailedZones,selectedFaces} from './movingDetails.mjs'
 import {chapelBase} from './surveyRoom/prefix.mjs'
 import {ready,openMesh,firstLevel,fineLevel,roomIndex} from './mesh.mjs'
+import {placeLamps} from './mountLive.js'
 import {drumPackage,drumVisible,isOriginal} from './innerDrum.mjs'
 export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z)
 const sun=V(-.54,.855,.63).normalize(), rgb=(r,g,b)=>new T.Color(r,g,b)
@@ -692,7 +693,8 @@ function previewTable(image,names,tile,columns){
  return out
 }
 const pause=()=>new Promise(fn=>setTimeout(fn,1))
-let drumStudy=null
+let drumStudy=null,mounted=null
+export function currentMount(){return mounted}
 export function currentDrum(){return drumStudy}
 // The orthographic study needs only the chapel's initial mesh streams.
 // Keep a compact copy before the world releases its compressed source.
@@ -786,7 +788,7 @@ async function loadModel(scene,progress){
  }
  model.body=body=null
  performance.mark('geometry-ready')
- return {objects,glows,sections,groups}
+ return {objects,glows,sections,groups,initial}
 }
 export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
  const mobile=matchMedia('(pointer:coarse)').matches
@@ -801,7 +803,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
  // copies let the check start once the mesh is ready.
  const mesh=loadModel(scene,progress)
  const check=Promise.race([mesh,new Promise(done=>setTimeout(done,4800))]).then(checkGraphics)
- const [{objects,glows,sections,groups},portableOnly]=await Promise.all([mesh,check])
+ const [{objects,glows,sections,groups,initial},portableOnly]=await Promise.all([mesh,check])
  let probe=null
  if(!portableOnly)try{
    probe=document.createElement('canvas').getContext('webgl2',{powerPreference:'high-performance'})
@@ -858,13 +860,44 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
    }
    return active
  }
+ let fittings=false,study,loading
+ // Store only a fully decoded study. Concurrent requests share one load.
+ // A failed load can be retried without rebuilding the church.
+ async function loadFittings(){
+   if(study)return
+   if(loading)return loading
+   loading=placeLamps({objects,glows,unpack,loadSurfaceImage,initial,surface,shader,portable,mobile,renderer,pause})
+     .then(({mount,placed})=>{
+       study=mounted=mount
+       for(const m of placed){
+         relight(m,m.coarse);relight(m,m.fine)
+         objects.push(m);scene.add(m)
+       }
+     })
+   try{await loading}finally{loading=null}
+ }
+ function useFittings(request){
+   const active=!!(study&&request)
+   if(fittings!==active){
+     // The flame and its bloom move as a pair. Keep the original
+     // location in the untouched release data for exact restoration.
+     const index=study.halo,xyz=active?study.candle:glows[index].slice(1,4)
+     const p=halo.geometry.attributes.position
+     for(let j=0;j<4;j++)p.setXYZ(index*4+j,...xyz)
+     p.needsUpdate=true
+     portable?.positionGlow(index,xyz)
+     fittings=active
+     shadowsReady=false
+   }
+   return fittings
+ }
  function castShadows(){
   const restore=[]
   // The sky, glows and temporary cut caps never cast a shadow.
   for(let m of scene.children)if(!m.shaders){restore.push([m,m.visible]);m.visible=false}
   for(let m of objects){
    const {part,area,m:id}=m.userData
-   m.visible=drumVisible(m,drumOn)&&(part!=='furnish'||area==='edicule'||area==='chamber')&&area!=='helena'&&area!=='vartan'&&!texturesExcluded.includes(id)
+   m.visible=(!m.entry.fittings||fittings)&&drumVisible(m,drumOn)&&(part!=='furnish'||area==='edicule'||area==='chamber')&&area!=='helena'&&area!=='vartan'&&!texturesExcluded.includes(id)
    const {kind,img}=m.shaders[0].uniforms
    if(kind.value>3.5){
      if(!m.leafDepth)m.leafDepth=new T.MeshBasicMaterial({side:T.DoubleSide,map:img.value,alphaTest:.44,colorWrite:false})
@@ -872,7 +905,8 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
      m.material=m.leafDepth
    }else m.material=shadowMat
    m.geometry=software&&!print?m.coarse:(m.fine||m.coarse)
-   m.geometry.setIndex(software&&!print?m.low:m.high)
+   const index=software&&!print?m.low:m.high
+   m.geometry.setIndex(fittings?study.clean(m,index,m.geometry===m.coarse,T.BufferAttribute):index)
    if(!m.geometry.index.count)m.visible=false
   }
   renderer.setRenderTarget(rt);renderer.render(scene,cam)
@@ -910,7 +944,8 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
    if(!lightingData||!g||g.userData.hasLight)return
    const count=g.attributes.position.count
    const start=g===mesh.coarse?mesh.localCoarse:mesh.localFine
-   const source=mesh.entry.drum?drumStudy.light:lightingData
+   const source=mesh.entry.fittings?(g===mesh.coarse?study.draft:study.fine).light:
+     mesh.entry.drum?drumStudy.light:lightingData
    const values=source.subarray(start,start+count)
    const normals=g.attributes.normal
    if(normals.isInterleavedBufferAttribute&&normals.data.stride===4){
@@ -937,6 +972,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
      if(data[0]!==86||data[1]!==76||data[2]!==84||data[3]!==50)throw Error('Unknown lighting edition')
      let offset=4,extra=0
      for(const mesh of objects){
+       if(mesh.entry.fittings)continue
        const {initial,count}=mesh.entry
        if(mesh.entry.drum){
          mesh.localCoarse=mesh.localFine=extra+1
@@ -1058,7 +1094,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
  performance.mark('renderer-ready')
  progress(.95)
  const liveCamera=camera
- function render({mood=0,cut=200,walk=0,exposure=1,fast=false,context=true,cpu=false,scale=1,captureCamera=null,onlyShrine=false,uncapped=false,cleared=false,roomsOnly=false,crossCut=200,enhanced=false}={}){
+ function render({mood=0,cut=200,walk=0,exposure=1,fast=false,context=true,cpu=false,scale=1,captureCamera=null,onlyShrine=false,archDetail=false,uncapped=false,cleared=false,roomsOnly=false,crossCut=200,enhanced=false}={}){
   const camera=captureCamera||liveCamera,pos=camera.position
   if(!lightingData)mood=0
   const low=mood===1
@@ -1078,7 +1114,9 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
   const exterior=!walk&&!open&&pos.distanceTo(V(14,8,6))>40
   const stage=open?2:0
   const region=visibility(pos,walk,open),lean=stream.lean()
-  stream.priority(pos,region,cut,onlyShrine)
+  // The surrounding church remains in view. During a fixed close-up the
+  // high-resolution queue serves the Edicule before any other room.
+  stream.priority(pos,region,cut,onlyShrine||archDetail)
   if(!fast)stream.presented()
   const terrace=region===13
   sky.visible=context&&!open&&(!walk||pos.z>14||terrace)
@@ -1097,7 +1135,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
   for(let m of objects){
    let {area,part}=m.userData
    m.visible=false
-   if(!drumVisible(m,drumOn))continue
+   if(m.entry.fittings&&!fittings||!drumVisible(m,drumOn))continue
    const bb=m.geometry.boundingBox
    // Once a room has arrived, retain its finer silhouettes while walking.
    // Keep the first level for low power, site overviews and cut sliders.
@@ -1138,7 +1176,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
    m.visible=true
    m.geometry=keep||useRoom?m.fine:fast||lean?m.coarse:m.fine||m.coarse
    m.material=m.shaders[stage+(fast?1:0)]
-   m.geometry.setIndex(index)
+   m.geometry.setIndex(fittings?study.clean(m,index,m.geometry===m.coarse,T.BufferAttribute):index)
    m.renderOrder=(part=='context'?2000:0)+Math.round(bb.distanceToPoint(pos)*2)
   }
   if(portable&&(fast||fallback||cpu)){
@@ -1152,6 +1190,7 @@ export async function createWorld(canvas,progress=()=>{},refresh=()=>{}){
   renderer.render(scene,camera)
   return renderer.info.render
  }
- return {useDrum,get drum(){return drumOn},hasDrum:!!drumStudy,lightFields,get readyLight(){return !!lightingData},camera,renderer,scene,render,resize,castShadows,glows,objects,T,software,portable,cuts,stream,
+ return {loadFittings,useFittings,get fittings(){return fittings},get hasFittings(){return !!study},
+   useDrum,get drum(){return drumOn},hasDrum:!!drumStudy,lightFields,get readyLight(){return !!lightingData},camera,renderer,scene,render,resize,castShadows,glows,objects,T,software,portable,cuts,stream,
    prepare({cut,walk}){stream.priority(camera.position,visibility(camera.position,walk,cut<100),cut)}}
 }

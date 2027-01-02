@@ -1,7 +1,7 @@
 // Ray tracing runs only on request for stationary views. Its scene, Three.js release,
 // WASM module and WebGPU device only live in the dedicated worker.
 import {estimate,fit} from '../rt/vendor/packages/three/src/start.ts'
-import {bytes,currentDrum} from './engine.js'
+import {bytes,currentDrum,currentMount} from './engine.js'
 import {printLevel} from './ray/print.mjs'
 import {replaceDrum} from './innerDrum.mjs'
 const GiB=2**30,MiB=2**20
@@ -82,7 +82,7 @@ async function hardware(){
 }
 // Only model data and textures within this local build are served to
 // the worker. Never detach an array owned by the offline book.
-const assetPath=/^data\/(?:stone\.bin|zones\/[a-z]+\.bin|rt\/(?:path|lamps|tree|lighting|still|studio)\.bin|(?:surface\/)?[a-zA-Z0-9_-]+\.webp)$/
+const assetPath=/^data\/(?:stone\.bin|elevation\/metalwork\.webp|zones\/[a-z]+\.bin|rt\/(?:path|lamps|tree|lighting|still|studio)\.bin|(?:surface\/)?[a-zA-Z0-9_-]+\.webp)$/
 // Retain compressed inputs only for automatic refinement. Each worker
 // gets a fresh transferable buffer. Offline editions already hold blobs.
 export function resourcePool(){
@@ -126,7 +126,8 @@ export async function develop(spec,{level},signal,hooks,cache=resourcePool()){
  // Keep both reference workers intact for comparison and archived views.
  const cpu=level.mode==='cpu',reflected=level.reflected===true&&level.mode!=='full'
  const drum=spec.drum?currentDrum():null
- const workerName=level.architecture?'architecture':cpu?(level.strips?'print':'processor'):reflected?'indirect':'worker'
+ const mount=spec.fittings?currentMount():null
+ const workerName=level.architecture?(mount?'lamplight':'architecture'):cpu?(level.strips?'print':'processor'):reflected?'indirect':'worker'
  let packet
  try{packet=await cache.read('data/rt/'+workerName+'.bin',controller.signal)}
  catch(e){signal.removeEventListener('abort',halt);if(signal.aborted)return;throw e}
@@ -152,7 +153,8 @@ export async function develop(spec,{level},signal,hooks,cache=resourcePool()){
           if(!assetPath.test(m.name))return fail('Unknown scene resource.')
           try{
             const name=reflected&&cpu&&m.name==='data/rt/still.bin'?'data/rt/reflected.bin':m.name
-            const copy=replaceDrum(name,await cache.read(name,controller.signal),drum)
+            const bare=replaceDrum(name,await cache.read(name,controller.signal),drum)
+            const copy=mount?mount.replace(name,bare,level.budget>=400000):bare
             if(signal.aborted||!worker)return
             worker.postMessage({phase:'asset',i:m.i,buffer:copy},[copy.buffer])
           }catch{worker?.postMessage({phase:'asset',i:m.i})}

@@ -1,6 +1,7 @@
 import {bookmark,savePlace,stopFragment,timeAt,lightAt} from './visitMemory.js'
 import {paintIcons,icon} from './icons.js'
 import {resource,bytes} from './engine.js'
+import {lampViews} from './lamps.mjs'
 import {createController} from './controller.js'
 import {createGuide,toggle,durations} from './guide.js'
 import {createPanels} from './panels.js'
@@ -17,7 +18,7 @@ import {clamp} from './navigation.mjs'
 const $=s=>document.querySelector(s)
 const body=document.body
 const urlFlags=new URLSearchParams(location.search)
-const settings={journeys:urlFlags.get('journeys')!=='0',drum:urlFlags.get('drum')==='1',trace:false,reflected:false,fineSurfaces:false,mood:0,adjust:0,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
+const settings={fittings:urlFlags.get('fittings')==='1',journeys:urlFlags.get('journeys')!=='0',drum:urlFlags.get('drum')==='1',trace:false,reflected:false,fineSurfaces:false,mood:0,adjust:0,reduced:matchMedia('(prefers-reduced-motion:reduce)').matches||urlFlags.has('reduced'),cc:false,auto:false,muted:false,details:true,labels:true,height:1.67,context:true,quality:urlFlags.has('hq')?'full':urlFlags.has('eco')||navigator.connection?.saveData?'eco':'auto'}
 const context={tour:null,active:null,free:false,minimized:false,saved:null}
 let toastTimer=0,ctrl,panels,guide,returnToGuide=false
 function notify(message,delay=2350){
@@ -80,7 +81,39 @@ function inspectArch(bay=18,estimate=true,options={}){
  setArchAddress(bay,estimate)
  ctrl.showBay(bay,estimate,options)
 }
+function inspectLamp(index=1,estimate=true,options={}){
+ if(!Number.isInteger(index)||!lampViews[index-1])return
+ if(body.classList.contains('static')){panels.metalwork();notify('The inspection needs a live model.');return}
+ leave();panels.close(false)
+ if(!ctrl.world)ctrl.showStop('edicule',{instant:true})
+ ctrl.finishTravel()
+ ctrl.showLamp(index,estimate,options)
+}
+function lampAddress(state){
+ const fragment=stopFragment('lamp-'+state.lamp,null,0,ctrl.lightState)
+ const suffix=state.estimate?'':(fragment.includes('?')?'&':'?')+'profile=original'
+ try{history.replaceState(null,'',fragment+suffix)}catch{}
+}
+function fitted(error){
+ if(ctrl.state.lamp){
+   refresh()
+   arrived(ctrl.state)
+ }else{
+   const url=new URL(location.href)
+   if(settings.fittings)url.searchParams.set('fittings','1')
+   else url.searchParams.delete('fittings')
+   try{history.replaceState(null,'',url.href)}catch{}
+ }
+ if(panels.isOpen&&panels.active==='settings'&&!ctrl.pendingFittings){
+   const toggle=$('[data-toggle="lamps"]')
+   if(toggle){
+     toggle.setAttribute('aria-checked',ctrl.state.lamp?ctrl.state.estimate:settings.fittings)
+     toggle.querySelector('small').textContent=error?'Unavailable. Select again to retry.':panels.lampHint()
+   }
+ }
+}
 function lightingChanged(){
+ if(ctrl.state.lamp){lampAddress(ctrl.state);return}
  if(ctrl.state.bay){setArchAddress(ctrl.state.bay,ctrl.state.estimate);return}
  const [id,raw]=location.hash.slice(1).split('?')
  if(!raw||!(Object.hasOwn(byId,id)||id==='exterior'||id.startsWith('cutaway-')))return
@@ -130,6 +163,11 @@ function manual(){
  setHash(ctrl.state.mode==='interior'?ctrl.state.id:'exterior')
 }
 function arrived(state){
+ if(state.lamp){
+   updateText(lampViews[state.lamp-1].title+' · '+(ctrl.pendingFittings?'Opening lamp study':state.estimate?'2018 photographic estimate':'Original model'))
+   lampAddress(state)
+   return
+ }
  if(state.bay){
    updateText('Rotunda · Bay '+state.bay+' of 20 · '+(state.estimate?'Photographic estimate':'Original model'))
    setArchAddress(state.bay,state.estimate)
@@ -150,6 +188,12 @@ function routeFromLink(first=false){
  ctrl.ruler.stop(false)
  const [id,query]=location.hash.slice(1).split('?')
  const args=new URLSearchParams(query),tour=args.get('tour')
+ if(/^lamp-[1-5]$/.test(id)){
+   const light=lightAt(args)
+   if(light)ctrl.openLight(light)
+   inspectLamp(Number(id.slice(5)),args.get('profile')!=='original',{instant:true})
+   return
+ }
  if(/^drum-(?:[1-9]|1[0-9]|20)$/.test(id)){
    const light=lightAt(args)
    if(light)ctrl.openLight(light)
@@ -218,6 +262,7 @@ function setting(k){
   case 'labels':labels();break
   case 'details':settings.details=!settings.details;ctrl.mark();break
   case 'seated':settings.height=settings.height<1.5?1.67:1.22;ctrl.changeEye();break
+  case 'lamps':ctrl.fittingChange(!(ctrl.state.lamp?ctrl.state.estimate:settings.fittings));break
   case 'drum':{
     if(ctrl.world&&!ctrl.world.hasDrum){notify('The original arches are in use. The study file could not be loaded.');break}
     if(ctrl.state.bay){ctrl.showBay(ctrl.state.bay,!ctrl.state.estimate,{keep:true});break}
@@ -348,6 +393,17 @@ function showMeasurement(pair){
 function handle(key){
  switch(key){
   case 'arrive':ctrl.finishTravel();break
+  case 'lamp-study':inspectLamp();break
+  case 'lamp-return':if(context.saved)resume();else visit('edicule');break
+  case 'lamp-prev':case 'lamp-next':
+   if(ctrl.state.lamp){
+     const n=lampViews.length
+     inspectLamp(1+(ctrl.state.lamp+(key==='lamp-prev'?n-2:0))%n,ctrl.state.estimate,{instant:true})
+   }
+   break
+  case 'lamp-estimate':case 'lamp-original':
+   if(ctrl.state.lamp&&ctrl.state.estimate!==(key==='lamp-estimate'))ctrl.fittingChange(key==='lamp-estimate')
+   break
   case 'arch-study':inspectArch();break
   case 'arch-return':if(context.saved)resume();else visit('rotunda');break
   case 'arch-prev':case 'arch-next':
@@ -529,6 +585,7 @@ function bind(){
    if(e.target.matches('input,select,textarea')&&e.code!=='Escape')return
    if(e.code==='Escape'){
     if(body.classList.contains('max-view')){body.classList.remove('max-view');fullUI();return}
+    if(ctrl.state.lamp){handle('lamp-return');return}
     if(ctrl.state.bay){handle('arch-return');return}
     if(context.tour||context.active)manual()
     else if(!ctrl.state.intro)home()
@@ -540,6 +597,9 @@ function bind(){
      if(ctrl.locked)ctrl.finishTravel()
      panels.viewList('browse',{focus:true})
      return
+   }
+   if(ctrl.state.lamp&&['BracketLeft','BracketRight'].includes(e.code)){
+     e.preventDefault();if(!e.repeat)handle(e.code==='BracketLeft'?'lamp-prev':'lamp-next');return
    }
    if(ctrl.state.bay&&['BracketLeft','BracketRight'].includes(e.code)){
      e.preventDefault();if(!e.repeat)handle(e.code==='BracketLeft'?'arch-prev':'arch-next');return
@@ -557,7 +617,7 @@ function main(){
  guide=createGuide(settings,{notify,highlight:(id,line)=>ctrl?.annotate(id,line),goNext(){if(context.tour&&!panels.isOpen)next(1,true)}})
  ctrl=createController(settings,{
    place(n){if($('#place')&&$('#place').textContent!==n)$('#place').textContent=n},
-   notify,arrived,lightingChanged,update:refresh,
+   notify,arrived,lightingChanged,fitted,update:refresh,
    photos(pair){
      const playing=returnToGuide
      ctrl.ruler.stop(false)
